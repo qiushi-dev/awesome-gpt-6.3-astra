@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm')
-const files=['index.html',...JSON.parse(fs.readFileSync('src/studies.json','utf8')).map(m=>'play/'+m.id+'.html')]
+const files=['index.html','compare.html',...JSON.parse(fs.readFileSync('src/studies.json','utf8')).map(m=>'play/'+m.id+'.html')]
 for (const f of files){
  const html=fs.readFileSync(f,'utf8')
  assert(!/\/\*(CONFIG|CATALOG|STUDY|PLAYER)\*\//.test(html))

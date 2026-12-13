@@ -1,6 +1,6 @@
 // These are harmonic oscillators, not a numerical integrator. The exhibit uses
 // a perspective drawing of a small-angle model, with time in seconds.
-function buildStudy(w,h,seed,mode){
+function buildStudy(w,h,seed,mode,control=false,paired=false){
   const r=rng(seed),g=ctx,small=w<h*.88,size=min(w/1210,h/890);
   const tones=[
     ['#80ffde','#68d1ff','#fff3ac','#ff8860','#051c27'],
@@ -9,7 +9,7 @@ function buildStudy(w,h,seed,mode){
   ][mode];
   const base=tones[4],night='#03060d',initial=seed%5;
   const bobs=Array.from({length:18},(_,i)=>({
-    length:450*(24/(24+i))**2,cycles:24+i,z:(i-8.5)*52,
+    length:450*(24/(24+i))**2,cycles:control?24:24+i,z:(i-8.5)*52,
     color:tones[(floor(i/4.5)+seed%4+3)%4],pitch:[0,2,4,7,9][(i+initial)%5]+12*floor((i+initial)/6)
   }));
   const bg=makeCanvas(w,h),paint=bg.getContext('2d',{willReadFrequently:true});
@@ -84,6 +84,7 @@ function buildStudy(w,h,seed,mode){
     for(const {b,ph,ball,pivot} of all){
       path([pivot,ball],'#ffebcf93',.96);
       for(let i=0;i<18;i++){
+        if(paired&&(i+1)*.028>t)break;
         let alpha=floor(168*(1-i/18)**1.7).toString(16).padStart(2,'0');
         let trail=[position(b,angle(b,t-i*.028)),position(b,angle(b,t-(i+1)*.028))];
         path(trail,b.color+alpha,(1-i/18)*2.7);

@@ -226,11 +226,11 @@ function buildStudy(w,h,seed,mode){
     dot(g,22,-15,2.7,3,black);line(g,[19,-6,22,-12,25,-5],black,3);line(g,[12,-6,44,-20],black,1.2);
     g.restore()
   }
-  return {render(t,v){
+  return {render(t,v,traced=false,control=false){
     const phase=t/60*TAU;
     f.drawImage(paper,0,0);
     for(let {layer,margin,speed} of layers){
-      const dx=(v-36+sin(phase)*5)*speed;
+      const dx=(v-36+sin(phase)*5)*(control?5:speed);
       f.drawImage(layer,Math.round((-margin-dx)*scale),0)
     }
     ctx.setTransform(1,0,0,1,0,0);

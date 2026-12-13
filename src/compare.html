@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spot the difference · Astra Studies</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0d1a1b;color:#f6f4e8;margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--lime:#e0f79a;--quiet:#b5c4bb}
+main{width:min(94%,1400px);margin:auto;padding:0 0 24px}header,nav,.pair,.transport,.lower,.result,.cta{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:74px;border-bottom:1px solid #435151}a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:none;cursor:pointer;touch-action:manipulation}
+header a{font:23px Georgia,serif;letter-spacing:-.7px}
+em{color:var(--lime);font:normal 24px Georgia}
+#lang,nav button,.cta a,.cta button,#play,#reset{border:1px solid #607270;border-radius:30px;padding:8px 18px;font-size:14px;min-height:41px}
+nav{justify-content:center;gap:6px}nav button[aria-pressed=true],.cta button{background:var(--lime);color:#101f1e;border-color:transparent}
+h1{font:normal clamp(30px,3.35vw,62px)/1.12 Georgia,"Songti SC",serif;letter-spacing:-.025em;text-wrap:balance;margin:3px auto 10px}
+:lang(zh) h1{line-height:1.35;font-weight:600}
+p{color:var(--quiet);margin:0;text-wrap:pretty}.intro{text-align:center;padding:29px 0 24px}
+.kicker,time{font:12px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.09em;color:var(--lime)}
+.pair{align-items:stretch;gap:16px}.pane{padding:0;position:relative;width:50%;min-width:0;overflow:hidden;border-radius:10px;background:#192927}
+canvas{display:block;width:100%;aspect-ratio:1.65}
+.mark{position:absolute;left:16px;top:16px;background:#092221c9;color:white;border:1px solid #eee7;border-radius:40px;font-weight:600;padding:5px 14px;min-width:37px}
+.prompt{padding:14px 4px;font-weight:500;display:block}
+.pane:hover .prompt,.pane:hover .mark,.pane.right .mark,.pane.right .prompt{background:var(--lime);color:#152629}
+.pane.right{outline:2px solid var(--lime)}.pane.wrong .prompt{color:#ffb899}
+.transport{padding:18px 0;border-bottom:1px solid #375050}#clock{flex:1;min-width:0;accent-color:var(--lime);cursor:pointer}
+.lower{padding-top:22px;align-items:flex-start}
+.result{align-items:flex-start;flex-direction:column;gap:6px;max-width:830px}.cta{flex-shrink:0}
+#answer{font-size:20px;line-height:1.25}.cta button[hidden]{display:none}
+footer{color:#8baba8;font-size:13px;margin-top:18px}
+@media(max-width:775px){
+ main{width:92%}header{height:auto;flex-wrap:wrap;gap:10px;padding:12px 0}header a{font-size:21px}nav{order:3;width:100%}nav button{font-size:12px;padding:6px 9px;flex:1}
+ .intro{padding:16px 0 14px}.intro p{font-size:13px}h1{font-size:26px;margin:5px auto}
+ .pair,.lower{flex-direction:column;gap:10px}.pane{width:100%;display:block}.mark{left:10px;top:10px;font-size:13px;padding:4px 10px}
+ canvas{aspect-ratio:2.1}.prompt{padding:7px;font-size:13px}.transport{gap:8px;padding:13px 0}#reset,#play{padding:6px 13px}time{font-size:11px}
+ .lower{padding:15px 0;font-size:14px}.cta{gap:10px}.cta a,.cta button{padding:9px 14px}
+}
+</style>
+<main>
+<header><a id="gallery" href="index.html"><em>✳</em> Astra Studies</a>
+<nav><button></button><button></button><button></button></nav><button id="lang"></button></header>
+<div class="intro"><span class="kicker"></span><h1></h1><p id="guide"></p></div>
+<div class="pair">
+<button class="pane"><canvas></canvas><span class="mark">A</span><span class="prompt"></span></button>
+<button class="pane"><canvas></canvas><span class="mark">B</span><span class="prompt"></span></button>
+</div>
+<div class="transport"><button id="play"></button><input id="clock" type="range" value="0" max="12" min="0" step=".001" aria-label="Time"><time></time><button id="reset"></button></div>
+<div class="lower">
+<div class="result" aria-live="polite"><strong id="answer"></strong><p id="why"></p></div>
+<div class="cta"><a id="solo"></a><button id="next"></button></div>
+</div><footer></footer>
+</main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const PI=Math.PI,TAU=PI*2,{sin,cos,min,max,abs,sqrt,floor,pow}=Math
+const clamp=(n,l=0,h=1)=>min(h,max(l,n)),rng=seed=>()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296
+const makeCanvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
+const factories=[/*FACTORIES*/]
+const topics=[
+ {id:'scroll',label:['Depth','远近'],q:['Which river has depth-dependent motion?','哪幅画的近景比远山移动得快？'],
+ guide:['Watch the closest pines against the ridgeline as the camera turns.','镜头移动时，留意最近的松树和远处山脊之间的距离。'],
+ answer:['Parallax','分层视差'],control:['Flat pan','等速平移'],
+ why:['One camera moves seven planes by different amounts. The other shifts them by the same distance. Both share the same mountains, birds and moving water.','两边的山形、飞鸟和水面相同。一侧用七层不同的位移表现纵深，另一侧让群峰等速平移。']},
+ {id:'phase',label:['Rhythm','节奏'],q:['Which set of pendulums drifts out of sync?','哪组摆锤的节拍会逐渐错开？'],
+ guide:['Watch the comb below the pendulums. Scrub back to zero to see where both start.','看下方的一排小刻度，拖回零秒，比较两组的起点。'],
+ answer:['24–41 cycles / min','每分钟 24 至 41 周期'],control:['24 cycles / min','每分钟 24 周期'],
+ why:['Only the timing changes. Eighteen frequencies diverge in the study, while every control pendulum completes 24 swings per minute. The full instrument realigns at 60 seconds.','只改变频率。实验组的十八个频率不同，对照组每分钟都摆动 24 个周期。完整作品一分钟后会重新对齐。']},
+ {id:'drift',label:['Motion','运动'],q:['Where is the hidden manta ray?','哪边藏着一只蝠鲼？'],
+ guide:['Look at the center, then pause. Pick a side to reveal the contour.','先盯住画面中央，再暂停。选一边就能看到轮廓。'],
+ answer:['Two currents','双向流动'],control:['One current','同向流动'],
+ why:['The dots have identical color and density distributions. Reversing their drift inside the silhouette makes the shape visible. The outline appears only after you choose.','两边微粒的颜色和密度分布一致。一侧只有轮廓内部的微粒反向流动，让你在运动中看见形状。轮廓线只在作答后显示。']}
+]
+const q=new URLSearchParams(location.search)
+let scene=Math.max(0,topics.findIndex(c=>q.get('scene')===c.id)),zh=(q.get('lang')||navigator.language).startsWith('zh')
+const L=(a,b)=>zh?b:a,txt=(k,a,b)=>$(k).textContent=L(a,b)
+let answer,choice,views=[],playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,prev=0
+const panes=all('.pane')
+function build(){
+  views=panes.map((btn,j)=>{
+    const c=btn.querySelector('canvas'),d=Math.min(devicePixelRatio||1,1.75)
+    c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d)
+    return factories[scene](c,j!==answer)
+  });draw()
+}
+function draw(){
+  for(let [j,z] of views.entries()){
+    let test=j===answer
+    z.render(t,scene===0?36+14*sin(t*PI/6):scene===1?39:test?74:0,scene===2&&test&&choice!==null,!test)
+  }
+  $('#clock').value=t;$('time').textContent=t.toFixed(2)+'s'
+}
+function words(){
+  const data=topics[scene]
+  document.documentElement.lang=L('en','zh-CN')
+  $('#gallery').href='index.html?lang='+L('en','zh')
+  txt('#lang','中文','English');txt('h1',...data.q);txt('#guide',...data.guide)
+  txt('.kicker','CONTROL STUDY  /  0'+(scene+1),'对照实验  /  0'+(scene+1))
+  all('nav button').forEach((el,i)=>{el.textContent='0'+(i+1)+' '+L(...topics[i].label);el.setAttribute('aria-pressed',i===scene)})
+  panes.forEach((el,j)=>{
+    el.classList.toggle('right',choice!==null&&j===answer)
+    el.classList.toggle('wrong',choice===j&&choice!==answer)
+    el.querySelector('.prompt').textContent=choice===null?L('Choose ','选择 ')+('AB'[j]):L(...(j===answer?data.answer:data.control))
+  })
+  txt('#play',playing?'Pause':'Play',playing?'暂停':'播放');txt('#reset','Shuffle','换序重试')
+  txt('#solo','Full study ↗','打开完整实验 ↗');$('#solo').href='play/'+data.id+'.html?lang='+L('en','zh')
+  txt('#next','Next pair →','下一组 →')
+  txt('footer','Same seed, same clock. A different rendering rule in one panel. No models are being ranked.','两边共用一个种子和时钟，只改变一条绘制规则。这里比较的是机制，不给模型排名。')
+  if(choice===null){
+    txt('#answer','One variable changes.','只改一个条件。')
+    txt('#why','Choose A or B to see the control and the explanation.','点击 A 或 B，看哪一边是对照组，以及差异产生的原因。')
+  }else{
+    const who='AB'[answer]
+    txt('#answer',(choice===answer?'You found it · ':'Look again · ')+who,(choice===answer?'答对了 · ':'答案是 ')+who)
+    txt('#why',...data.why)
+  }
+}
+function reset(i){
+  scene=i;choice=null;answer=crypto.getRandomValues(new Uint8Array(1))[0]%2;t=0;prev=0;
+  words();build()
+}
+panes.forEach((el,j)=>el.onclick=()=>{if(choice===null){choice=j;draw();words()}})
+all('nav button').forEach((el,i)=>el.onclick=()=>reset(i))
+$('#clock').oninput=()=>{playing=false;t=+$('#clock').value;draw();words()}
+$('#lang').onclick=()=>{zh=!zh;words()}
+$('#play').onclick=()=>{playing=!playing;prev=0;words()}
+$('#reset').onclick=()=>reset(scene)
+$('#next').onclick=()=>reset((scene+1)%3)
+addEventListener('resize',build)
+function tick(now){
+ if(playing&&!document.hidden){
+   t=(t+(prev?Math.min(.1,(now-prev)/1000):0))%12;draw()
+ }
+ prev=now;requestAnimationFrame(tick)
+}
+reset(scene);requestAnimationFrame(tick)
+</script>
+</html>

@@ -40,7 +40,7 @@ footer{padding:26px 0 44px;justify-content:space-between;border-top:1px solid va
 </style>
 <header>
 <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="bloom"></g></svg>Astra Studies</a>
-<nav><a href="radar.html" id="radar">X Index ↗</a><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra" id="gh">GitHub ↗</a><button class="lang"></button></nav>
+<nav><a href="compare.html" id="ab">A/B</a><a href="radar.html" id="radar">X Index ↗</a><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra" id="gh">GitHub ↗</a><button class="lang"></button></nav>
 </header>
 <main>
 <div class="kicker"><span id="edition"></span><span id="count"></span></div>
@@ -55,7 +55,7 @@ footer{padding:26px 0 44px;justify-content:space-between;border-top:1px solid va
 <div id="rail"></div>
 <section>
 <div><div class="row"><h2 id="remix"></h2><button class="pill" id="copy"></button></div><p id="prompt"></p><a class="textlink" id="source"></a></div>
-<div><h2 id="test"></h2><p id="check"></p><div id="frames"></div></div>
+<div><h2 id="test"></h2><p id="check"></p><div id="frames"></div><p><a id="challenge" class="textlink"></a></p></div>
 </section>
 <footer><span id="credit"></span><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a></footer>
 </main>
@@ -73,7 +73,9 @@ function show(i){
   text('.lang','中文','English');
   text('#edition','GPT-6.3 Astra / Playable studies','GPT-6.3 Astra / 原创互动实验');
   $('#count').textContent=cfg.number+' / 03';
-  text('#radar','X Index ↗','X 作品库 ↗');$('#radar').href='radar.html?lang='+L('en','zh');
+  $('#ab').href='compare.html?lang='+L('en','zh');text('#radar','X Index ↗','X 作品库 ↗');$('#radar').href='radar.html?lang='+L('en','zh');
+  text('#challenge','Try a blind A/B test →','做一次盲测，找出不同 →')
+  $('#challenge').href='compare.html?scene='+id+'&lang='+L('en','zh');
   text('#tag',...cfg.tag);text('h1',...cfg.name);text('#lead',...cfg.lead);
   text('.primary','Play now ↗','立即体验 ↗');text('.secondary','HTML ↓','下载 HTML ↓');
   text('#file','One file · Runs offline · No sign-in','单文件 · 支持离线 · 无需登录');

@@ -2,7 +2,7 @@
 
 # Awesome GPT-6.3 Astra · 可复现的互动实验
 
-[**直接试玩 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh)　 [**X 作品索引 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh)　 [English](README.md)　 [中英双语提示词](src/studies.json)　 [回放与测试](notes/replay.md)
+[**直接试玩 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh)　 [**互动盲测 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=zh)　 [**X 作品索引 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh)　 [English](README.md)　 [中英双语提示词](src/studies.json)　 [回放与测试](notes/replay.md)
 
 **一条鱼能在你按下暂停的瞬间消失吗？** 打开[潜流](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh)，看几秒钟，暂停，再点「显形」核对。这个实验不会在暂停时偷换图片。
 
@@ -13,6 +13,10 @@
 | **01 · 青绿行舟** | **02 · 相位花园** | **03 · 潜流** |
 | 拖开千峰，寻找江上的朱帆。切换月色，看看水中的倒影。 | 打开声音，听十八枚摆锤从同步到错开，一分钟后再相遇。 | 只靠运动辨认蝠鲼、鲸和水母。预览图已开启显形。 |
 | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=zh) · [源码](src/scroll.js) · [单文件](play/scroll.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh) · [源码](src/phase.js) · [单文件](play/phase.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh) · [源码](src/drift.js) · [单文件](play/drift.html) |
+
+## 哪边少了一条规则？
+
+[做三组盲测](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=zh)。同一颗种子，同一条时间轴。只在一侧拿掉分层视差、频率差或动速差。先选一边，再看解释。左右顺序在本地随机分配，不上传成绩。
 
 ## 从一个热门帖子找到值得复现的实验
 
