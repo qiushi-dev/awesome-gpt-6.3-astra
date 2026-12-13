@@ -2,7 +2,7 @@
 
 # Awesome GPT-6.3 Astra · 可复现的互动实验
 
-[**直接试玩 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh)　 [English](README.md)　 [中英双语提示词](src/studies.json)　 [回放与测试](notes/replay.md)
+[**直接试玩 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh)　 [**X 作品索引 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh)　 [English](README.md)　 [中英双语提示词](src/studies.json)　 [回放与测试](notes/replay.md)
 
 **一条鱼能在你按下暂停的瞬间消失吗？** 打开[潜流](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh)，看几秒钟，暂停，再点「显形」核对。这个实验不会在暂停时偷换图片。
 
@@ -13,6 +13,14 @@
 | **01 · 青绿行舟** | **02 · 相位花园** | **03 · 潜流** |
 | 拖开千峰，寻找江上的朱帆。切换月色，看看水中的倒影。 | 打开声音，听十八枚摆锤从同步到错开，一分钟后再相遇。 | 只靠运动辨认蝠鲼、鲸和水母。预览图已开启显形。 |
 | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=zh) · [源码](src/scroll.js) · [单文件](play/scroll.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh) · [源码](src/phase.js) · [单文件](play/phase.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh) · [源码](src/drift.js) · [单文件](play/drift.html) |
+
+## 从一个热门帖子找到值得复现的实验
+
+[高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves&lang=zh) · [高回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies&lang=zh) · [近 24 小时](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at&lang=zh) · [附源码链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code&lang=zh) · [观察笔记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes&lang=zh)
+
+一条帖子只要点赞 > 300、收藏 > 300、回复 > 100 中的任意一项达标，就进入热门池。新帖另列，热度不设门槛。点开每行的加号可查看数据来自原帖还是公开索引，以及具体的采集日期。[收录范围与局限](notes/index.md) · [原始计数](data/posts.json)
+
+例如 [Cloud Lab](https://x.com/OdinLovis/status/2131825651758125216) 提供了[体验页](https://cloud-lab-lovis.vercel.app/)和[代码](https://github.com/lovisdotio/cloud-lab)。试着移动太阳、切开云层，再读源码检查光照发生变化的原因。
 
 ## 动手验证
 

@@ -1,0 +1,159 @@
+"""Join public post metadata, keeping the clock and provenance of each source.
+No X login or credentials. A repeat build uses the revisions in sources.json.
+"""
+import argparse, csv, datetime as dt, json, re, subprocess, urllib.request
+from pathlib import Path
+from urllib.parse import urlsplit
+from collections import Counter
+
+ROOT=Path(__file__).resolve().parent.parent
+DATA=ROOT/'data'
+p=argparse.ArgumentParser()
+p.add_argument('--refresh',action='store_true',help='Resolve the latest public source revisions first')
+p.add_argument('--cache',type=Path,default=ROOT/'.cache'/'index')
+args=p.parse_args()
+cache=args.cache.resolve()
+cache.mkdir(exist_ok=True,parents=True)
+def fetch(url):
+    with urllib.request.urlopen(url,timeout=40) as r:
+        return r.read()
+def save(path,obj):
+    path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+sources=json.loads((DATA/'sources.json').read_text())
+repos=sources['repos']
+if args.refresh:
+    for name,src in repos.items():
+        current=json.loads(fetch('https://api.github.com/repos/'+src['slug']+'/commits/main'))
+        src['sha']=current['sha']
+        src['at']=current['commit']['committer']['date']
+    sources['snapshot']=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+def table(k):
+    z=repos[k]
+    path=cache/(z['sha']+'.json')
+    if not path.exists():
+        raw=fetch('https://raw.githubusercontent.com/'+z['slug']+'/'+z['sha']+'/'+z['path'])
+        json.loads(raw)
+        path.write_bytes(raw)
+    return json.loads(path.read_text())
+def eval_docs():
+    repo=cache/'eval'
+    src=repos['E']
+    if not repo.exists():
+        subprocess.run(['git','clone','--filter=blob:none','--no-checkout','--depth=1','https://github.com/'+src['slug']+'.git',str(repo)],check=True)
+    def git(*cmd):return subprocess.check_output(['git','-C',str(repo),*cmd],text=True).strip()
+    assert git('remote','get-url','origin')=='https://github.com/'+src['slug']+'.git'
+    if git('rev-parse','HEAD')!=src['sha']:
+        git('fetch','--depth=1','origin',src['sha'])
+    git('sparse-checkout','set','cases','comparisons')
+    git('checkout','--detach',src['sha'])
+    return sorted(path for sub in ['cases','comparisons'] for path in (repo/sub).glob('*.md'))
+board=table('F')
+shelf=table('W')
+items={}
+bad=set()
+def post_id(url):
+    m=re.fullmatch(r'https://(?:x|twitter)\.com/(\w{1,15})/status/(\d{17,20})(?:[?#].*)?',url or '')
+    return m.groups() if m else (None,None)
+def get(url):
+    author,key=post_id(url)
+    if not key or key in bad:return None
+    when=dt.datetime.fromtimestamp(((int(key)>>22)+1288834974657)/1000,dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    if when<board['release']['at'] or author.lower() in {'openai','chatgpt','openaidevs','openainewsroom'}:return None
+    return items.setdefault(key,dict(id=key,by=author,at=when,topic='more',samples={}))
+def safe_link(row,url,kind):
+    u=urlsplit(url or '')
+    if u.scheme!='https' or not u.hostname or u.username or u.password or u.port or u.query or u.hostname in ('x.com','youtube.com','t.co','youtu.be','twitter.com') or len(url)>210:return
+    if kind=='code' and u.hostname not in ('github.com','gitlab.com','codepen.io','gist.github.com'):return
+    if not re.fullmatch(r'[\w.\-]+',u.hostname) or re.search(r'[^\w.\-/:#~@%+]',url):return
+    row.setdefault(kind,url)
+def measure(at,likes=None,replies=None,saves=None,views=None,reposts=None):
+    return {k:v for k,v in zip(['at','likes','replies','saves','views','reposts'],[at,likes,replies,saves,views,reposts]) if v is not None}
+# Short discovery terms are controlled vocabulary. Do not relay post text or prompts.
+signals={
+ 'Blender':'blender|bpy','Three.js':r'three\.?js','WebGL':'webgl','WebGPU':'webgpu','Unreal':'unreal engine|ue5','HTML':r'\bhtml','SVG':r'\bsvg\b','C++':r'c\+\+','Python':'python','Godot':'godot','Unity':r'\bunity\b','shader':'shader|glsl','simulation':'simulat|模拟|シミュ','physics':'physics|物理','music':'music|midi|piano|guitar|instrument|音乐|吉他|ピアノ|音楽','audio':r'\baudio|sound|voice|音频|音声|配音','video':'video|film|movie|视频|映画|動画','game':r'\bgame|gaming|游戏|ゲーム','3D':r'\b3d|三维','animation':'animat|动画|アニメ','design':'design|设计|デザイン','web':'website|frontend|browser|网页|浏览器','sport':'soccer|football|match|tennis|basketball|体育|足球|篮球','explain':'tutorial|explainer|breakdown|解説|解说|科普|教程','cinema':'cinema|trailer|电影|预告','dance':'dance|dancing|舞蹈','city':'city|town|station|metro|street|城市|地铁','water':'water|ocean|sea |海洋|水面','space':'space |planet|orbit|银河|太空','race':'racing|race |driving|赛车','architecture':'architect|cathedral|palace|reconstruct|建筑|重建','Codex':'codex','persistent':'persisten|持续模式','comparison':'versus| vs |对比|比较'
+}
+patterns=[(key,re.compile(pattern,re.I)) for key,pattern in signals.items()]
+for entry in board['projects']:
+    flags=set(entry.get('flags',[]))
+    if flags.intersection({'needs-review','post-unavailable','stats-unverified','pre-release'}) or entry.get('official'):
+        bad.add(post_id(entry['x']['url'])[1]); continue
+    row=get(entry['x']['url'])
+    if not row:continue
+    stats=entry['stats']
+    row['samples']['F']=measure(stats['at'],stats.get('likes'),stats.get('replies'),None,stats.get('views'),stats.get('reposts'))
+    row['topic']=entry['category']
+    words=' '.join([entry.get('proof',''),entry['what']['en'],entry['title']['en']])
+    row['tags']=[label for label,regex in patterns if regex.search(words)][:6]
+    if entry.get('prompt'):row['briefSignal']=True
+    if 'link-broken' not in flags:
+        for link in entry.get('links',[]):
+            name=link['label']['en']
+            if name in ('Demo','Play it','Open it','Code'):safe_link(row,link['url'],'code' if name=='Code' else 'demo')
+topics={'游戏':'games','3D 场景':'3d','网页与工具':'ui','视频与动画（附源码）':'av','video-only':'av'}
+for entry in shelf:
+    row=get(entry['post'])
+    if not row:continue
+    row['samples']['W']=measure(repos['W']['at'],entry['likes'])
+    row['title']=[entry['title'][:92],entry['title_zh'][:80]]
+    row['topic']=topics.get(entry['section'],row['topic'])
+    if entry.get('url'):
+        safe_link(row,entry['url'],'code' if 'github.com/' in entry['url'] else 'demo')
+    for extra in entry.get('extra_links',[]):
+        if 'https://github.com/' in extra:safe_link(row,extra.split(' ')[-1],'code')
+for path in eval_docs():
+    body=path.read_text()
+    m=re.search(r'https://x\.com/\w+/status/\d+',body)
+    if not m:continue
+    row=get(m.group())
+    if not row:continue
+    m=re.search(r'\| Original post \| (.+?) \(as of (\d{4}-\d\d-\d\d)\)',body)
+    if not m:continue
+    def num(k):
+        n=re.search(r'([\d.,]+)([kKmM]?) '+k,m[1])
+        if n:return round(float(n[1].replace(',',''))*dict(k=1000,m=1000000).get(n[2].lower(),1))
+    row['samples']['E']=measure(m[2],*[num(s) for s in ['likes','replies','bookmarks','views','reposts']])
+    row['eval']=str(path.relative_to(cache/'eval'))
+    if not row.get('title'):
+        name=path.stem.replace('-',' ').capitalize()
+        row['title']=[name,name]
+# Curated observations take priority at the SAME snapshot date. A subsequent
+# refresh can advance any metric independently. Keep missing measurements null.
+with (DATA/'observations.tsv').open() as f:
+    for o in csv.DictReader(f,delimiter='\t'):
+        row=get(o['url'])
+        assert row and o['ideaZH'] is not None,o['url']
+        row['samples']['X' if o['method']=='post' else 'S']=measure(o['date'],*[int(o[s]) if o[s] else None for s in ['likes','replies','saves','views','reposts']])
+        row.update(title=[o['en'],o['zh']],note=[o['ideaEN'],o['ideaZH']],topic=o['category'],lens=o['lens'])
+        for key in ('demo','code'):
+            if o[key]:
+                row.pop(key,None);safe_link(row,o[key],key)
+with (DATA/'labels.tsv').open() as f:
+    for key,kind,en,zh in csv.reader(f,delimiter='\t'):
+        if key in items and not items[key].get('note'):
+            items[key].update(title=[en,zh],kind=kind)
+def latest(row,metric):
+    opts=[(k,v) for k,v in row['samples'].items() if metric in v]
+    if not opts:return None
+    # Day-only observations cannot be ordered to the second. A direct observation
+    # wins ties on the same calendar day in Shanghai.
+    def order(opt):
+        name,values=opt
+        at=values['at']
+        day=at if len(at)==10 else (dt.datetime.fromisoformat(at.replace('Z','+00:00'))+dt.timedelta(hours=8)).date().isoformat()
+        return day,'EWF SX'.index(name),at
+    return max(opts,key=order)[0]
+for row in items.values():
+    row['via']={k:latest(row,k) for k in ('likes','replies','saves','views','reposts')}
+    for k,source in row['via'].items():
+        row[k]=row['samples'][source][k] if source else None
+    row['hits']=[k for k,limit in [('likes',300),('saves',300),('replies',100)] if (row[k] or 0)>limit]
+filtered=[v for k,v in items.items() if k not in bad]
+filtered.sort(key=lambda x:(-int(x['likes'] or 0),x['id']))
+assert len(filtered)>100
+index=dict(snapshot=sources['snapshot'],rows=filtered)
+out='{"snapshot":"'+sources['snapshot']+'","rows":[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in filtered)+'\n]}\n'
+(DATA/'posts.json').write_text(out)
+if args.refresh:save(DATA/'sources.json',sources)
+print(len(filtered),'unique |',sum(bool(x['hits']) for x in filtered),'hot |',sum(x.get('saves')!=None for x in filtered),'bookmark counts')
+print(Counter(k for x in filtered for k in x['hits']))
+print(Counter(k for x in filtered for k in x['samples']))

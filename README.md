@@ -2,7 +2,7 @@
 
 # Awesome GPT-6.3 Astra · Playable studies
 
-[**Open the gallery ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en)　 [简体中文](README.zh-CN.md)　 [Rebuild prompts](src/studies.json)　 [Replay protocol](notes/replay.md)
+[**Open the gallery ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en)　 [**X Index ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en)　 [简体中文](README.zh-CN.md)　 [Rebuild prompts](src/studies.json)　 [Replay protocol](notes/replay.md)
 
 **Can you hide a moving animal without making it transparent?** Try [Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en). Watch for a few seconds. Pause, look again, then turn on **Trace**.
 
@@ -13,6 +13,14 @@ Three original experiments built with Codex for the GPT-6.3 Astra collection. Ea
 | **01 · Jade Passage** | **02 · Phase Garden** | **03 · Ghost Current** |
 | Pull a mineral-blue landscape sideways and follow a red sail through the mist. | Hear 18 oscillators drift apart and meet again at exactly one minute. Sound starts off. | Find a manta, a whale or a jellyfish by motion alone. This preview has Trace on. |
 | [Play](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=en) · [Source](src/scroll.js) · [HTML](play/scroll.html) | [Play](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=en) · [Source](src/phase.js) · [HTML](play/phase.html) | [Play](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) · [Source](src/drift.js) · [HTML](play/drift.html) |
+
+## From a popular post to a testable experiment
+
+[Most bookmarked](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves) · [Most discussed](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies) · [Last 24h](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at) · [With code](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code) · [Editor notes](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes)
+
+Browse posts with **over 300 likes, over 300 bookmarks or over 100 replies**. New posts have a separate feed without a threshold. Expand a result to see when and where the metric was observed. Missing counts stay unknown. [Coverage and limitations](notes/index.md) · [Machine-readable data](data/posts.json)
+
+Start with [Cloud Lab](https://x.com/OdinLovis/status/2131825651758125216). Move the sun, slice the cloud in the [demo](https://cloud-lab-lovis.vercel.app/), then inspect the [implementation](https://github.com/lovisdotio/cloud-lab) to see what determines the lighting.
 
 ## Try a falsifiable claim
 

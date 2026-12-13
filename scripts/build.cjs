@@ -14,3 +14,5 @@ for (const cfg of meta) {
   fs.writeFileSync('play/'+cfg.id+'.html',html)
 }
 fs.writeFileSync('index.html', read('index.html').replace('/*CATALOG*/',()=>JSON.stringify(meta)))
+const index = JSON.parse(fs.readFileSync('data/posts.json','utf8'))
+fs.writeFileSync('radar.html', read('radar.html').replace('__DATA__',()=>JSON.stringify(index).replaceAll('<','\\u003c')))

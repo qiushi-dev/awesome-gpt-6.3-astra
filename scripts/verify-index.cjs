@@ -1,0 +1,43 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const {resolve}=require('node:path'),{pathToFileURL}=require('node:url')
+const db=require('../data/posts.json')
+;(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined})
+ try{
+  for(let [width,height,lang] of [[1366,820,'en'],[390,844,'zh']]){
+   const p=await b.newPage({viewport:{width,height},acceptDownloads:true})
+   const errors=[];p.on('pageerror',e=>errors.push(String(e)))
+   const file=process.env.BASE_URL?new URL('radar.html',process.env.BASE_URL):pathToFileURL(resolve('radar.html'))
+   await p.goto(file.href+'?lang='+lang)
+   const count=async()=>parseInt((await p.locator('#matches').innerText()).replaceAll(',',''))
+   assert.equal(await count(),db.rows.filter(x=>x.hits.length).length)
+   for(const k of ['saves','likes','replies']){
+    await p.locator('[data-key='+k+']').click()
+    assert.equal(await count(),db.rows.filter(x=>x.hits.includes(k)).length)
+    await p.locator('.detail').first().click()
+    assert(await p.locator('.inside').isVisible())
+    assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
+   }
+   await p.locator('[data-key=all]').click()
+   await p.locator('#q').fill('OdinLovis')
+   assert((await p.locator('.links').allTextContents()).join(' ').match(/Code|源码/))
+   const download=p.waitForEvent('download')
+   await p.locator('#export').click()
+   const data=require('node:fs').readFileSync(await (await download).path(),'utf8').trim().split('\n')
+   assert.equal(data.length,await count());assert(data.every(l=>/^https:\/\/x.com\//.test(l)))
+   await p.locator('#reset').click()
+   await p.locator('[data-key=new]').click()
+   assert.equal(await count(),db.rows.filter(x=>Date.parse(db.snapshot)-Date.parse(x.at)<=86400000).length)
+   await p.locator('[data-key=all]').click()
+   await p.locator('#next').click()
+   const example=await p.locator('.name a').first().getAttribute('href')
+   await p.reload()
+   assert.equal(example,await p.locator('.name a').first().getAttribute('href'))
+   await p.locator('#lang').click()
+   assert.deepEqual(errors,[])
+   console.log(width,'index ok')
+   await p.close()
+  }
+ }finally{await b.close()}
+})()
