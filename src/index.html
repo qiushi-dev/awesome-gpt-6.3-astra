@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f1">
+<title>Astra Studies — Playable GPT-6.3 Astra experiments</title>
+<meta name="description" content="Three original browser studies in landscape, sound and perception. Download each as one offline HTML file, copy its brief and compare replays.">
+<meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/cover.jpg">
+<style>
+*{box-sizing:border-box}body{background:#f8f7f1;color:#172722;margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--line:#d8dacf;--green:#204e42;--muted:#53645e}
+header,main,footer{width:min(92%,1390px);margin:auto}header,nav,.row,.actions,footer,.brand{display:flex;align-items:center;gap:18px}
+a{text-decoration:none;color:inherit}button{color:inherit;background:none;font:inherit;cursor:pointer;border:none;padding:0}a:hover,button:hover{color:#ba431e}
+header{justify-content:space-between;height:84px;border-bottom:1px solid var(--line)}.brand{font:26px/1 Georgia,serif;letter-spacing:-1px;gap:10px}
+.brand svg{width:34px;fill:none;stroke:#b54420;stroke-width:1.6}
+nav{font-size:14px;font-weight:500;gap:26px}.lang,button.pill{border-radius:99px;border:1px solid #b3bdb4;padding:6px 15px}
+.kicker{display:flex;justify-content:space-between;margin:32px 0 16px;align-items:center}
+code,.eyebrow,.kicker{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(22px,4vw,74px);align-items:center}
+.poster{position:relative;display:block;overflow:hidden;border-radius:8px;aspect-ratio:16/10;background:#122b2c}
+.poster img{height:100%;width:100%;object-fit:cover;transition:transform .6s ease-out}.poster:hover img{transform:scale(1.025)}
+.jump{display:flex;align-items:center;justify-content:center;width:52px;height:52px;position:absolute;right:20px;bottom:20px;border-radius:50%;background:#ffffffe8;color:#182e26;font-size:26px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(52px,6vw,110px)/.99 Georgia,"Songti SC",serif;letter-spacing:-.055em;text-wrap:balance;margin:.22em 0 .25em}
+:lang(zh) h1{font-size:clamp(38px,5vw,80px);letter-spacing:.01em;font-weight:600}
+#tag{color:#b54420;font-weight:550}#lead{max-width:430px;color:var(--muted);font-size:clamp(16px,1.4vw,22px);line-height:1.5;text-wrap:pretty}
+.actions{margin:28px 0 14px;gap:10px;flex-wrap:wrap}.actions a{display:flex;justify-content:center;align-items:center;gap:13px;font-weight:550;border-radius:48px;padding:13px 22px;line-height:1.25}
+.primary{background:var(--green);color:white!important}.primary:hover{background:#317563}.secondary{border:1px solid var(--line)}
+#file{font-size:13px;color:#5e6962}
+#rail{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 56px}
+#rail button{position:relative;text-align:left;display:flex;align-items:center;gap:17px;padding:15px 0;border-top:2px solid var(--line)}
+#rail [aria-pressed=true]{border-color:var(--green)}#rail img{width:27%;aspect-ratio:1.65;object-fit:cover;border-radius:5px}
+#rail label{font-size:clamp(15px,1.35vw,24px);line-height:1.2;font-weight:540;cursor:pointer}#rail small{display:block;font-size:12px;margin-bottom:5px;color:#646b5f}
+section{border-top:1px solid var(--line);padding:34px 0 50px;display:grid;grid-template-columns:1fr 1fr;gap:6%}
+h2{font:normal clamp(28px,2.3vw,40px)/1.3 Georgia,"Songti SC",serif;letter-spacing:-.03em}
+.row{justify-content:space-between}section p{color:var(--muted);margin:16px 0 22px;max-width:65ch}
+#frames{display:flex;gap:12px}#frames a{flex:1;font-size:13px}#frames img{display:block;width:100%;border-radius:5px;margin-bottom:5px}
+section button,.textlink{font-size:14px;font-weight:600;color:var(--green)}.textlink{border-bottom:1px solid}
+footer{padding:26px 0 44px;justify-content:space-between;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:980px){.hero{grid-template-columns:1.45fr 1fr}.actions a{font-size:14px;padding:12px 17px}.actions{margin-top:17px}#rail{margin-bottom:30px}}
+@media(max-width:760px){header{height:66px}nav{gap:13px;font-size:13px}.brand{font-size:20px;gap:6px}.brand svg{width:28px}.kicker{font-size:10px;margin:20px 0 11px}.hero,section{display:block}article{margin-top:19px}.jump{width:40px;height:40px;bottom:13px;right:13px}h1{font-size:43px;margin:8px 0 10px}#tag{font-size:11px}.actions{gap:12px}.actions a{flex:1}.lang{padding:5px 9px}#rail{gap:11px;margin-top:24px}#rail button{display:block;padding:10px 0}#rail img{width:100%}#rail label{font-size:14px;line-height:1.25;display:block;margin-top:3px}#rail small{display:none}section{padding:23px 0}section>div+div{margin-top:35px}footer{flex-wrap:wrap;gap:8px}#gh{display:none}}
+</style>
+<header>
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="bloom"></g></svg>Astra Studies</a>
+<nav><a href="radar.html" id="radar" hidden>X Index ↗</a><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra" id="gh">GitHub ↗</a><button class="lang"></button></nav>
+</header>
+<main>
+<div class="kicker"><span id="edition"></span><span id="count"></span></div>
+<div class="hero">
+<a class="poster"><img fetchpriority="high" alt=""><span class="jump">↗</span></a>
+<article aria-live="polite">
+<div class="eyebrow" id="tag"></div>
+<h1></h1><p id="lead"></p>
+<div class="actions"><a class="primary"></a><a class="secondary" download></a></div>
+<div id="file"></div>
+</article></div>
+<div id="rail"></div>
+<section>
+<div><div class="row"><h2 id="remix"></h2><button class="pill" id="copy"></button></div><p id="prompt"></p><a class="textlink" id="source"></a></div>
+<div><h2 id="test"></h2><p id="check"></p><div id="frames"></div></div>
+</section>
+<footer><span id="credit"></span><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a></footer>
+</main>
+<script>
+const studies=/*CATALOG*/;
+const $=s=>document.querySelector(s),url=new URL(location.href);
+let zh=(url.searchParams.get('lang')||navigator.language).startsWith('zh');
+const L=(a,b)=>zh?b:a, text=(s,a,b)=>$(s).textContent=L(a,b);
+let current=Math.max(0,studies.findIndex(c=>c.id===url.hash.slice(1)));
+const gh='https://github.com/qiushi-dev/awesome-gpt-6.3-astra';
+for(let j=0;j<12;j++)$('#bloom').innerHTML+='<ellipse cx="16" cy="8.9" rx="2.1" ry="7.2" transform="rotate('+j*30+' 16 16)"/>';
+function show(i){
+  current=i;const cfg=studies[i],id=cfg.id,base='play/'+id+'.html',play=base+'?lang='+L('en','zh');
+  document.documentElement.lang=L('en','zh-CN');
+  text('.lang','中文','English');
+  text('#edition','GPT-6.3 Astra / Playable studies','GPT-6.3 Astra / 原创互动实验');
+  $('#count').textContent=cfg.number+' / 03';
+  text('#radar','X Index ↗','X 作品库 ↗');$('#radar').href='radar.html?lang='+L('en','zh');
+  text('#tag',...cfg.tag);text('h1',...cfg.name);text('#lead',...cfg.lead);
+  text('.primary','Play now ↗','立即体验 ↗');text('.secondary','HTML ↓','下载 HTML ↓');
+  text('#file','One file · Runs offline · No sign-in','单文件 · 支持离线 · 无需登录');
+  $('.primary').href=$('.poster').href=play;$('.secondary').href=base;
+  $('.poster img').src='assets/'+id+'-0.jpg';$('.poster img').alt=cfg.detail[+zh];
+  text('#remix','Rebuild prompt','复现提示词');text('#copy','Copy','复制');
+  text('#source','Inspect the source ↗','查看源码 ↗');$('#source').href=gh+'/blob/main/src/'+id+'.js';
+  text('#test','Try this check','验证一下');text('#check',...cfg.check);text('#prompt',...cfg.prompt);
+  text('#credit','Independent project · Made with Codex · Briefs for reconstruction, not generation logs.','独立项目 · 使用 Codex 制作 · 提示词用于重建，不代表原始对话。');
+  $('#rail').replaceChildren();$('#frames').replaceChildren();
+  studies.forEach((s,k)=>{
+    const b=document.createElement('button');
+    b.innerHTML='<img src="assets/'+s.id+'-0.jpg" alt=""><label><small>'+s.number+' / '+s.tag[+zh]+'</small>'+s.name[+zh]+'</label>';
+    b.setAttribute('aria-pressed',i===k);
+    b.onclick=()=>{location.hash=s.id;if(innerWidth<761)window.scrollTo(0,0)};
+    $('#rail').append(b);
+    const a=document.createElement('a');
+    a.href=play+'&seed=6301&v='+cfg.start+'&m='+k+'&t='+[[5.1,40,18],[3.35,7,14],[1,7,12]][i][k]+(i===2?'&trace=1':'');
+    a.innerHTML='<img alt="" src="assets/'+id+'-'+k+'.jpg">'+cfg.modes[k][+zh]+' ↗';
+    $('#frames').append(a)
+  })
+}
+$('.lang').onclick=()=>{zh=!zh;const u=new URL(location.href);u.searchParams.set('lang',L('en','zh'));history.replaceState({},'',u);show(current)};
+$('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('#prompt').textContent);text('#copy','Copied ✓','已复制 ✓')}
+  catch{const s=getSelection();s.selectAllChildren($('#prompt'));text('#copy','Selected','已选中')}
+};
+window.onhashchange=()=>show(Math.max(0,studies.findIndex(c=>c.id===location.hash.slice(1))));
+show(current)
+</script>
+</html>

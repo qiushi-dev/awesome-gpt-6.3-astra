@@ -1,0 +1,32 @@
+[![Astra Studies — a vermilion sail framed by a painted blue-green river gorge](assets/cover.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/)
+
+# Awesome GPT-6.3 Astra · Playable studies
+
+[**Open the gallery ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en)　 [简体中文](README.zh-CN.md)　 [Rebuild prompts](src/studies.json)　 [Replay protocol](notes/replay.md)
+
+**Can you hide a moving animal without making it transparent?** Try [Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en). Watch for a few seconds. Pause, look again, then turn on **Trace**.
+
+Three original experiments built with Codex for the GPT-6.3 Astra collection. Each runs from **one HTML file** with no installation, network calls, API keys or sign-in. Click the art to play. Use **Share frame** to give someone the same settings and moment.
+
+| [![Jade Passage](assets/scroll-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=en) | [![Phase Garden](assets/phase-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=en) | [![Ghost Current with the outline enabled](assets/drift-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) |
+|:---|:---|:---|
+| **01 · Jade Passage** | **02 · Phase Garden** | **03 · Ghost Current** |
+| Pull a mineral-blue landscape sideways and follow a red sail through the mist. | Hear 18 oscillators drift apart and meet again at exactly one minute. Sound starts off. | Find a manta, a whale or a jellyfish by motion alone. This preview has Trace on. |
+| [Play](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=en) · [Source](src/scroll.js) · [HTML](play/scroll.html) | [Play](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=en) · [Source](src/phase.js) · [HTML](play/phase.html) | [Play](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) · [Source](src/drift.js) · [HTML](play/drift.html) |
+
+## Try a falsifiable claim
+
+- **Hear a minute.** Compare [0 s](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?t=0) with [30 s](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?t=30) and [60 s](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?t=60). Why does every other pendulum reverse at halfway?
+- **Remove the cue.** At [zero contrast](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?v=0&t=3), change species without tracing. The entire pixel buffer should stay the same.
+- **Rebuild.** Each study has a bilingual design brief, three reference frames and an interaction test in the [gallery](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/). Rebuilding from a prompt is open-ended. Replaying the shipped code at a fixed viewport is testable.
+
+## Make your own version
+
+Open `index.html` directly, or download a single file from the gallery. For development, edit `src/`, then run the following with Node.js 20+.
+
+```sh
+npm run build
+npm test
+```
+
+[Browser tests and contribution guide](notes/replay.md) · [MIT for original code](LICENSE). Independent community project. No affiliation with OpenAI. No claim of a one-shot build or a measured API bill.

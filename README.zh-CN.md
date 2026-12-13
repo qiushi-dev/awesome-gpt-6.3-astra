@@ -1,0 +1,25 @@
+[![Astra Studies 青绿行舟](assets/cover.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh)
+
+# Awesome GPT-6.3 Astra · 可复现的互动实验
+
+[**直接试玩 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh)　 [English](README.md)　 [中英双语提示词](src/studies.json)　 [回放与测试](notes/replay.md)
+
+**一条鱼能在你按下暂停的瞬间消失吗？** 打开[潜流](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh)，看几秒钟，暂停，再点「显形」核对。这个实验不会在暂停时偷换图片。
+
+三个实验都用 Codex 原创开发。点图直接玩，或到作品页下载单个 HTML 文件离线打开。无需登录、安装依赖或提供密钥。想把发现的一刻发给朋友，点「分享此帧」即可。
+
+| [![青绿行舟](assets/scroll-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=zh) | [![相位花园](assets/phase-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh) | [![潜流，已开启显形](assets/drift-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh) |
+|:---|:---|:---|
+| **01 · 青绿行舟** | **02 · 相位花园** | **03 · 潜流** |
+| 拖开千峰，寻找江上的朱帆。切换月色，看看水中的倒影。 | 打开声音，听十八枚摆锤从同步到错开，一分钟后再相遇。 | 只靠运动辨认蝠鲼、鲸和水母。预览图已开启显形。 |
+| [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=zh) · [源码](src/scroll.js) · [单文件](play/scroll.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh) · [源码](src/phase.js) · [单文件](play/phase.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh) · [源码](src/drift.js) · [单文件](play/drift.html) |
+
+## 动手验证
+
+- 比较摆锤的[初始状态](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh&t=0)、[第 30 秒](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh&t=30)和[第 60 秒](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh&t=60)。为什么半分钟时只有一半的摆锤回到起点？
+- 在[动速差为零](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh&v=0&t=3)的情况下关闭显形，切换三个物种。此时画面的像素应该完全一致。
+- 在[作品页](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh)复制复现提示词，试着做一个自己的版本。提示词是整理后的设计说明，无法保证重新生成一模一样的图。想要精确回放，请使用源码和相同尺寸的浏览器。
+
+开发时使用 Node.js 20 或以上版本，修改 `src/` 后依次执行 `npm run build` 和 `npm test`。[浏览器测试说明](notes/replay.md)包含运行方法与限制。
+
+独立社区项目，与 OpenAI 无隶属关系。这里没有把多轮调试说成一次生成，也没有推算未实际测量的 API 费用。[原创代码使用 MIT 许可](LICENSE)。

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111312">
+<title>Phase Garden · Astra Studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101313;color:#fff;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;--accent:#f2ff9c}
+main{position:absolute;inset:0;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:ew-resize}
+header,footer{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;padding:26px max(3vw,18px);pointer-events:none;transition:opacity .3s}
+header{top:0;background:linear-gradient(#0007,transparent);padding-bottom:75px}
+footer{bottom:0;flex-direction:column;align-items:stretch;gap:14px;background:linear-gradient(transparent,#080d10e8);padding-top:70px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+button,a,input,.modes,summary{pointer-events:auto;cursor:pointer}a,button{border:1px solid #ffffff36;color:inherit;background:#121a1b80;backdrop-filter:blur(14px);text-decoration:none;font:inherit;padding:0 14px;min-height:40px;border-radius:50px;display:inline-flex;align-items:center;justify-content:center;gap:.5em}
+button:hover,a:hover{background:#465053cc}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1{font:normal clamp(22px,3.1vw,54px)/1.1 Georgia,serif;letter-spacing:-.035em;text-shadow:0 2px 10px #0004;margin:3px 0 0}
+.mono,small,time{font:11px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.09em;font-variant-numeric:tabular-nums}
+nav,.row,label,.time{display:flex;align-items:center;gap:10px}nav{margin-left:auto}.row{gap:16px;flex-wrap:wrap}#pause{background:var(--accent);color:#14221e;border:0;min-width:44px;height:44px;padding:0;font-size:16px;font-weight:700}
+.modes{background:#0c121798;border:1px solid #fff4;padding:3px;border-radius:50px;display:flex;backdrop-filter:blur(14px)}
+.modes button{background:none;border:0;min-height:34px;backdrop-filter:none}.modes button[aria-pressed=true],#extra[aria-pressed=true]{background:#fff;color:#141414}
+#range{width:clamp(112px,15vw,220px)}.time{flex:1;min-width:152px}input{margin:0;accent-color:var(--accent);height:24px;min-width:32px}#clock{flex:1}#timestamp{width:56px;text-align:right}
+#hint{margin-right:auto;font-size:13px;text-shadow:0 1px 4px #000}#tag{font-size:10px;display:block;letter-spacing:.16em}#save,#minimal{min-width:40px;padding:0 11px}
+#toast{align-self:center;background:#101516dd;border-radius:20px;padding:9px 16px;visibility:hidden}
+dialog{background:#182222;color:#fff;border:1px solid #fff3;max-width:min(92vw,550px);border-radius:22px;padding:28px}
+dialog::backdrop{background:#020708a1;backdrop-filter:blur(5px)}dialog h2{font:30px Georgia;margin:0 0 18px}dialog p{line-height:1.65;color:#d6dcd6}dialog input{width:100%}
+#restore{display:none;position:absolute;right:15px;bottom:16px;opacity:.25}body.clean header,body.clean footer{opacity:0;visibility:hidden}body.clean #restore{display:flex}body.clean #restore:hover{opacity:1}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}.seed{margin-left:auto}
+@media(max-width:800px){header{align-items:flex-start;padding-top:18px}nav,.row{gap:6px}header{gap:8px}.row{row-gap:12px}button,a{font-size:12px;min-height:36px;padding:0 10px}#minimal{display:none}
+#tag{font-size:9px}#hint{font-size:11px;max-width:66%}.time{order:4;flex-basis:calc(100% - 63px)}#pause{order:3}#knob{margin-left:auto;gap:6px;font-size:11px}#range{width:90px}#extra{margin-left:auto}#mix{order:5}.seed{font-size:10px}h1{font-size:24px}#save{min-width:35px;padding:0 7px}footer{gap:10px}}
+@media(max-width:575px){#knob{order:2;margin:0;flex-basis:100%}#range{flex:1}#share{width:36px;font-size:0}#back{padding:0;width:36px}#back span{display:none}#tag{letter-spacing:.05em}h1{font-size:21px}.modes button{padding:0 10px}#mix{width:36px;font-size:0}.time{flex-basis:calc(100% - 99px)}.row{row-gap:8px}footer{padding-top:40px}}
+@media(max-height:510px){header{padding-top:10px}h1{font-size:21px}footer{gap:4px;padding-bottom:9px;padding-top:14px}#hint,.seed,#toast{display:none}.time{flex-basis:100px}#knob{flex-basis:auto}.modes button{padding:0 8px}}
+</style>
+<main>
+<canvas id="scene"></canvas>
+<header>
+<a id="back" href="../index.html" aria-label="Gallery"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Astra</span></a>
+<div><small id="tag"></small><h1></h1></div>
+<nav>
+<button id="lang"></button>
+<button id="save" aria-label="PNG" title="PNG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
+<button id="share"><svg viewBox="0 0 24 24"><path d="M9 14a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-3 3m4 4a4 4 0 0 0-6 0l-5 5a4 4 0 0 0 6 6l3-3"/></svg><span></span></button>
+<button id="minimal" title="H" aria-label="Hide interface"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</nav></header>
+<footer>
+<div id="toast" role="status"></div>
+<div class="row"><span id="hint"></span><span class="mono seed"></span></div>
+<div class="row">
+<div class="modes"></div>
+<button id="extra"></button>
+<label id="knob"><span></span><input type="range" id="range" max="100"></label>
+<button id="pause"></button>
+<div class="time"><input aria-label="Time" id="clock" type="range" min="0" step="0.001"><time id="timestamp"></time></div>
+<button id="mix"><svg viewBox="0 0 24 24"><path d="M2 6h3c5 0 9 12 14 12h3l-4-4m4 4-4 4M2 18h3c2 0 3-2 5-4m4-5c2-2 3-3 5-3h3l-4-4m4 4-4 4"/></svg><span></span></button>
+</div></footer>
+<button id="restore" aria-label="Show interface">+</button>
+<dialog><h2></h2><p id="brief"></p><p id="inspect"></p><input readonly hidden><button id="done">OK</button></dialog>
+</main>
+<script>
+'use strict';
+const cfg={"id":"phase","number":"02","name":["Phase Garden","相位花园"],"tag":["Kinetic instrument","机械乐器"],"lead":["Eighteen pendulums. One minute before they meet again. Play the crossings as music.","十八枚摆锤，一分钟后再次相遇。每次经过中线都会拨响一个音。"],"detail":["Hear the same motion three ways. Rotate the instrument to see the wave from above, or stop time and inspect each thread.","从三个角度听见同一段运动。转动装置，观察在摆锤间传递的波，或停下来看看每根细线。"],"modes":[["Glass","玻璃"],["Bronze","铜铃"],["Ice","冰晶"]],"hint":["Drag to orbit · sound starts muted","拖动环绕观察 · 默认静音"],"axis":["View","视角"],"start":38,"duration":60,"prompt":["Make a one-file kinetic sound sculpture in a dark gallery. Suspend eighteen luminous glass pendulums on fine wires. Give each a different integer count of swings per minute so the entire wave realigns after a minute. Show their paths and the moment each crosses the center. Map crossings to a soft pentatonic instrument synthesized in the browser. Add orbit, mute, scrub, and three distinct material and timbre presets. Work offline. Derive every position from time, never accumulated frames.","做一个暗色展厅里的单文件动态声音装置。十八颗玻璃摆球由细线悬挂，每颗每分钟的整周期数依次加一，一分钟后重新对齐。显示运动轨迹与过中线的时刻，用浏览器合成的五声音阶轻响每一次过线。可环绕、静音、拖动时间，提供三组材质和音色。离线运行，摆球位置直接从时间算出。"],"check":["Try 0, 15, 30 and 60 s. The pendulums begin in phase, split into groups, then line up again. Scrubbing must never play a backlog of notes.","试试第 0、15、30、60 秒。摆锤会从整齐到分组，再回到起点。快进时不应补播跳过的音符。"]};
+const $=s=>document.querySelector(s), canvas=$('#scene'), ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
+const PI=Math.PI, TAU=PI*2, {sin,cos,min,max,abs,sqrt,floor,pow}=Math;
+const clamp=(n,l=0,h=1)=>min(h,max(l,n));
+const rng=seed=>()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296;
+const makeCanvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+// These are harmonic oscillators, not a numerical integrator. The exhibit uses
+// a perspective drawing of a small-angle model, with time in seconds.
+function buildStudy(w,h,seed,mode){
+  const r=rng(seed),g=ctx,small=w<h*.88,size=min(w/1210,h/890);
+  const tones=[
+    ['#80ffde','#68d1ff','#fff3ac','#ff8860','#051c27'],
+    ['#ff9861','#f75b42','#ffc465','#ffd7bc','#2e1218'],
+    ['#a9c2ff','#c9abff','#ff77bb','#79ecff','#121439']
+  ][mode];
+  const base=tones[4],night='#03060d',initial=seed%5;
+  const bobs=Array.from({length:18},(_,i)=>({
+    length:450*(24/(24+i))**2,cycles:24+i,z:(i-8.5)*52,
+    color:tones[(floor(i/4.5)+seed%4+3)%4],pitch:[0,2,4,7,9][(i+initial)%5]+12*floor((i+initial)/6)
+  }));
+  const bg=makeCanvas(w,h),paint=bg.getContext('2d',{willReadFrequently:true});
+  const wash=paint.createRadialGradient(w*.5,h*.43,0,w*.52,h*.49,max(w,h)*.69);
+  wash.addColorStop(0,base);wash.addColorStop(1,night);paint.fillStyle=wash;paint.fillRect(0,0,w,h);
+  for(let i=0;i<1300;i++){
+    paint.fillStyle=r()<.5?'#fdf5c83a':'#c2e5ed24';
+    paint.fillRect(r()*w,r()*h,r()*2,1.5)
+  }
+  function sphere(col){
+    const b=makeCanvas(220,220),c=b.getContext('2d',{willReadFrequently:true});c.translate(110,110);
+    let glass=c.createRadialGradient(-12,-16,0,0,0,41);
+    for(let [at,hex] of [[0,'#fff'],[.1,col],[.35,col+'99'],[.61,base],[.79,col+'bd'],[.89,'#fff'],[.93,col],[1,'#fff']])glass.addColorStop(at,hex);
+    c.fillStyle=glass;c.beginPath();c.arc(0,0,40,0,TAU);c.fill();
+    c.lineWidth=2;c.strokeStyle=col;c.stroke();
+    c.fillStyle='#fff';c.beginPath();c.ellipse(-17,-24,11,4,-.6,0,TAU);c.fill();
+    c.beginPath();c.ellipse(13,26,9,3,-.6,0,TAU);c.fill();
+    let glow=c.createRadialGradient(0,0,33,0,0,110);
+    glow.addColorStop(0,col+'6a');glow.addColorStop(1,col+'00');c.fillStyle=glow;c.fillRect(-110,-110,220,220);
+    return b;
+  }
+  bobs.forEach(b=>b.img=sphere(b.color));
+  const omega=b=>TAU*b.cycles/60;
+  const angle=(b,t)=>.87*cos(omega(b)*t);
+  function chime(audio,from,to){
+    // Each zero of cos is a single note. On seeking or hiding the page no time elapses here.
+    for(const b of bobs){
+      const n=t=>floor(t*b.cycles/30+.5);
+      if(n(from)===n(to))continue;
+      const start=audio.currentTime+.006;
+      const freq=[164.81,110,220][mode]*2**(b.pitch/12);
+      [1,[2.01,3.98,2.67][mode]].forEach((o,i)=>{
+        const osc=audio.createOscillator(),env=audio.createGain();
+        osc.frequency.value=freq*o;
+        env.gain.setValueAtTime(0,start);
+        env.gain.linearRampToValueAtTime(i?.009:.038,start+.009);
+        env.gain.exponentialRampToValueAtTime(.0001,start+(i?.24:.94));
+        osc.connect(env).connect(audio.destination);
+        osc.start(start);osc.stop(start+1);
+      })
+    }
+  }
+  function render(t,v){
+    g.globalCompositeOperation='source-over';g.drawImage(bg,0,0);
+    const a=(v/100-.5)*PI*1.34+1.37, tilt=small?.73:.42;
+    const project=(x,y,z)=>{
+      const xx=x*cos(a)+z*sin(a),zz=x*sin(a)-z*cos(a);
+      const d=1560/(1560-zz*cos(tilt)-y*sin(tilt));
+      return [w*.5+sin(a)*cos(a)*98*size+xx*size*d,h*(small?.432:.481)+(y*cos(tilt)-zz*sin(tilt))*size*d,d]
+    };
+    function path(pts,color,width){
+      g.beginPath();for(let q of pts)g.lineTo(q[0],q[1]);g.strokeStyle=color;g.lineWidth=max(.42,width*size);g.stroke()
+    }
+    function spot(p,rad,col){
+      g.fillStyle=col;g.beginPath();g.arc(p[0],p[1],rad*p[2]*size,0,TAU);g.fill()
+    }
+    function position(b,ph){
+      return project(b.length*sin(ph),-188+b.length*cos(ph),b.z);
+    }
+    // Suspended brass spine and the fine registration lines behind the sculpture.
+    for(let i=-6;i<=6;i++)path([project(i*68,286,-650),project(i*68,286,650)],'#a7d8ef18',.7);
+    for(let i=-10;i<=10;i++)path([project(-440,286,i*60),project(440,286,i*60)],'#a7d8ef14',.65);
+    for(let z of [-460,460])path([project(0,-1000,z),project(0,-187,z)],'#efd4b974',1.5);
+    for(let i=-3;i<=3;i++)path([project(0,-188+i,-475),project(0,-188+i,475)],['#614741','#916751','#ffebc4','#e2a568','#795543','#493b39','#181719'][i+3],1.2);
+    const all=bobs.map(b=>{
+      let ph=angle(b,t),ball=position(b,ph),pivot=project(0,-188,b.z);
+      let arc=Array.from({length:41},(_,i)=>position(b,(i-20)*.0435));
+      path(arc,b.color+'43',.88);
+      spot(arc[20],1.8,b.color+'d1');spot(pivot,4.2,'#edcc92');
+      return {b,ph,ball,pivot}
+    }).sort((i,j)=>i.ball[2]-j.ball[2]);
+    for(const {b,ph,ball,pivot} of all){
+      path([pivot,ball],'#ffebcf93',.96);
+      for(let i=0;i<18;i++){
+        let alpha=floor(168*(1-i/18)**1.7).toString(16).padStart(2,'0');
+        let trail=[position(b,angle(b,t-i*.028)),position(b,angle(b,t-(i+1)*.028))];
+        path(trail,b.color+alpha,(1-i/18)*2.7);
+      }
+      const radius=15.6*ball[2]*size,beam=pow(max(0,1-abs(ph)*5),2);
+      if(beam){
+        g.globalCompositeOperation='lighter';
+        g.globalAlpha=beam*.6;spot(ball,25,b.color+'55');
+        path([project(-120,0,b.z),ball,project(120,0,b.z)],b.color+'55',1);
+        g.globalAlpha=1;g.globalCompositeOperation='source-over';
+      }
+      const d=radius*2.75;g.drawImage(b.img,ball[0]-d,ball[1]-d,d*2,d*2);
+      spot(ball,3.9,'#fff9ee');
+    }
+    // Horizontal phase comb. Each spoke flashes on the same clock as its sound.
+    g.save();g.translate(w*.5,h*(small?.66:.805));g.scale(size,size);
+    for(let [i,b] of bobs.entries()){
+      let x=(i-8.5)*17,y=angle(b,t)*23;
+      g.fillStyle=b.color+'40';g.fillRect(x-1,-24,2,48);
+      g.fillStyle=b.color;g.fillRect(x-3,y-2,6,4);
+    }
+    g.restore();
+  }
+  return {render,chime}
+}
+
+// A frame is a pure function of the permalink, viewport, and local rasterizer.
+const query=new URLSearchParams(location.search);
+function param(k,def,lo,hi){
+  const n=query.has(k)?Number(query.get(k)):NaN;
+  return Number.isFinite(n)?clamp(n,lo,hi):def;
+}
+let zh=query.has('lang')?query.get('lang')==='zh':/^zh/i.test(navigator.language);
+const tr=pair=>pair[+zh];
+let seed=Math.round(param('seed',6301,0,999999)), mode=Math.round(param('m',0,0,2)),
+    value=Math.round(param('v',cfg.start,0,100)), t=param('t',cfg.id==='phase'?3.35:6,0,cfg.duration);
+let playing=!query.has('t')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let traced=cfg.id==='drift'&&query.get('trace')==='1', audio=null, sound=false;
+let W,H,study,then=0,dirty=true,point=null,notice;
+const clock=$('#clock'),range=$('#range'),pause=$('#pause'),extra=$('#extra');
+clock.max=cfg.duration;range.value=value;
+function label(button,txt) {
+  (button.querySelector('span')||button).textContent=txt;
+  button.title=txt;button.setAttribute('aria-label',txt);
+}
+function localize(){
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title=tr(cfg.name)+' · Astra Studies';
+  $('h1').textContent=tr(cfg.name);
+  $('#tag').textContent='ASTRA  /  '+cfg.number;
+  $('#lang').textContent=zh?'EN':'中文';
+  $('#back').href=(/\/play\//.test(location.pathname)?'../index.html':'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/')+'?lang='+(zh?'zh':'en');
+  $('#hint').textContent=tr(cfg.hint);
+  $('#knob span').textContent=tr(cfg.axis);
+  $('.seed').textContent='#'+String(seed).padStart(6,'0');
+  label($('#share'),tr(['Share frame','分享此帧']));
+  label($('#mix'),tr(['New seed','换种子']));
+  label(pause,playing?'Ⅱ':'▶');
+  const p=playing?tr(['Pause','暂停']):tr(['Play','播放']);
+  pause.title=p+' (Space)';pause.setAttribute('aria-label',p);
+  if(cfg.id==='phase'){
+    label(extra,sound?tr(['Sound on','声音开']):tr(['Sound off','声音关']));
+    extra.setAttribute('aria-pressed',sound);
+  }else if(cfg.id==='drift'){
+    label(extra,traced?tr(['Hide trace','隐藏轮廓']):tr(['Trace','显形']));
+    extra.setAttribute('aria-pressed',traced);
+  }else label(extra,tr(['Field note','创作笔记']));
+  for(const [i,btn] of [...$('.modes').children].entries()){
+    label(btn,tr(cfg.modes[i]));btn.setAttribute('aria-pressed',mode===i);
+  }
+  canvas.setAttribute('aria-label',tr(cfg.detail));
+}
+function init(){
+  study=buildStudy(W,H,seed,mode);dirty=true;
+}
+function resize(){
+  const d=min(2,devicePixelRatio||1,2000/max(innerWidth,innerHeight));
+  W=canvas.width=max(1,Math.round(innerWidth*d));
+  H=canvas.height=max(1,Math.round(innerHeight*d));init();
+}
+function tell(msg){
+  clearTimeout(notice);$('#toast').textContent=msg;$('#toast').style.visibility='visible';
+  notice=setTimeout(()=>$('#toast').style.visibility='',2200);
+}
+function freeze(next){
+  playing=next;then=0;dirty=true;localize();
+}
+function draw(){
+  t=Math.round(t*1000)/1000;
+  study.render(t,value,traced);
+  clock.value=t;$('#timestamp').textContent=t.toFixed(2)+'s';
+  dirty=false;
+}
+function tick(now){
+  if(!document.hidden&&playing){
+    const delta=then?min(.1,(now-then)/1000):0;
+    if(delta>0){
+      if(sound&&study.chime) study.chime(audio,t,t+delta);
+      t=(t+delta)%cfg.duration;dirty=true;
+    }
+    then=now;
+  }
+  if(dirty) draw();
+  requestAnimationFrame(tick);
+}
+function setValue(n){value=clamp(Math.round(n),0,100);range.value=value;dirty=true}
+for(let i=0;i<3;i++){
+  const b=document.createElement('button');
+  b.onclick=()=>{mode=i;init();localize()};$('.modes').appendChild(b);
+}
+pause.onclick=()=>freeze(!playing);
+$('#lang').onclick=()=>{zh=!zh;localize()};
+clock.oninput=()=>{freeze(false);t=Number(clock.value);draw()};
+range.oninput=()=>setValue(+range.value);
+canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);
+  point={x:e.clientX,v:value};
+};
+canvas.onpointermove=e=>{if(point)setValue(point.v+(e.clientX-point.x)*100/innerWidth*(cfg.id==='scroll'?-1:1))};
+canvas.onlostpointercapture=()=>{point=null};
+$('#mix').onclick=()=>{seed=(Math.imul(seed,1733)+47)>>>0;seed%=1000000;init();localize()};
+const dialog=$('dialog');
+function note(txt,a,b,link=''){
+  $('dialog h2').textContent=txt;$('#brief').textContent=a;$('#inspect').textContent=b;
+  $('dialog input').hidden=!link;$('dialog input').value=link;
+  dialog.showModal();if(link)$('dialog input').select();
+}
+$('#done').onclick=()=>dialog.close();
+extra.onclick=async()=>{
+  if(cfg.id==='phase'){
+    try{
+      if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+      if(sound){await audio.suspend();sound=false}
+      else{await audio.resume();sound=true;freeze(true)}
+    }catch{tell(tr(['Audio unavailable','当前环境不支持音频']))}
+  }else if(cfg.id==='drift'){traced=!traced;dirty=true}
+  else note(tr(cfg.name),tr(cfg.detail),tr(cfg.check));
+  localize();
+};
+$('#save').onclick=()=>{
+  if(dirty)draw();
+  const a=document.createElement('a');a.href=canvas.toDataURL('image/png');
+  a.download=cfg.id+'-'+seed+'-'+mode+'-'+value+'-'+t+'.png';a.click();
+};
+$('#share').onclick=async()=>{
+  freeze(false);draw();
+  const url=new URL(location.href);url.hash='';
+  url.search=new URLSearchParams({seed,m:mode,v:value,t,lang:zh?'zh':'en',...(traced?{trace:1}:{})});
+  if(location.protocol==='file:'){
+    url.href='https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/'+cfg.id+'.html'+url.search;
+  }else history.replaceState({},'',url);
+  try{await navigator.clipboard.writeText(url.href);tell(tr(['Frame link copied','此帧链接已复制']))}
+  catch{note(tr(['Frame link','此帧链接']),tr(cfg.check),'',url.href)}
+};
+function hide(){document.body.classList.toggle('clean')}
+$('#minimal').onclick=hide;$('#restore').onclick=hide;
+addEventListener('keydown',e=>{
+  if(dialog.open||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.code==='KeyH'||(e.code==='Escape'&&document.body.classList.contains('clean')))hide();
+  if(e.code==='Space'&&!e.repeat&&e.target.tagName!=='BUTTON'){
+    e.preventDefault();freeze(!playing);
+  }
+});
+document.addEventListener('visibilitychange',()=>{then=0});
+addEventListener('resize',resize);
+resize();localize();draw();requestAnimationFrame(tick);
+
+</script>
+</html>

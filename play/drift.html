@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111312">
+<title>Ghost Current · Astra Studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101313;color:#fff;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;--accent:#f2ff9c}
+main{position:absolute;inset:0;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:ew-resize}
+header,footer{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;padding:26px max(3vw,18px);pointer-events:none;transition:opacity .3s}
+header{top:0;background:linear-gradient(#0007,transparent);padding-bottom:75px}
+footer{bottom:0;flex-direction:column;align-items:stretch;gap:14px;background:linear-gradient(transparent,#080d10e8);padding-top:70px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+button,a,input,.modes,summary{pointer-events:auto;cursor:pointer}a,button{border:1px solid #ffffff36;color:inherit;background:#121a1b80;backdrop-filter:blur(14px);text-decoration:none;font:inherit;padding:0 14px;min-height:40px;border-radius:50px;display:inline-flex;align-items:center;justify-content:center;gap:.5em}
+button:hover,a:hover{background:#465053cc}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1{font:normal clamp(22px,3.1vw,54px)/1.1 Georgia,serif;letter-spacing:-.035em;text-shadow:0 2px 10px #0004;margin:3px 0 0}
+.mono,small,time{font:11px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.09em;font-variant-numeric:tabular-nums}
+nav,.row,label,.time{display:flex;align-items:center;gap:10px}nav{margin-left:auto}.row{gap:16px;flex-wrap:wrap}#pause{background:var(--accent);color:#14221e;border:0;min-width:44px;height:44px;padding:0;font-size:16px;font-weight:700}
+.modes{background:#0c121798;border:1px solid #fff4;padding:3px;border-radius:50px;display:flex;backdrop-filter:blur(14px)}
+.modes button{background:none;border:0;min-height:34px;backdrop-filter:none}.modes button[aria-pressed=true],#extra[aria-pressed=true]{background:#fff;color:#141414}
+#range{width:clamp(112px,15vw,220px)}.time{flex:1;min-width:152px}input{margin:0;accent-color:var(--accent);height:24px;min-width:32px}#clock{flex:1}#timestamp{width:56px;text-align:right}
+#hint{margin-right:auto;font-size:13px;text-shadow:0 1px 4px #000}#tag{font-size:10px;display:block;letter-spacing:.16em}#save,#minimal{min-width:40px;padding:0 11px}
+#toast{align-self:center;background:#101516dd;border-radius:20px;padding:9px 16px;visibility:hidden}
+dialog{background:#182222;color:#fff;border:1px solid #fff3;max-width:min(92vw,550px);border-radius:22px;padding:28px}
+dialog::backdrop{background:#020708a1;backdrop-filter:blur(5px)}dialog h2{font:30px Georgia;margin:0 0 18px}dialog p{line-height:1.65;color:#d6dcd6}dialog input{width:100%}
+#restore{display:none;position:absolute;right:15px;bottom:16px;opacity:.25}body.clean header,body.clean footer{opacity:0;visibility:hidden}body.clean #restore{display:flex}body.clean #restore:hover{opacity:1}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}.seed{margin-left:auto}
+@media(max-width:800px){header{align-items:flex-start;padding-top:18px}nav,.row{gap:6px}header{gap:8px}.row{row-gap:12px}button,a{font-size:12px;min-height:36px;padding:0 10px}#minimal{display:none}
+#tag{font-size:9px}#hint{font-size:11px;max-width:66%}.time{order:4;flex-basis:calc(100% - 63px)}#pause{order:3}#knob{margin-left:auto;gap:6px;font-size:11px}#range{width:90px}#extra{margin-left:auto}#mix{order:5}.seed{font-size:10px}h1{font-size:24px}#save{min-width:35px;padding:0 7px}footer{gap:10px}}
+@media(max-width:575px){#knob{order:2;margin:0;flex-basis:100%}#range{flex:1}#share{width:36px;font-size:0}#back{padding:0;width:36px}#back span{display:none}#tag{letter-spacing:.05em}h1{font-size:21px}.modes button{padding:0 10px}#mix{width:36px;font-size:0}.time{flex-basis:calc(100% - 99px)}.row{row-gap:8px}footer{padding-top:40px}}
+@media(max-height:510px){header{padding-top:10px}h1{font-size:21px}footer{gap:4px;padding-bottom:9px;padding-top:14px}#hint,.seed,#toast{display:none}.time{flex-basis:100px}#knob{flex-basis:auto}.modes button{padding:0 8px}}
+</style>
+<main>
+<canvas id="scene"></canvas>
+<header>
+<a id="back" href="../index.html" aria-label="Gallery"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Astra</span></a>
+<div><small id="tag"></small><h1></h1></div>
+<nav>
+<button id="lang"></button>
+<button id="save" aria-label="PNG" title="PNG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
+<button id="share"><svg viewBox="0 0 24 24"><path d="M9 14a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-3 3m4 4a4 4 0 0 0-6 0l-5 5a4 4 0 0 0 6 6l3-3"/></svg><span></span></button>
+<button id="minimal" title="H" aria-label="Hide interface"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</nav></header>
+<footer>
+<div id="toast" role="status"></div>
+<div class="row"><span id="hint"></span><span class="mono seed"></span></div>
+<div class="row">
+<div class="modes"></div>
+<button id="extra"></button>
+<label id="knob"><span></span><input type="range" id="range" max="100"></label>
+<button id="pause"></button>
+<div class="time"><input aria-label="Time" id="clock" type="range" min="0" step="0.001"><time id="timestamp"></time></div>
+<button id="mix"><svg viewBox="0 0 24 24"><path d="M2 6h3c5 0 9 12 14 12h3l-4-4m4 4-4 4M2 18h3c2 0 3-2 5-4m4-5c2-2 3-3 5-3h3l-4-4m4 4-4 4"/></svg><span></span></button>
+</div></footer>
+<button id="restore" aria-label="Show interface">+</button>
+<dialog><h2></h2><p id="brief"></p><p id="inspect"></p><input readonly hidden><button id="done">OK</button></dialog>
+</main>
+<script>
+'use strict';
+const cfg={"id":"drift","number":"03","name":["Ghost Current","潜流"],"tag":["Motion perception","运动知觉"],"lead":["Find a creature in a sea of dots. Stop time and watch it vanish.","从流动的微粒里寻找生物。按下暂停，它就会消失在眼前。"],"detail":["Two equally dense currents move in different directions. Change the contrast in velocity, then trace the invisible boundary.","两股密度相同的粒子朝不同方向游动。调节相对速度，试试在什么条件下还能分辨轮廓。"],"modes":[["Manta","蝠鲼"],["Whale","鲸"],["Jelly","水母"]],"hint":["Press pause, then trace the shape","暂停后，点亮轮廓"],"axis":["Motion contrast","动速差"],"start":74,"duration":24,"prompt":["Design an original motion-perception exhibit. Hide an animated manta ray, whale or jellyfish in a nocturnal ocean of luminous point particles. Both sides of the silhouette must use the same color, size and density distribution. Only the direction of motion should give it away. Pausing must freeze the actual frame, not swap an image. Include a slider down to identical motion, a separate outline reveal and a shareable time and seed. Draw locally in one offline HTML file.","做一个原创运动知觉实验。夜海的发光微粒中藏着游动的蝠鲼、鲸或水母。轮廓内外的粒子必须同色、同大小分布、同密度，只用运动方向的差异透露形体。暂停必须定格真实画面，不能换图。滑杆最低档让内外运动完全一致，另设显形开关。可分享时间和种子，离线单文件绘制。"],"check":["Pause with Trace off. No tint should give away the shape. Toggle Trace to check your guess. Set motion contrast to zero and switch creatures. With Trace off the image should stay identical.","关闭显形后暂停，不应有颜色泄露轮廓。点显形核对猜测。把动速差调到零，关闭显形并切换生物，画面应完全相同。"]};
+const $=s=>document.querySelector(s), canvas=$('#scene'), ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
+const PI=Math.PI, TAU=PI*2, {sin,cos,min,max,abs,sqrt,floor,pow}=Math;
+const clamp=(n,l=0,h=1)=>min(h,max(l,n));
+const rng=seed=>()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296;
+const makeCanvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+// Same tile, same palette, same count. Only its translation changes across a moving mask.
+function buildStudy(w,h,seed,mode){
+  const g=ctx,r=rng(seed),s=min(w/1100,h/770),cx=w/2,cy=h*(w<h?.425:.46);
+  const span=max(320,Math.round(456*s)), field=makeCanvas(span,span),p=field.getContext('2d',{willReadFrequently:true});
+  p.fillStyle='#03162a';p.fillRect(0,0,span,span);
+  for(let i=0;i<4200;i++){
+    let a=r(),x=r()*span,y=r()*span,b=span/456*(a>.97?2:.45+.91*r());
+    let color=['#02deee','#7cf2e4','#2f899d','#c9f8fa','#4068c7','#ffbd78'][a>.971?5:floor(r()*5)];
+    p.fillStyle=color;p.globalAlpha=.37+.61*r();p.beginPath();p.arc(x,y,b,0,TAU);p.fill()
+  }
+  const vignette=g.createRadialGradient(cx,cy,0,cx,cy,max(w,h)*.68);
+  vignette.addColorStop(0,'#00262600');vignette.addColorStop(.65,'#01192948');vignette.addColorStop(1,'#010915ed');
+  function scatter(t,n){
+    const x=Math.round(span*((t/24*n)%1)),y=Math.round(span*(t/24));
+    for(let dx=x-span;dx<w;dx+=span)for(let dy=y-span;dy<h;dy+=span)g.drawImage(field,dx,dy);
+  }
+  function body(t){
+    const a=t*TAU/24,flap=sin(a*7),tail=sin(a*9),outline=new Path2D(),veins=new Path2D();
+    if(mode===0){
+      // A manta seen from above. Wing tips move with respect to its shoulders.
+      for(let d of [-1,1]){
+        const x=410-23*flap,y=-77+98*flap;
+        outline.moveTo(0,-141);outline.quadraticCurveTo(48*d,-125,63*d,-176);
+        outline.bezierCurveTo(99*d,-181,66*d,-108,123*d,-101);
+        outline.bezierCurveTo(221*d,-80,280*d,y-12,x*d,y);
+        outline.bezierCurveTo(295*d,y+24,217*d,96,49*d,114);
+        outline.quadraticCurveTo(41*d,141,14*d,140);outline.lineTo(0,135);
+        for(let j=0;j<9;j++){
+          veins.moveTo((40+j*3)*d,-89+j*20);
+          veins.quadraticCurveTo(187*d,-69+j*15,(x-45-j*16)*d,y+7+j*7);
+        }
+        veins.moveTo(69*d,-108);veins.arc(65*d,-108,6,0,TAU);
+      }
+      outline.moveTo(-10,120);outline.bezierCurveTo(-2,203,111*tail,254,38*flap,325);
+      outline.bezierCurveTo(130*tail,238,18,193,11,119);outline.closePath();
+    }else if(mode===1){
+      let k=tail*62;
+      outline.moveTo(-422,-37);outline.bezierCurveTo(-412,-118,-242,-144,-74,-84);
+      outline.bezierCurveTo(14,-68,59,-50,88,-60);outline.lineTo(140,-99);outline.lineTo(136,-54);
+      outline.quadraticCurveTo(244,-18,320,k);
+      outline.quadraticCurveTo(379,k-93,451,k-81);outline.lineTo(389,k+9);
+      outline.quadraticCurveTo(413,k+25,449,k+81);outline.quadraticCurveTo(349,k+70,320,k+24);
+      outline.quadraticCurveTo(146,65,12,86);outline.quadraticCurveTo(80,144,110,194);
+      outline.quadraticCurveTo(-30,186,-121,87);outline.bezierCurveTo(-252,108,-434,56,-422,-37);
+      outline.closePath();veins.arc(-254,-30,7,0,TAU);
+      for(let j=0;j<7;j++){veins.moveTo(-407,-21+6*j);veins.quadraticCurveTo(-281,14+j*9,-135,18+j*9)}
+    }else{
+      let x=230+flap*25;
+      outline.moveTo(-x,-30);outline.bezierCurveTo(-x,-326,x,-326,x,-30);
+      for(let i=0;i<10;i++)outline.quadraticCurveTo(x*(.9-i*.2),15,x*(.8-i*.2),-30);
+      outline.closePath();
+      for(let i=-5;i<=5;i++){
+        let xx=i*x/6,y=285-abs(i)*13+33*sin(a*3+i*49),b=sin(a*6+i)*62;
+        outline.moveTo(xx-10,-24);outline.bezierCurveTo(xx+b,81,xx-b*1.8,y-70,xx+b,y);
+        outline.bezierCurveTo(xx-b*1.55,y-76,xx+b+18,70,xx+12,-24);
+        outline.closePath();veins.moveTo(0,-236);veins.quadraticCurveTo(xx,-180,xx,-33);
+      }
+    }
+    return [outline,veins];
+  }
+  function render(t,v,show){
+    g.reset?.();scatter(t,2);
+    if(v>0||show){
+      const a=t*TAU/24,[outline,veins]=body(t);
+      g.save();g.translate(cx+sin(a*2)*43*s,cy+cos(a*3)*35*s);
+      g.scale(s,s);g.rotate((mode===0?.22:-.08)+.14*sin(a*2));
+      if(v>0){
+        g.save();g.clip(outline);g.setTransform(1,0,0,1,0,0);
+        scatter(t,2-v*.095);g.restore()
+      }
+      if(show){
+        g.fillStyle='#30ecca42';g.strokeStyle='#bcfff0';g.lineWidth=2.6;
+        g.shadowColor='#10ffeb';g.shadowBlur=12*s;g.fill(outline);g.stroke(outline);
+        g.strokeStyle='#c0fff495';g.lineWidth=1;g.stroke(veins)
+      }
+      g.restore()
+    }
+    g.fillStyle=vignette;g.fillRect(0,0,w,h)
+  }
+  return {render}
+}
+
+// A frame is a pure function of the permalink, viewport, and local rasterizer.
+const query=new URLSearchParams(location.search);
+function param(k,def,lo,hi){
+  const n=query.has(k)?Number(query.get(k)):NaN;
+  return Number.isFinite(n)?clamp(n,lo,hi):def;
+}
+let zh=query.has('lang')?query.get('lang')==='zh':/^zh/i.test(navigator.language);
+const tr=pair=>pair[+zh];
+let seed=Math.round(param('seed',6301,0,999999)), mode=Math.round(param('m',0,0,2)),
+    value=Math.round(param('v',cfg.start,0,100)), t=param('t',cfg.id==='phase'?3.35:6,0,cfg.duration);
+let playing=!query.has('t')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let traced=cfg.id==='drift'&&query.get('trace')==='1', audio=null, sound=false;
+let W,H,study,then=0,dirty=true,point=null,notice;
+const clock=$('#clock'),range=$('#range'),pause=$('#pause'),extra=$('#extra');
+clock.max=cfg.duration;range.value=value;
+function label(button,txt) {
+  (button.querySelector('span')||button).textContent=txt;
+  button.title=txt;button.setAttribute('aria-label',txt);
+}
+function localize(){
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title=tr(cfg.name)+' · Astra Studies';
+  $('h1').textContent=tr(cfg.name);
+  $('#tag').textContent='ASTRA  /  '+cfg.number;
+  $('#lang').textContent=zh?'EN':'中文';
+  $('#back').href=(/\/play\//.test(location.pathname)?'../index.html':'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/')+'?lang='+(zh?'zh':'en');
+  $('#hint').textContent=tr(cfg.hint);
+  $('#knob span').textContent=tr(cfg.axis);
+  $('.seed').textContent='#'+String(seed).padStart(6,'0');
+  label($('#share'),tr(['Share frame','分享此帧']));
+  label($('#mix'),tr(['New seed','换种子']));
+  label(pause,playing?'Ⅱ':'▶');
+  const p=playing?tr(['Pause','暂停']):tr(['Play','播放']);
+  pause.title=p+' (Space)';pause.setAttribute('aria-label',p);
+  if(cfg.id==='phase'){
+    label(extra,sound?tr(['Sound on','声音开']):tr(['Sound off','声音关']));
+    extra.setAttribute('aria-pressed',sound);
+  }else if(cfg.id==='drift'){
+    label(extra,traced?tr(['Hide trace','隐藏轮廓']):tr(['Trace','显形']));
+    extra.setAttribute('aria-pressed',traced);
+  }else label(extra,tr(['Field note','创作笔记']));
+  for(const [i,btn] of [...$('.modes').children].entries()){
+    label(btn,tr(cfg.modes[i]));btn.setAttribute('aria-pressed',mode===i);
+  }
+  canvas.setAttribute('aria-label',tr(cfg.detail));
+}
+function init(){
+  study=buildStudy(W,H,seed,mode);dirty=true;
+}
+function resize(){
+  const d=min(2,devicePixelRatio||1,2000/max(innerWidth,innerHeight));
+  W=canvas.width=max(1,Math.round(innerWidth*d));
+  H=canvas.height=max(1,Math.round(innerHeight*d));init();
+}
+function tell(msg){
+  clearTimeout(notice);$('#toast').textContent=msg;$('#toast').style.visibility='visible';
+  notice=setTimeout(()=>$('#toast').style.visibility='',2200);
+}
+function freeze(next){
+  playing=next;then=0;dirty=true;localize();
+}
+function draw(){
+  t=Math.round(t*1000)/1000;
+  study.render(t,value,traced);
+  clock.value=t;$('#timestamp').textContent=t.toFixed(2)+'s';
+  dirty=false;
+}
+function tick(now){
+  if(!document.hidden&&playing){
+    const delta=then?min(.1,(now-then)/1000):0;
+    if(delta>0){
+      if(sound&&study.chime) study.chime(audio,t,t+delta);
+      t=(t+delta)%cfg.duration;dirty=true;
+    }
+    then=now;
+  }
+  if(dirty) draw();
+  requestAnimationFrame(tick);
+}
+function setValue(n){value=clamp(Math.round(n),0,100);range.value=value;dirty=true}
+for(let i=0;i<3;i++){
+  const b=document.createElement('button');
+  b.onclick=()=>{mode=i;init();localize()};$('.modes').appendChild(b);
+}
+pause.onclick=()=>freeze(!playing);
+$('#lang').onclick=()=>{zh=!zh;localize()};
+clock.oninput=()=>{freeze(false);t=Number(clock.value);draw()};
+range.oninput=()=>setValue(+range.value);
+canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);
+  point={x:e.clientX,v:value};
+};
+canvas.onpointermove=e=>{if(point)setValue(point.v+(e.clientX-point.x)*100/innerWidth*(cfg.id==='scroll'?-1:1))};
+canvas.onlostpointercapture=()=>{point=null};
+$('#mix').onclick=()=>{seed=(Math.imul(seed,1733)+47)>>>0;seed%=1000000;init();localize()};
+const dialog=$('dialog');
+function note(txt,a,b,link=''){
+  $('dialog h2').textContent=txt;$('#brief').textContent=a;$('#inspect').textContent=b;
+  $('dialog input').hidden=!link;$('dialog input').value=link;
+  dialog.showModal();if(link)$('dialog input').select();
+}
+$('#done').onclick=()=>dialog.close();
+extra.onclick=async()=>{
+  if(cfg.id==='phase'){
+    try{
+      if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+      if(sound){await audio.suspend();sound=false}
+      else{await audio.resume();sound=true;freeze(true)}
+    }catch{tell(tr(['Audio unavailable','当前环境不支持音频']))}
+  }else if(cfg.id==='drift'){traced=!traced;dirty=true}
+  else note(tr(cfg.name),tr(cfg.detail),tr(cfg.check));
+  localize();
+};
+$('#save').onclick=()=>{
+  if(dirty)draw();
+  const a=document.createElement('a');a.href=canvas.toDataURL('image/png');
+  a.download=cfg.id+'-'+seed+'-'+mode+'-'+value+'-'+t+'.png';a.click();
+};
+$('#share').onclick=async()=>{
+  freeze(false);draw();
+  const url=new URL(location.href);url.hash='';
+  url.search=new URLSearchParams({seed,m:mode,v:value,t,lang:zh?'zh':'en',...(traced?{trace:1}:{})});
+  if(location.protocol==='file:'){
+    url.href='https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/'+cfg.id+'.html'+url.search;
+  }else history.replaceState({},'',url);
+  try{await navigator.clipboard.writeText(url.href);tell(tr(['Frame link copied','此帧链接已复制']))}
+  catch{note(tr(['Frame link','此帧链接']),tr(cfg.check),'',url.href)}
+};
+function hide(){document.body.classList.toggle('clean')}
+$('#minimal').onclick=hide;$('#restore').onclick=hide;
+addEventListener('keydown',e=>{
+  if(dialog.open||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.code==='KeyH'||(e.code==='Escape'&&document.body.classList.contains('clean')))hide();
+  if(e.code==='Space'&&!e.repeat&&e.target.tagName!=='BUTTON'){
+    e.preventDefault();freeze(!playing);
+  }
+});
+document.addEventListener('visibilitychange',()=>{then=0});
+addEventListener('resize',resize);
+resize();localize();draw();requestAnimationFrame(tick);
+
+</script>
+</html>

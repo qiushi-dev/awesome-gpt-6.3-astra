@@ -1,0 +1,16 @@
+const fs = require('node:fs')
+const path = require('node:path')
+process.chdir(path.resolve(__dirname, '..'))
+const read = name => fs.readFileSync('src/' + name, 'utf8')
+const meta = JSON.parse(read('studies.json'))
+const wrap = read('frame.html')
+fs.mkdirSync('play', {recursive:true})
+for (const cfg of meta) {
+  const code = read(cfg.id+'.js')
+  const html = wrap.replaceAll('<!--TITLE-->', cfg.name[0])
+    .replace('/*CONFIG*/',()=>JSON.stringify(cfg))
+    .replace('/*STUDY*/',()=>code)
+    .replace('/*PLAYER*/',()=>read('player.js'))
+  fs.writeFileSync('play/'+cfg.id+'.html',html)
+}
+fs.writeFileSync('index.html', read('index.html').replace('/*CATALOG*/',()=>JSON.stringify(meta)))

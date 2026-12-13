@@ -1,0 +1,11 @@
+{
+  "name": "awesome-gpt-6.3-astra",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/check.cjs",
+    "verify": "node scripts/verify.cjs",
+    "serve": "python3 -m http.server 8080 --bind 127.0.0.1"
+  }
+}
