@@ -16,6 +16,18 @@
 
 The [detector](../src/echo.js) runs locally on the first decoded channel. Import clips of 0.1–20 seconds up to 8 MB. Decoding can resample the signal. Sharing and the reference overlay are disabled for private audio. Downloaded CSVs contain times and estimates only. The [test](../scripts/test-echo.cjs) compares three synthetic inputs at four sample rates and checks the timing error stays below 3 ms. Real-world accuracy is unknown.
 
+### Lightwell
+
+[Freeze a ripple](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=en&t=1.75&d=170&w=0&p=0.5,0.5,1.5). The URL stores elapsed seconds `t`, mean depth in centimetres `d`, background wave strength in percent `w`, the light-only switch `plain` and up to six active taps `p`. Each tap stores normalized x, y and time in seconds. Their rings expire after three seconds. A tap is visible even while paused. Play to advance it. Space or Enter on the pool makes a centered ripple.
+
+The [optical model](../src/pool.js) uses a periodic 4 m × 3 m surface. Twelve traveling waves and short-lived rings define surface slopes. We apply [Snell’s law](https://openstax.org/books/college-physics/pages/25-3-the-law-of-refraction) with air and water indices 1 and 1.333. The local surface normal sets the angle of incidence. We approximate the distance to the floor using mean depth, omit reflected and absorbed light, and slow the waves for observation.
+
+At each frame, 768 × 576 incoming rays deposit a quarter unit each into a 384 × 288 grid with bilinear weights. Opposite edges wrap. A small averaging filter preserves the sum. Statistics use this smoothed grid, before the [art layer](../src/pool-art.js) applies screen blending and glow. The peak depends on grid size and smoothing. It is not a measurement of real-world brightness. The decorative pool floor and colours are illustrative.
+
+- Set depth to zero, or turn waves off and let all drops expire. Both readouts should be 1×.
+- Change only the floor. The picture changes but both readings stay fixed.
+- [Unit checks](../scripts/test-pool.cjs) compare the refracted angle with Snell's law, test flat fields and equal refractive indices, and verify the average is within 0.00001 of 1 even with overlapping drops. The [browser test](../scripts/verify-pool.cjs) reloads a shared frame and compares pixel hashes in the same browser.
+
 ## Verification
 
 Run `npm run build && npm test` with Node 20+. No network or dependencies are needed for this step. For optional desktop and mobile-size regression checks, install Playwright in your development environment and run `npx playwright install chromium` then `npm run verify`. Alternatively set `CHROME_BIN` to a Chromium executable. `BASE_URL` can target a deployed gallery with a trailing slash. Tests instrument only the local clipboard method. They check pause, timestamp reload, permalink state, two frame sizes, and the zero-contrast and 60 s control pairs. Pixel hashes are compared within a browser session. Antialiasing and layout vary across devices.
@@ -27,6 +39,8 @@ To render the gallery artwork after rebuilding, run `node scripts/posters.cjs` a
 「分享此帧」记录种子、预设、滑杆位置、时间和语言。潜流另存轮廓开关。请在同一版代码、相同浏览器和窗口尺寸下比较。跨设备的抗锯齿和画面裁切可能不同。离线文件生成指向线上版本的链接，长期复查时建议保存对应的 HTML 文件。按 H 可隐藏或恢复界面。静音是默认设置。
 
 [听见弹跳](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?m=0&t=0.62&s=16&ref=1&lang=zh)把波形按约 2 毫秒分段，超过阈值时记一次突发声，80 毫秒内的连续声音只算一次。默认三段录音分别应测得 8、6、10 次落地。第一段的前两次相隔约 1.02 秒，估算高度约 1.28 米。漏检会把两次反弹误合并，导致高度高估。本地音频只取第一声道，最长 20 秒、最大 8 MB，关闭分享和真值显示。合成录音上的精度无法直接推广到真实环境。
+
+[一池碎光](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh&t=1.75&d=170&w=0&p=0.5,0.5,1.5)用 12 组波和点击生成的环形涟漪计算水面斜率。每帧将 442,368 条光线按折射方向投到底部网格，边界循环相接。读数来自平滑后的光线分布，和池底图案、后期发光分开计算。忽略吸收与反射，使用平均水深，放慢了波的运动。峰值受网格和滤波影响，不能当作真实照度。分享链接记录时间、水深、波浪强度、底图开关和最近三秒内至多六次点击。验证时切换底图，两个数值都应保持不变。把水深调到零，两项应同时回到 1 倍。
 
 ## Contribute
 

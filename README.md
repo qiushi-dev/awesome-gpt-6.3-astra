@@ -6,7 +6,7 @@
 
 **Can you hide a moving animal without making it transparent?** Try [Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en). Watch for a few seconds. Pause, look again, then turn on **Trace**.
 
-Four original experiments built with Codex for the GPT-6.3 Astra collection. Each runs from **one HTML file** with no installation, network calls, API keys or sign-in. Click the art to play. Use **Share frame** to give someone the same settings and moment.
+Five original experiments built with Codex for the GPT-6.3 Astra collection. Each runs from **one HTML file** with no installation, network calls, API keys or sign-in. Click the art to play. Use **Share frame** to give someone the same settings and moment.
 
 | [![Jade Passage](assets/scroll-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=en) | [![Phase Garden](assets/phase-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=en) | [![Ghost Current with the outline enabled](assets/drift-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) |
 |:---|:---|:---|
@@ -14,11 +14,21 @@ Four original experiments built with Codex for the GPT-6.3 Astra collection. Eac
 | Pull a mineral-blue landscape sideways and follow a red sail through the mist. | Hear 18 oscillators drift apart and meet again at exactly one minute. Sound starts off. | Find a manta, a whale or a jellyfish by motion alone. This preview has Trace on. |
 | [Play](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=en) · [Source](src/scroll.js) · [HTML](play/scroll.html) | [Play](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=en) · [Source](src/phase.js) · [HTML](play/phase.html) | [Play](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) · [Source](src/drift.js) · [HTML](play/drift.html) |
 
+| [![Echo Height waveform and bounce estimates](assets/echo-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=en) | [![Lightwell compass mosaic under a network of refracted light](assets/pool-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=en) |
+|:---|:---|
+| **04 · Echo Height** | **05 · Lightwell** |
+
 ## 04 · Echo Height
 
 [**Listen to a bouncing ball ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=en) · [Detector](src/echo.js) · [Offline HTML](play/echo.html)
 
 How high did it bounce? Listen once, then turn on **Show reference**. The program estimates height from sound alone. Raise the threshold until a quiet impact disappears. Export a WAV, import it as local audio and compare the CSV with the original. Personal recordings stay in the browser.
+
+## 05 · Lightwell
+
+[**Touch the water ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=en) · [Ray paths](src/pool.js) · [Mosaic](src/pool-art.js) · [Offline HTML](play/pool.html)
+
+Where does the light in the brightest line come from? Pause, hide the mosaic and take the depth down to zero. Now raise it again. The light concentrates in a few places while the average stays at 1×. Share a frozen ripple, or compare the [same instant at zero depth](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=en&t=1.5&d=0) and [at 1.7 m](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=en&t=1.5&d=170).
 
 ## Can you tell which version is missing one rule?
 

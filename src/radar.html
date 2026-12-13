@@ -198,7 +198,7 @@ function readings(r,facts){
 function expand(r){
   let inside=cell('div','inside'),notes=cell('div'),facts=cell('div')
   notes.append(cell('p','kicker',T('How to read it','观察角度')),cell('p','',r.note?r.note[+zh]:T('Discovery lead. Check who made the work and whether the original includes inputs or a build process.','待核实线索。请核对创作者归属，查看原帖是否给出输入和制作过程。')))
-  if(['phase','scroll','drift','echo'].includes(r.lens))notes.append(link(T('Try a related original','体验相关原创实验'),'play/'+r.lens+'.html?lang='+T('en','zh')))
+  if(['phase','scroll','drift','echo','pool'].includes(r.lens))notes.append(link(T('Try a related original','体验相关原创实验'),'play/'+r.lens+'.html?lang='+T('en','zh')))
   if(r.revision){
     const rev=r.revision
     const line=cell('p')

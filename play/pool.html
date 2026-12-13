@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f1">
+<title>Lightwell · Astra Studies</title>
+<meta name="description" content="Touch a tiled pool, bend 442,368 rays of light and measure how the bright lines form. An offline optics experiment.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f1;color:#102b34;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ink:#102b34;--line:#c3d3cf;--muted:#45616a;--accent:#a34127}
+main{width:min(93%,1410px);margin:auto}header,nav,.toolbar,.row,.reading,.toggles,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:76px;border-bottom:1px solid var(--line)}
+.brand{font:26px/1 Georgia,serif;letter-spacing:-.04em}.brand i{color:var(--accent);font:29px Georgia}
+nav{font-size:14px;gap:20px}a,button{display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none;cursor:pointer}
+button{font:inherit;font-weight:500;font-size:14px;min-height:42px;border-radius:36px;background:none;border:1px solid #aabdbb;padding:8px 18px}
+a:hover,button:hover{color:var(--accent)}button:focus-visible,a:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #da653a;outline-offset:3px}
+.under{text-decoration:underline;text-underline-offset:4px}
+.scene{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(345px,1fr);gap:clamp(24px,4vw,78px);padding:32px 0 42px;align-items:center}
+.stage{min-width:0}.glass{position:relative;border-radius:12px;background:#122e39;overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:4/3;height:auto;cursor:crosshair;touch-action:manipulation}
+canvas:focus-visible{outline-offset:-5px}.toolbar{margin-top:14px;gap:8px}
+.toolbar button{border-color:var(--line);padding:9px 15px}.toolbar #pause{background:var(--ink);color:white;min-width:98px}
+#tap{color:var(--muted);font-size:13px;margin-right:auto;text-wrap:balance}#clock{font:13px ui-monospace,Menlo,monospace;min-width:6ch;text-align:right}
+.tag,#source,.reading b,.control output{font:12px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.045em;font-variant-numeric:tabular-nums}
+.tag{color:var(--accent)}h1,h2,p{margin:0}h1{font:normal clamp(57px,6vw,100px)/1.1 Georgia,serif;letter-spacing:-.06em;margin:10px 0 14px}
+:lang(zh) h1{font:600 clamp(42px,4.6vw,80px)/1.2 "Songti SC",serif;letter-spacing:.02em}
+p{color:var(--muted);line-height:1.6;text-wrap:pretty}#lead{font-size:clamp(16px,1.36vw,23px);line-height:1.45}
+.reading{margin:26px 0 21px;padding:12px 0;border-block:1px solid var(--line);justify-content:start;gap:12%}
+.reading div{flex:1;display:grid;gap:3px}.reading small{font-size:13px;color:var(--muted)}
+.reading b{font-size:clamp(21px,2.2vw,32px);letter-spacing:-.04em}.reading div:first-child b{color:var(--accent)}
+.control{display:block;margin:14px 0}.control output{font-size:14px;color:var(--muted)}
+input{margin:0;display:block;accent-color:#137471;width:100%;height:30px;cursor:pointer}
+.toggles,.actions{gap:9px}.toggles{margin:8px 0 18px;justify-content:start}.toggles button{padding:7px 16px;font-size:14px}.toggles [aria-pressed=true]{background:#d8eee5;border-color:#318675}
+.actions{justify-content:start;flex-wrap:wrap}#share{background:#174c48;color:white;border-color:transparent}
+#status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#103c39;color:white;border-radius:20px;padding:10px 21px;z-index:3}#status:empty{display:none}
+section{display:grid;grid-template-columns:1fr 1fr;gap:7%;border-top:1px solid var(--line);padding:32px 0 46px}
+section p{margin:12px 0}h2{font:normal 30px/1.25 Georgia,"Songti SC",serif}
+section a,footer{font-size:14px}footer{padding:18px 0 35px;border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
+@media(max-width:1000px){.toolbar{flex-wrap:wrap}#tap{order:5;flex-basis:100%}.scene{grid-template-columns:minmax(0,1.4fr) minmax(290px,1fr)}.reading{margin:20px 0}.toggles button,button{padding:7px 13px}}
+@media(max-width:775px){
+ main{width:min(92%,595px)}.brand{font-size:20px}.brand i{font-size:24px}header{height:60px}nav{gap:10px}nav .under{display:none}
+ .scene{display:flex;flex-direction:column;gap:0;align-items:stretch;padding:18px 0 28px}
+ aside{display:contents}.intro{order:-1}h1,:lang(zh) h1{font-size:clamp(35px,8vw,50px);margin:4px 0 6px}#lead{font-size:15px;margin-bottom:15px}
+ .tag{font-size:11px}.toolbar{margin-top:9px}#tap{font-size:12px}.toolbar button{font-size:13px;padding:8px 13px}.toolbar #pause{min-width:76px}
+ .reading{margin:12px 0;padding:8px 0}.reading div{gap:0}.reading b{font-size:22px}.control{margin:5px 0}.row{font-size:15px}
+ .toggles{margin:6px 0 14px}section{display:block;padding:23px 0}section div+div{margin-top:27px}
+ h2{font-size:24px}section p{font-size:15px}.glass{border-radius:8px}.actions button{font-size:13px}
+}
+</style>
+<main>
+<header><a class="brand" id="back"><i>✳</i>　Astra Studies</a>
+<nav><a class="under" id="code" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/pool.js"></a><button id="lang"></button></nav></header>
+<div class="scene">
+<div class="stage">
+<div class="glass"><canvas tabindex="0" role="button"></canvas></div>
+<div class="toolbar"><button id="pause"></button><button id="drop"></button><span id="tap"></span><span id="clock"></span></div>
+</div>
+<aside><div class="intro"><div class="tag">05　/　<span id="tag"></span></div>
+<h1></h1><p id="lead"></p></div>
+<div class="reading"><div><small id="bright"></small><b id="peak"></b></div><div><small id="avg"></small><b id="mean"></b></div></div>
+<label class="control"><span class="row"><span id="depthLabel"></span><output id="metres"></output></span><input type="range" id="depth" min="0" max="260" value="170" step="1"></label>
+<label class="control"><span class="row"><span id="windLabel"></span><output id="windValue"></output></span><input type="range" id="wind" min="0" max="160" value="100" step="1"></label>
+<div class="toggles"><button id="floor" aria-pressed="false"></button><button id="reset"></button></div>
+<div class="actions"><button id="share"></button><button id="save">PNG ↓</button><a class="under" id="offline" download="lightwell.html">HTML ↓</a></div>
+</aside>
+</div>
+<section><div><h2 id="question"></h2><p id="how"></p><p id="limits"></p><a class="under" id="source" href="https://x.com/Dimillian/status/2131676819099361417"></a></div>
+<div><h2 id="brief"></h2><p id="task"></p><button id="copy"></button></div></section>
+<footer><a id="details" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/notes/replay.md#lightwell"></a><a class="under" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/pool-art.js" id="art"></a></footer>
+<div id="status" role="status"></div>
+</main>
+<script>
+'use strict'
+// Lightwell. Lengths are in metres. z points up, and incoming light points down.
+function bend(x,y,eta=1/1.333){
+  // Tangent of the transmitted tilt divided by surface slope.
+  const c=1/Math.sqrt(1+x*x+y*y)
+  const a=(Math.sqrt(1-eta*eta*(1-c*c))-eta*c)*c
+  return a/(eta+a)
+}
+function surfaceField(w=384,h=288){
+  const nx=w>>1,ny=h>>1,step=nx+1,sx=new Float32Array(step*(ny+1)),sy=new Float32Array(sx.length)
+  const flux=new Float32Array(w*h),soft=new Float32Array(w*h)
+  const length=4,dx=length/nx,pi2=2*Math.PI
+  // Integer wave counts match on opposite sides of a 4 by 3 m pool.
+  const waves=[
+    [4,1,.109,.4],[1,-4,.105,1.7],[3,3,.071,1],[6,-2,.058,2.5],
+    [-5,-2,.068,3],[-1,6,.056,.7],[-7,3,.038,3.6],[9,2,.027,1.2],
+    [3,8,.029,1.9],[-2,-8,.023,4.5],[10,-5,.019,5.7],[7,7,.019,1.2]
+  ].map(([i,j,a,p])=>{
+    let x=i*pi2/4,y=j*pi2/3,k=Math.hypot(x,y)
+    return {x,y,ax:a*x/k,ay:a*y/k,p,omega:Math.sqrt(9.81*k)*.38,
+      cos:Float64Array.from({length:step},(_,q)=>Math.cos(q*dx*x)),
+      sin:Float64Array.from({length:step},(_,q)=>Math.sin(q*dx*x))}
+  })
+  function slopes(t,strength,drops){
+    sx.fill(0);sy.fill(0)
+    if(strength)for(const b of waves){
+      for(let y=0;y<=ny;y++){
+        let p=b.p+dx*y*b.y-t*b.omega,a=strength*Math.cos(p),s=strength*Math.sin(p)
+        for(let x=0,j=y*step;x<=nx;x++,j++){
+          const z=a*b.cos[x]-s*b.sin[x]
+          sx[j]+=b.ax*z;sy[j]+=b.ay*z
+        }
+      }
+    }
+    for(const d of drops){
+      const age=t-d.time
+      if(age<0||age>=3)continue
+      const rad=.14+.72*age,amp=.36*(1-age/3)**2
+      for(let y=0;y<=ny;y++){
+        let dy=(y/ny-d.y)*3;dy-=3*Math.round(dy/3)
+        for(let x=0,j=y*step;x<=nx;x++,j++){
+          let rx=(x/nx-d.x)*4;rx-=4*Math.round(rx/4)
+          const dist=Math.sqrt(rx*rx+dy*dy),gap=dist-rad
+          if(dist<1e-6||Math.abs(gap)>.46)continue
+          const z=amp*Math.sin(30*gap)*Math.exp(-28*gap*gap)/dist
+          sx[j]+=rx*z;sy[j]+=dy*z
+        }
+      }
+    }
+  }
+  function solve(t,depth,strength,drops=[],eta=1/1.333){
+    if(depth===0||(!drops.length&&!strength)||eta===1){flux.fill(1);return flux}
+    slopes(t,strength,drops)
+    flux.fill(0)
+    const travel=depth*w/length
+    // Two samples along each axis. Bilinear splats conserve the four quarter-rays.
+    for(let i=0;i<2*h;i++){
+      const y=i*.5+.25,iy=i>>2,v=((i&3)+.5)/4
+      for(let j=0;j<2*w;j++){
+        const x=j*.5+.25,k=iy*step+(j>>2),u=((j&3)+.5)/4
+        const ax=sx[k]+u*(sx[k+1]-sx[k]),bx=sx[k+step]+u*(sx[k+step+1]-sx[k+step])
+        const ay=sy[k]+u*(sy[k+1]-sy[k]),by=sy[k+step]+u*(sy[k+step+1]-sy[k+step])
+        const a=ax+v*(bx-ax),b=ay+v*(by-ay)
+        const s=bend(a,b,eta)*travel
+        let xx=x-.5+s*a,yy=y-.5+s*b
+        if(xx<0)xx+=w;else if(xx>=w)xx-=w
+        if(yy<0)yy+=h;else if(yy>=h)yy-=h
+        const X=xx|0,Y=yy|0,right=X===w-1?0:X+1,row=Y*w,down=Y===h-1?0:row+w
+        const fx=xx-X,fy=(yy-Y)*.25
+        flux[row+X]+=(1-fx)*(.25-fy);flux[row+right]+=fx*(.25-fy)
+        flux[down+X]+=(1-fx)*fy;flux[down+right]+=fx*fy
+      }
+    }
+    for(let y=0;y<h;y++)for(let x=0,k=y*w;x<w;x++,k++){
+      soft[k]=(flux[x?k-1:k+w-1]+2*flux[k]+flux[x===w-1?k-w+1:k+1])*.25
+    }
+    for(let k=0;k<flux.length;k++){
+      flux[k]=(soft[k<w?k+flux.length-w:k-w]+2*soft[k]+soft[k>=flux.length-w?k+w-flux.length:k+w])*.25
+    }
+    return flux
+  }
+  return {solve,w,h}
+}
+if(typeof module!=='undefined')module.exports={bend,surfaceField}
+
+// Procedural pool floor. The optical solver does not read any floor pixels.
+function layer(w,h){
+ const c=document.createElement('canvas');c.width=w;c.height=h
+ return c
+}
+function mosaic(){
+ const floor=layer(1152,864),p=floor.getContext('2d',{willReadFrequently:true})
+ let seed=8134
+ function rand(){seed=Math.imul(seed,1664525)+1013904223|0;return (seed>>>0)/4294967296}
+ const ink='#052843',teal='#188b99',foam='#b0edd6',gold='#ffbf60',red='#f06c3b',ivory='#fff3ca'
+ const tau=Math.PI*2
+ function disc(r,col){
+  p.fillStyle=col;p.beginPath();p.arc(0,0,r,0,tau);p.fill()
+ }
+ function rule(r,col,w){
+  p.strokeStyle=col;p.lineWidth=w;p.beginPath();p.arc(0,0,r,0,tau);p.stroke()
+ }
+ function rim(outer,inner,count,colors){
+  const da=tau/count
+  for(let i=0;i<count;i++){
+    const a=da*i,b=a+da
+    p.fillStyle=colors[i%colors.length];p.beginPath()
+    p.arc(0,0,outer,a+.003,b-.003)
+    p.arc(0,0,inner,b-.003,a+.003,true)
+    p.fill()
+  }
+ }
+ function radial(n,cb){
+   p.save()
+   for(let i=0;i<n;i++){cb(i);p.rotate(tau/n)}
+   p.restore()
+ }
+ p.translate(576,432)
+ const g=p.createLinearGradient(-328,-435,380,431)
+ g.addColorStop(0,'#339f9d');g.addColorStop(.52,'#07758a');g.addColorStop(1,'#075071')
+ p.fillStyle=g;p.fillRect(-576,-432,1152,864)
+ for(let y=-12;y<12;y++)for(let x=-16;x<16;x++){
+   p.fillStyle='rgba('+(rand()<.55?'0,30,60':'116,255,210')+','+rand()*.19+')'
+   p.fillRect(x*36,y*36,36,36)
+   p.fillStyle='#0528408a';p.fillRect(x*36,y*36,36,1.7);p.fillRect(x*36,y*36,1.7,36)
+   p.fillStyle='#cdfbe427';p.fillRect(x*36+2,y*36+2,33,1);p.fillRect(x*36+2,y*36+2,1,33)
+ }
+ for(let q=0;q<4;q++){
+  const signX=q&1?-1:1,signY=q&2?-1:1
+  p.save();p.scale(signX,signY)
+  p.strokeStyle=ink;p.lineWidth=28;p.beginPath();p.moveTo(0,374);p.lineTo(484,374);p.lineTo(518,340);p.lineTo(518,0);p.stroke()
+  p.strokeStyle=foam;p.lineWidth=4;p.setLineDash([9,4]);p.stroke();p.setLineDash([])
+  p.save();p.translate(518,374);disc(38,ink);rule(29,teal,6)
+  radial(4,()=>{p.fillStyle=gold;p.beginPath();p.ellipse(0,12,4,10,0,0,tau);p.fill()});disc(4,ivory);p.restore()
+  for(let i=0;i<3;i++){
+    p.save();p.translate(337+i*46,130+i*50);p.rotate(Math.PI/4);p.fillStyle=ink;p.fillRect(-12,-12,24,24)
+    p.fillStyle=i===1?gold:foam;p.fillRect(-5,-5,10,10);p.restore()
+  }
+  p.restore()
+ }
+ for(const x of [-395,395]){
+  p.save();p.translate(x,0)
+  disc(50,ink);rim(47,41,36,[teal,foam]);disc(36,teal)
+  radial(8,i=>{p.fillStyle=i%2?foam:ivory;p.beginPath();p.moveTo(0,34);p.lineTo(-7,0);p.lineTo(7,0);p.fill()})
+  disc(13,ink);disc(8,red);p.restore()
+ }
+ // Dark enamel, hand-set rings, alternating warm and cool compass points.
+ disc(295,ink);rim(290,281,184,[foam,teal,teal,teal])
+ rim(276,271,168,[gold,gold,ivory])
+ rim(266,242,112,[teal,'#245578','#194167','#245578'])
+ rule(237,foam,3);rule(230,teal,4)
+ radial(32,i=>{
+  p.fillStyle=i%2?teal:'#126577'
+  p.beginPath();p.moveTo(-17,132);p.quadraticCurveTo(-14,202,0,224)
+  p.quadraticCurveTo(14,202,17,132);p.fill()
+  if(i%2){p.fillStyle=foam;p.beginPath();p.arc(0,204,4,0,tau);p.fill()}
+ })
+ disc(149,'#073555');rule(148,foam,4)
+ radial(16,i=>{
+  const top=i%4===0?225:i%2===0?193:161
+  p.beginPath();p.moveTo(0,top);p.lineTo(-18,83);p.lineTo(0,58);p.lineTo(18,83);p.closePath()
+  p.fillStyle=i%2?foam:gold;p.fill();p.lineWidth=5;p.strokeStyle=ink;p.stroke()
+  p.beginPath();p.moveTo(0,top-10);p.lineTo(15,84);p.lineTo(0,65);p.closePath()
+  p.fillStyle=i%2?teal:red;p.fill()
+ })
+ disc(95,ink);rim(90,82,60,[foam,teal,teal])
+ disc(76,gold);disc(66,red);disc(54,'#ffad40')
+ p.save();p.translate(-8,-7);disc(43,ivory);p.restore()
+ // Fine joints over the medallion, following its circular contours.
+ for(let r=14;r<294;r+=12){
+  rule(r,'#08173561',1.75)
+  const n=Math.round(tau*r/13)
+  p.save();p.rotate(rand()*.6)
+  radial(n,()=>{p.fillStyle='#09163052';p.fillRect(-.8,r-12,1.7,12)})
+  p.restore()
+ }
+ for(let i=0;i<86000;i++){
+  p.fillStyle=rand()<.5?'#fff4ca20':'#00182730'
+  p.fillRect(rand()*1152-576,rand()*864-432,rand()*2+1,1+rand())
+ }
+ const v=p.createRadialGradient(-45,-25,140,0,0,720)
+ v.addColorStop(0,'#06254100');v.addColorStop(.7,'#04294740');v.addColorStop(1,'#02132ea8')
+ p.fillStyle=v;p.fillRect(-576,-432,1152,864)
+ return floor
+}
+
+// Keep replay and export on the same raster path as the first drawing.
+function poolArtist(canvas){
+ const p=canvas.getContext('2d',{alpha:false,willReadFrequently:true}),model=surfaceField(),tile=mosaic()
+ const light=layer(model.w,model.h),l=light.getContext('2d',{willReadFrequently:true}),im=l.createImageData(model.w,model.h)
+ const glow=layer(96,72),haze=glow.getContext('2d',{willReadFrequently:true})
+ canvas.width=tile.width;canvas.height=tile.height
+ const W=canvas.width,H=canvas.height
+ p.imageSmoothingQuality='medium'
+ function show(t,depth,strength,drops,plain){
+  const map=model.solve(t,depth,strength,drops),d=im.data
+  let peak=0,sum=0
+  for(let i=0,j=0;i<map.length;i++,j+=4){
+   const f=map[i]
+   if(f>peak)peak=f
+   sum+=f
+   const a=Math.max(0,f-.4)
+   d[j]=a*54;d[j+1]=a*101;d[j+2]=a*95;d[j+3]=255
+  }
+  l.putImageData(im,0,0)
+  p.globalCompositeOperation='source-over';p.globalAlpha=1
+  if(plain){
+   p.fillStyle='#041a33';p.fillRect(0,0,W,H)
+  }else{
+   p.drawImage(tile,0,0)
+   p.fillStyle='#000f2b58';p.fillRect(0,0,W,H)
+  }
+  p.globalCompositeOperation='screen';p.globalAlpha=plain?.98:.74
+  p.drawImage(light,0,0,W,H)
+  haze.clearRect(0,0,glow.width,glow.height)
+  haze.drawImage(light,0,0,glow.width,glow.height)
+  p.globalAlpha=.28;p.drawImage(glow,0,0,W,H)
+  for(let i=0,j=0;i<map.length;i++,j+=4){
+    const a=Math.max(0,map[i]-2.25)
+    d[j]=a*76;d[j+1]=a*82;d[j+2]=a*98
+  }
+  l.putImageData(im,0,0);p.globalAlpha=.82;p.drawImage(light,0,0,W,H)
+  p.globalAlpha=1;p.globalCompositeOperation='source-over'
+  return {peak,mean:sum/map.length}
+ }
+ return show
+}
+
+const $=selector=>document.querySelector(selector)
+const canvas=$('canvas'),render=poolArtist(canvas),params=new URLSearchParams(location.search)
+const number=(n,f,cap)=>Number.isFinite(+n)&&n!==null&&n!==''?Math.max(0,Math.min(cap,+n)):f
+let zh=(params.get('lang')||navigator.language).startsWith('zh')
+let t=number(params.get('t'),1.5,1e6),playing=!params.has('t')&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+let plain=params.get('plain')==='1',last=0,frame=0,timer
+$('#depth').value=number(params.get('d'),170,260)
+$('#wind').value=number(params.get('w'),100,160)
+const rounded=n=>Math.round(n*1000)/1000
+let drops=(params.get('p')||'').slice(0,500).split('~').slice(-6).flatMap(raw=>{
+ const data=raw.split(',').map(Number)
+ if(data.length!==3||!data.every(Number.isFinite))return []
+ const [x,y,time]=data
+ return x>=0&&x<=1&&y>=0&&y<=1&&time>=0&&time<=t&&t-time<3?[{x,y,time}]:[]
+})
+const T=(en,cn)=>zh?cn:en
+const say=(s,en,cn)=>$(s).textContent=T(en,cn)
+function label(){
+ document.documentElement.lang=T('en','zh-CN')
+ document.title=T('Lightwell','一池碎光')+' · Astra Studies'
+ $('#back').href=(location.pathname.includes('/play/')?'../index.html':'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/')+'?lang='+T('en','zh')
+ $('#offline').href=location.href.split('?')[0]
+ say('#lang','中文','English');say('#code','Optics code ↗','光学源码 ↗')
+ say('#tag','GEOMETRIC OPTICS','几何光学')
+ say('h1','Lightwell','一池碎光')
+ say('#lead','Where does a bright ribbon at the bottom of a pool get its light?','池底的光纹突然变亮，多出来的光从哪里来？')
+ say('#pause',playing?'Ⅱ Pause':'▶ Play',playing?'Ⅱ 暂停':'▶ 播放')
+ say('#drop','Add ripple','投一滴水')
+ say('#tap','Tap anywhere on the water.','轻点池面，在指尖激起波纹。')
+ canvas.setAttribute('aria-label',T('Add a ripple. Enter or space drops one at the center.','点击池面投一滴水，回车或空格键可在正中投放。'))
+ say('#bright','Peak light density','最亮处光线密度');say('#avg','Pool average','全池平均密度')
+ say('#depthLabel','Depth','水深');say('#windLabel','Wave strength','波浪强度')
+ say('#floor','Hide mosaic','隐藏马赛克');$('#floor').setAttribute('aria-pressed',String(plain))
+ say('#reset','Reset','重置');say('#share','Share frame','分享此帧')
+ say('#question','Can you make the light disappear?','能让亮纹消失吗？')
+ say('#how','Pause. Move depth to zero. Every ray now lands where it started. Turn the depth back up and watch the brightest point climb while the average stays at 1×. Hide the mosaic to see just the light.','暂停，把水深调到零，每条光线都落在原处。再增加水深，观察最亮处的数值变化和始终为 1 倍的平均值。隐藏马赛克可以单独观察光场。')
+ say('#limits','We bend 442,368 vertical rays using a rippled surface and Snell’s law. Neighbouring rays gather in bright lines called caustics. Measurements count rays before glow and colour. The pool repeats at the edges. We omit reflection and absorption.','模拟 442,368 条竖直入射光线，按斯涅尔定律计算折射。相邻光线汇聚成亮纹，称为焦散。读数取自着色和发光效果之前的光线分布。边界循环相接，忽略反射与吸收。')
+ say('#source','Related work · Afterlight on X ↗','相关作品 · X 上的 Afterlight ↗')
+ say('#brief','Rebuild prompt','复现提示词')
+ say('#task','Draw a hand-laid compass mosaic under water in one offline HTML file. Send parallel rays through a time-varying surface and count where they land. Let me tap to make a ring, freeze the waves, change depth and hide the floor. Report peak and average light density. Verify a perfectly flat surface gives a uniform field.','用一个离线 HTML 文件，在水下绘制手工拼贴的罗盘马赛克。让平行光穿过随时间变化的水面，统计光线落点。可以点出环形水波、冻结波浪、改变水深、隐藏池底。显示最亮处和平均光线密度，并验证平静水面下照明均匀。')
+ say('#copy','Copy prompt','复制提示词');say('#details','Method & checks ↗','方法和测试 ↗');say('#art','Mosaic source ↗','马赛克源码 ↗')
+}
+function paint(){
+ const d=+$('#depth').value/100,w=+$('#wind').value
+ drops=drops.filter(p=>t-p.time<3)
+ const {peak,mean}=render(t,d,w/100,drops,plain)
+ $('#metres').textContent=d.toFixed(2)+' m';$('#windValue').textContent=w+'%'
+ $('#peak').textContent=peak.toFixed(2)+'×';$('#mean').textContent=mean.toFixed(3)+'×'
+ $('#clock').textContent=t.toFixed(2)+' s'
+}
+function loop(now){
+ if(!playing||document.hidden)return
+ if(!last||now-last>=1000/30-1){
+  if(last)t=rounded(t+Math.min(.085,(now-last)/1000))
+  last=now;paint()
+ }
+ frame=requestAnimationFrame(loop)
+}
+function setPlaying(value){
+ playing=value;last=0;cancelAnimationFrame(frame);label()
+ if(playing&&!document.hidden)frame=requestAnimationFrame(loop)
+}
+function add(x=.5,y=.5){
+ drops.push({x:rounded(x),y:rounded(y),time:t})
+ drops=drops.slice(-6);paint()
+}
+canvas.onpointerdown=e=>{
+ if(e.button!==0)return
+ const rect=canvas.getBoundingClientRect()
+ add((e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height)
+}
+canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();add()}}
+$('#drop').onclick=()=>add()
+$('#wind').oninput=$('#depth').oninput=paint
+$('#pause').onclick=()=>setPlaying(!playing)
+$('#floor').onclick=()=>{plain=!plain;label();paint()}
+$('#reset').onclick=()=>{drops=[];t=1.5;$('#depth').value=170;$('#wind').value=100;plain=false;setPlaying(false);paint()}
+$('#lang').onclick=()=>{zh=!zh;label()}
+function freeze(){setPlaying(false);t=rounded(t);paint()}
+async function copy(text){
+ try{
+  await navigator.clipboard.writeText(text)
+  $('#status').textContent=T('Copied','复制成功');clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',2300)
+ }catch{window.prompt(T('Copy','复制'),text)}
+}
+$('#copy').onclick=()=>copy($('#task').textContent)
+$('#save').onclick=()=>{freeze();const a=document.createElement('a');a.href=canvas.toDataURL();a.download='lightwell.png';a.click()}
+$('#share').onclick=()=>{
+ freeze()
+ const url=new URL(location.protocol==='file:'?'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html':location.href)
+ url.search=new URLSearchParams({t,d:$('#depth').value,w:$('#wind').value,plain:+plain,lang:T('en','zh')})
+ if(drops.length)url.searchParams.set('p',drops.map(p=>[p.x,p.y,p.time].join(',')).join('~'))
+ copy(url.href)
+}
+document.addEventListener('visibilitychange',()=>setPlaying(playing))
+paint();setPlaying(playing)
+</script>
+</html>

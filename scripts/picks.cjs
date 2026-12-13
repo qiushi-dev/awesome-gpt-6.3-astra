@@ -3,6 +3,7 @@ const fs=require('node:fs')
 const db=require('../data/posts.json'),rows=db.rows
 const site='https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'
 const entries=[
+ ['2131676819099361417','play/pool.html?t=1.5&d=170','Where does the light in a swimming pool collect?','池底的光去了哪里？','Hide the mosaic. Reduce the depth to zero and watch the peak density approach the pool average. The study isolates refraction in a separate pool.','隐藏马赛克，把水深拉到零，观察最亮处的密度如何回到全池平均值。这个独立实验只研究折射聚光。'],
  ['2131841074440118479','compare.html?scene=drift','A dog disappears when playback stops','按下暂停就消失的狗','Remove motion contrast. Can you still find the animal if the two dot fields move together?','把内外点阵的动速差去掉，还能找到动物的位置吗？'],
  ['2131535183144996911','compare.html?scene=scroll','Stepping inside a painted river scene','走进长卷中的河岸','Move every ridge at the same speed. Which version still feels deep?','让远山和近山以相同速度移动，哪边仍有纵深感？'],
  ['2131513729556815971','compare.html?scene=phase','Following a performance note by note','跟着演奏逐音学习','Follow a single rhythm as the pendulums drift apart. What happens if all frequencies are identical?','追踪摆锤逐渐错开的节奏。把所有频率设为相同，节奏会怎样变化？'],
@@ -22,7 +23,7 @@ for(const zh of [false,true]){
   '# '+T('From X to a working experiment','从 X 热帖到能亲手验证的实验'),
   '['+T('简体中文','English')+']('+other+') · ['+T('Full index','完整索引')+']('+site+'radar.html?lang='+lang+') · ['+T('Sources and limits','来源与局限')+'](index.md)',
   T('Snapshot','本版快照')+' '+db.snapshot.slice(0,16).replace('T',' ')+' UTC',
-  T('## Four things to try','## 先试这四个问题'),
+  T('## Five things to try','## 先试这五个问题'),
   T('Each pair starts with a public post and leads to an original study that isolates one idea. The study does not recreate the author’s work or verify the generation process.','每条路线从一篇公开帖子出发，用独立的原创实验拆出一个可验证的问题。实验不能证明原作的生成过程。')
  ]
  for(const [id,path,en,cn,question,questionZh] of entries){

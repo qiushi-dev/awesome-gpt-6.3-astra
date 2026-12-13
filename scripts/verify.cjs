@@ -25,7 +25,7 @@ const url=file=>base?new URL(file,base).href:local(file)
   if(!base) p.on('request',q=>{if(/^https?:/.test(q.url()))problems.push(q.url())})
   await p.goto(url('index.html')+'?lang='+lang)
   assert.equal(await p.locator('#rail button').count(),studies.length)
-  assert.equal(await p.locator('#rail a').getAttribute('href'),'play/echo.html?lang='+lang)
+  assert.deepEqual(await p.locator('#rail a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['echo','pool'].map(id=>'play/'+id+'.html?lang='+lang))
   assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&[...document.images].every(i=>i.naturalWidth)))
   for(const [i,c] of studies.entries()){
     await p.locator('#rail button').nth(i).click()

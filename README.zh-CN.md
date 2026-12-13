@@ -6,7 +6,7 @@
 
 **一条鱼能在你按下暂停的瞬间消失吗？** 打开[潜流](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh)，看几秒钟，暂停，再点「显形」核对。这个实验不会在暂停时偷换图片。
 
-四个实验都用 Codex 原创开发。点图直接玩，或到作品页下载单个 HTML 文件离线打开。无需登录、安装依赖或提供密钥。想把发现的一刻发给朋友，点「分享此帧」即可。
+五个实验都用 Codex 原创开发。点图直接玩，或到作品页下载单个 HTML 文件离线打开。无需登录、安装依赖或提供密钥。想把发现的一刻发给朋友，点「分享此帧」即可。
 
 | [![青绿行舟](assets/scroll-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=zh) | [![相位花园](assets/phase-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh) | [![潜流，已开启显形](assets/drift-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh) |
 |:---|:---|:---|
@@ -14,11 +14,21 @@
 | 拖开千峰，寻找江上的朱帆。切换月色，看看水中的倒影。 | 打开声音，听十八枚摆锤从同步到错开，一分钟后再相遇。 | 只靠运动辨认蝠鲼、鲸和水母。预览图已开启显形。 |
 | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=zh) · [源码](src/scroll.js) · [单文件](play/scroll.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh) · [源码](src/phase.js) · [单文件](play/phase.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh) · [源码](src/drift.js) · [单文件](play/drift.html) |
 
+| [![听见弹跳的波形与反弹高度](assets/echo-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=zh) | [![一池碎光，水下的罗盘马赛克与焦散光纹](assets/pool-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh) |
+|:---|:---|
+| **04 · 听见弹跳** | **05 · 一池碎光** |
+
 ## 04 · 听见弹跳
 
 [**听一串球落地的声音 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=zh) · [估算源码](src/echo.js) · [单文件](play/echo.html)
 
 先猜球弹了多高，再点「显示真值」核对。试着调高阈值，看看哪一次落地最先被漏掉。还可以导出 WAV，重新作为本地录音导入，对比两次测出的高度。个人录音只在本机处理。
+
+## 05 · 一池碎光
+
+[**轻点池面，投一滴水 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh) · [折射算法](src/pool.js) · [马赛克绘制](src/pool-art.js) · [单文件](play/pool.html)
+
+池底最亮的地方，光从哪里来？暂停，隐藏马赛克，把水深拉到零，再慢慢增加。观察光纹逐渐聚集，池底平均密度始终是 1 倍。也可以直接对照同一时刻的[水深为零](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh&t=1.5&d=0)与[水深 1.7 米](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh&t=1.5&d=170)。
 
 ## 哪边少了一条规则？
 
@@ -26,7 +36,7 @@
 
 ## 从一个热门帖子找到值得复现的实验
 
-[**四条体验路线与各榜前十**](notes/picks.zh-CN.md) · [三项都达标](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=zh) · [高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves&lang=zh) · [低赞高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=zh) · [高回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies&lang=zh) · [近 24 小时](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at&lang=zh) · [附源码链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code&lang=zh) · [观察笔记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes&lang=zh)
+[**五条体验路线与各榜前十**](notes/picks.zh-CN.md) · [三项都达标](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=zh) · [高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves&lang=zh) · [低赞高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=zh) · [高回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies&lang=zh) · [近 24 小时](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at&lang=zh) · [附源码链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code&lang=zh) · [观察笔记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes&lang=zh)
 
 一条帖子只要点赞 > 300、收藏 > 300、回复 > 100 中的任意一项达标，就进入热门池。新帖另列，热度不设门槛。点开每行的加号可查看数据来自原帖还是公开索引，以及具体的采集日期。[收录范围与局限](notes/index.md) · [原始计数](data/posts.json)
 

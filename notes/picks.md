@@ -2,11 +2,17 @@
 
 [简体中文](picks.zh-CN.md) · [Full index](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en) · [Sources and limits](index.md)
 
-Snapshot 2026-12-13 20:51 UTC
+Snapshot 2026-12-13 21:54 UTC
 
-## Four things to try
+## Five things to try
 
 Each pair starts with a public post and leads to an original study that isolates one idea. The study does not recreate the author’s work or verify the generation process.
+
+### Where does the light in a swimming pool collect?
+
+[@Dimillian](https://x.com/Dimillian/status/2131676819099361417) · 9,788 bookmarks · [**Try the experiment ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?t=1.5&d=170&lang=en)
+
+Hide the mosaic. Reduce the depth to zero and watch the peak density approach the pool average. The study isolates refraction in a separate pool.
 
 ### A dog disappears when playback stops
 

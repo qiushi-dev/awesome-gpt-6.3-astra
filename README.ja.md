@@ -6,7 +6,7 @@
 
 **動いているときだけ見える生き物を探してみてください。** [Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) を数秒眺め、いったん止めてから **Trace** を押すと輪郭が現れます。
 
-4 作品ともブラウザーですぐに試せます。ログインや API キーは不要です。HTML を 1 ファイル保存すればオフラインでも動きます。操作画面は英語と中国語に対応しています。
+5 作品ともブラウザーですぐに試せます。ログインや API キーは不要です。HTML を 1 ファイル保存すればオフラインでも動きます。操作画面は英語と中国語に対応しています。
 
 | 作品 | 試してみること | ソース |
 |---|---|---|
@@ -14,6 +14,7 @@
 | [02　Phase Garden](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=en) | 18 個の振り子が少しずつずれて、60 秒後に再びそろいます。音は最初はオフです。 | [JS](src/phase.js) |
 | [03　Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) | 速度差をゼロにしたら、マンタとクラゲを見分けられますか。 | [JS](src/drift.js) |
 | [04　Echo Height](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=en) | ボールが床に当たる音から跳ねた高さを推定します。**Show reference** で合成音の正解と比べられます。 | [JS](src/echo.js) |
+| [05　Lightwell](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=en) | 水面をタップして波紋を広げます。**Depth** を動かして、光が集まっても平均値は変わらないことを確かめてください。 | [JS](src/pool.js) |
 
 [左右を比べる 3 問のクイズ](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=en)では、同じ初期状態から一方だけ動きの規則を変えています。選んだ後に仕組みがわかります。
 

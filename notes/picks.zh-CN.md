@@ -2,11 +2,17 @@
 
 [English](picks.md) · [完整索引](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh) · [来源与局限](index.md)
 
-本版快照 2026-12-13 20:51 UTC
+本版快照 2026-12-13 21:54 UTC
 
-## 先试这四个问题
+## 先试这五个问题
 
 每条路线从一篇公开帖子出发，用独立的原创实验拆出一个可验证的问题。实验不能证明原作的生成过程。
+
+### 池底的光去了哪里？
+
+[@Dimillian](https://x.com/Dimillian/status/2131676819099361417) · 9,788 次收藏 · [**打开实验 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?t=1.5&d=170&lang=zh)
+
+隐藏马赛克，把水深拉到零，观察最亮处的密度如何回到全池平均值。这个独立实验只研究折射聚光。
 
 ### 按下暂停就消失的狗
 
