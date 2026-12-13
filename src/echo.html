@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Echo Height · Astra Studies</title>
+<style>
+*{box-sizing:border-box}body{background:#0d161e;color:#f0f4ed;margin:0;--dim:#a0b8bf;--line:#304001;--lime:#dbfa8f;--red:#ff9170;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(93%,1320px);margin:auto;padding-bottom:60px}
+header,nav,.top,.controls,.panel,.buttons,.caption,footer{display:flex;align-items:center;gap:12px;justify-content:space-between}
+a,button,label{color:inherit;cursor:pointer;text-decoration:none}button,label.file,select{font:inherit;font-size:14px;color:#f7f4eb;background:#192832;border:1px solid #425561;border-radius:30px;padding:9px 17px;min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+button:hover,a:hover,label.file:hover{color:var(--lime)}a.under{border-bottom:1px solid #8aa6b3}
+header{padding:20px 0;border-bottom:1px solid #2f4552}.brand{font:25px Georgia;letter-spacing:-.03em}i{font:27px Georgia;color:var(--red)}
+.top{padding:30px 0;align-items:end}h1{font:normal clamp(36px,5vw,78px)/1.1 Georgia,"Songti SC",serif;margin:7px 0 12px;letter-spacing:-.04em}
+:lang(zh) h1{letter-spacing:.01em;font-weight:bold}.tag,small,.caption,time,.unit,summary,td{font:12px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+p{color:var(--dim);margin:0}small{color:var(--dim);display:block}b{font-weight:500}.tag{color:var(--red);letter-spacing:.09em}
+.unit{text-align:right;font-size:13px}.unit strong{color:var(--lime);display:block;font-size:clamp(22px,3vw,45px);font-weight:400}
+.panel{padding:15px 0;flex-wrap:wrap}.panel label{display:flex;align-items:center;gap:8px}
+select,input{cursor:pointer;accent-color:var(--lime)}#threshold{width:min(30vw,145px)}.wrap{border-radius:13px;overflow:hidden;background:#142431;border:1px solid #30434e}
+canvas{display:block;width:100%;height:clamp(310px,38vw,530px);touch-action:pan-y;cursor:crosshair}
+.caption{padding:17px 20px 0;gap:16px;flex-wrap:wrap;color:var(--dim)}.caption .unit{text-align:left}#count{color:var(--lime)}
+.controls{border-top:1px solid #334957;padding:14px 20px}#play{background:var(--lime);color:#162322;border:0;min-width:97px}#time{flex:1;min-width:42px}
+#msg{font-weight:500;color:var(--red)}#legend{margin-right:auto}.buttons{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+#truth[aria-pressed=true]{border-color:var(--red);color:var(--red)}[hidden]{display:none!important}
+#name{display:block;margin:6px 0 12px;color:#b5ceda;overflow-wrap:anywhere}
+details{border-block:1px solid #364951;margin:12px 0 26px;padding:12px 0}summary{font:inherit;cursor:pointer}table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{border-bottom:1px solid #2c414d;text-align:right;padding:10px 5px;font-size:14px}th{font:inherit;color:var(--dim)}
+footer{align-items:start;gap:6%}footer>div{flex:1}h2{margin:0 0 8px;font:26px/1.3 Georgia,"Songti SC",serif}
+footer p{max-width:65ch;margin-bottom:12px}
+@media(max-width:750px){
+ main{width:92%}.brand{font-size:20px}header{padding:13px 0}.top{display:block;padding:20px 0 14px}.unit{text-align:left}.unit strong{display:inline-block;margin-left:6px;font-size:18px}.top .unit{margin-top:10px}button,select,label.file{padding:7px 12px;font-size:13px}
+ footer{display:block}footer>div{margin-bottom:24px}nav{gap:10px}.controls{padding:12px;flex-wrap:wrap}.caption{padding:13px 13px 0;font-size:11px;gap:5px}#play{min-width:72px}th,td{font-size:12px}.panel{gap:9px}#threshold{width:28vw}#source{display:none}#reset{display:none}
+}
+</style>
+<main>
+<header><a class="brand" id="home"><i>✳</i> Astra Studies</a><nav><a class="under" id="source" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/echo.js"></a><button id="lang"></button></nav></header>
+<div class="top"><div><div class="tag">04 &nbsp; / &nbsp; ACOUSTICS</div><h1></h1><p id="lead"></p></div><div class="unit"><span id="peak"></span><strong id="max"></strong></div></div>
+<div class="wrap">
+<div class="caption"><span id="count"></span><span id="legend"></span><span id="err"></span></div>
+<canvas></canvas>
+<div class="controls"><button id="play"></button><input id="time" type="range" min="0" step=".001" value="0" aria-label="Time"><time></time><button id="reset">↺</button></div>
+</div>
+<div class="panel"><div class="buttons"><select id="demo" aria-label="Audio"></select><button id="truth"></button><label class="file" tabindex="0" role="button"><input type="file" id="upload" accept="audio/*" hidden><span></span></label></div>
+<label><span id="sense"></span><input type="range" min="3" max="90" value="16" id="threshold"><output></output></label>
+<div class="buttons"><button id="wav">WAV ↓</button><button id="csv">CSV ↓</button><button id="share"></button></div></div>
+<p id="msg" role="status"></p><small id="name"></small>
+<details><summary></summary><table><thead></thead><tbody></tbody></table></details>
+<footer><div><h2 id="method"></h2><p id="formula"></p><p id="limits"></p></div><div><h2 id="brief"></h2><p id="prompt"></p><a class="under" id="offline" download="echo.html"></a>　<a class="under" id="src2" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/echo.js"></a></div></footer>
+</main>
+<script>
+'use strict'
+/*ACOUSTICS*/
+const $=s=>document.querySelector(s),canvas=$('canvas'),g=canvas.getContext('2d'),q=new URLSearchParams(location.search)
+let zh=(q.get('lang')||navigator.language).startsWith('zh'),preset=Math.floor(Math.max(0,Math.min(2,Number(q.get('m'))||0)))
+let recording=impactTrack(preset),reference=q.get('ref')==='1',head=Math.min(10,Math.max(0,Number(q.get('t')??0)||0))
+let hits=[],arcs=[],length,scale,X,Y,base,overlay,ac,node,origin=0,fileLabel='',messageTimer=0,run=0,playToken=0,frame=0
+const T=(en,cn)=>zh?cn:en,set=(s,en,cn)=>$(s).textContent=T(en,cn)
+$('#threshold').value=q.get('s')||16
+function tell(t){clearTimeout(messageTimer);$('#msg').textContent=t;messageTimer=setTimeout(()=>$('#msg').textContent='',4500)}
+function ui(){
+ document.documentElement.lang=zh?'zh-CN':'en'
+ document.title=T('Echo Height','听见弹跳')+' · Astra Studies'
+ $('#demo').setAttribute('aria-label',T('Audio sample','录音样本'))
+ $('#time').setAttribute('aria-label',T('Position in seconds','播放位置（秒）'))
+ $('#reset').setAttribute('aria-label',T('Back to the start','回到开头'))
+ canvas.setAttribute('role','img')
+ canvas.setAttribute('aria-label',T('Height estimates above the audio waveform. See the interval table below.','上方为估算高度，下方为音频波形。可展开下方表格读取每段间隔和高度。'))
+ $('#home').href=(location.pathname.includes('/play/')?'../index.html':'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/')+'?lang='+T('en','zh')
+ set('#lang','中文','English');set('h1','Echo Height','听见弹跳')
+ set('#lead','Can a series of thuds tell you how high a ball bounced?','只有一串落地声，你能还原球弹了多高吗？')
+ $('#offline').href=location.href.split('?')[0]
+ set('#offline','Offline HTML ↓','离线 HTML ↓')
+ set('#peak','Highest rebound','最高反弹');set('#source','Read code ↗','源码 ↗');set('#src2','Read estimator ↗','查看估算源码 ↗')
+ set('#play',node?'Ⅱ Pause':'▶ Listen',node?'Ⅱ 暂停':'▶ 听一听');set('#share','Share','分享此帧')
+ set('#sense','Threshold','阈值');set('#truth','Show reference','显示真值')
+ set('label.file span','Local audio','本地录音')
+ set('#legend','· height vs time  /  waveform','· 高度随时间变化  /  声波')
+ set('#method','Between the impacts','两次落地之间')
+ set('#formula','The peak of a ballistic arc is h = 9.81 Δt² / 8. Measure the gap between impacts, assume equal launch and landing height, and neglect air resistance. The horizontal axis measures time. Sound alone gives no horizontal distance.','相邻落地声相隔 Δt 秒。假设起落等高，忽略空气阻力，最高反弹高度 h = 9.81 Δt² / 8。横轴是时间，声音无法单独给出水平路程。')
+ set('#limits','Use a short clip of a single bouncing ball in a quiet room. The detector uses sharp onsets on the first channel. It cannot identify the sound source. Echoes, speech and clipped peaks can give false heights. Your file stays in this tab.','请使用安静环境下单个球的短录音。程序只在第一声道找突发声，无法判断声源。回声、说话声或削波都会造成误判。文件只在当前标签页处理。')
+ set('#brief','Rebuild prompt','复现提示词')
+ set('#prompt','Build an offline audio lab in a single HTML file. Infer successive bounce heights using only a waveform. Synthesize three clips with known impact times. Separate detector and reference. Animate a time-height plot, let me vary the threshold and export the inferred values. Show what the sound cannot prove.','用单个离线 HTML 实现声音实验。只用音频波形估算每次反弹高度。合成三段落地时刻已知的录音，分离检测算法和真值。绘制随时间变化的反弹轨迹，支持调整阈值和导出结果，标明声音不能证明的内容。')
+ const options=[['Rubber','橡胶球'],['Soft ball','软球'],['Superball','高弹球']]
+ $('#demo').replaceChildren(...options.map(([en,cn],i)=>new Option(T(en,cn),i)))
+ if(fileLabel)$('#demo').add(new Option(T('Your clip','本地音频'),3))
+ $('#demo').value=preset;$('#truth').hidden=$('#share').hidden=$('#wav').hidden=!!fileLabel
+ $('#truth').setAttribute('aria-pressed',String(reference))
+ set('summary','Inspect every interval','查看每段间隔和高度')
+ set('#name',fileLabel||'Synthetic recording · 24 kHz · try increasing the threshold to miss the last bounce.',fileLabel||'合成录音 · 24 kHz · 试着提高阈值，看看最后一次反弹何时会被漏掉。')
+}
+function analyze(){
+ const {samples,rate,truth}=recording
+ length=samples.length/rate
+ head=Math.min(head,length);$('#time').max=length
+ hits=impacts(samples,rate,+$('#threshold').value/100);arcs=flights(hits)
+ const control=reference&&truth?flights(truth):[]
+ scale=Math.max(.2,...arcs.concat(control).map(x=>x.meters))*1.18
+ $('output').textContent=$('#threshold').value+'%'
+ $('#max').textContent=arcs.length?Math.max(...arcs.map(x=>x.meters)).toFixed(2)+' m':'—'
+ $('#count').textContent=hits.length+T(' detected impacts',' 个突发声')
+ $('#err').textContent=reference&&truth?(truth.length===hits.length?T('Max timing error ','最大时间误差 ')+Math.max(...hits.map((t,i)=>Math.abs(t-truth[i]))).toFixed(3)+' s':T('Expected ','真值 ')+truth.length+T(' hits',' 次')):''
+ $('#csv').disabled=!arcs.length
+ $('thead').innerHTML='<tr>'+['#',T('Start / s','起点 / 秒'),T('End / s','终点 / 秒'),'Δt / s',T('Peak / m','峰值 / 米')].map(t=>'<th>'+t+'</th>').join('')+'</tr>'
+ $('tbody').innerHTML=arcs.map((a,i)=>'<tr><td>'+(i+1)+'</td>'+Object.values(a).map(n=>'<td>'+n.toFixed(3)+'</td>').join('')+'</tr>').join('')
+ if(!arcs.length)tell(T('Need at least two impacts. Lower the threshold or choose another clip.','至少需要两个落地声。请降低阈值或换一段录音。'))
+ const d=Math.min(2,devicePixelRatio||1),w=canvas.clientWidth,h=canvas.clientHeight
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);g.setTransform(d,0,0,d,0,0)
+ const left=w>550?68:44,right=w-20,span=right-left
+ X=t=>left+span*t/length;Y=v=>h*.67-h*.6*v/scale;base=Y(0)
+ overlay=document.createElement('canvas');overlay.width=canvas.width;overlay.height=canvas.height
+ const c=overlay.getContext('2d');c.scale(d,d);c.font='11px Menlo,monospace'
+ let grad=c.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#142431');grad.addColorStop(1,'#0c1a25');c.fillStyle=grad;c.fillRect(0,0,w,h)
+ function line(x,y,z,t,col,l=1){c.strokeStyle=col;c.lineWidth=l;c.beginPath();c.moveTo(x,y);c.lineTo(z,t);c.stroke()}
+ c.textAlign='right';c.fillStyle='#9ab4bf'
+ for(let i=0;i<=4;i++){
+   let n=scale*i/4,y=Y(n)
+   line(left,y,right,y,'#8ab2bb34');c.fillText(n.toFixed(2)+(w>550?' m':''),left-9,y+4)
+ }
+ let divs=w>550?10:5
+ for(let i=0;i<=divs;i++){
+   let t=length*i/divs,x=X(t)
+   line(x,Y(scale),x,h*.9,'#81b3c21d');c.fillText(t.toFixed(1)+'s',x+9,h*.966)
+ }
+ let largest=0
+ for(let n of samples)largest=Math.max(largest,Math.abs(n))
+ for(let x=0;x<span;x++){
+   let peak=0
+   for(let j=Math.floor(x/span*samples.length);j<(x+1)/span*samples.length;j++)peak=Math.max(peak,Math.abs(samples[j]||0))
+   const a=Math.max(.5,peak/(largest||1)*h*.102)
+   line(left+x,h*.804-a,left+x,h*.804+a,'#84b9ca')
+ }
+ function curve(arc,truthLayer){
+   let x=X(arc.start),end=X(arc.end),peak=Y(arc.meters)
+   c.beginPath();c.moveTo(x,base);c.quadraticCurveTo((x+end)/2,2*peak-base,end,base)
+   if(!truthLayer){
+     const color=c.createLinearGradient(x,peak,x,base);color.addColorStop(0,'#bbed864a');color.addColorStop(1,'#bbed8603');c.fillStyle=color;c.fill()
+     if(end-x>59){c.fillStyle='#e0fda8';c.textAlign='center';c.fillText(arc.meters.toFixed(2)+' m',(x+end)/2,peak-10)}
+   }
+   c.strokeStyle=truthLayer?'#ff9875':'#d5fb98';c.lineWidth=truthLayer?3:1.7
+   c.setLineDash(truthLayer?[5,7]:[]);c.stroke();c.setLineDash([])
+ }
+ arcs.forEach(a=>curve(a,false));control.forEach(a=>curve(a,true))
+ for(let t of hits){let x=X(t);line(x,base,x,.89*h,'#ddfa926b');c.fillStyle='#dcfa92';c.beginPath();c.arc(x,base,3,0,7);c.fill()}
+ draw()
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ g.drawImage(overlay,0,0,w,h)
+ const x=X(head),arc=arcs.find(a=>head>=a.start&&head<=a.end)
+ let y=arc?Y(4.905*(head-arc.start)*(arc.end-head)):base
+ g.fillStyle='#fafeff77';g.fillRect(x-0.5,h*.03,1,h*.88)
+ g.save();g.shadowColor='#ff6831';g.shadowBlur=18;g.fillStyle='#ff8758';g.beginPath();g.arc(x,y,9,0,7);g.fill();g.restore()
+ g.fillStyle='#ffe2b9';g.beginPath();g.arc(x-3,y-3,3,0,7);g.fill()
+ $('#time').value=head;$('time').textContent=head.toFixed(2)+'s'
+}
+function stop(){
+ playToken++;cancelAnimationFrame(frame)
+ if(!node)return
+ head=Math.min(length,Math.max(0,ac.currentTime-origin))
+ node.onended=null;node.stop();node=null;ui();draw()
+}
+function loop(){if(!node)return;head=Math.min(length,Math.max(0,ac.currentTime-origin));draw();frame=requestAnimationFrame(loop)}
+$('#play').onclick=async()=>{
+ if(node){stop();return}
+ try{
+  const token=++playToken
+  ac??=new AudioContext();await ac.resume()
+  if(token!==playToken)return
+  if(head>length-.01)head=0
+  const buffer=ac.createBuffer(1,recording.samples.length,recording.rate)
+  buffer.copyToChannel(recording.samples,0);node=ac.createBufferSource();node.buffer=buffer
+  const gain=ac.createGain();gain.gain.value=.45;node.connect(gain).connect(ac.destination)
+  node.onended=()=>{node=null;head=0;ui();draw()}
+  origin=ac.currentTime-head;node.start(0,head);ui();loop()
+ }catch{node=null;tell(T('Audio is unavailable.','音频暂不可用。'))}
+}
+$('#demo').onchange=e=>{
+ const next=Number(e.target.value)
+ if(next===3)return
+ stop();run++;preset=next;fileLabel='';recording=impactTrack(preset);head=0
+ $('#threshold').value=16;ui();analyze()
+}
+$('#time').oninput=e=>{const v=+e.target.value;stop();head=v;draw()}
+$('#reset').onclick=()=>{stop();head=0;draw()}
+$('#threshold').oninput=analyze
+$('#truth').onclick=()=>{reference=!reference;ui();analyze()}
+$('#lang').onclick=()=>{zh=!zh;const u=new URL(location.href);u.searchParams.set('lang',T('en','zh'));history.replaceState({},'',u);ui();analyze()}
+canvas.onpointerdown=e=>{
+ let rect=canvas.getBoundingClientRect(),left=rect.width>550?68:44
+ stop();head=Math.max(0,Math.min(1,(e.clientX-rect.left-left)/(rect.width-left-20)))*length;draw()
+}
+$('label.file').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#upload').click()}}
+$('#upload').onchange=async e=>{
+ const clip=e.target.files[0];if(!clip)return
+ const id=++run;stop();e.target.value=''
+ try{
+  if(clip.size>8e6)throw Error()
+  ac??=new AudioContext()
+  const buffer=await ac.decodeAudioData(await clip.arrayBuffer())
+  if(id!==run)return
+  if(buffer.duration<.1||buffer.duration>20)throw Error()
+  recording={samples:buffer.getChannelData(0).slice(),rate:buffer.sampleRate};fileLabel=clip.name
+  reference=false;preset=3;head=0;ui();analyze()
+ }catch{if(id===run)tell(T('Use a supported audio clip, 0.1–20 seconds and under 8 MB.','请使用浏览器可解码、时长 0.1 至 20 秒、8 MB 以内的音频。'))}
+}
+function download(blob,ext){
+ let a=document.createElement('a');a.download='echo-height.'+ext;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('#wav').onclick=()=>download(new Blob([encodeWav(recording.samples,recording.rate)],{type:'audio/wav'}),'wav')
+$('#csv').onclick=()=>download(new Blob(['start_s,end_s,flight_s,estimated_height_m\n'+arcs.map(a=>Object.values(a).map(v=>v.toFixed(6)).join(',')).join('\n')],{type:'text/csv'}),'csv')
+$('#share').onclick=async()=>{
+ stop()
+ if(fileLabel)return
+ let url=new URL(location.protocol==='file:'?'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html':location.href)
+ url.search=new URLSearchParams({m:preset,t:head,s:$('#threshold').value,ref:+reference,lang:T('en','zh')})
+ try{await navigator.clipboard.writeText(url.href);tell(T('Link copied','已复制链接'))}catch{window.prompt(T('Copy this link','复制链接'),url.href)}
+}
+addEventListener('resize',analyze)
+ui();analyze()
+</script></html>

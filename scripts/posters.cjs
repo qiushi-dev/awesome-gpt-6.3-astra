@@ -19,5 +19,8 @@ const {resolve}=require('node:path')
     }
     await tab.close()
   }
+  await page.setViewportSize({width:870,height:770})
+  await page.goto(pathToFileURL(resolve('play/echo.html')).href+'?t=0.59')
+  await page.locator('canvas').screenshot({path:'assets/echo-0.jpg',quality:94})
  }finally{await b.close()}
 })()

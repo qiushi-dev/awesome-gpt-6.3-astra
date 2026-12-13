@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f7f1">
 <title>Astra Studies — Playable GPT-6.3 Astra experiments</title>
-<meta name="description" content="Three original browser studies in landscape, sound and perception. Download each as one offline HTML file, copy its brief and compare replays.">
+<meta name="description" content="Four original browser studies in landscape, sound and perception. Download each as one offline HTML file, copy its brief and compare replays.">
 <meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/cover.jpg">
 <style>
 *{box-sizing:border-box}body{background:#f8f7f1;color:#172722;margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--line:#d8dacf;--green:#204e42;--muted:#53645e}
@@ -25,10 +25,10 @@ h1,h2,h3,p{margin:0}h1{font:normal clamp(52px,6vw,110px)/.99 Georgia,"Songti SC"
 .actions{margin:28px 0 14px;gap:10px;flex-wrap:wrap}.actions a{display:flex;justify-content:center;align-items:center;gap:13px;font-weight:550;border-radius:48px;padding:13px 22px;line-height:1.25}
 .primary{background:var(--green);color:white!important}.primary:hover{background:#317563}.secondary{border:1px solid var(--line)}
 #file{font-size:13px;color:#5e6962}
-#rail{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 56px}
-#rail button{position:relative;text-align:left;display:flex;align-items:center;gap:17px;padding:15px 0;border-top:2px solid var(--line)}
+#rail{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:34px 0 56px}
+#rail :is(button,a){position:relative;text-align:left;display:flex;align-items:center;gap:17px;padding:15px 0;border-top:2px solid var(--line)}
 #rail [aria-pressed=true]{border-color:var(--green)}#rail img{width:27%;aspect-ratio:1.65;object-fit:cover;border-radius:5px}
-#rail label{font-size:clamp(15px,1.35vw,24px);line-height:1.2;font-weight:540;cursor:pointer}#rail small{display:block;font-size:12px;margin-bottom:5px;color:#646b5f}
+#rail .name{font-size:clamp(15px,1.35vw,24px);line-height:1.2;font-weight:540;cursor:pointer}#rail small{display:block;font-size:12px;margin-bottom:5px;color:#646b5f}
 section{border-top:1px solid var(--line);padding:34px 0 50px;display:grid;grid-template-columns:1fr 1fr;gap:6%}
 h2{font:normal clamp(28px,2.3vw,40px)/1.3 Georgia,"Songti SC",serif;letter-spacing:-.03em}
 .row{justify-content:space-between}section p{color:var(--muted);margin:16px 0 22px;max-width:65ch}
@@ -36,7 +36,10 @@ h2{font:normal clamp(28px,2.3vw,40px)/1.3 Georgia,"Songti SC",serif;letter-spaci
 section button,.textlink{font-size:14px;font-weight:600;color:var(--green)}.textlink{border-bottom:1px solid}
 footer{padding:26px 0 44px;justify-content:space-between;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 @media(max-width:980px){.hero{grid-template-columns:1.45fr 1fr}.actions a{font-size:14px;padding:12px 17px}.actions{margin-top:17px}#rail{margin-bottom:30px}}
-@media(max-width:760px){header{height:66px}nav{gap:13px;font-size:13px}.brand{font-size:20px;gap:6px}.brand svg{width:28px}.kicker{font-size:10px;margin:20px 0 11px}.hero,section{display:block}article{margin-top:19px}.jump{width:40px;height:40px;bottom:13px;right:13px}h1{font-size:43px;margin:8px 0 10px}#tag{font-size:11px}.actions{gap:12px}.actions a{flex:1}.lang{padding:5px 9px}#rail{gap:11px;margin-top:24px}#rail button{display:block;padding:10px 0}#rail img{width:100%}#rail label{font-size:14px;line-height:1.25;display:block;margin-top:3px}#rail small{display:none}section{padding:23px 0}section>div+div{margin-top:35px}footer{flex-wrap:wrap;gap:8px}#gh{display:none}}
+@media(max-width:760px){header{height:66px}nav{gap:13px;font-size:13px}.brand{font-size:20px;gap:6px}.brand svg{width:28px}.kicker{font-size:10px;margin:20px 0 11px}.hero,section{display:block}article{margin-top:19px}.jump{width:40px;height:40px;bottom:13px;right:13px}h1{font-size:43px;margin:8px 0 10px}#tag{font-size:11px}.actions{gap:12px}.actions a{flex:1}.lang{padding:5px 9px}#rail{gap:11px;margin-top:24px}#rail :is(button,a){display:block;padding:10px 0}#rail img{width:100%}#rail .name{font-size:14px;line-height:1.25;display:block;margin-top:3px}#rail small{display:none}section{padding:23px 0}section>div+div{margin-top:35px}footer{flex-wrap:wrap;gap:8px}#gh{display:none}}
+#rail a{border-top-color:#ae8f68}#rail a:hover{border-color:#ba431e}
+@media(max-width:490px){#rail{grid-template-columns:repeat(2,1fr)}#rail img{aspect-ratio:2.2}#rail :is(button,a){padding:7px 0}}
+@media(max-width:370px){.brand{font-size:17px}.brand svg{width:21px}nav{font-size:12px;gap:8px}}
 </style>
 <header>
 <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="bloom"></g></svg>Astra Studies</a>
@@ -72,7 +75,7 @@ function show(i){
   document.documentElement.lang=L('en','zh-CN');
   text('.lang','中文','English');
   text('#edition','GPT-6.3 Astra / Playable studies','GPT-6.3 Astra / 原创互动实验');
-  $('#count').textContent=cfg.number+' / 03';
+  $('#count').textContent=cfg.number+' / 04';
   $('#ab').href='compare.html?lang='+L('en','zh');text('#radar','X Index ↗','X 作品库 ↗');$('#radar').href='radar.html?lang='+L('en','zh');
   text('#challenge','Try a blind A/B test →','做一次盲测，找出不同 →')
   $('#challenge').href='compare.html?scene='+id+'&lang='+L('en','zh');
@@ -88,7 +91,7 @@ function show(i){
   $('#rail').replaceChildren();$('#frames').replaceChildren();
   studies.forEach((s,k)=>{
     const b=document.createElement('button');
-    b.innerHTML='<img src="assets/'+s.id+'-0.jpg" alt=""><label><small>'+s.number+' / '+s.tag[+zh]+'</small>'+s.name[+zh]+'</label>';
+    b.innerHTML='<img src="assets/'+s.id+'-0.jpg" alt=""><span class="name"><small>'+s.number+' / '+s.tag[+zh]+'</small>'+s.name[+zh]+'</span>';
     b.setAttribute('aria-pressed',i===k);
     b.onclick=()=>{location.hash=s.id;if(innerWidth<761)window.scrollTo(0,0)};
     $('#rail').append(b);
@@ -97,6 +100,10 @@ function show(i){
     a.innerHTML='<img alt="" src="assets/'+id+'-'+k+'.jpg">'+cfg.modes[k][+zh]+' ↗';
     $('#frames').append(a)
   })
+  const lab=document.createElement('a')
+  lab.href='play/echo.html?lang='+L('en','zh')
+  lab.innerHTML='<img src="assets/echo-0.jpg" alt=""><span class="name"><small>04 / '+L('Acoustics','声音实验')+'</small>'+L('Echo Height','听见弹跳')+' ↗</span>'
+  $('#rail').append(lab)
 }
 $('.lang').onclick=()=>{zh=!zh;const u=new URL(location.href);u.searchParams.set('lang',L('en','zh'));history.replaceState({},'',u);show(current)};
 $('#copy').onclick=async()=>{

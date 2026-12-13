@@ -6,13 +6,19 @@
 
 **一条鱼能在你按下暂停的瞬间消失吗？** 打开[潜流](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh)，看几秒钟，暂停，再点「显形」核对。这个实验不会在暂停时偷换图片。
 
-三个实验都用 Codex 原创开发。点图直接玩，或到作品页下载单个 HTML 文件离线打开。无需登录、安装依赖或提供密钥。想把发现的一刻发给朋友，点「分享此帧」即可。
+四个实验都用 Codex 原创开发。点图直接玩，或到作品页下载单个 HTML 文件离线打开。无需登录、安装依赖或提供密钥。想把发现的一刻发给朋友，点「分享此帧」即可。
 
 | [![青绿行舟](assets/scroll-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=zh) | [![相位花园](assets/phase-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh) | [![潜流，已开启显形](assets/drift-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh) |
 |:---|:---|:---|
 | **01 · 青绿行舟** | **02 · 相位花园** | **03 · 潜流** |
 | 拖开千峰，寻找江上的朱帆。切换月色，看看水中的倒影。 | 打开声音，听十八枚摆锤从同步到错开，一分钟后再相遇。 | 只靠运动辨认蝠鲼、鲸和水母。预览图已开启显形。 |
 | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=zh) · [源码](src/scroll.js) · [单文件](play/scroll.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh) · [源码](src/phase.js) · [单文件](play/phase.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh) · [源码](src/drift.js) · [单文件](play/drift.html) |
+
+## 04 · 听见弹跳
+
+[**听一串球落地的声音 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=zh) · [估算源码](src/echo.js) · [单文件](play/echo.html)
+
+先猜球弹了多高，再点「显示真值」核对。试着调高阈值，看看哪一次落地最先被漏掉。还可以导出 WAV，重新作为本地录音导入，对比两次测出的高度。个人录音只在本机处理。
 
 ## 哪边少了一条规则？
 

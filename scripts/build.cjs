@@ -22,3 +22,4 @@ const factories = meta.map(c=>`(canvas,control)=>{
  return buildStudy(canvas.width,canvas.height,6301,0,control,true)
 }`).join(',\n')
 fs.writeFileSync('compare.html',read('compare.html').replace('/*FACTORIES*/',()=>factories))
+fs.writeFileSync('play/echo.html',read('echo.html').replace('/*ACOUSTICS*/',()=>read('echo.js')))
