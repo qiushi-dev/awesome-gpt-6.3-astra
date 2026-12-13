@@ -15,7 +15,7 @@ for (const cfg of meta) {
 }
 fs.writeFileSync('index.html', read('index.html').replace('/*CATALOG*/',()=>JSON.stringify(meta)))
 const index = JSON.parse(fs.readFileSync('data/posts.json','utf8'))
-fs.writeFileSync('radar.html', read('radar.html').replace('__DATA__',()=>JSON.stringify(index).replaceAll('<','\\u003c')))
+fs.writeFileSync('radar.html', read('radar.html').replace('/*SHORTLIST*/',()=>read('shortlist.js')).replace('__DATA__',()=>JSON.stringify(index).replaceAll('<','\\u003c')))
 const factories = meta.map(c=>`(canvas,control)=>{
  const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true})
  ${read(c.id+'.js')}
@@ -23,3 +23,4 @@ const factories = meta.map(c=>`(canvas,control)=>{
 }`).join(',\n')
 fs.writeFileSync('compare.html',read('compare.html').replace('/*FACTORIES*/',()=>factories))
 fs.writeFileSync('play/echo.html',read('echo.html').replace('/*ACOUSTICS*/',()=>read('echo.js')))
+require('./picks.cjs')

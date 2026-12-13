@@ -51,6 +51,15 @@ input{grid-column:1/-1}select{width:100%;padding:9px;font-size:13px}.tab{font-si
 .inside{display:block;padding:14px}.inside>div+div{margin-top:18px}.summary{align-items:flex-start}.summary button{flex-shrink:0}
 }
 @media(max-width:375px){.num{font-size:12px}.pill{padding:6px 10px}.brand{font-size:18px}}
+.shelfbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:18px 0;color:var(--leaf);font-size:14px}
+.shelfbar #memory{font-size:12px;color:var(--muted);margin-right:auto}
+#save-list:disabled{opacity:.55;cursor:default}
+#paste{margin:0}#paste[open]{width:100%}#paste summary{color:var(--leaf)}
+#paste-links{width:100%;min-height:80px;margin:8px 0;display:block;resize:vertical;color:inherit;font:inherit;background:#fffef9;border:1px solid #b2bdb4;border-radius:6px;padding:10px}
+#paste #result{display:inline-block;margin-left:10px}
+.pin{font-size:13px;color:var(--muted);padding:5px 0}.pin[aria-pressed=true]{color:var(--leaf);font-weight:bold}
+.links a{padding-block:5px}.links{gap:4px 16px}
+@media(max-width:820px){.shelfbar #memory{order:4;width:100%}.shelfbar{gap:7px 12px;font-size:13px}.pin,.links a{min-height:35px;display:inline-flex;align-items:center}}
 </style>
 <header><a id="home" class="brand" href="index.html"><i>✳</i> Astra Studies</a><nav><a id="gallery"></a><a id="github" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a><button class="pill" id="lang"></button></nav></header>
 <main>
@@ -59,6 +68,15 @@ input{grid-column:1/-1}select{width:100%;padding:9px;font-size:13px}.tab{font-si
 <p class="notice"></p>
 <form><input id="q" type="search"><select id="language"></select><select id="topic"></select><select id="sort"></select><button id="reset" type="reset"></button></form>
 <div class="tabs"></div>
+<div class="shelfbar">
+<button id="shelf" class="tab"></button><span id="memory"></span>
+<details id="paste"><summary id="paste-title"></summary>
+<label for="paste-links" id="paste-guide"></label>
+<textarea id="paste-links" maxlength="80000" autocomplete="off" spellcheck="false"></textarea>
+<button id="match" class="pill"></button><span id="result" role="status"></span>
+</details>
+<button class="underline" id="save-list"></button>
+</div>
 <div class="row summary"><span id="matches" role="status"></span><button id="export"></button></div>
 <div class="grid head"></div>
 <div id="list"></div>
@@ -80,7 +98,7 @@ const bucket=r=>!r.lang||['und','zxx','qme'].includes(r.lang)?'unknown':r.lang.s
 const topics={games:['Games','游戏'],av:['Audio & video','音视频'], '3d':['3D & physics','三维与物理'],ui:['Web & UI','前端设计'],visuals:['Visual art','视觉艺术'],education:['Learning','教育'],engineering:['Engineering','工程'],agents:['Agents','智能体'],compare:['Comparisons','对比'],dataviz:['Data visualization','数据可视化'],official:['Launch coverage','发布相关'],more:['Other','其他']}
 const fields={likes:['Likes','点赞'],saves:['Bookmarks','收藏'],replies:['Replies','回复'],views:['Views','浏览'],at:['Newest','最新发布']}
 const groups={hot:r=>r.hits.length>0,likes:r=>r.likes>300,saves:r=>r.saves>300,replies:r=>r.replies>100,new:r=>{let age=Date.parse(db.snapshot)-Date.parse(r.at);return age>=0&&age<=86400000},all:()=>true}
-const features={overlooked:r=>r.saves>300&&r.likes!=null&&r.likes<=300,notes:r=>r.note,demo:r=>r.demo,code:r=>r.code,brief:r=>r.briefSignal,quiet:r=>!r.hits.length,discussion:r=>r.kind==='discussion'}
+const features={shelf:r=>pinned.has(r.id),overlooked:r=>r.saves>300&&r.likes!=null&&r.likes<=300,notes:r=>r.note,demo:r=>r.demo,code:r=>r.code,brief:r=>r.briefSignal,quiet:r=>!r.hits.length,discussion:r=>r.kind==='discussion'}
 const names={M:['FxEmbed','FxEmbed'],X:['X · post','X · 原帖'],S:['X · search','X · 搜索'],F:['Flowith','Flowith'],E:['EvalCases ≈','EvalCases ≈'],W:['fengyiqicoder','fengyiqicoder']}
 const xurl=r=>'https://x.com/'+r.by+'/status/'+r.id
 const amount=24
@@ -88,6 +106,7 @@ let page=1,selected=Object.hasOwn(groups,qs.get('pick'))?qs.get('pick'):'hot'
 let feature=Object.hasOwn(features,qs.get('only'))?qs.get('only'):''
 let found=[]
 $('#q').value=(qs.get('q')||'').slice(0,120)
+/*SHORTLIST*/
 function title(r){
   return r.title?.[+zh]||r.tags?.join(' · ')||('@'+r.by+' / '+T(...topics[r.topic]))
 }
@@ -135,7 +154,7 @@ function labels(){
   for(let k of Object.keys(fields).slice(0,4)){
     let b=cell('button','',T(...fields[k])+' ↓');b.onclick=()=>{$('#sort').value=k;update()};$('.head').append(b)
   }
-  set('summary','How are these posts selected?','如何筛选，数据来自哪里？')
+  set('details:not(#paste) summary','How are these posts selected?','如何筛选，数据来自哪里？')
   set('#method','Discovery pool, not a full census of X. New and low-engagement work is retained. Some rows are commentary, claims or earlier versions. Tags can be inferred. Open the original before reusing any claim or asset.','这是发现线索的样本库，不能代表 X 全站。低热度和新发布的作品也保留。部分条目为讨论、转述或同一项目不同版本，分类可能由关键词推断。使用前请核对原帖与授权。')
   set('#source','X pages, FxEmbed counters and public indexes including Flowith, fengyiqicoder and EvalCases. Each metric can have a different observation date. A link does not imply a tested project.','来自 X 页面、FxEmbed 公开计数及 Flowith、fengyiqicoder、EvalCases 等索引。各字段可能来自不同日期。链接仅说明存在入口，未全部实测。')
   set('#about','Sources, dates and limits ↗','来源、时间与局限 ↗')
@@ -143,7 +162,7 @@ function labels(){
 function expand(r){
   let inside=cell('div','inside'),notes=cell('div'),facts=cell('div')
   notes.append(cell('p','kicker',T('How to read it','观察角度')),cell('p','',r.note?r.note[+zh]:T('Discovery lead. Check who made the work and whether the original includes inputs or a build process.','待核实线索。请核对创作者归属，查看原帖是否给出输入和制作过程。')))
-  if(['phase','scroll','drift'].includes(r.lens))notes.append(link(T('Try a related original','体验相关原创实验'),'play/'+r.lens+'.html?lang='+T('en','zh')))
+  if(['phase','scroll','drift','echo'].includes(r.lens))notes.append(link(T('Try a related original','体验相关原创实验'),'play/'+r.lens+'.html?lang='+T('en','zh')))
   if(r.origin)notes.append(cell('p','',T('Index lead · ','发现来源 · ')+r.origin))
   if(r.eval)notes.append(cell('p'))
   if(r.eval)notes.append(link('EvalCases','https://github.com/evalcases/awesome-gpt-6-3-astra-cases/blob/main/'+r.eval))
@@ -155,12 +174,13 @@ function expand(r){
   inside.append(notes,facts);return inside
 }
 function render(){
+  listLabels()
   const end=Math.max(1,Math.ceil(found.length/amount));page=Math.min(end,Math.max(1,page))
   const start=(page-1)*amount
   $('#matches').textContent=fmt(found.length)+T(' posts · ordered by ',' 条帖子 · 排序 ')+T(...fields[$('#sort').value])
   $('#pages').textContent=page+' / '+end;$('#prev').disabled=page===1;$('#next').disabled=page===end
   $('#list').replaceChildren()
-  if(!found.length)$('#list').append(cell('p','empty',T('No matches. Reset or try all posts.','暂无结果，请重置或选择全部帖子。')))
+  if(!found.length)$('#list').append(cell('p','empty',feature==='shelf'&&!pinned.size?T('Choose All posts and add a post, or paste X links above.','点击「全部帖子」挑选作品，或在上方批量匹配 X 链接。'):T('No matches. Reset or try all posts.','暂无结果，请重置或选择全部帖子。')))
   for(const r of found.slice(start,start+amount)){
     const entry=cell('div','item'),main=cell('div','grid'),left=cell('div','descr'),meta=cell('div','meta')
     meta.append(cell('span','','@'+r.by),cell('span','',r.at.slice(0,10)),cell('span','',T(...topics[r.topic])))
@@ -172,6 +192,7 @@ function render(){
     if(r.demo)links.append(link(T('Demo','体验'),r.demo))
     if(r.code)links.append(link(T('Code','源码'),r.code))
     if(r.briefSignal)links.append(cell('span','',T('Prompt signal','提示词线索')))
+    links.append(pinButton(r))
     left.append(meta,name,links);main.append(left)
     for(let k of ['likes','saves','replies','views']){
       let num=cell('div','num'+(r.hits.includes(k)?' hit':''),(r.via[k]==='E'?'≈':'')+fmt(r[k]))
@@ -184,6 +205,7 @@ function render(){
   }
   const u=new URL(location.href)
   u.search=new URLSearchParams({lang:T('en','zh'),pick:selected,sort:$('#sort').value,topic:$('#topic').value,language:$('#language').value,page,...(feature?{only:feature}:{}),...($('#q').value?{q:$('#q').value}:{})})
+  if(feature==='shelf')u.search=new URLSearchParams({lang:T('en','zh'),pick:'all',only:'shelf',sort:$('#sort').value})
   try{history.replaceState({},'',u)}catch{}
 }
 function update(n=1){

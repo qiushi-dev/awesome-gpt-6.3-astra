@@ -1,0 +1,126 @@
+# 从 X 热帖到能亲手验证的实验
+
+[English](picks.md) · [完整索引](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh) · [来源与局限](index.md)
+
+本版快照 2026-12-13 19:41 UTC
+
+## 先试这四个问题
+
+每条路线从一篇公开帖子出发，用独立的原创实验拆出一个可验证的问题。实验不能证明原作的生成过程。
+
+### 按下暂停就消失的狗
+
+[@Elizaveta\_ai](https://x.com/Elizaveta_ai/status/2131841074440118479) · 18,308 次收藏 · [**打开实验 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?scene=drift&lang=zh)
+
+把内外点阵的动速差去掉，还能找到动物的位置吗？
+
+### 走进长卷中的河岸
+
+[@Khazix0918](https://x.com/Khazix0918/status/2131535183144996911) · 1,648 次收藏 · [**打开实验 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?scene=scroll&lang=zh)
+
+让远山和近山以相同速度移动，哪边仍有纵深感？
+
+### 跟着演奏逐音学习
+
+[@gakonst](https://x.com/gakonst/status/2131513729556815971) · 11,789 次收藏 · [**打开实验 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?scene=phase&lang=zh)
+
+追踪摆锤逐渐错开的节奏。把所有频率设为相同，节奏会怎样变化？
+
+### 只凭录音能还原多少信息？
+
+[@\_mnat\_](https://x.com/_mnat_/status/2131961432640258138) · 2,477 次收藏 · [**打开实验 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?ref=1&m=0&s=16&lang=zh)
+
+一段吉他声可以有多种指法。换成条件明确的弹跳声，提高检测阈值，观察漏掉一次落地后估算高度会怎样变化。
+
+## 这些筛选条件能找到什么
+
+本版共收录 3,797 个去重帖子 ID。点赞超过 300 的有 541 条，收藏超过 300 的有 329 条，回复超过 100 的有 96 条。去重后共 553 条达标。能取得收藏数的共 3,795 条。
+
+达标帖子中，有 360 个 ID 没出现在[对照作品文件](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/b347f849fe4cc4a9b649bebcc7fe724277958015/data/works.json)中。这里只比对帖子 ID，同一项目可能对应多条帖子。
+
+各项计数的取样时间可能不同。点「详情」可在索引中展开数据来源。外部体验或代码链接未逐一实测。
+
+## 容易漏掉的高收藏帖
+
+| 原帖 | 点赞 | 收藏 | 回复 | 入口 |
+|---|---:|---:|---:|---|
+| [从选题到审片的短视频广告流程](https://x.com/spect3ral/status/2131657544485769231) | 256 | 591 | 461 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131657544485769231) |
+| [Pocket QB 每日橄榄球挑战](https://x.com/alexbbritton22/status/2131802898938102259) | 257 | 444 | 20 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131802898938102259) · [体验](https://pocket-qb-game.weathered-boat-4f14.workers.dev/) |
+| [归藏的 Astra 玩法与提示词整理](https://x.com/op7418/status/2132042011633144070) | 270 | 427 | 8 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132042011633144070) |
+| [短视频叙事风格实验](https://x.com/AveryRunsAI/status/2132042866725695689) | 200 | 358 | 9 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132042866725695689) · [源码](https://github.com/kaomei/explainer-video) |
+| [两次失败后的 Blender 写实流程](https://x.com/Mulight/status/2131963506815537478) | 280 | 356 | 33 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131963506815537478) |
+| [不露脸的动画频道制作流程](https://x.com/theozguratillay/status/2131752264427507827) | 248 | 351 | 7 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131752264427507827) |
+| [纯代码 1080p 教程短片](https://x.com/studio_yebisu/status/2131948631620309423) | 237 | 350 | 8 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131948631620309423) |
+| [面向在建项目的提示词](https://x.com/GKev1n/status/2131607224086942033) | 204 | 337 | 4 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131607224086942033) |
+| [Strata 玻璃质感加载界面](https://x.com/tobiadonadon_/status/2131781121486577831) | 233 | 331 | 15 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131781121486577831) |
+| [楼盘网站首屏设计](https://x.com/HamidoAI1/status/2132042244148384153) | 244 | 307 | 9 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132042244148384153) |
+
+[继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=zh)
+
+## 高收藏
+
+| 原帖 | 点赞 | 收藏 | 回复 | 入口 |
+|---|---:|---:|---:|---|
+| [按下暂停就消失的狗](https://x.com/Elizaveta_ai/status/2131841074440118479) | 47,338 | 18,308 | 1,109 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131841074440118479) |
+| [跨工具电影预告 · 12 小时制作](https://x.com/xikhar/status/2131710174582960467) | 40,959 | 16,241 | 1,538 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131710174582960467) |
+| [演奏录像变成同步吉他课](https://x.com/gakonst/status/2131513729556815971) | 12,522 | 11,789 | 422 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131513729556815971) |
+| [Aftershock · 建筑破坏模拟](https://x.com/mattshumer_/status/2131474253505573013) | 16,673 | 10,107 | 908 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131474253505573013) · [体验](https://www.spawn.co/@mattshumer/aftershock) |
+| [Afterlight · 可漫游的全局光照泳池](https://x.com/Dimillian/status/2131676819099361417) | 11,714 | 9,788 | 415 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131676819099361417) · [体验](https://afterlight-piscine-des-ormes.openai.chatgpt.site/) |
+| [一次进球变成带箭头与配音的战术复盘](https://x.com/TheMoustafa_/status/2131471102853722370) | 18,926 | 9,019 | 446 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131471102853722370) |
+| [GPT Astra 6.3 画画过程的延时测试。](https://x.com/toyxyz3/status/2131669576094249384) | 11,204 | 6,441 | 724 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131669576094249384) |
+| [一轮生成展示](https://x.com/adrianabelarde/status/2131606865507414464) | 8,048 | 6,004 | 184 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131606865507414464) |
+| [从史料与图纸复建苏特罗浴场](https://x.com/sharifshameem/status/2131470229683548483) | 14,920 | 5,989 | 611 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131470229683548483) |
+| [东京地铁模拟器](https://x.com/Nameiseuforico/status/2131607966805823801) | 6,482 | 5,120 | 48 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131607966805823801) · [体验](https://tokyo-subway-sim-13r.virtualreality602693.chatgpt.site/) |
+
+[继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves&lang=zh)
+
+## 高回复
+
+| 原帖 | 点赞 | 收藏 | 回复 | 入口 |
+|---|---:|---:|---:|---|
+| [跨工具电影预告 · 12 小时制作](https://x.com/xikhar/status/2131710174582960467) | 40,959 | 16,241 | 1,538 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131710174582960467) |
+| [按下暂停就消失的狗](https://x.com/Elizaveta_ai/status/2131841074440118479) | 47,338 | 18,308 | 1,109 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131841074440118479) |
+| [Aftershock · 建筑破坏模拟](https://x.com/mattshumer_/status/2131474253505573013) | 16,673 | 10,107 | 908 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131474253505573013) · [体验](https://www.spawn.co/@mattshumer/aftershock) |
+| [GPT Astra 6.3 画画过程的延时测试。](https://x.com/toyxyz3/status/2131669576094249384) | 11,204 | 6,441 | 724 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131669576094249384) |
+| [Sunwind · 单个 HTML 里的三维世界](https://x.com/TokenGremlin/status/2131553197080576035) | 9,798 | 4,663 | 634 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131553197080576035) · [体验](https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/) |
+| [《清明上河图》三维再想象](https://x.com/Khazix0918/status/2131535183144996911) | 5,947 | 1,648 | 611 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131535183144996911) |
+| [从史料与图纸复建苏特罗浴场](https://x.com/sharifshameem/status/2131470229683548483) | 14,920 | 5,989 | 611 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131470229683548483) |
+| [娱乐性测谎界面，不能证明真假](https://x.com/aimikoda/status/2131560823101546625) | 12,377 | 4,797 | 587 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131560823101546625) |
+| [从选题到审片的短视频广告流程](https://x.com/spect3ral/status/2131657544485769231) | 256 | 591 | 461 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131657544485769231) |
+| [模型体验与评论](https://x.com/theo/status/2131469258349818179) | 10,370 | 3,162 | 455 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131469258349818179) |
+
+[继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies&lang=zh)
+
+## 高点赞
+
+| 原帖 | 点赞 | 收藏 | 回复 | 入口 |
+|---|---:|---:|---:|---|
+| [按下暂停就消失的狗](https://x.com/Elizaveta_ai/status/2131841074440118479) | 47,338 | 18,308 | 1,109 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131841074440118479) |
+| [跨工具电影预告 · 12 小时制作](https://x.com/xikhar/status/2131710174582960467) | 40,959 | 16,241 | 1,538 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131710174582960467) |
+| [一次进球变成带箭头与配音的战术复盘](https://x.com/TheMoustafa_/status/2131471102853722370) | 18,926 | 9,019 | 446 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131471102853722370) |
+| [Aftershock · 建筑破坏模拟](https://x.com/mattshumer_/status/2131474253505573013) | 16,673 | 10,107 | 908 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131474253505573013) · [体验](https://www.spawn.co/@mattshumer/aftershock) |
+| [从史料与图纸复建苏特罗浴场](https://x.com/sharifshameem/status/2131470229683548483) | 14,920 | 5,989 | 611 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131470229683548483) |
+| [演奏录像变成同步吉他课](https://x.com/gakonst/status/2131513729556815971) | 12,522 | 11,789 | 422 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131513729556815971) |
+| [娱乐性测谎界面，不能证明真假](https://x.com/aimikoda/status/2131560823101546625) | 12,377 | 4,797 | 587 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131560823101546625) |
+| [Afterlight · 可漫游的全局光照泳池](https://x.com/Dimillian/status/2131676819099361417) | 11,714 | 9,788 | 415 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131676819099361417) · [体验](https://afterlight-piscine-des-ormes.openai.chatgpt.site/) |
+| [GPT Astra 6.3 画画过程的延时测试。](https://x.com/toyxyz3/status/2131669576094249384) | 11,204 | 6,441 | 724 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131669576094249384) |
+| [一枚有舞台感的深色模式开关](https://x.com/matteodotsui/status/2131776178218561556) | 10,666 | 3,909 | 340 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131776178218561556) |
+
+[继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=likes&sort=likes&lang=zh)
+
+## 新发布、暂无指标达标的体验链接
+
+| 原帖 | 点赞 | 收藏 | 回复 | 入口 |
+|---|---:|---:|---:|---|
+| [Vesperborn 类 Warframe 游戏](https://x.com/Av1dlive/status/2132106300284878972) | 25 | 17 | 7 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132106300284878972) · [体验](https://vesperborn.vercel.app/) |
+| [Breeze & Easel 像画家一样画照片](https://x.com/BreezeOg1/status/2132088296180191313) | 15 | 2 | 4 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132088296180191313) · [体验](https://breeze-and-easel.vercel.app) |
+| [Afterlight 新增废弃泳池区域](https://x.com/Dimillian/status/2132078156685464015) | 120 | 54 | 17 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132078156685464015) · [体验](https://afterlight-piscine-des-ormes.openai.chatgpt.site/) |
+| [用物理模拟展示吉他独奏指法](https://x.com/_mnat_/status/2132052432305959099) | 72 | 44 | 5 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132052432305959099) · [体验](https://natamai.com/guitar/free-bird) |
+| [转述一段模拟吉他演奏](https://x.com/0x0SojalSec/status/2132046030833353100) | 12 | 4 | 0 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132046030833353100) · [体验](https://natamai.com/guitar/) |
+| [阴阳渡 The Night Ferry](https://x.com/0xTanlang/status/2132030757862527211) | 7 | 2 | 11 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132030757862527211) · [体验](https://yinyang-du.vercel.app/) |
+| [Hard Dock 《星际穿越》对接](https://x.com/looper_in_time/status/2132028190524621077) | 109 | 57 | 9 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132028190524621077) · [体验](https://sepehr071.github.io/interstellar-tars/) · [源码](https://github.com/sepehr071/interstellar-tars) |
+| [QRArt 3D 二维码生成器](https://x.com/korodesign/status/2132026382838563099) | 44 | 29 | 1 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132026382838563099) · [体验](https://qrart-seven.vercel.app/) |
+| [物理沙盒题的跨模型对比](https://x.com/zzz_community/status/2132004772001845320) | 30 | 0 | 1 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132004772001845320) · [体验](https://benchmarks.zzz.link/physics-sandbox-2d/2026-12-13) |
+| [东坡行记 苏轼一生的行迹地图](https://x.com/phodal/status/2131996612604158087) | 0 | 2 | 0 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131996612604158087) · [体验](https://huanghu.ink/) · [源码](https://github.com/phodal/huanghu.ink) |
+
+[继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&only=demo&sort=at&lang=zh)

@@ -1,7 +1,7 @@
 """Optional discovery. Read only public X status links from the listed files.
 Prepare candidate IDs, then import after the public counter lookup succeeds.
 """
-import argparse, re, csv, json, urllib.request, collections
+import argparse, re, csv, json, urllib.request
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=ROOT/'.cache'
@@ -14,6 +14,13 @@ p.add_argument('--discover',action='store_true')
 p.add_argument('--import-checked',action='store_true')
 args=p.parse_args()
 catalog={
+'VR-Jobs/ChatGPT-6.3-Astra-1000-Video-Prompts':'README.md',
+'momozi1996/awesome-gpt-6.3-astra-games':'README.md',
+'hhxpoint/awesome-gpt-6.3astra':'data/works.json',
+'mofa-si/awesome-gpt-6-3-astra-videos':'data/collection.json',
+'pagepop/awesome-gpt6.3-astra-prompts':'data/cases.json',
+'dataelement/awesome-6.3astra':'README.md',
+'dataelement/awesome-gpt-6.3-astra':'data/works.json',
 'yihui-dev/awesome-gpt-astra-6-3':'data/videos.json',
 'GoEnhanceAI/awesome-gpt-6.3-astra-videos':'README.md',
 'cheercheung/awesome-gpt-6-3-astra-guide-and-use-cases':'astra-usecase-curated.json',
@@ -27,6 +34,8 @@ def read(url):
     with urllib.request.urlopen(url,timeout=18) as resp:return resp.read()
 if args.discover:
     seen={r['id'] for r in json.loads((DATA/'posts.json').read_text())['rows']}
+    with (DATA/'review.tsv').open() as fh:
+        seen.update(r['id'] for r in csv.DictReader(fh,delimiter='\t') if r['skip']=='post')
     found={}
     for name,src in catalog.items():
         try:

@@ -2,7 +2,7 @@
 
 # Awesome GPT-6.3 Astra · 可复现的互动实验
 
-[**直接试玩 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh)　 [**互动盲测 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=zh)　 [**X 作品索引 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh)　 [English](README.md)　 [中英双语提示词](src/studies.json)　 [回放与测试](notes/replay.md)
+[**直接试玩 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh)　 [**互动盲测 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=zh)　 [**X 作品索引 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh)　 [English](README.md)　 [日本語](README.ja.md)　 [中英双语提示词](src/studies.json)　 [回放与测试](notes/replay.md)
 
 **一条鱼能在你按下暂停的瞬间消失吗？** 打开[潜流](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh)，看几秒钟，暂停，再点「显形」核对。这个实验不会在暂停时偷换图片。
 
@@ -26,9 +26,11 @@
 
 ## 从一个热门帖子找到值得复现的实验
 
-[高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves&lang=zh) · [低赞高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=zh) · [高回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies&lang=zh) · [近 24 小时](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at&lang=zh) · [附源码链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code&lang=zh) · [观察笔记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes&lang=zh)
+[**四条体验路线与各榜前十**](notes/picks.zh-CN.md) · [高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves&lang=zh) · [低赞高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=zh) · [高回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies&lang=zh) · [近 24 小时](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at&lang=zh) · [附源码链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code&lang=zh) · [观察笔记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes&lang=zh)
 
 一条帖子只要点赞 > 300、收藏 > 300、回复 > 100 中的任意一项达标，就进入热门池。新帖另列，热度不设门槛。点开每行的加号可查看数据来自原帖还是公开索引，以及具体的采集日期。[收录范围与局限](notes/index.md) · [原始计数](data/posts.json)
+
+**想整理自己的复现清单？** 点「＋ 加入清单」，也可以在「批量匹配 X 链接」中一次粘贴多条公开链接。浏览器只在本地保存匹配到的帖子 ID。点「导出清单」即可拿到带原帖、体验入口、热度、采集时间和笔记的 Markdown 文件。
 
 例如 [Cloud Lab](https://x.com/OdinLovis/status/2131825651758125216) 提供了[体验页](https://cloud-lab-lovis.vercel.app/)和[代码](https://github.com/lovisdotio/cloud-lab)。试着移动太阳、切开云层，再读源码检查光照发生变化的原因。
 

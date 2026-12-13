@@ -1,8 +1,22 @@
 {
-  "snapshot": "2026-12-13T19:02:00Z",
+  "snapshot": "2026-12-13T19:39:17Z",
   "repos": {
-    "F": {"slug":"flowith-ai/awesome-gpt-6.3-astra","sha":"10b61db9a6c35a93a55c21bd0c6685c3e7dbd066","path":"data/projects.json"},
-    "W": {"slug":"fengyiqicoder/awesome-gpt-6.3-astra","sha":"b347f849fe4cc4a9b649bebcc7fe724277958015","path":"data/works.json","at":"2026-12-13T14:38:19Z"},
-    "E": {"slug":"evalcases/awesome-gpt-6-3-astra-cases","sha":"d4f39aeaf767210fd334c65a7f149ff77185f477"}
+    "F": {
+      "slug": "flowith-ai/awesome-gpt-6.3-astra",
+      "sha": "10b61db9a6c35a93a55c21bd0c6685c3e7dbd066",
+      "path": "data/projects.json",
+      "at": "2026-12-13T17:42:51Z"
+    },
+    "W": {
+      "slug": "fengyiqicoder/awesome-gpt-6.3-astra",
+      "sha": "b347f849fe4cc4a9b649bebcc7fe724277958015",
+      "path": "data/works.json",
+      "at": "2026-12-13T14:38:19Z"
+    },
+    "E": {
+      "slug": "evalcases/awesome-gpt-6-3-astra-cases",
+      "sha": "49e1d907bdc97745e469c37f1f6bf98e5104b23a",
+      "at": "2026-12-13T19:00:44Z"
+    }
   }
 }

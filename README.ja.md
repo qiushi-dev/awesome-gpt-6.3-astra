@@ -1,0 +1,28 @@
+[![Astra Studies 青い山々と赤い帆](assets/cover.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/)
+
+# Awesome GPT-6.3 Astra · 触って確かめる実験集
+
+[**作品を開く ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en)　 [**日本語の投稿を探す ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&language=ja&sort=saves)　 [English](README.md)　 [简体中文](README.zh-CN.md)
+
+**動いているときだけ見える生き物を探してみてください。** [Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) を数秒眺め、いったん止めてから **Trace** を押すと輪郭が現れます。
+
+4 作品ともブラウザーですぐに試せます。ログインや API キーは不要です。HTML を 1 ファイル保存すればオフラインでも動きます。操作画面は英語と中国語に対応しています。
+
+| 作品 | 試してみること | ソース |
+|---|---|---|
+| [01　Jade Passage](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=en) | 山水画を横にドラッグして、手前と奥の山の動きを比べます。 | [JS](src/scroll.js) |
+| [02　Phase Garden](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=en) | 18 個の振り子が少しずつずれて、60 秒後に再びそろいます。音は最初はオフです。 | [JS](src/phase.js) |
+| [03　Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) | 速度差をゼロにしたら、マンタとクラゲを見分けられますか。 | [JS](src/drift.js) |
+| [04　Echo Height](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=en) | ボールが床に当たる音から跳ねた高さを推定します。**Show reference** で合成音の正解と比べられます。 | [JS](src/echo.js) |
+
+[左右を比べる 3 問のクイズ](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=en)では、同じ初期状態から一方だけ動きの規則を変えています。選んだ後に仕組みがわかります。
+
+## X で投稿を探す
+
+[ブックマークの多い投稿](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=saves&sort=saves) · [日本語の新着](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=new&sort=at&language=ja) · [コード付き](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=code)
+
+いいねが 300 件超、ブックマークが 300 件超、返信が 100 件超のいずれかに該当する投稿を集めています。新着は収集時点から 24 時間以内で、反応数を問いません。集計単位は投稿 ID です。未取得の値は「—」で示します。[集計方法と制約](notes/index.md)
+
+**＋ List** で気になる投稿を選び、**List as Markdown** で出典や記録日時も一緒に保存できます。**Match X links** に複数の投稿 URL を貼り付けると、収録済みの投稿がリストに加わります。照合はブラウザー内で行います。
+
+Codex を使って制作した独立のコミュニティープロジェクトです。掲載するプロンプトは実験を再構成するための説明です。モデルの性能評価や一度の生成で完成したことを示すものではありません。

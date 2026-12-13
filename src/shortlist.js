@@ -1,0 +1,86 @@
+// Only IDs present in this build are retained. Never transmit pasted input.
+const available=new Map(rows.map(r=>[r.id,r]))
+const keyName='astra-studies:shortlist:v1'
+let pinned=new Set(),temporary=false
+try{
+ const cached=JSON.parse(localStorage.getItem(keyName)||'[]')
+ if(Array.isArray(cached))pinned=new Set(cached.filter(id=>available.has(id)))
+}catch{temporary=true}
+function pinLabel(button,r){
+ button.setAttribute('aria-pressed',pinned.has(r.id))
+ button.textContent=pinned.has(r.id)?T('✓ Listed','✓ 已加入'):T('＋ List','＋ 加入清单')
+ button.setAttribute('aria-label',button.textContent+' · '+title(r))
+}
+function pinButton(r){
+ const button=cell('button','pin')
+ pinLabel(button,r)
+ button.onclick=()=>{
+  if(pinned.has(r.id))pinned.delete(r.id)
+  else pinned.add(r.id)
+  storeList()
+  if(feature==='shelf')update(page)
+  else pinLabel(button,r)
+ }
+ return button
+}
+function storeList(){
+ try{
+  localStorage.setItem(keyName,JSON.stringify([...pinned]))
+  temporary=false
+ }catch{temporary=true}
+ listLabels()
+}
+function listLabels(){
+ const list=$('#shelf')
+ list.textContent=T('My list','我的清单')+' · '+fmt(pinned.size)
+ list.setAttribute('aria-pressed',feature==='shelf')
+ $('#save-list').disabled=!pinned.size
+ $('#save-list').textContent=T('List as Markdown ↓','导出清单 ↓')
+ $('#paste-title').textContent=T('Match X links','批量匹配 X 链接')
+ $('#paste-guide').textContent=T('Paste public X links here. Only matching post IDs are kept on this device. No uploads.','粘贴公开 X 链接，只在本机保留匹配到的帖子 ID，粘贴的文字不会上传。')
+ $('#paste-links').placeholder=T('One or more X post links','一条或多条 X 帖子链接')
+ $('#match').textContent=T('Add matches','加入匹配结果')
+ $('#memory').textContent=temporary?T('Session only. Export before closing.','当前只能临时保存，关闭前请导出。'):T('Stored in this browser','保存在本机浏览器')
+}
+function openList(){
+ feature='shelf';selected='all'
+ $('#topic').value='all';$('#language').value='all';$('#q').value=''
+ update()
+}
+$('#shelf').onclick=()=>{if(feature==='shelf'){feature='';update()}else openList()}
+$('#match').onclick=()=>{
+ const input=$('#paste-links')
+ const ids=new Set(Array.from(input.value.matchAll(/(?:^|[^a-zA-Z0-9_.-])(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:\w{1,15}|i\/web)\/status\/(\d{17,20})(?!\d)/gi),x=>x[1]))
+ input.value=''
+ let added=0,existing=0
+ for(const id of ids){
+  if(!available.has(id))continue
+  if(pinned.has(id))existing++
+  else {pinned.add(id);added++}
+ }
+ storeList()
+ $('#result').textContent=ids.size?T(added+' added · '+existing+' already listed · '+(ids.size-added-existing)+' outside this snapshot',added+' 条已加入 · '+existing+' 条已在清单 · '+(ids.size-added-existing)+' 条本版未收录'):T('No X post link found.','未找到 X 帖子链接。')
+ if(added+existing)openList()
+}
+function md(text){
+ return String(text).replace(/[\r\n]+/g,' ').replace(/([\\`*_{}\[\]()<>#+!|~])/g,'\\$1')
+}
+$('#save-list').onclick=()=>{
+ const lines=['# Astra Studies · '+T('My reading list','我的复现清单'),'',T('Snapshot','快照')+' '+db.snapshot,'']
+ for(const id of pinned){
+  const r=available.get(id)
+  lines.push('## '+md(title(r)),'','[@'+md(r.by)+']('+xurl(r)+') · '+r.at,'')
+  for(const k of ['demo','code'])if(r[k])lines.push('- ['+(k==='demo'?T('Demo','体验'):T('Code','代码'))+']('+r[k]+')')
+  for(const k of ['likes','saves','replies']){
+   const from=r.via[k],obs=from?r.samples[from]:null
+   lines.push('- '+T(...fields[k])+' '+(from==='E'?'≈':'')+fmt(r[k])+(obs?' · '+T(...names[from])+' · '+obs.at:''))
+  }
+  if(r.note)lines.push('',md(r.note[+zh]))
+  lines.push('')
+ }
+ const a=cell('a')
+ a.download='astra-list-'+pinned.size+'.md'
+ a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}))
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000)
+}

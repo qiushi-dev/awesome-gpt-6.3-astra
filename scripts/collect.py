@@ -50,7 +50,10 @@ def eval_docs():
 board=table('F')
 shelf=table('W')
 items={}
-bad=set()
+# Keep editorial exclusions stable when any upstream file changes.
+with (DATA/'review.tsv').open() as f:
+    reviewed=list(csv.DictReader(f,delimiter='\t'))
+bad={r['id'] for r in reviewed if r['skip']=='post'}
 def post_id(url):
     m=re.fullmatch(r'https://(?:x|twitter)\.com/(\w{1,15})/status/(\d{17,20})(?:[?#].*)?',url or '')
     return m.groups() if m else (None,None)
@@ -145,6 +148,10 @@ if (DATA/'metrics.tsv').exists():
             row=items[rec['id']]
             row['samples']['M']=measure(rec['at'],*[int(rec[k]) if rec.get(k) else None for k in ('likes','replies','saves','views','reposts')])
             if rec.get('lang'):row['lang']=rec['lang']
+for decision in reviewed:
+    field=decision['skip']
+    assert field in ('post','code','demo') and decision['reason']
+    if field!='post' and decision['id'] in items:items[decision['id']].pop(field,None)
 def latest(row,metric):
     opts=[(k,v) for k,v in row['samples'].items() if metric in v]
     if not opts:return None

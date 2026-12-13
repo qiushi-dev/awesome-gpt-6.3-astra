@@ -1,0 +1,7 @@
+# Inspect the templates and study code in src/ instead of large inline bundles.
+/index.html linguist-generated=true
+/compare.html linguist-generated=true
+/radar.html linguist-generated=true
+/play/*.html linguist-generated=true
+/data/posts.json linguist-generated=true
+/notes/picks*.md linguist-generated=true

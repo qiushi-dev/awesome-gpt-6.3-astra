@@ -19,3 +19,20 @@ for(const r of db.rows){
 const embedded=JSON.parse(fs.readFileSync('radar.html','utf8').match(/id="db">(.+)<\/script>/)[1])
 assert.deepEqual(db,embedded)
 console.log(seen.size,'unique post IDs;',db.rows.filter(r=>r.hits.length).length,'match at least one threshold')
+const ids=new Set()
+for(const line of fs.readFileSync('data/labels.tsv','utf8').trim().split('\n')){
+ const [id,kind,en,zh,...rest]=line.split('\t')
+ assert(!ids.has(id)&&/^\d{19}$/.test(id)&&en&&zh&&!rest.length&&['case','discussion'].includes(kind),id)
+ ids.add(id)
+}
+for(const line of fs.readFileSync('data/review.tsv','utf8').trim().split('\n').slice(1)){
+ const [id,skip,reason]=line.split('\t')
+ const row=db.rows.find(r=>r.id===id)
+ assert(reason&&['post','code','demo'].includes(skip))
+ assert(skip==='post'?!row:!row?.[skip])
+}
+for(const file of ['notes/picks.md','notes/picks.zh-CN.md']){
+ const doc=fs.readFileSync(file,'utf8')
+ assert(doc.includes(db.snapshot.slice(0,16).replace('T',' ')))
+ for(const [,id] of doc.matchAll(/x\.com\/\w+\/status\/(\d{19})/g))assert(seen.has(id),id)
+}

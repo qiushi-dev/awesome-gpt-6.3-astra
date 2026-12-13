@@ -213,3 +213,204 @@
 2131725749719871500	case	Three-character comedy short	三人组喜剧短片
 2131909712530534890	case	Video to a playable world	从视频变成可玩世界
 2131973274020274645	case	Guitar-only video to tablature	纯吉他录像自动转谱
+2131883492782776766	case	From rental listing photos to an interactive property tour	从民宿照片到可探索空间
+2131820088084906209	case	Station scene with a custom Three.js engine	自制 Three.js 引擎的车站
+2131705089270100352	case	A five-episode sitcom set in 1980s Türkiye	上世纪八十年代土耳其情景喜剧
+2131924902651507196	case	Interactive Konark Sun Temple reconstruction	可旋转探索的科纳克太阳神庙
+2131654393389080785	case	Reference video to code-based effects	参考影像转代码特效
+2131827936475197532	case	Driving practice level remix	驾驶练习关卡重制
+2131819566443425887	case	After Effects with MCP	用 MCP 联动 After Effects
+2131683559375081789	case	Rebuilding Konark from archaeological documents	依据考古文献复建太阳神庙
+2131602779378766155	case	Figure skating spin analysis with narration	带解说的花滑旋转分析
+2131894163415421082	case	C++ and Metal rendering workflow	C++ 与 Metal 快速渲染流程
+2131835373470773299	case	Analyzing off-ball runs in football	足球无球跑位解析
+2132078571153760585	discussion	Handwriting inference commentary	笔迹推断相关讨论
+2131776958002573772	case	Comparing results from an intentionally kitschy prompt	刻意追求俗套风格的提示词实验
+2131811320211390713	case	Blender portrait modeling test	Blender 肖像建模
+2131657072538521805	case	Explaining a game mechanic on video	游戏机制讲解视频
+2131696993705890298	case	Chinese mythology animation test	中国神话三维动画试验
+2131966397328843036	discussion	Why a game recreation fell short	游戏复现效果落差讨论
+2131776862833811569	case	Electronic music sampling study	电子乐采样与重排
+2131718284865405311	case	Hokkaido snowplow train in Blender	Blender 复建北海道除雪列车
+2131663119051350087	case	Retro-futurist room portfolio	复古未来主义房间作品集
+2131685305292112370	case	Music video with a local song generator	本地作曲工具配合 MV 生成
+2131679480427184314	case	Transcription synchronized with a performance	演奏同步乐谱标注
+2131810313263882598	case	A journey through time · multi-agent shader film	多智能体着色器影片
+2131757795011911973	case	Turkish video editing study	土耳其语视频剪辑
+2131599928623341618	case	Original lyrics and rap video	从歌词开始创作说唱 MV
+2132112019973341548	case	First-person account of model experience	以模型自述为题的视频
+2131810176155972062	case	Afterlight · second pool stills	Afterlight 第二泳池静帧
+2131661361600155665	case	Single-photo 3D modeling	单图建模实验
+2131494247194906949	case	Creative video prompting in Turkish	土耳其语视频提示词实验
+2131841825220804991	case	Overnight city game map	一夜制作的城市场景地图
+2131749164241596854	case	Dappled sunlight in a 3D town	树影斑驳的三维小镇
+2131792032863805930	case	A Mac app for custom guitar lessons	生成吉他课的 Mac 应用
+2131768711820538351	case	Two baseball pitches synchronized at release	对齐出手帧比较两次投球
+2131849805936898365	case	Scene rendered with a custom impostor engine	自制渲染引擎场景
+2131846968884306429	case	Vivarium · Blender and Three.js	Vivarium 三维生态场景
+2131893401150763393	case	Overnight rendering performance challenge	隔夜渲染性能挑战
+2131858958533181566	case	Childhood game mechanics revisited	童年游戏玩法再设计
+2131949947163717930	case	Seven-hour game creation	七小时游戏制作记录
+2132140748183109859	case	A sprawling virtual garden	大型虚拟花园
+2131603154680848591	case	Milky Way time-lapse	银河延时摄影模拟
+2131495222588706823	discussion	Open source AI explainer	开源 AI 主题介绍
+2131687256788545581	case	Studio visual effects study	工作室特效试验
+2131613610514501701	case	Crystal Palace · 4K stills	水晶宫 4K 静帧
+2131972715242455063	case	Blender alley with generated textures	生成纹理与 Blender 巷景
+2131963506815537478	case	Blender realism workflow after two failed attempts	两次失败后的 Blender 写实流程
+2131752264427507827	case	Faceless animation channel workflow	不露脸的动画频道制作流程
+2132042244148384153	case	Luxury real estate landing page	楼盘网站首屏设计
+2131948631620309423	case	Code-only 1080p how-to video	纯代码 1080p 教程短片
+2132042866725695689	case	Short-form video format experiments	短视频叙事风格实验
+2131758099224789274	case	A portrait mosaic of ten thousand faces	一万张人脸拼成的肖像
+2131838661339529245	case	Concept art direction with Midjourney, Codex and fal	串联 Midjourney、Codex 和 fal 的概念美术流程
+2131476754468397559	case	Three-day build showcase	为期三天的创作展示
+2131714711020556753	case	Two model versions compete in a tank game	两个版本在坦克游戏中对战
+2131561585781174766	case	Building inside Roblox	Roblox 场景搭建
+2131543712190837060	discussion	Chinese hands-on review	中文上手评测
+2131479836329963803	case	A model railway simulation from a three-line brief	从三行需求开始的模型铁路模拟器
+2131537854820188383	case	KiCad layout comparison on the same board	同一块电路板的 KiCad 布局对比
+2131472455046930477	case	Sutro Baths follow-up · two instructions for realism	苏特罗浴场后续 · 用两条指令提高真实感
+2131522632688291959	case	Behind the scenes of a launch video	发布短片的导演手记
+2131505229463961958	case	Repair test across two repositories with seeded bugs	两个仓库的预埋缺陷修复测试
+2131945561448452247	case	An overnight Commodore 64 demo	隔夜制作的 Commodore 64 演示
+2131791089917128815	case	Turning a discarded idea into a comic	把废弃的点子画成漫画
+2131546881125658958	case	AtlasCode robotics trial report	AtlasCode 机器人任务测试记录
+2131613144229314738	case	Pixel art for a game	游戏像素画
+2131713179856130080	case	A two-layer circuit board layout	双层电路板布线展示
+2131833286834245657	case	Game development in Rive	使用 Rive 制作游戏
+2131808004307886342	case	Multi-model robot simulation environments	多模型协作搭建机器人仿真环境
+2131583084319375585	case	A browser battle arena prototype	浏览器多人对战玩法的单机原型
+2131687363768414619	case	An ornate menu design experiment	古典风格的前端菜单设计
+2131565328648073414	case	Comparing DDR memory routing	内存布线任务对比
+2131797120118116416	discussion	Erdős problem solving claims for review	有待验证的埃尔德什问题求解报告
+2131766057652322532	discussion	A round-up of exploration and cycling games	海底探索与山谷骑行等游戏合集
+2131857191892066653	case	Matching fragments of Cairo Genizah manuscripts	尝试匹配开罗藏经库文稿残片
+2131467472536781021	discussion	Fitting long coding sessions between meetings	用会议间隙执行长时编程任务
+2131879687697969270	case	Two versions paint the same portrait	同一幅肖像的跨版本绘制对比
+2131738577688035510	case	Twenty iterations on a body camera game	第一人称随身镜头游戏的二十轮迭代
+2131875616488042689	discussion	Author-reported results on open math conjectures	作者自述的开放数学猜想测试结果
+2131713794342621625	case	A game presented as a 67-minute build	作者称耗时 67 分钟的游戏演示
+2131681384272142726	case	Redesigning first-run product tours	重做产品首次使用引导
+2131737866803839245	case	Robotic instrument control experiment	操控实体机器人仪器的实验
+2131566776139890869	case	An open-ended self-portrait brief	不限定画法的自画像实验
+2131742201277509941	case	Three.js mini-game from two references	两张参考图启发的 Three.js 小游戏
+2131723262782492961	case	Openbot performance tuning report	Openbot 性能优化实测记录
+2131958294491324919	case	Printing line art at 600 dpi	600 dpi 线稿的打印效果
+2131595043450282251	case	One-prompt showcase	单条提示词生成效果展示
+2131521902963220822	case	Comparing design outputs side by side	两个模型的设计成品并排比较
+2131737136378659038	case	Zombie survival game demo	丧尸生存游戏演示
+2131657544485769231	case	A production workflow for short-form creator ads	从选题到审片的短视频广告流程
+2131498159230669288	case	A hillside village game made with Unreal Engine	虚幻引擎中的山坡村落游戏
+2131501535536582760	case	A 3D model and its animation	三维建模与动画展示
+2131495624386506797	case	Software demo with a reported 18-minute build	作者称耗时 18 分钟的软件演示
+2131796004521603208	case	Breaking down a favorite song	拆解一首喜欢的歌
+2131890338591588543	discussion	A compilation of clips featuring xQc	与 xQc 相关的短片合集
+2131877531280347304	case	A time-lapse of the Sagrada Família taking shape	圣家堂建造过程的延时演示
+2131905357698252957	case	Wilder World · city streets and tunnels	Wilder World 街道与隧道场景
+2131801005784277502	case	A synthesized love song with Teto vocals	用重音 Teto 的歌声制作情歌
+2131810927817466221	case	Pip keypad product animation	Pip 小键盘产品动效
+2131746943626096740	case	A 3D world in one browser file	单个 HTML 文件里的三维世界
+2131788398826258541	case	Turning a classical Chinese poem into a short film	把《将进酒》改编成短片
+2131821471932751977	case	Flying through painted landscapes	在梵高画作中飞行的游戏
+2131816970924507604	case	An interactive seat map of İnönü Stadium	伊诺努球场的交互式选座图
+2131912233974223012	case	A nature documentary aerial shot in 4K	自然纪录片风格的 4K 航拍镜头
+2131780630589350290	case	A persistent game build with five maps and nine missions	持续运行制作的五张地图与九项任务
+2131802227652341854	case	A 1080p response to the meaning of life	用 1080p 短片回答生命的意义
+2132058894684065960	case	An experiment in refraction	光线折射实验
+2131510090822029437	case	Hello World · audiovisual introduction	Hello World 视听开场
+2131914711684018509	case	Revisiting the final laps of Abu Dhabi 2021	复盘 2021 年阿布扎比站最后几圈
+2131742795706814788	case	Six figure skating jumps explained	花滑六种跳跃动作图解
+2131729096291889653	case	Two versions of a mountain rally at night	雪山夜间拉力赛的两个版本
+2131874346406920609	case	Animated spatial effects inspired by manga	漫画场景中的空间特效演示
+2131788978198134807	case	A short animation in a hand-drawn style	手绘风格的短篇动画
+2131833608134688924	case	A two-hour game build driven by prompts	作者称用两小时提示词迭代制作的游戏
+2131732308453454296	case	Reconstructing the original Euston station	复建早期尤斯顿火车站
+2131902565675884678	case	A new take on a browser runner	浏览器跑酷游戏改编
+2131845379331153961	case	A browser tour of the Titanic	用浏览器漫游泰坦尼克号
+2131817670559625458	case	A meme edit about the model itself	以模型自己为主题的趣味混剪
+2131866180247818506	case	A London walk with Underground advertising	伦敦街头与地铁广告漫游
+2131746682681405691	case	A native Mac flight simulator and its trailer	Mac 原生飞行模拟与预告片
+2131732711031402751	case	Rebuilding a speedpainting at 60 fps	每秒 60 帧的绘画过程复现
+2131794910550352199	case	A five-million-triangle character mesh	约五百万个三角面的角色模型
+2131761656107839488	case	A flooded Kōenji station reclaimed by plants	被水淹没、植被蔓延的高圆寺站
+2131764542120312927	case	Breaking down a basketball tip-in	篮球补篮动作分解
+2131747716917059893	case	Editing a rolling game character asset	滚动角色的游戏素材编辑
+2131840938893087001	case	A 3D tower defense prototype	从头搭建三维塔防游戏
+2131810880660840745	case	A solo Blender animation workflow	单人制作 Blender 动画的流程
+2131744997863031157	case	Getting stairs to work in a moving scene	动态场景的楼梯通行演示
+2131780826962731116	case	AR guitar notes and a transformation effect	吉他指法 AR 标注与变身效果
+2131794621592387759	case	A vision of life after artificial superintelligence	对超级人工智能时代的视觉想象
+2131870047694110869	case	A miniature car on a race track	赛道上的迷你汽车
+2131755623943377378	case	Sunset drive through the mountains	第一视角穿越落日山路
+2131848350781620703	case	The Hanging Gardens of Babylon in Blender	用 Blender 搭建巴比伦空中花园
+2131781399879577610	case	A tour through an MRI image series	逐层浏览 MRI 影像序列
+2131869270233522260	case	Inside an O’Neill cylinder	漫游奥尼尔圆筒内部
+2131851489144623509	case	A song with synthesized vocals	虚拟歌手合成曲目
+2131543116591288594	case	A concerto showcase	协奏曲作品展示
+2132115812248916282	discussion	Commentary on learning to code with Codex	借助 Codex 学习编程的讨论
+2132115499186327580	case	Storm Run · project files and prompt	Storm Run 项目文件与提示词
+2132089370416992640	discussion	An Amalfi cliff villa modeled in CAD	用 CAD 搭建阿马尔菲悬崖别墅
+2132078156685464015	case	Afterlight · a new abandoned pool to explore	Afterlight 新增废弃泳池区域
+2132052432305959099	case	Free Bird · a guitar solo in a physical simulation	用物理模拟展示吉他独奏指法
+2132046030833353100	discussion	Revisiting a simulated guitar performance	转述一段模拟吉他演奏
+2132004772001845320	case	Physics sandbox benchmark comparison	物理沙盒题的跨模型对比
+2132000064843514346	discussion	From house plans to a walkable 3D interior	从平面图到可漫游室内空间
+2131986566335655977	case	A video edit from a single prompt	单条提示词驱动的视频剪辑
+2131985763130630605	discussion	Animating a virtual presenter from one illustration	用一张插画驱动虚拟主播
+2131961229275197692	case	Comparing a 15-degree head turn in Live2D	对比 Live2D 里的 15 度转头效果
+2131934513991495809	case	Guitar tablature extraction and new themes	吉他谱提取与多主题界面
+2131909467910644115	discussion	A Rust city simulation in the browser	浏览器中的 Rust 城市场景模拟
+2131864746462687374	case	Interactive sections for a website	互动式网页模块设计
+2131854971666583909	case	A narrated animation about a drop of water	跟随一滴水的科普动画
+2131843124456521898	case	Threadline · a small city built with Three.js	用 Three.js 搭建的袖珍城市
+2131809366533865654	case	Alpenrush · a game set in an Alpine town	阿尔卑斯小镇背景的游戏原型
+2131792558191755478	discussion	Rethinking a game ahead of a hackathon	黑客松前夕重新设计游戏
+2131791967181066263	case	Aria · an interactive 3D orchestra	Aria 三维交互乐团
+2131791788654682219	case	A mechanical chameleon with simulated movement	模拟机械变色龙的运动
+2131777521784107124	case	A side-by-side BrushArena comparison	BrushArena 画面并排对比
+2131777345513980415	case	Modeling a robot with the ForgeAX engine	在 ForgeAX 引擎中搭建机器人
+2131766685069934666	case	A thirty-second tech brand montage	三十秒科技品牌混剪
+2131762477323227372	discussion	Exploring an interactive 3D village	探索可交互的三维村落
+2131737080695038346	case	Model integration for AITuber OnAir	AITuber OnAir 新增模型接入
+2131723434392707348	case	A personal portfolio redesign	个人作品集网站改版
+2131718074797535531	case	A hybrid workflow for video and code	视频与代码协同制作流程
+2131716250891845722	discussion	Comparing three models on video editing	三个模型的视频剪辑对比
+2131713318960414726	discussion	Lighting in a real-time WebGL pool	实时 WebGL 泳池的光照效果
+2131709138287911276	case	A wardrobe jumps thirty years into the future	跨越三十年的衣柜设计
+2131706340586447064	discussion	Unverified claims about interpreting body language	对视频中肢体语言的解读有待验证
+2131699738562920888	case	A short introduction to Capy	Capy 产品介绍短片
+2131692091889811761	case	Code-only character modeling	用代码实现角色建模
+2131675129444958589	case	Refining the atmosphere of a game course	游戏赛道的氛围调整
+2131671616786763783	case	Drift House · comparing model versions	Drift House 跨版本比较
+2131666117563433201	case	An animated promo for SpaceDesign	SpaceDesign 宣传动效
+2131658419849564343	case	A short film for Dinggao Design	Dinggao Design 介绍短片
+2131648736870998517	case	An unofficial Mac SDK for a Sony device	为索尼设备开发的非官方 Mac SDK
+2131647663456358447	case	A science fiction trailer made from 81 cards	从 81 张卡片出发的科幻预告
+2131647654858023241	case	Cloud Swords · a memory installation in motion	云端记忆动态装置
+2131629284204892671	case	A 3D farmhouse tour from 2D plans	从平面图到农舍三维漫游
+2131620677014913392	case	Next Bounty · a card game with a changing target	目标随出牌改变的卡牌游戏
+2131620056899719638	case	A Blender short with synthesized sound	Blender 动画与声音合成
+2131579743006806161	discussion	A reaction to the launch showcase	对发布演示的评论
+2131567608290034102	case	A promotional video for BDMX	BDMX 宣传视频
+2131552730711728204	case	Updating a game jam project	对游戏创作大赛作品的修改实验
+2131543626572501395	case	A trailer for the Joka poster tool	Joka 海报工具宣传短片
+2131530777359700018	case	Building a sports car from stacked pixel slices	用像素切片堆叠跑车模型
+2131525452095230302	discussion	Experimenting with music tools in ChatGPT	ChatGPT 里的音乐创作工具试用
+2131525062448853061	case	Solving a set of crate-pushing puzzles	一组推箱子谜题求解记录
+2131524827253293117	case	A trailer for a programming platform	编程平台预告片
+2131524364034056318	case	An interactive wallpaper app for Mac	Mac 交互式壁纸应用
+2131523754757083497	case	A holiday theme for a writing tool	写作工具的节日主题
+2131505461593792514	case	Rose Window · a study of color	Rose Window 色彩实验
+2131501771940069657	discussion	Trying a browser demolition sandbox	试玩浏览器建筑破坏沙盒
+2131501522508988429	case	A launch film for a new product	新产品发布短片
+2131496757951676667	case	Finding fair pairings for a padel match	板式网球的组队搭配工具
+2131492458253123928	case	A Three.js comparison with voting	可以投票的 Three.js 作品对比
+2131476813771899349	discussion	Revisiting the launch film	回看发布演示影片
+2131471547592557003	discussion	Community testing across coding and long tasks	社区编程与长任务测试
+2131470040926912810	discussion	Reconstructing tennis play with video and impact sounds	结合画面与击球声重建网球回合
+2131467795992842345	discussion	Early review of an extended creative session	长时间创作体验分享
+2131913320840220768	case	Taking a Midjourney image into Blender	从 Midjourney 图像到 Blender 场景
+2131812335635386509	case	Upgrading the 3D map of a local ski hill	升级滑雪场三维地图
+2131854452650914257	case	Building a Three.js model from one image	单张图片转 Three.js 模型
+2131750932090343431	case	Tracking a padel match in a digital twin	用数字孪生追踪板式网球比赛

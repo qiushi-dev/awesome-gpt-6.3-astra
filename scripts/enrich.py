@@ -45,10 +45,15 @@ if a.export:
         record=get(row)
         if record and record.get('at','')>=out.get(row['id'],{}).get('at',''):
             out[row['id']]=record
+    with (data/'review.tsv').open() as f:
+        for decision in csv.DictReader(f,delimiter='\t'):
+            if decision['skip']=='post':out.pop(decision['id'],None)
     with dest.open('w') as f:
         w=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore',delimiter='\t',lineterminator='\n')
         w.writeheader()
-        for key in sorted(out):w.writerow(out[key])
+        for key in sorted(out):
+            item=out[key]
+            w.writerow({**item,'lang':item.get('lang') or 'und'})
     print(len(out),'counter snapshots');raise SystemExit
 def due(row):
     value=get(row)

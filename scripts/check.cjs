@@ -1,8 +1,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm')
-const files=['index.html','compare.html','play/echo.html',...JSON.parse(fs.readFileSync('src/studies.json','utf8')).map(m=>'play/'+m.id+'.html')]
+const files=['radar.html','index.html','compare.html','play/echo.html',...JSON.parse(fs.readFileSync('src/studies.json','utf8')).map(m=>'play/'+m.id+'.html')]
 for (const f of files){
  const html=fs.readFileSync(f,'utf8')
- assert(!/\/\*(CONFIG|CATALOG|STUDY|PLAYER|ACOUSTICS|FACTORIES)\*\//.test(html))
+ assert(!/\/\*(CONFIG|CATALOG|SHORTLIST|STUDY|PLAYER|ACOUSTICS|FACTORIES)\*\//.test(html))
  for(const s of html.matchAll(/<script>([\s\S]+?)<\/script>/g))new vm.Script(s[1],{filename:f})
  if(f.startsWith('play/')){
    assert(!/<(script|link|iframe|img|video|audio)\s+[^>]*(src|href)=/i.test(html))
