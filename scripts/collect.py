@@ -116,8 +116,15 @@ for path in eval_docs():
     if not row.get('title'):
         name=path.stem.replace('-',' ').capitalize()
         row['title']=[name,name]
-# Curated observations take priority at the SAME snapshot date. A subsequent
+# Day-level observations and public counters are both retained. A subsequent
 # refresh can advance any metric independently. Keep missing measurements null.
+if (DATA/'leads.tsv').exists():
+    with (DATA/'leads.tsv').open() as f:
+        for lead in csv.DictReader(f,delimiter='\t'):
+            row=get('https://x.com/'+lead['by']+'/status/'+lead['id'])
+            if not row:continue
+            if row['topic']=='more':row['topic']=lead['topic']
+            row['origin']=lead['source']
 with (DATA/'observations.tsv').open() as f:
     for o in csv.DictReader(f,delimiter='\t'):
         row=get(o['url'])
@@ -131,27 +138,35 @@ with (DATA/'labels.tsv').open() as f:
     for key,kind,en,zh in csv.reader(f,delimiter='\t'):
         if key in items and not items[key].get('note'):
             items[key].update(title=[en,zh],kind=kind)
+if (DATA/'metrics.tsv').exists():
+    with (DATA/'metrics.tsv').open() as f:
+        for rec in csv.DictReader(f,delimiter='\t'):
+            if rec['id'] not in items:continue
+            row=items[rec['id']]
+            row['samples']['M']=measure(rec['at'],*[int(rec[k]) if rec.get(k) else None for k in ('likes','replies','saves','views','reposts')])
+            if rec.get('lang'):row['lang']=rec['lang']
 def latest(row,metric):
     opts=[(k,v) for k,v in row['samples'].items() if metric in v]
     if not opts:return None
-    # Day-only observations cannot be ordered to the second. A direct observation
+    # Day-only observations cannot be ordered to the second. An API reading
     # wins ties on the same calendar day in Shanghai.
     def order(opt):
         name,values=opt
         at=values['at']
         day=at if len(at)==10 else (dt.datetime.fromisoformat(at.replace('Z','+00:00'))+dt.timedelta(hours=8)).date().isoformat()
-        return day,'EWF SX'.index(name),at
+        return day,'EWFSXM'.index(name),at
     return max(opts,key=order)[0]
 for row in items.values():
     row['via']={k:latest(row,k) for k in ('likes','replies','saves','views','reposts')}
     for k,source in row['via'].items():
         row[k]=row['samples'][source][k] if source else None
     row['hits']=[k for k,limit in [('likes',300),('saves',300),('replies',100)] if (row[k] or 0)>limit]
-filtered=[v for k,v in items.items() if k not in bad]
+filtered=[v for k,v in items.items() if k not in bad and v['samples']]
 filtered.sort(key=lambda x:(-int(x['likes'] or 0),x['id']))
 assert len(filtered)>100
-index=dict(snapshot=sources['snapshot'],rows=filtered)
-out='{"snapshot":"'+sources['snapshot']+'","rows":[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in filtered)+'\n]}\n'
+stamp=max([sources['snapshot']]+[r['samples']['M']['at'] for r in filtered if 'M' in r['samples']])
+index=dict(snapshot=stamp,rows=filtered)
+out='{"snapshot":"'+stamp+'","rows":[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in filtered)+'\n]}\n'
 (DATA/'posts.json').write_text(out)
 if args.refresh:save(DATA/'sources.json',sources)
 print(len(filtered),'unique |',sum(bool(x['hits']) for x in filtered),'hot |',sum(x.get('saves')!=None for x in filtered),'bookmark counts')

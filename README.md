@@ -16,7 +16,7 @@ Three original experiments built with Codex for the GPT-6.3 Astra collection. Ea
 
 ## From a popular post to a testable experiment
 
-[Most bookmarked](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves) · [Most discussed](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies) · [Last 24h](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at) · [With code](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code) · [Editor notes](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes)
+[Most bookmarked](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves) · [Saved more than liked](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=en) · [Most discussed](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies) · [Last 24h](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at) · [With code](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code) · [Editor notes](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes)
 
 Browse posts with **over 300 likes, over 300 bookmarks or over 100 replies**. New posts have a separate feed without a threshold. Expand a result to see when and where the metric was observed. Missing counts stay unknown. [Coverage and limitations](notes/index.md) · [Machine-readable data](data/posts.json)
 
