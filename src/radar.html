@@ -201,6 +201,10 @@ function expand(r){
   if(['phase','scroll','drift','echo','pool'].includes(r.lens))notes.append(link(T('Try a related original','体验相关原创实验'),'play/'+r.lens+'.html?lang='+T('en','zh')))
   if(r.revision){
     const rev=r.revision
+    if(r.repoMatch){
+      const evidence={home:['project homepage','仓库主页链接'],title:['page title','网页标题'],readme:['project README','仓库说明']}
+      notes.append(cell('p','',T('We matched the Pages address and the ','通过 Pages 地址与')+T(...evidence[r.repoMatch])+T('. Attribution to the X account remains unverified.','匹配仓库，尚未验证是否由发帖人维护。')))
+    }
     const line=cell('p')
     line.append(link(T('Revision ','固定版本 ')+rev.sha.slice(0,8),rev.url),' · '+rev.checked.replace('T',' '))
     if(rev.readme)line.append(' · ',link('README',rev.url.replace('/tree/','/blob/')+'/README.md'))

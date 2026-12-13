@@ -1,4 +1,9 @@
 {
+  "https://github.com/DeaglePC/ares-mars-ride": {
+    "checked": "2026-12-13T22:04:52Z",
+    "sha": "d82e6404f8ff5760b1517ff7373cbbdfee312992",
+    "url": "https://deaglepc.github.io/ares-mars-ride/"
+  },
   "https://github.com/HLgangban/slay-the-singularity": {
     "checked": "2026-12-13T19:52:23Z",
     "sha": "1ce83e3ce626f3810ec161d521d63460b18a64f4",
@@ -34,10 +39,40 @@
     "sha": "162601ab8455cb142fb33d2ae0601d6d311b0e8f",
     "url": "https://starknightt.github.io/storm-run/"
   },
+  "https://github.com/enjalot/latent-space": {
+    "checked": "2026-12-13T22:04:58Z",
+    "sha": "6927b4c2150ae363f8a56a27525eddf0a5025bb4",
+    "url": "https://enjalot.github.io/latent-space/"
+  },
+  "https://github.com/gokayfem/aerie-flight": {
+    "checked": "2026-12-13T22:05:02Z",
+    "sha": "c85cfe5145ab62a205a818aa0b727e08ff464b61",
+    "url": "https://gokayfem.github.io/aerie-flight/"
+  },
   "https://github.com/kaomei/explainer-video": {
     "checked": "2026-12-13T19:52:51Z",
     "sha": "0312113a3e493759404004f587571ff23268267a",
     "url": "https://kaomei.github.io/explainer-video/"
+  },
+  "https://github.com/kevintngo/keyboard-skies": {
+    "checked": "2026-12-13T22:05:06Z",
+    "sha": "981a2278f44415071e70e7864f734fa4f415fbf2",
+    "url": "https://kevintngo.github.io/keyboard-skies/"
+  },
+  "https://github.com/kevintngo/stay-tuned": {
+    "checked": "2026-12-13T22:05:08Z",
+    "sha": "86126381b53a03ec54f4270d79b3c3a9a493be31",
+    "url": "https://kevintngo.github.io/stay-tuned/"
+  },
+  "https://github.com/nayuengin/astra63-showcase": {
+    "checked": "2026-12-13T22:05:11Z",
+    "sha": "8775657156120e4da73c4c135068842fe4a3350c",
+    "url": "https://nayuengin.github.io/astra63-showcase/"
+  },
+  "https://github.com/nayuengin/nano-banana-parallax-demo-astra": {
+    "checked": "2026-12-13T22:05:13Z",
+    "sha": "d026000c4e82f0978bdc796de5eb04a451eb1b35",
+    "url": "https://nayuengin.github.io/nano-banana-parallax-demo-astra/"
   },
   "https://github.com/norio/tokyo-platform": {
     "checked": "2026-12-13T19:52:55Z",
@@ -48,6 +83,16 @@
     "checked": "2026-12-13T19:53:10Z",
     "sha": "09148541df97130a59c628d1d8b5991fb8c25549",
     "url": "https://petergpt.github.io/ancient-siege/"
+  },
+  "https://github.com/selenaking2025/living-frame": {
+    "checked": "2026-12-13T22:05:17Z",
+    "sha": "9b1edf03512e3e421511258640414a11cf3c6251",
+    "url": "https://selenaking2025.github.io/living-frame/"
+  },
+  "https://github.com/skynet2000/shuiyue-garden": {
+    "checked": "2026-12-13T22:05:20Z",
+    "sha": "c9312bc791205d0fca666723c9e81f63c268601d",
+    "url": "https://skynet2000.github.io/shuiyue-garden/"
   },
   "https://github.com/yuanyang749/yuanmingyuan": {
     "checked": "2026-12-13T19:53:15Z",

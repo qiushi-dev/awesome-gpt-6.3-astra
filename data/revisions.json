@@ -1,4 +1,9 @@
 {
+  "https://github.com/DeaglePC/ares-mars-ride": {
+    "checked": "2026-12-13T22:04:39Z",
+    "readme": true,
+    "sha": "d82e6404f8ff5760b1517ff7373cbbdfee312992"
+  },
   "https://github.com/HLgangban/slay-the-singularity": {
     "checked": "2026-12-13T19:50:17Z",
     "readme": true,
@@ -64,6 +69,11 @@
     "readme": true,
     "sha": "c4a89c08a8805cad56feca5d6c3a622b771e0375"
   },
+  "https://github.com/StarKnightt/jeep-pass": {
+    "checked": "2026-12-13T22:04:11Z",
+    "readme": true,
+    "sha": "225a97e0360632979534256ca106958936b9b768"
+  },
   "https://github.com/StarKnightt/storm-run": {
     "checked": "2026-12-13T19:50:06Z",
     "readme": true,
@@ -89,10 +99,30 @@
     "readme": true,
     "sha": "4293acec55c96c79c74c641f3bde5e8e6d07bf4c"
   },
+  "https://github.com/enjalot/latent-space": {
+    "checked": "2026-12-13T22:04:30Z",
+    "readme": true,
+    "sha": "6927b4c2150ae363f8a56a27525eddf0a5025bb4"
+  },
+  "https://github.com/flowith-ai/rebuilding-1984": {
+    "checked": "2026-12-13T22:04:03Z",
+    "readme": true,
+    "sha": "55749de34e006104bb13f3a594e10dbf9728bea9"
+  },
+  "https://github.com/futsalife24-bot/echo-play": {
+    "checked": "2026-12-13T22:04:35Z",
+    "readme": false,
+    "sha": "f1537ad10fb27f6f9d58bfcf659f362f8255f550"
+  },
   "https://github.com/gnulnx/AstraLinks": {
     "checked": "2026-12-13T19:51:42Z",
     "readme": true,
     "sha": "46ae4a672d3cb5f945780d015096c2162ef11284"
+  },
+  "https://github.com/gokayfem/aerie-flight": {
+    "checked": "2026-12-13T22:03:59Z",
+    "readme": true,
+    "sha": "c85cfe5145ab62a205a818aa0b727e08ff464b61"
   },
   "https://github.com/gokayfem/reverse-engineering-life": {
     "checked": "2026-12-13T19:51:00Z",
@@ -124,6 +154,16 @@
     "readme": true,
     "sha": "fe53527ab67982daf9c11952a1c032a65549b8fb"
   },
+  "https://github.com/kevintngo/keyboard-skies": {
+    "checked": "2026-12-13T22:04:07Z",
+    "readme": true,
+    "sha": "981a2278f44415071e70e7864f734fa4f415fbf2"
+  },
+  "https://github.com/kevintngo/stay-tuned": {
+    "checked": "2026-12-13T22:04:18Z",
+    "readme": true,
+    "sha": "86126381b53a03ec54f4270d79b3c3a9a493be31"
+  },
   "https://github.com/lovisdotio/cloud-lab": {
     "checked": "2026-12-13T19:49:58Z",
     "readme": true,
@@ -143,6 +183,16 @@
     "checked": "2026-12-13T19:50:21Z",
     "readme": true,
     "sha": "3e7b4f09753c773f3d67199f8cd2dd222658b9fa"
+  },
+  "https://github.com/nayuengin/astra63-showcase": {
+    "checked": "2026-12-13T22:04:22Z",
+    "readme": true,
+    "sha": "8775657156120e4da73c4c135068842fe4a3350c"
+  },
+  "https://github.com/nayuengin/nano-banana-parallax-demo-astra": {
+    "checked": "2026-12-13T22:04:14Z",
+    "readme": true,
+    "sha": "d026000c4e82f0978bdc796de5eb04a451eb1b35"
   },
   "https://github.com/norio/tokyo-platform": {
     "checked": "2026-12-13T19:49:47Z",
@@ -194,10 +244,20 @@
     "readme": false,
     "sha": "38478242d41a880c4dc0af66e6767fe7bb0457d9"
   },
+  "https://github.com/sepehr071/sunflower-drive": {
+    "checked": "2026-12-13T22:03:55Z",
+    "readme": false,
+    "sha": "b8deec2973cef173898fa7a70c870fe4a95ca5f7"
+  },
   "https://github.com/shinshin86/aituber-onair/tree/main/packages/core/examples/react-live2d-app": {
     "checked": "2026-12-13T19:51:15Z",
     "readme": true,
     "sha": "4dfd3b8fcaf3f720bbb35977aed04275d1d13d13"
+  },
+  "https://github.com/skynet2000/shuiyue-garden": {
+    "checked": "2026-12-13T22:04:26Z",
+    "readme": true,
+    "sha": "c9312bc791205d0fca666723c9e81f63c268601d"
   },
   "https://github.com/yuanyang749/yuanmingyuan": {
     "checked": "2026-12-13T19:50:29Z",

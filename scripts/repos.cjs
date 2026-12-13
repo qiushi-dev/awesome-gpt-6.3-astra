@@ -8,6 +8,15 @@ for(const r of rows.filter(r=>r.revision)){
  groups.get(r.code).push(r)
 }
 const checks=[
+ ['nayuengin/nano-banana-parallax-demo-astra','A story without the parallax','没有视差，还能跟上故事吗？',
+  'Follow the glowing moth once with motion on, then open the story again with reduced motion enabled. Do you still know where to tap to advance?',
+  '跟随发光的飞蛾走一遍故事，再打开系统的减少动态效果选项，重新进入。镜头移动减少后，能看出下一步该点哪里吗？'],
+ ['skynet2000/shuiyue-garden','Take over a garden tour','中途接手一次自动游园',
+  'Start the automatic tour and drag the scene halfway through a camera move. Check for a jump in viewpoint and whether the tour gives control back immediately.',
+  '开启自动游园，在镜头移动到一半时拖动画面。检查视角是否跳变，以及能否立刻接管镜头。'],
+ ['DeaglePC/ares-mars-ride','One track across four events','四项赛事共用一条赛道',
+  'Compare two rides through the first timing gate. Look for a recognizable landmark and check whether the split time is recorded at the same location.',
+  '选择两种赛事，分别骑过第一个计时门。找一处显眼的地标，核对计时触发位置是否一致。'],
  ['norio/tokyo-platform','A reflection that gives away the camera','水面会泄露镜头的位置吗？',
   'Switch to 2126 with **T**. Use **F** to compare reflections as a bright object slips out of frame. Does the water lose the reflection in only one mode?',
   '按 **T** 进入 2126 年，用 **F** 切换反射方式。移动视角让一处亮物滑出屏幕，观察哪种模式下倒影先消失。'],

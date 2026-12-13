@@ -35,6 +35,8 @@ We rerun a subset of posts near a cutoff, so the fraction of newly qualifying po
 
 [Browse by code path](repositories.md) or examine [the pin records](../data/revisions.json). Each code path maps to the commit ID returned by Git at collection time. For a repository root we record its default branch tip. For a subdirectory we resolve its named branch and require a readable README in that directory. We group posts pointing to the exact same path. A repository can contain multiple independent examples. We did not execute external code or establish whether a particular post was made from that revision. Attribution and licensing still need to be checked in the project.
 
+Some posts link to a public GitHub Pages demo without naming a repository. [Reviewed matches](../data/pages-sources.tsv) require the exact Pages host and project path, a public repository with Pages enabled and a corroborating homepage link, project README or HTML title. The detail view marks these matches. The X account and repository maintainer may differ.
+
 **Demo + pinned repo** requires a matching link in the pinned README on the repository owner's GitHub Pages domain and a successful HTML response with a script, frame or canvas. A successful response cannot establish that an interaction works, or that the deployed version matches the repository. [Landing checks](../data/landings.json) are time-stamped separately from engagement counts. If the link in a post differs, the index keeps it and does not transfer the HTML check to a different URL. For example, a trailer and a playable project can use different sites.
 
 To record new paths, run `python3 scripts/pin-sources.py --limit 12` after collecting posts. Run `python3 scripts/check-demos.py` to check new Pages candidates. Review the returned titles and README links before publishing. Exclude misleading links via `data/review.tsv`. Rebuild with `python3 scripts/collect.py`, `npm run build` and `npm test`. Existing pins are retained. The optional `--refresh` flag on the Pages checker updates successful readings only. The working README cache stays outside Git.
@@ -93,3 +95,5 @@ M 表示通过 FxEmbed 接口读取的公开统计，时间为取数时刻，可
 「复查后达标」只比较同一条帖子在 FxEmbed 的两次完整计数。最早一次三项都未超过门槛，最新一次至少一项超过门槛，并且该项采用这次的实测值。展开行可见每项增减和两个取数时间。本次优先复查接近门槛的帖子，不能用这个样本估计全站增长率。缓存会影响数值，取数时刻也不能当成越线时刻。
 
 「含提示词文件」进入 MotionVideo 社区整理的固定版本。按原帖 ID、作者账号、模型名称、非空提示词字段和对应文件作了匹配。尚未逐一验证文字是否完整、是否来自原作者。只有「提示词线索」标签的条目则来自 Flowith 的提示词字段。使用前请核实原帖和授权。
+
+对只提供 GitHub Pages 地址的帖子，我们按域名和项目路径查找公开仓库，核对是否启用了 Pages，并用主页链接、README 或 HTML 标题交叉核实。详情标明匹配依据，不能仅凭地址认定发帖人就是仓库维护者。

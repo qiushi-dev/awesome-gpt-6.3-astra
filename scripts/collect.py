@@ -157,6 +157,17 @@ with (DATA/'baselines.tsv').open() as file:
         now=row['samples'].get('M',{})
         if not all(k in now for k in thresholds) or rec['at']>=now.get('at',''):continue
         row['baseline']={'at':rec['at'],**{k:int(rec[k]) for k in thresholds}}
+# Reviewed GitHub Pages matches. Never infer code links solely from a project name.
+with (DATA/'pages-sources.tsv').open() as fh:
+    for rec in csv.DictReader(fh,delimiter='\t'):
+        r=items.get(rec['id'])
+        if not r or r.get('code') or not r.get('demo'):continue
+        name=rec['repo']
+        assert re.fullmatch(r'[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+',name)
+        owner,project=name.split('/')
+        if r['demo'].rstrip('/')!='https://'+owner.lower()+'.github.io/'+project:continue
+        safe_link(r,'https://github.com/'+name,'code')
+        if r.get('code'):r['repoMatch']=rec['evidence']
 # Link to an immutable commit rather than silently following future changes.
 pins=json.loads((DATA/'revisions.json').read_text())
 landings=json.loads((DATA/'landings.json').read_text())
@@ -188,7 +199,10 @@ if (DATA/'prompt-paths.tsv').exists():
 for decision in reviewed:
     field=decision['skip']
     assert field in ('post','code','demo') and decision['reason']
-    if field!='post' and decision['id'] in items:items[decision['id']].pop(field,None)
+    if field!='post' and decision['id'] in items:
+        row=items[decision['id']]
+        row.pop(field,None)
+        if field=='code':row.pop('repoMatch',None)
 def latest(row,metric):
     opts=[(k,v) for k,v in row['samples'].items() if metric in v]
     if not opts:return None

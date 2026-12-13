@@ -40,7 +40,7 @@ def check(project,pin):
         text=read('https://raw.githubusercontent.com/'+owner+'/'+name+'/'+sha+'/README.md','text/plain')
     # Match a primary project path, excluding other websites, images and subpages.
     url='https://'+owner.lower()+'.github.io/'+name+'/'
-    if not re.search(re.escape(url.rstrip('/'))+r'''/?(?=$|[)\s>"'])''',text,re.I):return
+    if not re.search(re.escape(url.rstrip('/'))+r'''/?(?=$|[)\s>"'*])''',text,re.I):return
     html=read(url,'text/html')
     if not re.search(r'<(?:html|head|body)\b',html,re.I):return
     if not re.search(r'<(?:canvas|script|iframe)\b',html,re.I):return

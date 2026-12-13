@@ -89,3 +89,16 @@ for(const r of db.rows){
  assert.deepEqual(r.motion,terms.split(','))
 }
 console.log(db.rows.filter(r=>r.promptLink).length,'prompt files;',db.rows.filter(r=>r.baseline).length,'rechecks;',db.rows.filter(r=>r.crossed).length,'new qualifiers')
+
+const reviewedLinks=sourceFile('pages-sources.tsv').slice(1)
+const matches=new Map(reviewedLinks.map(([id,repo,evidence])=>[id,{repo,evidence}]))
+assert.equal(matches.size,reviewedLinks.length)
+for(const r of db.rows.filter(r=>r.repoMatch)){
+ const {repo,evidence}=matches.get(r.id)
+ const [owner,name]=repo.split('/')
+ assert.equal(r.demo.replace(/\/$/,''),'https://'+owner.toLowerCase()+'.github.io/'+name)
+ assert.equal(r.code,'https://github.com/'+repo)
+ assert.equal(evidence,r.repoMatch)
+ assert(r.revision&&['readme','home','title'].includes(evidence))
+ if(evidence==='readme')assert(r.revision.readme)
+}
