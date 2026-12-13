@@ -1,0 +1,207 @@
+{
+  "https://github.com/HLgangban/slay-the-singularity": {
+    "checked": "2026-12-13T19:50:17Z",
+    "readme": true,
+    "sha": "1ce83e3ce626f3810ec161d521d63460b18a64f4"
+  },
+  "https://github.com/JimLiu/taohuayuan": {
+    "checked": "2026-12-13T19:50:13Z",
+    "readme": true,
+    "sha": "0b37c5fa3cb97775948970a3a89b3dd708b39c0b"
+  },
+  "https://github.com/LazyLuigi/BaroviAstra": {
+    "checked": "2026-12-13T19:49:55Z",
+    "readme": true,
+    "sha": "63ed102fb823a01f712d5d0069528e47859a1a22"
+  },
+  "https://github.com/Leonxlnx/cinetic-films": {
+    "checked": "2026-12-13T19:50:54Z",
+    "readme": false,
+    "sha": "4aef3bfd398a7ae36a2497e342b2b75c369de039"
+  },
+  "https://github.com/Leonxlnx/watershed": {
+    "checked": "2026-12-13T19:49:51Z",
+    "readme": true,
+    "sha": "f1afc12a1aacd85200a0aad4ea0c6aa70ed668bb"
+  },
+  "https://github.com/Misakago/langcore-live2d-studio": {
+    "checked": "2026-12-13T19:50:40Z",
+    "readme": true,
+    "sha": "2b0935d510871a1e6a7c583abaa8ac1980855881"
+  },
+  "https://github.com/RezAIT00/agent-demos/tree/main/prompts/blockworld-hdr": {
+    "checked": "2026-12-13T19:50:33Z",
+    "readme": true,
+    "sha": "889d73772cff03121458f3501c3bc2709bd45a96"
+  },
+  "https://github.com/RezAIT00/agent-demos/tree/main/prompts/lanternfall": {
+    "checked": "2026-12-13T19:50:42Z",
+    "readme": true,
+    "sha": "889d73772cff03121458f3501c3bc2709bd45a96"
+  },
+  "https://github.com/RezAIT00/agent-demos/tree/main/prompts/rose-window": {
+    "checked": "2026-12-13T19:50:56Z",
+    "readme": true,
+    "sha": "889d73772cff03121458f3501c3bc2709bd45a96"
+  },
+  "https://github.com/RezAIT00/breakwater": {
+    "checked": "2026-12-13T19:50:02Z",
+    "readme": true,
+    "sha": "e89cabff1812e26a336b5bda34f5c30df4817ef5"
+  },
+  "https://github.com/SamG-Coder/Astra6.3TestLimit-OS": {
+    "checked": "2026-12-13T19:51:58Z",
+    "readme": true,
+    "sha": "4e86a402cd686fe1d9b4544ff8f8386556214ac4"
+  },
+  "https://github.com/SamG-Coder/OpenBarcode": {
+    "checked": "2026-12-13T19:51:50Z",
+    "readme": true,
+    "sha": "9ba15be7045b3bf3ccb5ef955a89ac981038afec"
+  },
+  "https://github.com/SamG-Coder/ProcThreeTree": {
+    "checked": "2026-12-13T19:50:25Z",
+    "readme": true,
+    "sha": "c4a89c08a8805cad56feca5d6c3a622b771e0375"
+  },
+  "https://github.com/StarKnightt/storm-run": {
+    "checked": "2026-12-13T19:50:06Z",
+    "readme": true,
+    "sha": "162601ab8455cb142fb33d2ae0601d6d311b0e8f"
+  },
+  "https://github.com/aRySt0cat/elf-mn1-mac-sdk": {
+    "checked": "2026-12-13T19:51:27Z",
+    "readme": true,
+    "sha": "e261491cae986575c5cae0ad211e0c85f72b7ec6"
+  },
+  "https://github.com/adukhan98/aetheria-mac": {
+    "checked": "2026-12-13T19:52:05Z",
+    "readme": true,
+    "sha": "ba74c27a9f810be89b6e576c4869003dee997712"
+  },
+  "https://github.com/byrohan/Vetamore": {
+    "checked": "2026-12-13T19:49:34Z",
+    "readme": true,
+    "sha": "4c0c9f41228f1bb76d35c0c925cd0fcc4a3e461d"
+  },
+  "https://github.com/danielwh2/sprite-stacking": {
+    "checked": "2026-12-13T19:50:36Z",
+    "readme": true,
+    "sha": "4293acec55c96c79c74c641f3bde5e8e6d07bf4c"
+  },
+  "https://github.com/gnulnx/AstraLinks": {
+    "checked": "2026-12-13T19:51:42Z",
+    "readme": true,
+    "sha": "46ae4a672d3cb5f945780d015096c2162ef11284"
+  },
+  "https://github.com/gokayfem/reverse-engineering-life": {
+    "checked": "2026-12-13T19:51:00Z",
+    "readme": true,
+    "sha": "11aadd1982617e59f93e03a1594b317704a86a08"
+  },
+  "https://github.com/ishuagrawal/procedural-anime-duel": {
+    "checked": "2026-12-13T19:51:46Z",
+    "readme": true,
+    "sha": "e2d616b432a9afb3e29c8ac59fa6736ae43dc083"
+  },
+  "https://github.com/ivanfioravanti/aether": {
+    "checked": "2026-12-13T19:51:11Z",
+    "readme": true,
+    "sha": "7d84fc4e5cb47c7d6a29bed9418b72ff796a59f1"
+  },
+  "https://github.com/joeseesun/joka": {
+    "checked": "2026-12-13T19:51:31Z",
+    "readme": true,
+    "sha": "bcab24559ca7120584e48e5c4f01fec470224e26"
+  },
+  "https://github.com/kaomei/explainer-video": {
+    "checked": "2026-12-13T19:50:46Z",
+    "readme": true,
+    "sha": "0312113a3e493759404004f587571ff23268267a"
+  },
+  "https://github.com/keijiro/astra-cryptbound": {
+    "checked": "2026-12-13T19:50:50Z",
+    "readme": true,
+    "sha": "fe53527ab67982daf9c11952a1c032a65549b8fb"
+  },
+  "https://github.com/lovisdotio/cloud-lab": {
+    "checked": "2026-12-13T19:49:58Z",
+    "readme": true,
+    "sha": "f248776f42401642afb877dee238faee870b957b"
+  },
+  "https://github.com/lovisdotio/living-trees": {
+    "checked": "2026-12-13T19:51:19Z",
+    "readme": true,
+    "sha": "8ee6b49928f3c18644769baf811fe322a639dc34"
+  },
+  "https://github.com/mweinbach/meridian": {
+    "checked": "2026-12-13T19:51:35Z",
+    "readme": true,
+    "sha": "e140d484bd2a8dd663285939843b8fbbfe9f639c"
+  },
+  "https://github.com/nanameru-dev/ocean-waves-cpp": {
+    "checked": "2026-12-13T19:50:21Z",
+    "readme": true,
+    "sha": "3e7b4f09753c773f3d67199f8cd2dd222658b9fa"
+  },
+  "https://github.com/norio/tokyo-platform": {
+    "checked": "2026-12-13T19:49:47Z",
+    "readme": true,
+    "sha": "7108fac20b84eff79ce883fa3d9161f4b738f5e5"
+  },
+  "https://github.com/petergpt/ancient-siege": {
+    "checked": "2026-12-13T19:51:38Z",
+    "readme": true,
+    "sha": "09148541df97130a59c628d1d8b5991fb8c25549"
+  },
+  "https://github.com/petergpt/cpp-3d-styles": {
+    "checked": "2026-12-13T19:50:10Z",
+    "readme": true,
+    "sha": "839fc738a85513fc7bd14fb36076029e3d6ac89f"
+  },
+  "https://github.com/petergpt/cpp-3d-styles/tree/main/films/parkour": {
+    "checked": "2026-12-13T19:49:38Z",
+    "readme": true,
+    "sha": "839fc738a85513fc7bd14fb36076029e3d6ac89f"
+  },
+  "https://github.com/phodal/huanghu.ink": {
+    "checked": "2026-12-13T19:52:09Z",
+    "readme": true,
+    "sha": "ba02a868b8f9c02a80cd9cceb81be08bba98299a"
+  },
+  "https://github.com/robinnnnn/yt-guitar-tabs": {
+    "checked": "2026-12-13T19:51:23Z",
+    "readme": true,
+    "sha": "03b4e2a1e1d957bed138925c0b02e874bd3d84a3"
+  },
+  "https://github.com/sajjadmrx/Trace": {
+    "checked": "2026-12-13T19:51:07Z",
+    "readme": true,
+    "sha": "a99f976440f8a31ccea3b90a5596d3fd6a557b9a"
+  },
+  "https://github.com/sansynx/elloracaves": {
+    "checked": "2026-12-13T19:51:54Z",
+    "readme": true,
+    "sha": "7cbd61a456834a3aa404ae8c8df657528805568a"
+  },
+  "https://github.com/selenaking2025/living-frame": {
+    "checked": "2026-12-13T19:52:01Z",
+    "readme": true,
+    "sha": "9b1edf03512e3e421511258640414a11cf3c6251"
+  },
+  "https://github.com/sepehr071/interstellar-tars": {
+    "checked": "2026-12-13T19:51:03Z",
+    "readme": false,
+    "sha": "38478242d41a880c4dc0af66e6767fe7bb0457d9"
+  },
+  "https://github.com/shinshin86/aituber-onair/tree/main/packages/core/examples/react-live2d-app": {
+    "checked": "2026-12-13T19:51:15Z",
+    "readme": true,
+    "sha": "4dfd3b8fcaf3f720bbb35977aed04275d1d13d13"
+  },
+  "https://github.com/yuanyang749/yuanmingyuan": {
+    "checked": "2026-12-13T19:50:29Z",
+    "readme": true,
+    "sha": "6e603025dce186fbe677140d0e3a293da7d9e848"
+  }
+}

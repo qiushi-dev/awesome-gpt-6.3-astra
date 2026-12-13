@@ -36,3 +36,32 @@ for(const file of ['notes/picks.md','notes/picks.zh-CN.md']){
  assert(doc.includes(db.snapshot.slice(0,16).replace('T',' ')))
  for(const [,id] of doc.matchAll(/x\.com\/\w+\/status\/(\d{19})/g))assert(seen.has(id),id)
 }
+const revisions=require('../data/revisions.json')
+const landingPages=require('../data/landings.json')
+for(const r of db.rows){
+ if(r.revision){
+  const rev=revisions[r.code]
+  assert.match(rev.sha,/^[0-9a-f]{40}$/)
+  assert.equal(r.revision.sha,rev.sha)
+  assert(Date.parse(rev.checked)&&rev.checked===r.revision.checked)
+  const [repo,sub]=r.code.replace(/\/$/,'').split(/\/tree\/(?:main|master)\//)
+  assert.equal(r.revision.url,repo+'/tree/'+rev.sha+(sub?'/'+sub:''))
+  assert.equal(r.revision.readme,rev.readme)
+  if(sub)assert(rev.readme)
+ }
+ if(r.htmlAt){
+  const rec=landingPages[r.code]
+  assert(r.revision.readme&&Date.parse(r.htmlAt))
+  assert.equal(rec.sha,r.revision.sha)
+  assert.equal(rec.checked,r.htmlAt)
+  assert.equal(rec.url,r.demo.replace(/\/?$/,'/'))
+ }
+}
+console.log(db.rows.filter(r=>r.revision).length,'posts with pinned repositories,',db.rows.filter(r=>r.htmlAt).length,'matched Pages responses')
+
+const directory=fs.readFileSync('notes/repositories.md','utf8')
+for(const r of db.rows.filter(row=>row.revision)){
+ assert(directory.includes('('+r.revision.url+')'))
+ assert(directory.includes('https://x.com/'+r.by+'/status/'+r.id))
+ if(r.htmlAt)assert(directory.includes(r.demo.replace(/\/$/,'')))
+}

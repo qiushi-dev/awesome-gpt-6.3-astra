@@ -21,6 +21,14 @@ This is a **discovery sample** of public posts attributed to GPT-6.3 Astra. The 
 
 [Editorial exclusions](../data/review.tsv) record links to tool repositories, launch pages and other destinations that could be mistaken for the project itself. A `post` decision suppresses the whole entry. A `demo` or `code` decision keeps the post but hides the ambiguous link.
 
+## Repository snapshots
+
+[Browse by code path](repositories.md) or examine [the pin records](../data/revisions.json). Each code path maps to the commit ID returned by Git at collection time. For a repository root we record its default branch tip. For a subdirectory we resolve its named branch and require a readable README in that directory. We group posts pointing to the exact same path. A repository can contain multiple independent examples. We did not execute external code or establish whether a particular post was made from that revision. Attribution and licensing still need to be checked in the project.
+
+**Demo + pinned repo** requires a matching link in the pinned README on the repository owner's GitHub Pages domain and a successful HTML response with a script, frame or canvas. A successful response cannot establish that an interaction works, or that the deployed version matches the repository. [Landing checks](../data/landings.json) are time-stamped separately from engagement counts. If the link in a post differs, the index keeps it and does not transfer the HTML check to a different URL. For example, a trailer and a playable project can use different sites.
+
+To record new paths, run `python3 scripts/pin-sources.py --limit 12` after collecting posts. Run `python3 scripts/check-demos.py` to check new Pages candidates. Review the returned titles and README links before publishing. Exclude misleading links via `data/review.tsv`. Rebuild with `python3 scripts/collect.py`, `npm run build` and `npm test`. Existing pins are retained. The optional `--refresh` flag on the Pages checker updates successful readings only. The working README cache stays outside Git.
+
 ## Public inputs
 
 | Code | Source | What was used |
@@ -65,3 +73,5 @@ The optional enrichment script calls the public status endpoint for known IDs. I
 M 表示通过 FxEmbed 接口读取的公开统计，时间为取数时刻，可能有缓存。补录的来源仅用于发现公开帖 ID，逐条保留来源文件与版本。「高收藏低点赞」同时要求有实测点赞数、点赞不超过 300、收藏超过 300。语种筛选依据帖子自身的语言标签。
 
 「批量匹配 X 链接」在浏览器本地提取帖子 ID，与本版索引比对，提交匹配后清空输入框。只有已收录的 ID 能加入清单。清单保存在当前浏览器，禁用存储时请先导出再关页。「导出清单」生成全部所选条目的 Markdown 文件，「导出链接」只导出当前筛选的全部结果。分享页面网址不会携带个人清单。
+
+[作品版本索引](repositories.md)按仓库路径合并帖子，同时保留子目录。固定版指向核对时的提交，未执行第三方代码，也无法证明作者发帖时使用的就是这一版本。「体验与固定版本」要求仓库说明中列出了对应的 GitHub Pages 地址，且该地址返回了包含脚本、画布或内嵌页面的 HTML。这个检查不涵盖实际交互、资源加载或部署版本。若帖子指向另外的试玩地址，会保留原地址，避免把预告片的检查结果标给游戏。检查时刻与热度的取样时刻分开记录。

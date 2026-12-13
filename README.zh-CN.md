@@ -32,6 +32,8 @@
 
 **想整理自己的复现清单？** 点「＋ 加入清单」，也可以在「批量匹配 X 链接」中一次粘贴多条公开链接。浏览器只在本地保存匹配到的帖子 ID。点「导出清单」即可拿到带原帖、体验入口、热度、采集时间和笔记的 Markdown 文件。
 
+**[按仓库查看固定版本](notes/repositories.md)**，或[直接找既有仓库、又能取到演示页面的帖子](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=documented&lang=zh)。想追踪东京车站水面上的倒影、对比桃花源的画风与旁白，版本索引里有四个可以直接动手的问题。导出清单时也会保留固定版链接。
+
 例如 [Cloud Lab](https://x.com/OdinLovis/status/2131825651758125216) 提供了[体验页](https://cloud-lab-lovis.vercel.app/)和[代码](https://github.com/lovisdotio/cloud-lab)。试着移动太阳、切开云层，再读源码检查光照发生变化的原因。
 
 ## 动手验证

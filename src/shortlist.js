@@ -71,6 +71,12 @@ $('#save-list').onclick=()=>{
   const r=available.get(id)
   lines.push('## '+md(title(r)),'','[@'+md(r.by)+']('+xurl(r)+') · '+r.at,'')
   for(const k of ['demo','code'])if(r[k])lines.push('- ['+(k==='demo'?T('Demo','体验'):T('Code','代码'))+']('+r[k]+')')
+  if(r.revision){
+   const rev=r.revision
+   lines.push('- ['+T('Version ','固定版 ')+rev.sha.slice(0,8)+']('+rev.url+') · '+rev.checked)
+   if(rev.readme)lines.push('- [README]('+rev.url.replace('/tree/','/blob/')+'/README.md)')
+   if(r.htmlAt)lines.push('- '+T('HTML response only','仅确认 HTML 响应')+' · '+r.htmlAt)
+  }
   for(const k of ['likes','saves','replies']){
    const from=r.via[k],obs=from?r.samples[from]:null
    lines.push('- '+T(...fields[k])+' '+(from==='E'?'≈':'')+fmt(r[k])+(obs?' · '+T(...names[from])+' · '+obs.at:''))

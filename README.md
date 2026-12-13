@@ -32,6 +32,8 @@ Browse posts with **over 300 likes, over 300 bookmarks or over 100 replies**. Ne
 
 **Keep a reading list.** Tap **＋ List** on a result, or open **Match X links** and paste several public post URLs. Export your choices as Markdown with links, counts, observation dates and notes. Matching happens in your browser. Only matched IDs are stored locally.
 
+**[Inspect a specific repository revision](notes/repositories.md)** or [find projects with both a Pages response and a pinned repository](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=documented&lang=en). See four checks you can try, from a reflection in a flooded station to spoken captions in a painted landscape. The version link stays fixed as a project evolves.
+
 Start with [Cloud Lab](https://x.com/OdinLovis/status/2131825651758125216). Move the sun, slice the cloud in the [demo](https://cloud-lab-lovis.vercel.app/), then inspect the [implementation](https://github.com/lovisdotio/cloud-lab) to see what determines the lighting.
 
 ## Try a falsifiable claim

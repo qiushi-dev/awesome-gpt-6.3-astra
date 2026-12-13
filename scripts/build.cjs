@@ -24,3 +24,4 @@ const factories = meta.map(c=>`(canvas,control)=>{
 fs.writeFileSync('compare.html',read('compare.html').replace('/*FACTORIES*/',()=>factories))
 fs.writeFileSync('play/echo.html',read('echo.html').replace('/*ACOUSTICS*/',()=>read('echo.js')))
 require('./picks.cjs')
+require('./repos.cjs')

@@ -148,6 +148,27 @@ if (DATA/'metrics.tsv').exists():
             row=items[rec['id']]
             row['samples']['M']=measure(rec['at'],*[int(rec[k]) if rec.get(k) else None for k in ('likes','replies','saves','views','reposts')])
             if rec.get('lang'):row['lang']=rec['lang']
+# Link to an immutable commit rather than silently following future changes.
+pins=json.loads((DATA/'revisions.json').read_text())
+landings=json.loads((DATA/'landings.json').read_text())
+hide_demo={d['id'] for d in reviewed if d['skip']=='demo'}
+hide_code={d['id'] for d in reviewed if d['skip']=='code'}
+for row in items.values():
+    code=row.get('code')
+    if not code or code not in pins or row["id"] in hide_code:continue
+    m=re.fullmatch(r'https://github\.com/([a-zA-Z0-9-]+/[\w.-]+)(?:/tree/(?:main|master)/([\w./-]+))?/?',code,re.ASCII)
+    pin=pins[code]
+    assert m and re.fullmatch('[a-f0-9]{40}',pin['sha'])
+    repo,path=m.groups()
+    link='https://github.com/'+repo+'/tree/'+pin['sha']+('/'+path if path else '')
+    row['revision']={**pin,'url':link}
+    landing=landings.get(code)
+    if not landing or landing['sha']!=pin['sha'] or row['id'] in hide_demo:continue
+    owner,project=repo.split('/')
+    assert landing['url']=='https://'+owner.lower()+'.github.io/'+project+'/'
+    safe_link(row,landing['url'],'demo')
+    if row.get('demo','').rstrip('/')==landing['url'].rstrip('/'):
+        row['htmlAt']=landing['checked']
 for decision in reviewed:
     field=decision['skip']
     assert field in ('post','code','demo') and decision['reason']

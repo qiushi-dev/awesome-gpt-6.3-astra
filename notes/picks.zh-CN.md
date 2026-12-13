@@ -47,7 +47,7 @@
 | [从选题到审片的短视频广告流程](https://x.com/spect3ral/status/2131657544485769231) | 256 | 591 | 461 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131657544485769231) |
 | [Pocket QB 每日橄榄球挑战](https://x.com/alexbbritton22/status/2131802898938102259) | 257 | 444 | 20 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131802898938102259) · [体验](https://pocket-qb-game.weathered-boat-4f14.workers.dev/) |
 | [归藏的 Astra 玩法与提示词整理](https://x.com/op7418/status/2132042011633144070) | 270 | 427 | 8 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132042011633144070) |
-| [短视频叙事风格实验](https://x.com/AveryRunsAI/status/2132042866725695689) | 200 | 358 | 9 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132042866725695689) · [源码](https://github.com/kaomei/explainer-video) |
+| [短视频叙事风格实验](https://x.com/AveryRunsAI/status/2132042866725695689) | 200 | 358 | 9 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132042866725695689) · [体验](https://kaomei.github.io/explainer-video/) · [源码](https://github.com/kaomei/explainer-video) |
 | [两次失败后的 Blender 写实流程](https://x.com/Mulight/status/2131963506815537478) | 280 | 356 | 33 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131963506815537478) |
 | [不露脸的动画频道制作流程](https://x.com/theozguratillay/status/2131752264427507827) | 248 | 351 | 7 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131752264427507827) |
 | [纯代码 1080p 教程短片](https://x.com/studio_yebisu/status/2131948631620309423) | 237 | 350 | 8 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131948631620309423) |
@@ -129,6 +129,7 @@
 
 | 原帖 | 点赞 | 收藏 | 回复 | 入口 |
 |---|---:|---:|---:|---|
+| [Storm Run 项目文件与提示词](https://x.com/prasenx/status/2132115499186327580) | 47 | 42 | 4 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132115499186327580) · [体验](https://starknightt.github.io/storm-run/) · [源码](https://github.com/StarKnightt/storm-run) |
 | [Vesperborn 类 Warframe 游戏](https://x.com/Av1dlive/status/2132106300284878972) | 25 | 17 | 7 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132106300284878972) · [体验](https://vesperborn.vercel.app/) |
 | [Breeze & Easel 像画家一样画照片](https://x.com/BreezeOg1/status/2132088296180191313) | 15 | 2 | 4 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132088296180191313) · [体验](https://breeze-and-easel.vercel.app) |
 | [Afterlight 新增废弃泳池区域](https://x.com/Dimillian/status/2132078156685464015) | 120 | 54 | 17 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132078156685464015) · [体验](https://afterlight-piscine-des-ormes.openai.chatgpt.site/) |
@@ -138,6 +139,5 @@
 | [Hard Dock 《星际穿越》对接](https://x.com/looper_in_time/status/2132028190524621077) | 109 | 57 | 9 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132028190524621077) · [体验](https://sepehr071.github.io/interstellar-tars/) · [源码](https://github.com/sepehr071/interstellar-tars) |
 | [QRArt 3D 二维码生成器](https://x.com/korodesign/status/2132026382838563099) | 44 | 29 | 1 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132026382838563099) · [体验](https://qrart-seven.vercel.app/) |
 | [物理沙盒题的跨模型对比](https://x.com/zzz_community/status/2132004772001845320) | 30 | 0 | 1 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132004772001845320) · [体验](https://benchmarks.zzz.link/physics-sandbox-2d/2026-12-13) |
-| [东坡行记 苏轼一生的行迹地图](https://x.com/phodal/status/2131996612604158087) | 0 | 2 | 0 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131996612604158087) · [体验](https://huanghu.ink/) · [源码](https://github.com/phodal/huanghu.ink) |
 
 [继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&only=demo&sort=at&lang=zh)

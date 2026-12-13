@@ -1,0 +1,57 @@
+{
+  "https://github.com/HLgangban/slay-the-singularity": {
+    "checked": "2026-12-13T19:52:23Z",
+    "sha": "1ce83e3ce626f3810ec161d521d63460b18a64f4",
+    "url": "https://hlgangban.github.io/slay-the-singularity/"
+  },
+  "https://github.com/JimLiu/taohuayuan": {
+    "checked": "2026-12-13T19:52:25Z",
+    "sha": "0b37c5fa3cb97775948970a3a89b3dd708b39c0b",
+    "url": "https://jimliu.github.io/taohuayuan/"
+  },
+  "https://github.com/LazyLuigi/BaroviAstra": {
+    "checked": "2026-12-13T19:52:26Z",
+    "sha": "63ed102fb823a01f712d5d0069528e47859a1a22",
+    "url": "https://lazyluigi.github.io/BaroviAstra/"
+  },
+  "https://github.com/RezAIT00/breakwater": {
+    "checked": "2026-12-13T19:52:34Z",
+    "sha": "e89cabff1812e26a336b5bda34f5c30df4817ef5",
+    "url": "https://rezait00.github.io/breakwater/"
+  },
+  "https://github.com/SamG-Coder/OpenBarcode": {
+    "checked": "2026-12-13T19:52:36Z",
+    "sha": "9ba15be7045b3bf3ccb5ef955a89ac981038afec",
+    "url": "https://samg-coder.github.io/OpenBarcode/"
+  },
+  "https://github.com/SamG-Coder/ProcThreeTree": {
+    "checked": "2026-12-13T19:52:39Z",
+    "sha": "c4a89c08a8805cad56feca5d6c3a622b771e0375",
+    "url": "https://samg-coder.github.io/ProcThreeTree/"
+  },
+  "https://github.com/StarKnightt/storm-run": {
+    "checked": "2026-12-13T19:52:42Z",
+    "sha": "162601ab8455cb142fb33d2ae0601d6d311b0e8f",
+    "url": "https://starknightt.github.io/storm-run/"
+  },
+  "https://github.com/kaomei/explainer-video": {
+    "checked": "2026-12-13T19:52:51Z",
+    "sha": "0312113a3e493759404004f587571ff23268267a",
+    "url": "https://kaomei.github.io/explainer-video/"
+  },
+  "https://github.com/norio/tokyo-platform": {
+    "checked": "2026-12-13T19:52:55Z",
+    "sha": "7108fac20b84eff79ce883fa3d9161f4b738f5e5",
+    "url": "https://norio.github.io/tokyo-platform/"
+  },
+  "https://github.com/petergpt/ancient-siege": {
+    "checked": "2026-12-13T19:53:10Z",
+    "sha": "09148541df97130a59c628d1d8b5991fb8c25549",
+    "url": "https://petergpt.github.io/ancient-siege/"
+  },
+  "https://github.com/yuanyang749/yuanmingyuan": {
+    "checked": "2026-12-13T19:53:15Z",
+    "sha": "6e603025dce186fbe677140d0e3a293da7d9e848",
+    "url": "https://yuanyang749.github.io/yuanmingyuan/"
+  }
+}
