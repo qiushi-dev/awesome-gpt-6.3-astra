@@ -57,6 +57,23 @@
 
 [继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=zh)
 
+## 三项都达标
+
+| 原帖 | 点赞 | 收藏 | 回复 | 入口 |
+|---|---:|---:|---:|---|
+| [按下暂停就消失的狗](https://x.com/Elizaveta_ai/status/2131841074440118479) | 47,338 | 18,308 | 1,109 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131841074440118479) |
+| [跨工具电影预告 · 12 小时制作](https://x.com/xikhar/status/2131710174582960467) | 40,959 | 16,241 | 1,538 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131710174582960467) |
+| [演奏录像变成同步吉他课](https://x.com/gakonst/status/2131513729556815971) | 12,522 | 11,789 | 422 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131513729556815971) |
+| [Aftershock · 建筑破坏模拟](https://x.com/mattshumer_/status/2131474253505573013) | 16,673 | 10,107 | 908 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131474253505573013) · [体验](https://www.spawn.co/@mattshumer/aftershock) |
+| [Afterlight · 可漫游的全局光照泳池](https://x.com/Dimillian/status/2131676819099361417) | 11,714 | 9,788 | 415 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131676819099361417) · [体验](https://afterlight-piscine-des-ormes.openai.chatgpt.site/) |
+| [一次进球变成带箭头与配音的战术复盘](https://x.com/TheMoustafa_/status/2131471102853722370) | 18,926 | 9,019 | 446 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131471102853722370) |
+| [GPT Astra 6.3 画画过程的延时测试。](https://x.com/toyxyz3/status/2131669576094249384) | 11,204 | 6,441 | 724 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131669576094249384) |
+| [一轮生成展示](https://x.com/adrianabelarde/status/2131606865507414464) | 8,048 | 6,004 | 184 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131606865507414464) |
+| [从史料与图纸复建苏特罗浴场](https://x.com/sharifshameem/status/2131470229683548483) | 14,920 | 5,989 | 611 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131470229683548483) |
+| [娱乐性测谎界面，不能证明真假](https://x.com/aimikoda/status/2131560823101546625) | 12,377 | 4,797 | 587 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131560823101546625) |
+
+[继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=zh)
+
 ## 高收藏
 
 | 原帖 | 点赞 | 收藏 | 回复 | 入口 |

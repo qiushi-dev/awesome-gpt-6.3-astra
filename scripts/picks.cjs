@@ -37,6 +37,7 @@ for(const zh of [false,true]){
   T('Counts are observations from different times. The details link shows field sources in the current index. A demo or code link may be unverified.','各项计数的取样时间可能不同。点「详情」可在索引中展开数据来源。外部体验或代码链接未逐一实测。'))
  const sections=[
   [T('Often saved, easy to miss','容易漏掉的高收藏帖'),r=>r.likes!=null&&r.likes<=300&&r.saves>300,'saves','pick=all&only=overlooked'],
+  [T('Above all three thresholds','三项都达标'),r=>r.hits.length===3,'saves','pick=all&only=triple'],
   [T('Most bookmarked','高收藏'),r=>r.saves>300,'saves','pick=saves'],
   [T('Most replies','高回复'),r=>r.replies>100,'replies','pick=replies'],
   [T('Most liked','高点赞'),r=>r.likes>300,'likes','pick=likes'],
