@@ -34,6 +34,10 @@ Where does the light in the brightest line come from? Pause, hide the mosaic and
 
 [Take the three-pair challenge](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=en). Both sides use the same seed and clock. One has its parallax, frequency spread or motion contrast removed. Choose a side before the explanation appears. The A/B order is randomized locally. No account, telemetry or score upload.
 
+## Try a brief
+
+[Eleven original exercises](notes/practice.md) pair a copyable brief with a check you can run yourself. Try [flipping a particle hourglass](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=prompt&sort=saves&topic=motion-particles) or [matching light to glass bells](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=prompt&sort=saves&topic=motion-music). Below each exercise are related X posts with community prompt files.
+
 ## From a popular post to a testable experiment
 
 [**Editor’s guide and top posts**](notes/picks.md) · [All three thresholds](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=en) · [Most bookmarked](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves) · [Over 300 saves, at most 300 likes](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=en) · [Most discussed](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies) · [Last 24h](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at) · [With code](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code) · [Editor notes](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes)

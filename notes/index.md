@@ -13,6 +13,10 @@ This is a **discovery sample** of public posts attributed to GPT-6.3 Astra. The 
 - A **note** is a question or suggested check by this project. The five studies linked from notes are independent projects, not copies of the linked work. Only a subset has been inspected on X. Further down the long tail, a creator handle, topic and inferred keyword tags may be the only identifying details. The separate commentary filter is hand-tagged, not exhaustive.
 - Metrics are selected separately. For counts observed on the same Shanghai calendar date, we prefer the time-stamped public counter read (M), then the original X page, X search, Flowith, the live-works index and EvalCases. M is an intermediary and may cache X data. Its time is when we retrieved it. Numbers can move in either direction. A click on **+** shows field provenance. For the complete sample per source see the JSON.
 
+### Posts that need context
+
+The [context log](../data/context.tsv) records posts that need more than a keyword match. Expand the [results](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=context) to check the complete text, quoted post, parent thread or secondary reporting used to identify the model. These notes use publicly accessible post metadata. A secondary attribution is weaker than a direct author statement. A thread can contribute several distinct status IDs. We never sum their engagement as one project. The counter source remains independent of the attribution source.
+
 ## Rechecking posts near the thresholds
 
 [Crossed a threshold](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=crossed&sort=at) compares the first and latest complete FxEmbed readings per post in a [selected sample](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=paired&sort=at). A post must have been at or below all three cutoffs on its [earlier reading](../data/baselines.tsv). At least one newly qualifying count must come from the later FxEmbed reading. Expand the row to see exact UTC retrieval times, raw values and signed changes. Counts may decrease. A post can leave this view after a subsequent check.
@@ -51,7 +55,7 @@ To record new paths, run `python3 scripts/pin-sources.py --limit 12` after colle
 | W | [fengyiqicoder](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra) · [CC0](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/main/LICENSE) | Works metadata, short labels, public links and likes. The revision timestamp is a proxy, not an exact observation time. |
 | E | [EvalCases](https://github.com/evalcases/awesome-gpt-6-3-astra-cases) | Public status IDs and dated numerical facts. Some values were rounded, e.g. 1.7k. The UI flags E counts with ≈. Links point back to the corresponding entry. |
 
-[Additional discovery sources](../data/leads.tsv) are recorded per post as source, revision and path. These supply candidate links only. The importer checks for an explicit model mention and a matching public author and status ID. This does not prove authorship or screen out every repost. We do not treat them as third-party endorsement. The language filter applies to the post, not the language of a game.
+[Additional discovery sources](../data/leads.tsv) are recorded per post as source, revision and path. These supply candidate links only. The automatic importer checks for an explicit model mention and a matching public author and status ID. The separate context log lists manually reviewed additions. This does not prove authorship or screen out every repost. We do not treat them as third-party endorsement. The language filter applies to the post, not the language of a game.
 
 No third-party videos or social screenshots are hosted here. The project license covers original software and documentation. All external works and posts remain with their authors.
 
@@ -84,7 +88,7 @@ Pass `--source motionvideohq/awesome-gpt-6-3-astra-motion-design` to `scripts/le
 
 一条记录对应一个 X 帖子 ID。同一作品的不同版本、讨论和转述可能各有一条。默认纳入点赞超过 300、收藏超过 300、回复超过 100 三项中的任意一项。近 24 小时以本次快照为基准，无热度门槛。完整候选保留在「全部帖子」中。收藏数并非全部可得，空值表示未知。每项数据各自取样，详情可以看到来源和时间。指标有近似值，讨论热度也可能源于争议。
 
-带观察笔记的条目在 X 原帖或搜索结果中核对过，笔记提供建议验证的问题。公开索引中的其他条目只作为发现线索。作品的实际归属、开发时间、提示词完整性和授权应回到作者原帖核实。标签可由关键词推断，讨论类标记不是完整分类。这里没有搬运第三方视频、私人群聊或社交平台截图。
+带观察笔记的条目参考过 X 原帖、搜索结果或经公开接口读取的帖子上下文，笔记提供建议验证的问题。公开索引中的其他条目只作为发现线索。作品的实际归属、开发时间、提示词完整性和授权应回到作者原帖核实。标签可由关键词推断，讨论类标记不是完整分类。这里没有搬运第三方视频、私人群聊或社交平台截图。
 
 M 表示通过 FxEmbed 接口读取的公开统计，时间为取数时刻，可能有缓存。补录的来源仅用于发现公开帖 ID，逐条保留来源文件与版本。「高收藏低点赞」同时要求有实测点赞数、点赞不超过 300、收藏超过 300。语种筛选依据帖子自身的语言标签。
 
@@ -97,3 +101,7 @@ M 表示通过 FxEmbed 接口读取的公开统计，时间为取数时刻，可
 「含提示词文件」进入 MotionVideo 社区整理的固定版本。按原帖 ID、作者账号、模型名称、非空提示词字段和对应文件作了匹配。尚未逐一验证文字是否完整、是否来自原作者。只有「提示词线索」标签的条目则来自 Flowith 的提示词字段。使用前请核实原帖和授权。
 
 对只提供 GitHub Pages 地址的帖子，我们按域名和项目路径查找公开仓库，核对是否启用了 Pages，并用主页链接、README 或 HTML 标题交叉核实。详情标明匹配依据，不能仅凭地址认定发帖人就是仓库维护者。
+
+[需要上下文的帖子](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=context)可能只写了模型简称，或者把型号写在引用帖、系列首帖或长文后半段。展开后可检查归属依据。仅二手报道注明型号时会单独标出，不能当作作者自述。计数来源和型号依据各自记录。
+
+[十一道动效练习](practice.zh-CN.md)是本项目编写的独立命题。下方的社区作品按 MotionVideo 的主题标签匹配，并未使用这些练习题面。

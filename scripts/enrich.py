@@ -33,8 +33,11 @@ if a.leads:
     else:rows.extend(leads)
 if a.export and (data/'leads.tsv').exists():
     ids={r['id'] for r in rows}
-    with (data/'leads.tsv').open() as f:
-        rows.extend({'id':r['id']} for r in csv.DictReader(f,delimiter='\t') if r['id'] not in ids)
+    for manifest in ('leads.tsv','context.tsv'):
+        with (data/manifest).open() as f:
+            for r in csv.DictReader(f,delimiter='\t'):
+                if r['id'] not in ids:
+                    rows.append({'id':r['id']});ids.add(r['id'])
 keys=['id','at','likes','replies','saves','views','reposts','lang']
 dest=data/'metrics.tsv'
 out={}

@@ -69,6 +69,13 @@ input{grid-column:1/-1}select{width:100%;padding:9px;font-size:13px}.tab{font-si
 .inside .dates{font-size:12px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
 #coverage{color:var(--muted);font-size:13px;max-width:95ch;margin-top:14px}
 #coverage[hidden]{display:none}.crossing{font-weight:600;color:var(--rust)}
+#variation{border-radius:9px;padding:23px 26px;margin-top:14px;background:#e4ece4;scroll-margin-top:15px}
+#variation[hidden]{display:none}#variation .row{flex-wrap:wrap}#variation h2{font:normal 26px/1.25 Georgia,"Songti SC",serif}
+#variation p{max-width:88ch;margin-top:10px;line-height:1.55}
+#variation button{min-height:40px;background:#194b40;color:white;border:0}
+#variation #experiment{color:#205548;font-weight:570}#variation #brief{user-select:text}#variation #separate{font-size:13px;color:var(--muted)}
+.spin{font-size:13px;text-decoration:underline;text-underline-offset:3px;margin:4px 13px 4px 0;color:var(--leaf)}
+@media(max-width:520px){#variation{padding:16px}#variation h2{font-size:19px}#variation p{font-size:14px}}
 </style>
 <header><a id="home" class="brand" href="index.html"><i>✳</i> Astra Studies</a><nav><a id="gallery"></a><a id="github" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a><button class="pill" id="lang"></button></nav></header>
 <main>
@@ -88,6 +95,10 @@ input{grid-column:1/-1}select{width:100%;padding:9px;font-size:13px}.tab{font-si
 <button class="underline" id="save-list"></button>
 </div>
 <div class="row summary"><span id="matches" role="status"></span><button id="export"></button></div>
+<section id="variation" hidden>
+<div class="row"><h2 id="assignment"></h2><button class="pill" id="copyBrief"></button></div>
+<p id="brief"></p><p id="experiment"></p><p id="separate"></p>
+</section>
 <div class="grid head"></div>
 <div id="list"></div>
 <div class="pager"><button class="pill" id="prev"></button><span id="pages"></span><button class="pill" id="next"></button></div>
@@ -108,7 +119,7 @@ const bucket=r=>!r.lang||['und','zxx','qme'].includes(r.lang)?'unknown':r.lang.s
 const topics={games:['Games','游戏'],av:['Audio & video','音视频'], '3d':['3D & physics','三维与物理'],ui:['Web & UI','前端设计'],visuals:['Visual art','视觉艺术'],education:['Learning','教育'],engineering:['Engineering','工程'],agents:['Agents','智能体'],compare:['Comparisons','对比'],dataviz:['Data visualization','数据可视化'],official:['Launch coverage','发布相关'],more:['Other','其他']}
 const fields={likes:['Likes','点赞'],saves:['Bookmarks','收藏'],replies:['Replies','回复'],views:['Views','浏览'],at:['Newest','最新发布']}
 const groups={hot:r=>r.hits.length>0,likes:r=>r.likes>300,saves:r=>r.saves>300,replies:r=>r.replies>100,new:r=>{let age=Date.parse(db.snapshot)-Date.parse(r.at);return age>=0&&age<=86400000},all:()=>true}
-const features={prompt:r=>r.promptLink,crossed:r=>r.crossed,paired:r=>r.baseline,pinned:r=>!!r.revision,documented:r=>r.htmlAt,triple:r=>r.hits.length===3,shelf:r=>pinned.has(r.id),overlooked:r=>r.saves>300&&r.likes!=null&&r.likes<=300,notes:r=>r.note,demo:r=>r.demo,code:r=>r.code,brief:r=>r.briefSignal,quiet:r=>!r.hits.length,discussion:r=>r.kind==='discussion'}
+const features={context:r=>r.context,prompt:r=>r.promptLink,crossed:r=>r.crossed,paired:r=>r.baseline,pinned:r=>!!r.revision,documented:r=>r.htmlAt,triple:r=>r.hits.length===3,shelf:r=>pinned.has(r.id),overlooked:r=>r.saves>300&&r.likes!=null&&r.likes<=300,notes:r=>r.note,demo:r=>r.demo,code:r=>r.code,brief:r=>r.briefSignal,quiet:r=>!r.hits.length,discussion:r=>r.kind==='discussion'}
 const names={M:['FxEmbed','FxEmbed'],X:['X · post','X · 原帖'],S:['X · search','X · 搜索'],F:['Flowith','Flowith'],E:['EvalCases ≈','EvalCases ≈'],W:['fengyiqicoder','fengyiqicoder']}
 const xurl=r=>'https://x.com/'+r.by+'/status/'+r.id
 const amount=24
@@ -117,8 +128,40 @@ let feature=Object.hasOwn(features,qs.get('only'))?qs.get('only'):''
 let found=[]
 $('#q').value=(qs.get('q')||'').slice(0,120)
 /*SHORTLIST*/
-const motionTerms={characters:['Character motion','角色动画'],music:['Music','音乐'],shapes:['Geometry','几何图形'],'kinetic-type':['Kinetic type','动态文字'],particles:['Particles','粒子'],'product-ui':['Product UI','产品界面'],photos:['Photos','照片'],diagrams:['Diagrams','图解'],charts:['Charts','图表'],phone:['Phone','手机'],code:['Code','代码'],motion:['Motion','动效']}
-const motionTags=r=>(r.motion||[]).map(k=>T(...(motionTerms[k]||motionTerms.motion)))
+const variations=/*VARIATIONS*/
+const motionTerms=Object.fromEntries(Object.entries(variations).map(([key,v])=>[key,v.name]))
+const evidence={thread:['Same thread','同一长帖'],quote:['Quoted post','引用帖'],coverage:['Secondary coverage','二手报道'],body:['Full post','完整原帖']}
+const variationKey=()=>$('#topic').value.startsWith('motion-')?$('#topic').value.slice(7):''
+function showVariation(){
+  const key=variationKey(),task=variations[key]
+  $('#variation').hidden=!task
+  if(!task)return
+  $('#assignment').textContent=T('Original brief · ','原创练习 · ')+T(...task.name)
+  $('#brief').textContent=T(...task.brief)
+  $('#experiment').textContent=T('Test it. ','验证方法　')+T(...task.check)
+  $('#separate').textContent=T('Related posts below use their own prompts. They share a topic with this exercise.','下面是按主题标签匹配的社区作品，使用各自的提示词。')
+  $('#copyBrief').textContent=T('Copy brief','复制练习')
+}
+$('#copyBrief').onclick=async()=>{
+  const content=$('#brief').textContent+'\n\n'+$('#experiment').textContent
+  try{
+    await navigator.clipboard.writeText(content)
+    $('#copyBrief').textContent=T('Copied ✓','已复制 ✓')
+  }catch{
+    const range=document.createRange()
+    range.setStartBefore($('#brief'));range.setEndAfter($('#experiment'))
+    const sel=getSelection();sel.removeAllRanges();sel.addRange(range)
+    $('#copyBrief').textContent=T('Selected · copy text','已选中，可复制')
+  }
+}
+function startVariation(key){
+  selected='all';feature='prompt'
+  $('#q').value='';$('#language').value='all';$('#sort').value='saves'
+  $('#topic').value='motion-'+key
+  update()
+  $('#variation').scrollIntoView()
+}
+const motionTags=r=>(r.motion||[]).map(k=>T(...(motionTerms[k]||['Motion','动效'])))
 function title(r){
   return r.title?.[+zh]||(r.motion?motionTags(r).join(' · ')+' / @'+r.by:'')||r.tags?.join(' · ')||('@'+r.by+' / '+T(...topics[r.topic]))
 }
@@ -151,6 +194,11 @@ function labels(){
   options($('#language'),langs,$('#language').value||qs.get('language')||'all')
   $('#language').setAttribute('aria-label',T('Post language','帖子语言'))
   options($('#topic'),{all:['All topics','全部类别'],...topics},topic)
+  const exercises=cell('optgroup')
+  exercises.label=T('Original exercises','原创练习')
+  for(const [key,v] of Object.entries(variations))exercises.append(new Option(T(...v.name),'motion-'+key))
+  $('#topic').append(exercises)
+  if(topic.startsWith('motion-')&&Object.hasOwn(variations,topic.slice(7)))$('#topic').value=topic
   options($('#sort'),fields,sorting)
   $('#topic').setAttribute('aria-label',T('Topic','类别'));$('#sort').setAttribute('aria-label',T('Sort by','排序'))
   set('#reset','Reset','重置');set('#export','Export links ↓','导出链接 ↓')
@@ -214,7 +262,18 @@ function expand(r){
   }
   if(r.promptLink){
     notes.append(cell('p','',T('MotionVideo community transcript. Compare it with the X post before reuse.','MotionVideo 社区整理的提示词。使用前请回到 X 原帖核对内容与授权。')))
-    notes.append(cell('p','',motionTags(r).join(' · ')))
+    const practice=cell('p')
+    for(const key of r.motion||[])if(variations[key]){
+      const b=cell('button','spin',T('Try · ','练习 · ')+T(...variations[key].name))
+      b.onclick=()=>startVariation(key)
+      practice.append(b)
+    }
+    notes.append(practice)
+  }
+  if(r.context){
+    const ref=cell('p')
+    ref.append(T('Model attribution · ','模型归属依据 · '),link(T(...evidence[r.context.basis]),r.context.url))
+    notes.append(ref)
   }
   if(r.origin)notes.append(cell('p','',T('Index lead · ','发现来源 · ')+r.origin))
   if(r.eval)notes.append(cell('p'))
@@ -229,6 +288,7 @@ function expand(r){
 }
 function render(){
   listLabels()
+  showVariation()
   const coverage=$('#coverage')
   coverage.hidden=!['crossed','paired'].includes(feature)
   if(!coverage.hidden){
@@ -253,6 +313,7 @@ function render(){
       meta.append(cell('span','crossing',T(...fields[k])+' '+fmt(r.baseline[k])+' → '+fmt(r.samples.M[k])))
     }
     if(r.note)meta.append(cell('span','confirmed',T('● Notes','● 有笔记')))
+    if(r.context)meta.append(cell('span','',T(...evidence[r.context.basis])))
     if(r.kind==='discussion')meta.append(cell('span','',T('Commentary','讨论')))
     const name=cell('div','name');name.append(link(title(r),xurl(r)))
     const links=cell('div','links')
@@ -285,7 +346,7 @@ function update(n=1){
   const pasted=$('#q').value.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:\w{1,15}|i\/web)\/status\/(\d{17,20})(?:[?#/].*)?$/i)
   if(pasted){$('#q').value=pasted[1];selected='all';feature='';$('#topic').value='all';$('#language').value='all';return update()}
   const terms=$('#q').value.toLowerCase().trim().split(/\s+/),topic=$('#topic').value,k=$('#sort').value
-  found=rows.filter(r=>groups[selected](r)&&($('#language').value==='all'||bucket(r)===$('#language').value)&&(!feature||features[feature](r))&&(topic==='all'||topic===r.topic)&&terms.every(term=>[xurl(r),'@'+r.by,r.code||'',r.revision?.sha||'',...(r.title||[]),...motionTags(r),...(r.motion||[]),...(r.tags||[]),...(r.note||[])].join(' ').toLowerCase().includes(term)))
+  found=rows.filter(r=>groups[selected](r)&&($('#language').value==='all'||bucket(r)===$('#language').value)&&(!feature||features[feature](r))&&(topic==='all'||topic===r.topic||(topic.startsWith('motion-')&&r.motion?.includes(topic.slice(7))))&&terms.every(term=>[xurl(r),'@'+r.by,r.code||'',r.revision?.sha||'',...(r.title||[]),...motionTags(r),...(r.motion||[]),...(r.tags||[]),...(r.note||[])].join(' ').toLowerCase().includes(term)))
   found.sort((a,b)=>k==='at'?b.at.localeCompare(a.at):(b[k]??-1)-(a[k]??-1)||b.at.localeCompare(a.at))
   render()
 }
@@ -293,13 +354,20 @@ $('#prev').onclick=()=>{page--;render();$('form').scrollIntoView()}
 $('#next').onclick=()=>{page++;render();$('form').scrollIntoView()}
 $('form').onsubmit=e=>e.preventDefault()
 $('form').onreset=e=>{e.preventDefault();$('#q').value='';feature='';selected='hot';$('#topic').value='all';$('#language').value='all';$('#sort').value='likes';update()}
-for(let k of ['#q','#topic','#sort','#language'])$(k).oninput=()=>update()
+for(let k of ['#q','#sort','#language'])$(k).oninput=()=>update()
+$('#topic').oninput=()=>{
+  if(variationKey()){
+    selected='all';feature='prompt';$('#sort').value='saves'
+  }
+  update()
+}
 $('#lang').onclick=()=>{zh=!zh;labels();update(page)}
 $('#export').onclick=()=>{
   let url=URL.createObjectURL(new Blob([found.map(xurl).join('\n')+'\n'],{type:'text/plain;charset=utf-8'}))
   const a=cell('a');a.href=url;a.download='astra-'+selected+'-'+found.length+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)
 }
 labels();update(Math.floor(Number(qs.get('page')))||1)
+if(variationKey())$('#variation').scrollIntoView()
 if(/^\d{17,20}$/.test(qs.get('q')||'')&&found.length===1)$('#matches').scrollIntoView()
 </script>
 </html>

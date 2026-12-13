@@ -1,0 +1,57 @@
+{
+  "music": {
+    "name": ["Music", "音乐"],
+    "brief": ["Compose a twelve-second loop for three glass bells. Give each note a distinct colour and let a ring of light expand from the sounding bell. Use one clock for sound and motion. Include a silent start, a play button and a half-speed replay.", "创作一段十二秒的三只玻璃钟循环。每个音高对应一种颜色，钟声响起时从对应的钟上扩散一圈光。声音和画面用同一只时钟。初始静音，提供播放和半速回放。"],
+    "check": ["At half speed, do the first and last rings still start on the notes?", "半速回放时，第一圈和最后一圈光能否都在对应音符响起时出现？"]
+  },
+  "characters": {
+    "name": ["Character motion", "角色动画"],
+    "brief": ["Animate an original paper bird landing on a flexible reed in one uninterrupted side view. Show the reed bending on contact, the wings braking and the toes gripping the same spot as the reed springs back. Let me step through the landing frame by frame.", "让一只原创纸鸟落在柔软的芦苇上。固定侧面机位，一镜到底。表现芦苇受力弯曲、双翼减速和脚趾抓握，回弹时脚趾应留在原来的接触点。支持逐帧查看。"],
+    "check": ["Follow one toe during the rebound. Does it slip through or slide along the reed?", "盯住回弹时的一根脚趾，检查有没有穿过芦苇或沿着芦苇滑动。"]
+  },
+  "shapes": {
+    "name": ["Geometry", "几何图形"],
+    "brief": ["Make a folding sundial from eight hinged brass triangles. Show the flat sheet, the folded dial and its shadow. Add a slider that reverses the same fold continuously and a switch for an overhead view.", "用八块带铰链的黄铜三角片制作折叠日晷。展示平铺、折起和投影。用滑杆连续控制折叠和展开，支持切换到俯视角。"],
+    "check": ["Stop halfway and switch views. Do adjoining edges still meet?", "停在半折状态切换视角，相邻边缘还能对齐吗？"]
+  },
+  "kinetic-type": {
+    "name": ["Kinetic type", "动态文字"],
+    "brief": ["Animate the word TIDE and the character 潮 on the same shoreline. Build the lettering out of short strokes that follow the waterline, align for a two-second reading pause and scatter again. Add a still mode with the same final composition.", "让 TIDE 和「潮」出现在同一片海岸上。用沿水线流动的短笔画拼成文字，停留两秒供人阅读，然后散开。提供保持相同构图的静态模式。"],
+    "check": ["On a narrow screen, is every stroke readable during the entire pause?", "在窄屏上，两秒停留期间每一笔都能看清吗？"]
+  },
+  "particles": {
+    "name": ["Particles", "粒子"],
+    "brief": ["Send a fixed set of glowing grains through a transparent hourglass. Allow the viewer to turn it over while grains are falling. Display the counts in the upper bulb, neck and lower bulb. Add a slow-motion control.", "让固定数量的发光细粒流过透明沙漏。支持流动中翻转，显示上腔、颈部和下腔各自的粒子数，并提供慢动作。"],
+    "check": ["Flip twice while grains are in the neck. Does the total stay constant?", "在颈部还有粒子时连续翻转两次，三处计数之和保持不变吗？"]
+  },
+  "product-ui": {
+    "name": ["Product UI", "产品界面"],
+    "brief": ["Design a tiny field recorder with three fictional nature clips. Animate the transition from waveform to saved clip to library. Let me cancel mid-transition and immediately open a different clip. Keep the selection visible throughout.", "为三段虚构的自然录音设计一个袖珍录音界面。做出波形、保存和录音库之间的过渡。支持中途取消并立即打开另一段录音，始终标出当前选择。"],
+    "check": ["Interrupt twice. Do the title, waveform and play button refer to the same clip?", "连续打断两次，标题、波形和播放按钮是否仍指向同一段录音？"]
+  },
+  "photos": {
+    "name": ["Photos", "照片"],
+    "brief": ["Build a local contact sheet for three photos supplied by the viewer. Move the camera across the sheet and zoom into one print. Preserve aspect ratio and let the viewer move the crop before playing. Use geometric placeholders until photos are selected.", "给用户在本地选择的三张照片制作底片样张。镜头横移后放大其中一张。保持原始比例，播放前允许调整裁切位置。未选照片时用几何图形占位。"],
+    "check": ["Use a portrait and a panorama. Does the chosen subject stay visible during zoom?", "分别放入竖图和全景图，变焦时选中的主体有没有被裁掉？"]
+  },
+  "diagrams": {
+    "name": ["Diagrams", "图解"],
+    "brief": ["Explain why a shadow changes length with a single lamp, a post and a floor. Show the limiting ray, an angle marker and a ruler. Let me change lamp height and freeze the animation. Keep the geometry and all labels tied to the same values.", "用一盏灯、一根立柱和一块地板解释影长变化。画出掠过柱顶的光线、角度和标尺，支持调整灯高和暂停。几何图形和文字共用同一组数值。"],
+    "check": ["Move the lamp higher. Does the ray still meet the measured end of the shadow?", "把灯抬高，光线是否仍然经过标尺所示的影子末端？"]
+  },
+  "charts": {
+    "name": ["Charts", "图表"],
+    "brief": ["Animate an original four-stop tram timetable. Use fictional journey times of 3, 5 and 2 minutes. Link the position on the route to a time ruler and a table. Let me double the middle delay and scrub backward.", "制作一条虚构的四站电车时间表动画，三段用时分别为 3、5、2 分钟。把路线上的位置、时间尺和表格联动起来。支持将中段用时翻倍并倒拖时间。"],
+    "check": ["After the change, do all three views place the final stop at minute 15?", "中段用时翻倍后，三个视图都显示第 15 分钟到达终点吗？"]
+  },
+  "phone": {
+    "name": ["Phone", "手机"],
+    "brief": ["Create a phone-sized pocket planetarium. Drag a dial to rotate an invented constellation and tap one star to keep its label open. Support one-handed use and a static view for reduced motion.", "制作一台适配手机的袖珍星象仪。拖动转盘旋转一组虚构星座，点选恒星后固定它的标签。允许单手操作，并为减少动态效果提供静态视图。"],
+    "check": ["Rotate through the edge of the screen. Is the label still attached to the same star?", "把星座转到屏幕边缘，标签还能跟随同一颗星吗？"]
+  },
+  "code": {
+    "name": ["Code", "代码"],
+    "brief": ["Visualize a small program drawing a branching fern. Highlight the current operation, show the active branch stack and let the viewer step forward or backward. Return to the same drawing when the same step is selected.", "把绘制分形蕨叶的小程序可视化。高亮当前操作，展示分支栈，允许前后单步移动。再次选择同一步时恢复完全相同的画面。"],
+    "check": ["Step back ten times and forward ten times. Do the drawing and stack match?", "后退十步再前进十步，图形和栈内状态是否都恢复原样？"]
+  }
+}

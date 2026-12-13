@@ -128,6 +128,16 @@ if (DATA/'leads.tsv').exists():
             if not row:continue
             if row['topic']=='more':row['topic']=lead['topic']
             row['origin']=lead['source']
+# Reviewed post chains and coverage. Attribution evidence is separate from counters.
+with (DATA/'context.tsv').open() as f:
+    for c in csv.DictReader(f,delimiter='\t'):
+        row=get('https://x.com/'+c['by']+'/status/'+c['id'])
+        if not row:continue
+        assert c['basis'] in {'quote','thread','body','coverage'}
+        assert c['by'].lower()==row['by'].lower()
+        context={'basis':c['basis'],'url':c['context']}
+        row.update(topic=c['topic'],title=[c['en'],c['zh']],note=[c['noteEN'],c['noteZH']],context=context)
+        if c['code']!='-':safe_link(row,c['code'],'code')
 with (DATA/'observations.tsv').open() as f:
     for o in csv.DictReader(f,delimiter='\t'):
         row=get(o['url'])

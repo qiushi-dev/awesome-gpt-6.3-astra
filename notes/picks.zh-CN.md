@@ -2,7 +2,7 @@
 
 [English](picks.md) · [完整索引](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh) · [来源与局限](index.md)
 
-本版快照 2026-12-13 21:54 UTC
+本版快照 2026-12-13 22:57 UTC
 
 ## 先试这五个问题
 
@@ -40,9 +40,9 @@
 
 ## 这些筛选条件能找到什么
 
-本版共收录 4,045 个去重帖子 ID。点赞超过 300 的有 545 条，收藏超过 300 的有 329 条，回复超过 100 的有 96 条。去重后共 557 条达标。能取得收藏数的共 4,043 条。
+本版共收录 4,051 个去重帖子 ID。点赞超过 300 的有 552 条，收藏超过 300 的有 334 条，回复超过 100 的有 99 条。去重后共 564 条达标。能取得收藏数的共 4,049 条。
 
-达标帖子中，有 364 个 ID 没出现在[对照作品文件](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/b347f849fe4cc4a9b649bebcc7fe724277958015/data/works.json)中。这里只比对帖子 ID，同一项目可能对应多条帖子。
+达标帖子中，有 371 个 ID 没出现在[对照作品文件](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/b347f849fe4cc4a9b649bebcc7fe724277958015/data/works.json)中。这里只比对帖子 ID，同一项目可能对应多条帖子。
 
 各项计数的取样时间可能不同。点「详情」可在索引中展开数据来源。外部体验或代码链接未逐一实测。
 
@@ -76,7 +76,7 @@
 | [GPT Astra 6.3 画画过程的延时测试。](https://x.com/toyxyz3/status/2131669576094249384) | 11,204 | 6,441 | 724 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131669576094249384) · [提示词文件](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/toyxyz3-f6daa7.md) |
 | [一轮生成展示](https://x.com/adrianabelarde/status/2131606865507414464) | 8,048 | 6,004 | 184 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131606865507414464) |
 | [从史料与图纸复建苏特罗浴场](https://x.com/sharifshameem/status/2131470229683548483) | 14,920 | 5,989 | 611 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131470229683548483) · [提示词文件](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/sharifshameem-5d2f8a.md) |
-| [娱乐性测谎界面，不能证明真假](https://x.com/aimikoda/status/2131560823101546625) | 12,377 | 4,797 | 587 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131560823101546625) |
+| [从成品插画倒推绘画顺序](https://x.com/nayuengin/status/2131508644986679510) | 6,772 | 4,930 | 218 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131508644986679510) |
 
 [继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=zh)
 

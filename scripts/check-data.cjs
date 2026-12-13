@@ -102,3 +102,33 @@ for(const r of db.rows.filter(r=>r.repoMatch)){
  assert(r.revision&&['readme','home','title'].includes(evidence))
  if(evidence==='readme')assert(r.revision.readme)
 }
+const practice=require('../src/variations.json')
+for(const [k,task] of Object.entries(practice)){
+ assert(/^[a-z-]+$/.test(k))
+ for(const pair of [task.name,task.brief,task.check]){
+  assert.equal(pair.length,2)
+  assert(pair.every(value=>typeof value==='string'&&value.trim()))
+ }
+ const matches=db.rows.filter(r=>r.promptLink&&r.motion.includes(k))
+ for(const [index,file]of ['notes/practice.md','notes/practice.zh-CN.md'].entries()){
+  const s=fs.readFileSync(file,'utf8')
+  assert(s.includes('topic=motion-'+k+') | '+task.check[index]+' | '+matches.length+' |'))
+ }
+}
+const contexts=new Map(sourceFile('context.tsv').slice(1).map(([id,by,topic,basis,url])=>[id,{basis,url}]))
+for(const r of db.rows){
+ if(r.context){
+  assert.deepEqual(r.context,contexts.get(r.id))
+  const u=new URL(r.context.url)
+  assert(['quote','thread','body','coverage'].includes(r.context.basis))
+  assert(u.protocol==='https:'&&!u.username&&!u.password&&!u.search)
+  if(r.context.basis==='coverage')assert.equal(u.hostname,'www.woshipm.com')
+  else{
+   assert.equal(u.hostname,'x.com')
+   assert(/^\/\w+\/status\/\d{19}$/.test(u.pathname))
+   if(r.context.basis==='thread')assert(u.pathname.startsWith('/'+r.by+'/status/'))
+   if(r.context.basis==='body')assert(u.pathname.endsWith('/'+r.id))
+  }
+  assert(r.note?.length===2&&r.samples.M)
+ }
+}

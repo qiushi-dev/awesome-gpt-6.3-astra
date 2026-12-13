@@ -15,7 +15,7 @@ for (const cfg of meta) {
 }
 fs.writeFileSync('index.html', read('index.html').replace('/*CATALOG*/',()=>JSON.stringify(meta)))
 const index = JSON.parse(fs.readFileSync('data/posts.json','utf8'))
-fs.writeFileSync('radar.html', read('radar.html').replace('/*SHORTLIST*/',()=>read('shortlist.js')).replace('__DATA__',()=>JSON.stringify(index).replaceAll('<','\\u003c')))
+fs.writeFileSync('radar.html', read('radar.html').replace('/*VARIATIONS*/',()=>JSON.stringify(JSON.parse(read('variations.json'))).replaceAll('<','\\u003c')).replace('/*SHORTLIST*/',()=>read('shortlist.js')).replace('__DATA__',()=>JSON.stringify(index).replaceAll('<','\\u003c')))
 const factories = meta.map(c=>`(canvas,control)=>{
  const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true})
  ${read(c.id+'.js')}
@@ -26,3 +26,4 @@ fs.writeFileSync('play/echo.html',read('echo.html').replace('/*ACOUSTICS*/',()=>
 require('./picks.cjs')
 require('./repos.cjs')
 fs.writeFileSync('play/pool.html',read('pool.html').replace('/*OPTICS*/',()=>read('pool.js')).replace('/*TILES*/',()=>read('pool-art.js')))
+require('./practice.cjs')

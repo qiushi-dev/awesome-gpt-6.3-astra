@@ -18,6 +18,8 @@
 
 [左右を比べる 3 問のクイズ](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=en)では、同じ初期状態から一方だけ動きの規則を変えています。選んだ後に仕組みがわかります。
 
+[11 の練習問題](notes/practice.md)からは、英語と中国語で課題と確認方法をコピーできます。[砂時計の問題](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=prompt&sort=saves&topic=motion-particles)では、途中で上下を入れ替えても粒の数が変わらないか確かめてみてください。
+
 ## X で投稿を探す
 
 [ブックマークの多い投稿](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=saves&sort=saves) · [日本語の新着](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=new&sort=at&language=ja) · [コード付き](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=code)

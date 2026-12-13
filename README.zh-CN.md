@@ -34,6 +34,10 @@
 
 [做三组盲测](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=zh)。同一颗种子，同一条时间轴。只在一侧拿掉分层视差、频率差或动速差。先选一边，再看解释。左右顺序在本地随机分配，不上传成绩。
 
+## 想自己试一题？
+
+[十一道原创动效练习](notes/practice.zh-CN.md)都可以复制题面和验证方法。试试[翻转粒子沙漏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=prompt&sort=saves&topic=motion-particles)，或者[给三只玻璃钟配光](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=prompt&sort=saves&topic=motion-music)。每道题下面都能找到同类 X 作品和社区整理的提示词。
+
 ## 从一个热门帖子找到值得复现的实验
 
 [**五条体验路线与各榜前十**](notes/picks.zh-CN.md) · [三项都达标](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=zh) · [高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves&lang=zh) · [低赞高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=zh) · [高回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies&lang=zh) · [近 24 小时](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at&lang=zh) · [附源码链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code&lang=zh) · [观察笔记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes&lang=zh)

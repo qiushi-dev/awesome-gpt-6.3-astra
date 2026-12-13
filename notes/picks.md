@@ -2,7 +2,7 @@
 
 [简体中文](picks.zh-CN.md) · [Full index](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en) · [Sources and limits](index.md)
 
-Snapshot 2026-12-13 21:54 UTC
+Snapshot 2026-12-13 22:57 UTC
 
 ## Five things to try
 
@@ -40,9 +40,9 @@ Guitar fingerings can be ambiguous. Start with a simpler sound. Raise the detect
 
 ## What the filters catch
 
-This snapshot has 4,045 unique post IDs. 545 exceed 300 likes, 329 exceed 300 bookmarks and 96 exceed 100 replies. After overlap, 557 match at least one condition. Bookmarks are available for 4,043 posts.
+This snapshot has 4,051 unique post IDs. 552 exceed 300 likes, 334 exceed 300 bookmarks and 99 exceed 100 replies. After overlap, 564 match at least one condition. Bookmarks are available for 4,049 posts.
 
-Among the qualifying posts, 364 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/b347f849fe4cc4a9b649bebcc7fe724277958015/data/works.json). This is an ID comparison. Several posts can describe the same project.
+Among the qualifying posts, 371 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/b347f849fe4cc4a9b649bebcc7fe724277958015/data/works.json). This is an ID comparison. Several posts can describe the same project.
 
 Counts are observations from different times. The details link shows field sources in the current index. A demo or code link may be unverified.
 
@@ -76,7 +76,7 @@ Counts are observations from different times. The details link shows field sourc
 | [A drawing timelapse test](https://x.com/toyxyz3/status/2131669576094249384) | 11,204 | 6,441 | 724 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131669576094249384) · [Prompt file](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/toyxyz3-f6daa7.md) |
 | [One-pass submission](https://x.com/adrianabelarde/status/2131606865507414464) | 8,048 | 6,004 | 184 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131606865507414464) |
 | [Rebuilding the Sutro Baths from archival plans](https://x.com/sharifshameem/status/2131470229683548483) | 14,920 | 5,989 | 611 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131470229683548483) · [Prompt file](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/sharifshameem-5d2f8a.md) |
-| [A supposed lie detector · entertainment only](https://x.com/aimikoda/status/2131560823101546625) | 12,377 | 4,797 | 587 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131560823101546625) |
+| [Reconstructing the drawing order of a finished illustration](https://x.com/nayuengin/status/2131508644986679510) | 6,772 | 4,930 | 218 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131508644986679510) |
 
 [Browse related posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=en)
 

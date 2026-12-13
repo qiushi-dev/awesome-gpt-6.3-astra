@@ -71,6 +71,7 @@ $('#save-list').onclick=()=>{
   const r=available.get(id)
   lines.push('## '+md(title(r)),'','[@'+md(r.by)+']('+xurl(r)+') · '+r.at,'')
   for(const k of ['demo','code'])if(r[k])lines.push('- ['+(k==='demo'?T('Demo','体验'):T('Code','代码'))+']('+r[k]+')')
+  if(r.context)lines.push('- ['+T(...evidence[r.context.basis])+']('+r.context.url+')')
   if(r.promptLink)lines.push('- ['+T('Community prompt file','社区整理的提示词文件')+']('+r.promptLink+')')
   if(r.revision){
    const rev=r.revision
