@@ -148,6 +148,15 @@ if (DATA/'metrics.tsv').exists():
             row=items[rec['id']]
             row['samples']['M']=measure(rec['at'],*[int(rec[k]) if rec.get(k) else None for k in ('likes','replies','saves','views','reposts')])
             if rec.get('lang'):row['lang']=rec['lang']
+# Compare complete public observations only from the same intermediary.
+thresholds={'likes':300,'saves':300,'replies':100}
+with (DATA/'baselines.tsv').open() as file:
+    for rec in csv.DictReader(file,delimiter='\t'):
+        row=items.get(rec['id'])
+        if not row:continue
+        now=row['samples'].get('M',{})
+        if not all(k in now for k in thresholds) or rec['at']>=now.get('at',''):continue
+        row['baseline']={'at':rec['at'],**{k:int(rec[k]) for k in thresholds}}
 # Link to an immutable commit rather than silently following future changes.
 pins=json.loads((DATA/'revisions.json').read_text())
 landings=json.loads((DATA/'landings.json').read_text())
@@ -169,6 +178,13 @@ for row in items.values():
     safe_link(row,landing['url'],'demo')
     if row.get('demo','').rstrip('/')==landing['url'].rstrip('/'):
         row['htmlAt']=landing['checked']
+if (DATA/'prompt-paths.tsv').exists():
+    with (DATA/'prompt-paths.tsv').open() as file:
+        for key,sha,slug,terms in csv.reader(file,delimiter='\t'):
+            if key not in items:continue
+            assert re.fullmatch('[a-f0-9]{40}',sha) and re.fullmatch('[A-Za-z0-9_-]{1,100}',slug)
+            items[key]['motion']=terms.split(',')
+            items[key]['promptLink']='https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/'+sha+'/prompts/'+slug+'.md'
 for decision in reviewed:
     field=decision['skip']
     assert field in ('post','code','demo') and decision['reason']
@@ -188,7 +204,10 @@ for row in items.values():
     row['via']={k:latest(row,k) for k in ('likes','replies','saves','views','reposts')}
     for k,source in row['via'].items():
         row[k]=row['samples'][source][k] if source else None
-    row['hits']=[k for k,limit in [('likes',300),('saves',300),('replies',100)] if (row[k] or 0)>limit]
+    row['hits']=[k for k,limit in thresholds.items() if (row[k] or 0)>limit]
+    base=row.get('baseline')
+    if base and all(base[k]<=t for k,t in thresholds.items()) and any(row['via'][k]=='M' for k in row['hits']):
+        row['crossed']=True
 filtered=[v for k,v in items.items() if k not in bad and v['samples']]
 filtered.sort(key=lambda x:(-int(x['likes'] or 0),x['id']))
 assert len(filtered)>100

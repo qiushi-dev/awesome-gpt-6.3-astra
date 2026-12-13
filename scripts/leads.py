@@ -11,9 +11,11 @@ LEADS=CACHE/'leads.json'
 manifest=DATA/'leads.tsv'
 p=argparse.ArgumentParser()
 p.add_argument('--discover',action='store_true')
+p.add_argument('--source',help='Restrict discovery to one repository in the source list')
 p.add_argument('--import-checked',action='store_true')
 args=p.parse_args()
 catalog={
+'motionvideohq/awesome-gpt-6-3-astra-motion-design':'README.md',
 'VR-Jobs/ChatGPT-6.3-Astra-1000-Video-Prompts':'README.md',
 'momozi1996/awesome-gpt-6.3-astra-games':'README.md',
 'hhxpoint/awesome-gpt-6.3astra':'data/works.json',
@@ -32,12 +34,15 @@ catalog={
 }
 def read(url):
     with urllib.request.urlopen(url,timeout=18) as resp:return resp.read()
+if args.source and (not args.discover or args.source not in catalog):
+    p.error('Use --source with --discover and a repository listed in catalog')
 if args.discover:
     seen={r['id'] for r in json.loads((DATA/'posts.json').read_text())['rows']}
     with (DATA/'review.tsv').open() as fh:
         seen.update(r['id'] for r in csv.DictReader(fh,delimiter='\t') if r['skip']=='post')
     found={}
     for name,src in catalog.items():
+        if args.source and args.source!=name:continue
         try:
             sha=json.loads(read('https://api.github.com/repos/'+name+'/commits/HEAD'))['sha']
             data=read('https://raw.githubusercontent.com/'+name+'/'+sha+'/'+src).decode()
@@ -70,6 +75,7 @@ if args.import_checked:
         txt=f.with_suffix('.txt').read_text()
         if not re.search(r'gpt[ _.-]*6[._ -]?3|6[.-]3[ _.-]*astra|astra[ _.-]*6[.-]3',txt,re.I):continue
         topic=next((t for t,rx in patterns if re.search(rx,txt,re.I)),'more')
+        if name=='motionvideohq/awesome-gpt-6-3-astra-motion-design' and topic=='more':topic='av'
         records[key]=dict(id=key,by=handle,topic=topic,source=name,revision=sha,file=path)
     with manifest.open('w') as f:
         w=csv.DictWriter(f,fieldnames='id by topic source revision file'.split(),delimiter='\t',lineterminator='\n')

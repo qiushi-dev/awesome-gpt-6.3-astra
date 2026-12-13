@@ -15,10 +15,18 @@ args=argparse.ArgumentParser()
 args.add_argument('--limit',type=int,default=100)
 args.add_argument('--export',action='store_true')
 args.add_argument('--max-age',type=int,default=0,help='Refresh local observations older than N hours. Default fills gaps only.')
+args.add_argument('--near',action='store_true',help='Recheck only below-threshold posts at 70% or more of any cutoff. Requires --max-age.')
 args.add_argument('--leads',type=Path,help='Optional JSON object keyed by public post ID')
 args.add_argument('--only-leads',action='store_true')
 a=args.parse_args()
 rows=json.loads((data/'posts.json').read_text())['rows']
+if a.near:
+    if a.max_age<1 or a.leads or a.export:args.error('use --near with --max-age >= 1 on the existing index only')
+    def proximity(row):
+        m=row['samples'].get('M',{})
+        if row['hits'] or not all(k in m for k in ('likes','saves','replies')):return 0
+        return max(m['likes']/300,m['saves']/300,m['replies']/100)
+    rows=[r for r in rows if .7<=proximity(r)<=1]
 if a.leads:
     leads=[{'id':k,'likes':0,'saves':None} for k in json.loads(a.leads.read_text())]
     if a.only_leads:rows=leads
@@ -41,13 +49,28 @@ def get(row):
         return json.loads(path(row).read_text())
     return out.get(row['id'])
 if a.export:
+    # Retain the first comparable observation. Do not infer missing metrics.
+    first_file=data/'baselines.tsv'
+    first={}
+    if first_file.exists():
+        with first_file.open() as file:
+            first={r['id']:r for r in csv.DictReader(file,delimiter='\t')}
+    def complete(obs):return all(str(obs.get(k,'')).isdigit() for k in ('likes','saves','replies'))
     for row in rows:
         record=get(row)
         if record and record.get('at','')>=out.get(row['id'],{}).get('at',''):
+            old=out.get(row['id'])
+            if old and record['at']>old['at'] and complete(old) and complete(record):
+                first.setdefault(row['id'],old)
             out[row['id']]=record
     with (data/'review.tsv').open() as f:
         for decision in csv.DictReader(f,delimiter='\t'):
             if decision['skip']=='post':out.pop(decision['id'],None)
+    with first_file.open('w') as f:
+        w=csv.DictWriter(f,fieldnames=['id','at','likes','saves','replies'],extrasaction='ignore',delimiter='\t',lineterminator='\n')
+        w.writeheader()
+        for key in sorted(first):
+            if key in out:w.writerow(first[key])
     with dest.open('w') as f:
         w=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore',delimiter='\t',lineterminator='\n')
         w.writeheader()
@@ -97,6 +120,7 @@ def read(row):
     except (TimeoutError,OSError,ValueError) as exc:return type(exc).__name__
 pool=[r for r in rows if due(r)]
 pool.sort(key=lambda x:(get(x) is not None, x['saves'] is not None, -int(x['likes'] or 0)))
+if a.near:pool.sort(key=lambda r:(-proximity(r),r['id']))
 pool=pool[:max(0,a.limit)]
 print('pending',len(pool),flush=True)
 count=Counter()

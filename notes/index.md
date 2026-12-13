@@ -13,6 +13,16 @@ This is a **discovery sample** of public posts attributed to GPT-6.3 Astra. The 
 - A **note** is a question or suggested check by this project. The four studies linked from notes are independent projects, not copies of the linked work. Only a subset has been inspected on X. Further down the long tail, a creator handle, topic and inferred keyword tags may be the only identifying details. The separate commentary filter is hand-tagged, not exhaustive.
 - Metrics are selected separately. For counts observed on the same Shanghai calendar date, we prefer the time-stamped public counter read (M), then the original X page, X search, Flowith, the live-works index and EvalCases. M is an intermediary and may cache X data. Its time is when we retrieved it. Numbers can move in either direction. A click on **+** shows field provenance. For the complete sample per source see the JSON.
 
+## Rechecking posts near the thresholds
+
+[Crossed a threshold](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=crossed&sort=at) compares the first and latest complete FxEmbed readings per post in a [selected sample](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=paired&sort=at). A post must have been at or below all three cutoffs on its [earlier reading](../data/baselines.tsv). At least one newly qualifying count must come from the later FxEmbed reading. Expand the row to see exact UTC retrieval times, raw values and signed changes. Counts may decrease. A post can leave this view after a subsequent check.
+
+We rerun a subset of posts near a cutoff, so the fraction of newly qualifying posts in this sample cannot predict the growth rate of all posts. Upstream caching and unequal observation intervals prevent inferring the precise crossing time or comparing growth rates from raw changes.
+
+## Prompt files
+
+[Prompt file](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=prompt&sort=saves) opens a community transcription at a specific [MotionVideo repository revision](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design). The [manifest](../data/prompt-paths.tsv) matches X post ID, handle, model label, a nonempty prompt field and a corresponding nonempty Markdown file in the Git tree. Topic hints use the same catalog. This checks the reference only. Confirm whether the text was shared by the creator, whether it is complete and whether you can reuse it. The broader Flowith prompt signal has a separate filter. No third-party prompt text is embedded in the page.
+
 ## My list
 
 `＋ List` adds a result to a browser-local selection. **Match X links** handles multiple x.com and twitter.com status URLs, including tracking suffixes and duplicate links. It compares the extracted public IDs with this snapshot without sending the input anywhere. It does not publish submissions. Pasting clears the input after matching. Unknown links stay outside the list.
@@ -64,6 +74,10 @@ npm test
 
 The optional enrichment script calls the public status endpoint for known IDs. It skips observations already on disk unless an age in hours is explicitly requested via `--max-age`. The working cache contains short excerpts to aid review, is excluded from Git and can be discarded. [Exported readings](../data/metrics.tsv) contain counts, ID, timestamp and language only. No API payment or sign-in is needed. A counter snapshot never implies endorsement or a played-through demo.
 
+For a bounded second reading, use `python3 scripts/enrich.py --near --max-age 3 --limit 100`. This selects unqualified posts whose largest measured count divided by the respective cutoff lies between 0.7 and 1.0 inclusive, with at least three hours since the last read. It keeps missing and first-time observations out of this pass. Run the export and collector afterward. The first paired sample used a one-hour minimum.
+
+Pass `--source motionvideohq/awesome-gpt-6-3-astra-motion-design` to `scripts/leads.py --discover` to check only the motion catalog. After importing the eligible posts and rebuilding the index, run `python3 scripts/prompt-links.py --revision <full-commit-id>` to resolve prompt files. Repeat the collector and build for the site. Retain the existing link for an already pinned post.
+
 ## 中文口径
 
 一条记录对应一个 X 帖子 ID。同一作品的不同版本、讨论和转述可能各有一条。默认纳入点赞超过 300、收藏超过 300、回复超过 100 三项中的任意一项。近 24 小时以本次快照为基准，无热度门槛。完整候选保留在「全部帖子」中。收藏数并非全部可得，空值表示未知。每项数据各自取样，详情可以看到来源和时间。指标有近似值，讨论热度也可能源于争议。
@@ -75,3 +89,7 @@ M 表示通过 FxEmbed 接口读取的公开统计，时间为取数时刻，可
 「批量匹配 X 链接」在浏览器本地提取帖子 ID，与本版索引比对，提交匹配后清空输入框。只有已收录的 ID 能加入清单。清单保存在当前浏览器，禁用存储时请先导出再关页。「导出清单」生成全部所选条目的 Markdown 文件，「导出链接」只导出当前筛选的全部结果。分享页面网址不会携带个人清单。
 
 [作品版本索引](repositories.md)按仓库路径合并帖子，同时保留子目录。固定版指向核对时的提交，未执行第三方代码，也无法证明作者发帖时使用的就是这一版本。「体验与固定版本」要求仓库说明中列出了对应的 GitHub Pages 地址，且该地址返回了包含脚本、画布或内嵌页面的 HTML。这个检查不涵盖实际交互、资源加载或部署版本。若帖子指向另外的试玩地址，会保留原地址，避免把预告片的检查结果标给游戏。检查时刻与热度的取样时刻分开记录。
+
+「复查后达标」只比较同一条帖子在 FxEmbed 的两次完整计数。最早一次三项都未超过门槛，最新一次至少一项超过门槛，并且该项采用这次的实测值。展开行可见每项增减和两个取数时间。本次优先复查接近门槛的帖子，不能用这个样本估计全站增长率。缓存会影响数值，取数时刻也不能当成越线时刻。
+
+「含提示词文件」进入 MotionVideo 社区整理的固定版本。按原帖 ID、作者账号、模型名称、非空提示词字段和对应文件作了匹配。尚未逐一验证文字是否完整、是否来自原作者。只有「提示词线索」标签的条目则来自 Flowith 的提示词字段。使用前请核实原帖和授权。

@@ -30,6 +30,8 @@ How high did it bounce? Listen once, then turn on **Show reference**. The progra
 
 Browse posts with **over 300 likes, over 300 bookmarks or over 100 replies**. New posts have a separate feed without a threshold. Expand a result to see when and where the metric was observed. Missing counts stay unknown. [Coverage and limitations](notes/index.md) · [Machine-readable data](data/posts.json)
 
+[Find community prompt files](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=prompt&sort=saves&lang=en) or [catch posts that crossed a threshold](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=crossed&sort=at&lang=en). Expand a rechecked post to compare two observations. We prioritize near misses, so this sample is selective.
+
 **Keep a reading list.** Tap **＋ List** on a result, or open **Match X links** and paste several public post URLs. Export your choices as Markdown with links, counts, observation dates and notes. Matching happens in your browser. Only matched IDs are stored locally.
 
 **[Inspect a specific repository revision](notes/repositories.md)** or [find projects with both a Pages response and a pinned repository](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=documented&lang=en). See four checks you can try, from a reflection in a flooded station to spoken captions in a painted landscape. The version link stays fixed as a project evolves.

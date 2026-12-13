@@ -65,3 +65,27 @@ for(const r of db.rows.filter(row=>row.revision)){
  assert(directory.includes('https://x.com/'+r.by+'/status/'+r.id))
  if(r.htmlAt)assert(directory.includes(r.demo.replace(/\/$/,'')))
 }
+const sourceFile=name=>fs.readFileSync('data/'+name,'utf8').trim().split('\n').filter(Boolean).map(row=>row.split('\t'))
+const firstReads=new Map(sourceFile('baselines.tsv').slice(1).map(([id,at,...metrics])=>[id,[at,...metrics.map(Number)]]))
+const paths=new Map(sourceFile('prompt-paths.tsv').map(([id,...rest])=>[id,rest]))
+assert.equal(paths.size,sourceFile('prompt-paths.tsv').length)
+assert.equal(firstReads.size,sourceFile('baselines.tsv').length-1)
+const qualified=(x,k)=>x[k]>(k==='replies'?100:300)
+const keys=['likes','saves','replies']
+for(const r of db.rows){
+ if(r.baseline){
+  const a=r.baseline,b=r.samples.M
+  assert(Date.parse(a.at)<Date.parse(b.at))
+  assert.deepEqual([a.at,...keys.map(k=>a[k])],firstReads.get(r.id))
+  assert(keys.every(k=>[a[k],b[k]].every(v=>Number.isSafeInteger(v)&&v>=0)))
+ }
+ const crossed=!!r.baseline&&keys.every(k=>!qualified(r.baseline,k))&&keys.some(k=>r.via[k]==='M'&&qualified(r.samples.M,k))
+ assert.equal(!!r.crossed,crossed,r.id)
+ if(!paths.has(r.id)){assert(!r.promptLink);continue}
+ const [sha,slug,terms]=paths.get(r.id)
+ assert.match(sha,/^[0-9a-f]{40}$/)
+ assert.match(slug,/^[A-Za-z0-9_-]{1,100}$/)
+ assert.equal(r.promptLink,'https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/'+sha+'/prompts/'+slug+'.md')
+ assert.deepEqual(r.motion,terms.split(','))
+}
+console.log(db.rows.filter(r=>r.promptLink).length,'prompt files;',db.rows.filter(r=>r.baseline).length,'rechecks;',db.rows.filter(r=>r.crossed).length,'new qualifiers')

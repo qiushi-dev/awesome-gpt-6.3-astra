@@ -38,6 +38,8 @@ for(const zh of [false,true]){
  const sections=[
   [T('Often saved, easy to miss','容易漏掉的高收藏帖'),r=>r.likes!=null&&r.likes<=300&&r.saves>300,'saves','pick=all&only=overlooked'],
   [T('Above all three thresholds','三项都达标'),r=>r.hits.length===3,'saves','pick=all&only=triple'],
+  [T('Newly qualifying in the rechecked sample','复查后达标'),r=>r.crossed,'at','pick=all&only=crossed'],
+  [T('Most bookmarked with a prompt file','附提示词文件的高收藏帖'),r=>r.promptLink,'saves','pick=all&only=prompt'],
   [T('Most bookmarked','高收藏'),r=>r.saves>300,'saves','pick=saves'],
   [T('Most replies','高回复'),r=>r.replies>100,'replies','pick=replies'],
   [T('Most liked','高点赞'),r=>r.likes>300,'likes','pick=likes'],
@@ -51,6 +53,7 @@ for(const zh of [false,true]){
   for(const r of matches.slice(0,10)){
    const text=r.title?.[+zh]||r.tags?.join(' · ')||'@'+r.by
    const links=['['+T('Details','详情')+']('+site+'radar.html?pick=all&lang='+lang+'&q='+r.id+')']
+   if(r.promptLink)links.push('['+T('Prompt file','提示词文件')+']('+r.promptLink+')')
    if(r.demo)links.push('['+T('Demo','体验')+']('+r.demo+')')
    if(r.code)links.push('['+T('Code','源码')+']('+r.code+')')
    table.push('| ['+escape(text)+']('+name(r)+') | '+['likes','saves','replies'].map(k=>metric(r,k)).join(' | ')+' | '+links.join(' · ')+' |')

@@ -30,6 +30,8 @@
 
 一条帖子只要点赞 > 300、收藏 > 300、回复 > 100 中的任意一项达标，就进入热门池。新帖另列，热度不设门槛。点开每行的加号可查看数据来自原帖还是公开索引，以及具体的采集日期。[收录范围与局限](notes/index.md) · [原始计数](data/posts.json)
 
+[按收藏数找社区整理的提示词文件](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=prompt&sort=saves&lang=zh)，或[查看复查后才达标的帖子](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=crossed&sort=at&lang=zh)。点开加号可对照两次计数和取数时间。优先复查接近门槛的帖子，不能据此推算全站热度变化。
+
 **想整理自己的复现清单？** 点「＋ 加入清单」，也可以在「批量匹配 X 链接」中一次粘贴多条公开链接。浏览器只在本地保存匹配到的帖子 ID。点「导出清单」即可拿到带原帖、体验入口、热度、采集时间和笔记的 Markdown 文件。
 
 **[按仓库查看固定版本](notes/repositories.md)**，或[直接找既有仓库、又能取到演示页面的帖子](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=documented&lang=zh)。想追踪东京车站水面上的倒影、对比桃花源的画风与旁白，版本索引里有四个可以直接动手的问题。导出清单时也会保留固定版链接。
