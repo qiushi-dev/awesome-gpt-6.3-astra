@@ -4,10 +4,11 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path')
 const assert=require('node:assert/strict')
 const {notes}=require('../data/rednote.json')
 const url=file=>process.env.BASE_URL?new URL(file,process.env.BASE_URL).href:pathToFileURL(resolve(file)).href
-const isReply=n=>['reply-text','reply-image','fragment','followup','reply-project','reply-method','reply-followup'].includes(n.kind)
+const isReply=n=>['reply-text','reply-image','fragment','followup','body-reply','reply-project','reply-method','reply-followup'].includes(n.kind)
 const posts=new Map(require('../data/posts.json').rows.map(row=>[row.id,row]))
 const hasProject=n=>n.project||n.study||posts.get(n.x)?.demo
-const hot=n=>n.likes>300||n.saves>300||n.comments>100
+const value=(n,k)=>n[k]??(n.rounded?.[k]?Number(n.rounded[k].slice(0,-1))*1e4:-1)
+const hot=n=>value(n,'likes')>300||value(n,'saves')>300||value(n,'comments')>100
 ;(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined})
  try{
@@ -35,10 +36,32 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
     assert.deepEqual([...u.searchParams],[['keyword',notes[i].title]])
    }
    const clickFilter=key=>page.click('[data-filter="'+key+'"]')
-   for(const [key,rule] of Object.entries({projects:hasProject,reply:isReply,body:n=>n.kind==='body',cards:n=>['on-screen','card','reply-image'].includes(n.kind),hot,exercise:n=>n.exercise,x:n=>n.x||n.refs})){
+   for(const [key,rule] of Object.entries({projects:hasProject,reply:isReply,body:n=>n.kind==='body'||n.kind==='body-reply',cards:n=>['on-screen','card','reply-image'].includes(n.kind),hot,exercise:n=>n.exercise,x:n=>n.x||n.refs,timeline:n=>n.duration})){
     await clickFilter(key)
     assert.equal(await count(),notes.filter(rule).length)
     assert(await fits(),width+' '+key)
+   }
+   for(const n of notes.filter(n=>n.duration)){
+    const block=page.locator('article[data-id="'+n.id+'"] .cue[open]')
+    assert.equal(await block.locator('li').count(),n.refs.length)
+    const items=await block.locator('li').evaluateAll(rows=>rows.map(row=>[
+     row.querySelector('.stamp').textContent,row.querySelector('.byline').href,
+     new URL(row.querySelector('.reference').href).searchParams.get('q'),
+     row.querySelector('.more')?.href.split('/').at(-1)??null
+    ]))
+    assert.deepEqual(items,n.refs.map(r=>[Math.floor(r.seconds/60)+':'+String(r.seconds%60).padStart(2,'0'),'https://x.com/'+posts.get(r.id).by+'/status/'+r.id,r.id,r.more?.id??null]))
+   }
+   const sample=notes.find(n=>n.duration)
+   if(sample){
+    const handle='@'+posts.get(sample.refs[0].id).by
+    await page.fill('#q',handle)
+    assert(await page.locator('[data-id="'+sample.id+'"] .cue[open]').isVisible())
+    const cue=page.locator('[data-id="'+sample.id+'"] .cue')
+    await cue.locator('summary').click()
+    await page.click('#lang')
+    assert.equal(await cue.getAttribute('open'),null)
+    await page.click('#lang')
+    await page.fill('#q','')
    }
    await clickFilter('all')
    await page.selectOption('#sort','read')
@@ -85,9 +108,16 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
    for(const field of ['likes','saves','comments']){
     await page.selectOption('#sort',field)
     const ordered=await page.locator('article').evaluateAll(nodes=>nodes.map(n=>n.dataset.id))
-    assert.deepEqual(ordered,[...notes].sort((a,b)=>(b[field]??-1)-(a[field]??-1)).map(n=>n.id))
+    assert.deepEqual(ordered,[...notes].sort((a,b)=>value(b,field)-value(a,field)).map(n=>n.id))
    }
-   const blank=notes.find(n=>n.comments===null)
+   for(const note of notes.filter(n=>n.rounded)){
+    for(const [i,k] of ['likes','saves','comments'].entries()){
+     if(!note.rounded[k])continue
+     const fig=await page.locator('[data-id="'+note.id+'"] dd').nth(i).textContent()
+     assert.equal(fig,lang==='zh'?'≈'+value(note,k)/1000+'k':note.rounded[k])
+    }
+   }
+   const blank=notes.find(n=>n.comments===null&&!n.rounded?.comments)
    if(blank)assert.equal(await page.locator('[data-id="'+blank.id+'"] dd').last().textContent(),'—')
    await page.fill('#q',first.author)
    assert(await count()>=1)
@@ -107,6 +137,13 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
    assert(await page.isVisible('#empty'))
    await page.click('#reset')
    await clickFilter('x')
+   // Reuse the X index. Re-fetching the entire dataset for each credit can
+   // hide broken links behind network timeouts and wastes bandwidth on Pages.
+   const radar=await browser.newPage({viewport:{width,height},hasTouch:width<500,reducedMotion:'reduce'})
+   radar.on('pageerror',e=>errors.push(e.message))
+   radar.setDefaultTimeout(15000)
+   radar.setDefaultNavigationTimeout(45000)
+   let firstTarget=true
    for(const n of notes.filter(n=>n.x||n.refs)){
     const refs=n.x?[{id:n.x}]:n.refs
     const card=page.locator('article[data-id="'+n.id+'"]')
@@ -119,20 +156,30 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
     }
     for(const [index,ref] of refs.entries()){
      const target=await outbound.nth(index).getAttribute('href')
-     await page.goto(new URL(target,page.url()).href)
-     const back=page.locator('.links a[href*="note='+n.id+'"]')
+     const active=lang==='en'?'zh':'en'
+     assert.equal(target,'radar.html?lang='+active+'&pick=all&q='+ref.id)
+     if(firstTarget){
+      await radar.goto(new URL(target,page.url()).href)
+      firstTarget=false
+     }else await radar.fill('#q',ref.id)
+     const back=radar.locator('.links a[href*="note='+n.id+'"]')
      await back.waitFor()
      assert.equal(await back.count(),1)
-     assert.equal(await page.inputValue('#q'),ref.id)
+     assert.equal(await radar.inputValue('#q'),ref.id)
      const backLink=await back.getAttribute('href')
+     assert.equal(backLink,'rednote.html?lang='+active+'&note='+n.id)
+     if(index+1!==refs.length)continue
      await page.goto(new URL(backLink,page.url()).href)
      await page.locator('article').first().waitFor()
      assert.equal(await count(),1)
      assert.equal(await page.locator('article').getAttribute('data-id'),n.id)
+     if(n.duration)assert(await page.locator('.cue[open]').isVisible())
      assert(await fits())
+     await page.click('#reset')
      await clickFilter('x')
     }
    }
+   await radar.close()
    assert.deepEqual(errors,[])
    console.log(width,'RedNote · filters, safe note lookup, prompts, platform links and in-page language switch passed')
    await page.close()

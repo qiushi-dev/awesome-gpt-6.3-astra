@@ -5,6 +5,540 @@
   },
   "notes": [
     {
+      "id": "6b1e52c3000000000b039003",
+      "title": "6.3 Astra｜16种风格提示词整理①",
+      "author": "十月妈妈会发光",
+      "read": "2026-12-14T09:48:03Z",
+      "likes": 50,
+      "saves": 93,
+      "comments": 3,
+      "kind": "on-screen",
+      "topic": [
+        "Sixteen styles, sixteen source posts",
+        "16 种风格，逐段找回原帖"
+      ],
+      "description": [
+        "A 2:43 reel pairs each clip with a brief. The brand launch at 0:26 has a very short request. Its maker shared a longer template later. At 2:14, compare the two passes on the baths.",
+        "这条 2 分 43 秒的短片把作品和提示词并排放。0:26 的品牌片用了一句短指令，作者在回复里另给了长模板。2:14 的浴场复原可以对照两轮要求。"
+      ],
+      "duration": 163,
+      "refs": [
+        {
+          "seconds": 7,
+          "id": "2131468244158726622",
+          "type": "source",
+          "label": [
+            "Wet track at night",
+            "雨夜赛车"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131470009197342729"
+          }
+        },
+        {
+          "seconds": 16,
+          "id": "2131502600424149452",
+          "type": "source",
+          "label": [
+            "Last Trace · a vanishing track",
+            "第二圈消失的赛道"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131506593590116819"
+          }
+        },
+        {
+          "seconds": 26,
+          "id": "2131546810984603878",
+          "type": "source",
+          "label": [
+            "A launch in animated type",
+            "字母变形的品牌发布片"
+          ],
+          "more": {
+            "kind": "template",
+            "id": "2131575518336008331"
+          }
+        },
+        {
+          "seconds": 35,
+          "id": "2131490871396663501",
+          "type": "source",
+          "label": [
+            "Breakwater · a harbor trailer",
+            "暴雨港口预告片"
+          ],
+          "more": {
+            "kind": "source",
+            "id": "2131519873260093850"
+          }
+        },
+        {
+          "seconds": 46,
+          "id": "2131498828822085869",
+          "type": "source",
+          "label": [
+            "Kun transforms into Peng",
+            "鲲化为鹏"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131753847307882806"
+          }
+        },
+        {
+          "seconds": 54,
+          "id": "2131493724316213388",
+          "type": "source",
+          "label": [
+            "Wings around an eclipse",
+            "日食之翼"
+          ]
+        },
+        {
+          "seconds": 66,
+          "id": "2131480908460957867",
+          "type": "source",
+          "label": [
+            "A ride on the Paris Métro",
+            "巴黎地铁换乘"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131480914714931497"
+          }
+        },
+        {
+          "seconds": 75,
+          "id": "2131537806073684464",
+          "type": "source",
+          "label": [
+            "A forest drive at dusk",
+            "暮色森林行车"
+          ]
+        },
+        {
+          "seconds": 84,
+          "id": "2131510090822029437",
+          "type": "source",
+          "label": [
+            "A butterfly says hello",
+            "蝴蝶的旅程"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131510093833531459"
+          }
+        },
+        {
+          "seconds": 95,
+          "id": "2131500967778553909",
+          "type": "source",
+          "label": [
+            "Two takes on a gummy bear",
+            "软糖熊同题对照"
+          ]
+        },
+        {
+          "seconds": 104,
+          "id": "2131513729556815971",
+          "type": "source",
+          "label": [
+            "Little Wing · fretboard and tab",
+            "吉他指板与六线谱"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131516434417398239"
+          }
+        },
+        {
+          "seconds": 114,
+          "id": "2131501359803642098",
+          "type": "source",
+          "label": [
+            "LilyPond · fugue in D minor",
+            "D 小调管风琴赋格"
+          ]
+        },
+        {
+          "seconds": 125,
+          "id": "2131468152685121921",
+          "type": "source",
+          "label": [
+            "London’s Crystal Palace",
+            "伦敦水晶宫"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131471492412027075"
+          }
+        },
+        {
+          "seconds": 134,
+          "id": "2131470229683548483",
+          "type": "source",
+          "label": [
+            "The Sutro Baths",
+            "苏特罗浴场"
+          ],
+          "more": {
+            "kind": "method",
+            "id": "2131472455046930477"
+          }
+        },
+        {
+          "seconds": 145,
+          "id": "2131539183445446770",
+          "type": "source",
+          "label": [
+            "Vespers of the Drowned",
+            "沉水圣堂"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131542310315835418"
+          }
+        },
+        {
+          "seconds": 154,
+          "id": "2131469004669956438",
+          "type": "source",
+          "label": [
+            "A canoe in a storm",
+            "雷暴独木舟"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131471338200256652"
+          }
+        }
+      ],
+      "where": [
+        "Pause at a time below to read the card. We matched the displayed credits and subjects with X posts. Some long prompts scroll. Check the source for the full wording.",
+        "按下方时间暂停，左侧看署名，右侧看指令。我们按署名和作品逐段对照了 X 帖子。长指令会滚动，完整表述请回原帖核对。"
+      ]
+    },
+    {
+      "id": "6b1e7255000000000401b8f4",
+      "title": "GPT 6.3 Astra 1000条cases 整理出这9个",
+      "author": "林悦己Cheer",
+      "read": "2026-12-14T09:21:06Z",
+      "likes": 2706,
+      "saves": 3378,
+      "comments": 172,
+      "kind": "guide",
+      "topic": [
+        "Nine stops in a 4:49 roundup",
+        "4 分 49 秒合集里的九个出处"
+      ],
+      "description": [
+        "The editor groups many works by theme. These nine frames lead back to posts on X. At 2:53 the credited sports account is sharing someone else’s analysis. At 3:01 the guitarist’s lesson has a separate prompt reply.",
+        "这篇按主题串起许多作品。我们从画面署名找回了九处 X 帖子。2:53 的体育账号转发了他人的进球分析，3:01 的吉他教学则能直接找到发布者的提示词回复。"
+      ],
+      "duration": 289,
+      "refs": [
+        {
+          "seconds": 20,
+          "id": "2131579293029597259",
+          "type": "source",
+          "label": [
+            "A Japanese street in 19 shots",
+            "19 个镜头的街景短片"
+          ],
+          "more": {
+            "kind": "method",
+            "id": "2131636378396213690"
+          }
+        },
+        {
+          "seconds": 27,
+          "id": "2131519395314925694",
+          "type": "source",
+          "label": [
+            "An ink dragon drawn with code",
+            "水墨中国龙"
+          ],
+          "more": {
+            "kind": "variant",
+            "id": "2132081812608626897"
+          }
+        },
+        {
+          "seconds": 43,
+          "id": "2131498828822085869",
+          "type": "source",
+          "label": [
+            "Zhuangzi’s wandering",
+            "庄子《逍遥游》"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131753847307882806"
+          }
+        },
+        {
+          "seconds": 78,
+          "id": "2131492760255369600",
+          "type": "source",
+          "label": [
+            "A 64 KiB city in ARM assembly",
+            "64 KiB 汇编城市"
+          ]
+        },
+        {
+          "seconds": 136,
+          "id": "2131495293971832968",
+          "type": "source",
+          "label": [
+            "Lyrics, Suno and a music video",
+            "从歌词到 Suno 作曲与 MV"
+          ]
+        },
+        {
+          "seconds": 173,
+          "id": "2131526392219386280",
+          "type": "source",
+          "label": [
+            "Goal analysis · a repost",
+            "对阵埃及的进球拆解 · 转载"
+          ],
+          "more": {
+            "kind": "original",
+            "id": "2131471102853722370"
+          }
+        },
+        {
+          "seconds": 181,
+          "id": "2131513729556815971",
+          "type": "source",
+          "label": [
+            "Little Wing · annotated performance",
+            "吉他现场逐音拆解"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131516434417398239"
+          }
+        },
+        {
+          "seconds": 197,
+          "id": "2131543893795639654",
+          "type": "source",
+          "label": [
+            "A low-poly bottle from photos",
+            "照片转低多边形瓶子"
+          ]
+        },
+        {
+          "seconds": 221,
+          "id": "2131503341771645090",
+          "type": "source",
+          "label": [
+            "Glass UI on a phone",
+            "手机上的玻璃界面"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131504810549711274"
+          }
+        }
+      ],
+      "where": [
+        "Each timestamp points to a frame we checked within a chapter. The dragon brief belongs to the artist’s later comparison. Treat it as a separate run.",
+        "时间点取自能看到作品的画面，章节内可能还有其他例子。墨龙的长指令在同一作者后来的对比帖下，需和首条成片分开看。"
+      ]
+    },
+    {
+      "id": "6b1e919d000000001203fe41",
+      "title": "夜色中国-by gpt 6.3 astra-附完整提示词",
+      "author": "AI says",
+      "read": "2026-12-14T09:43:59Z",
+      "likes": 9,
+      "saves": 3,
+      "comments": 1,
+      "kind": "reply-image",
+      "topic": [
+        "A night skyline on a floating island",
+        "夜色中国，悬岛上的灯光"
+      ],
+      "description": [
+        "One reply looks empty until you open the tall image. It specifies a single-file Three.js scene, gaps between towers, boats crossing the river, lights on the wall and two different pagoda reflections.",
+        "唯一一条作者回复只发了长图。图里写了单文件 Three.js 场景，细到上海高楼之间要留空隙、江上有船穿行、长城沿线布灯、日月双塔倒影要有色差。"
+      ],
+      "where": [
+        "Open the picture in the creator’s reply and zoom in. Compare the Great Wall and the river sections with the first seconds of the 12-second clip.",
+        "点开作者评论里那张长图，放大看长城和黄浦江两段，再回到 12 秒视频开头对照。"
+      ],
+      "exercise": [
+        "Build a small night diorama of a harbor I invent. Let me orbit the view. Give the lighthouse a slow pulse and a matching streak on the sea. Stop the clock and hide the lamp. The light on the waves should vanish too.",
+        "做一座虚构的小港夜景，让我转动视角。灯塔缓慢闪动，海面随之出现光带。暂停时间，关掉灯塔，检查水面的光带能否一起消失。"
+      ]
+    },
+    {
+      "id": "6b1eb903000000001300acc7",
+      "title": "GPT-6.3Astra：这才配叫空间相册",
+      "author": "大斯R1",
+      "read": "2026-12-14T09:11:52Z",
+      "likes": 3582,
+      "saves": 1626,
+      "comments": 418,
+      "kind": "reply-method",
+      "topic": [
+        "A travel album you can walk through",
+        "能走进去的空间相册"
+      ],
+      "description": [
+        "The maker describes building geometry in Blender and presenting it in Three.js. Multiple views at Hemu helped align the scene. Later changes added a first-person walk, footsteps in snow and changing light.",
+        "作者在回复中把流程拆成 Blender 建模和 Three.js 展示。用禾木观景台附近多个角度的资料对齐场景，之后再改第一人称行走、踩雪声和光线。"
+      ],
+      "where": [
+        "Expand the question about Blender versus Three.js and the thread about source photos. The author mentions plans for a skill. We did not find a public download in the replies we checked.",
+        "展开问建模工具的那一层，再看问原始照片的分支。作者提到打算整理成 Skill，本次查看的回复里没见到公开下载地址。"
+      ],
+      "exercise": [
+        "Rebuild one corner of a public square from three of my photos. Hold the fourth back. Find the same camera in the model and line up the roof edge, a bench and the paving joints. Mark areas where the photos give no evidence.",
+        "用我提供的三张广场照片搭一角场景。留出第四张做验证，调出同一机位，核对屋檐、长椅和地砖缝能否同时对齐。把照片里看不到的区域单独标出来。"
+      ]
+    },
+    {
+      "id": "6b1cba4b000000001203e443",
+      "title": "GPT 6.3 Astra视频建模实测",
+      "author": "竹杖芒鞋轻胜马",
+      "read": "2026-12-14T10:01:10Z",
+      "likes": 79,
+      "saves": 52,
+      "comments": 15,
+      "kind": "body-reply",
+      "topic": [
+        "Two cameras on a lakeside road",
+        "同一条湖边路，实拍和重建上下对齐"
+      ],
+      "description": [
+        "The phone clip is above the reconstruction. At 0:06 compare the people on the left and the flower beds on the right. The maker describes using Python, NumPy and ModernGL and flags the walking motion as a weak spot.",
+        "上半屏是手机实拍，下半屏是重建。0:06 对照左侧行人和右侧花带。作者在回复中提到 Python、NumPy 和 ModernGL，也指出行走动作的细节还有偏差。"
+      ],
+      "where": [
+        "The post gives the instruction for matching timing. Expand the questions about the software and the person on the left for the two follow-ups.",
+        "正文有同步时间点的指令。展开问用了什么软件和左边的人如何生成的两条评论，可以看到作者的补充。"
+      ],
+      "exercise": [
+        "Take a 12-second clip I recorded of a walkway. Make a simple 3D scene with the same camera motion. Show both tracks together and pause at 3, 6 and 9 seconds. Mark one fixed landmark at each pause and show the offset in pixels.",
+        "用我拍的 12 秒步道视频做一个同机位运动的简化三维场景。上下同步播放，在 3、6、9 秒暂停。每次标一处固定地标，显示两边的像素偏差。"
+      ]
+    },
+    {
+      "id": "6b1cefb80000000012038293",
+      "title": "GPT-6.3Astra18分钟万神庙建模渲染",
+      "author": "AI.Simplify",
+      "read": "2026-12-14T10:01:28Z",
+      "likes": 122,
+      "saves": 130,
+      "comments": 12,
+      "kind": "body-reply",
+      "topic": [
+        "The Pantheon in section",
+        "万神庙的剖面与建模过程"
+      ],
+      "description": [
+        "A cutaway of the dome is visible at 0:06. The maker says this 58-second post uses intermediate Blender frames. The brief asks for seven views and a 60-second film. The companion post shows the finished walkthrough.",
+        "约 0:06 能看到穹顶剖面。作者说这条 58 秒的视频用了 Blender 过程帧。正文要求七个机位、60 秒成片。另有一篇笔记展示漫游效果。"
+      ],
+      "pair": {
+        "id": "6b1ce160000000000901c76f",
+        "label": [
+          "Watch the 45-second tour",
+          "看 45 秒漫游"
+        ]
+      },
+      "where": [
+        "Find section four for the camera instructions and section six for the deliverables. In a reply the maker explains where the intermediate images came from.",
+        "正文第四节写运镜，第六节列交付物。作者在问建模过程怎样做成动画的评论下解释了过程帧来源。"
+      ]
+    },
+    {
+      "id": "6b1ce160000000000901c76f",
+      "title": "【实测】GPT-6.3Astra18分钟万神庙建模渲染",
+      "author": "AI.Simplify",
+      "read": "2026-12-14T10:01:19Z",
+      "likes": 83,
+      "saves": 103,
+      "comments": 13,
+      "kind": "body-reply",
+      "topic": [
+        "The Pantheon from the marble floor",
+        "从大理石地面看万神庙"
+      ],
+      "description": [
+        "The first seconds look across the floor into the rotunda. This published tour runs 45 seconds, while the brief asks for a minute. The maker reports a single request and 18 minutes of work. The source project was requested but is not verified here.",
+        "开头从地面望向圆厅。实发视频 45 秒，正文目标一分钟。作者回复称一轮提出要求，用了 18 分钟。交付清单里还列出了工程文件，本站没有取得文件核验。"
+      ],
+      "pair": {
+        "id": "6b1cefb80000000012038293",
+        "label": [
+          "Inspect the 58-second build",
+          "看 58 秒建模过程"
+        ]
+      },
+      "where": [
+        "See the creator replies about the run and compare the ceiling and columns with the 58-second modeling post.",
+        "看作者对一轮生成和耗时的回答，再用 58 秒的建模过程对照穹顶和柱列。"
+      ]
+    },
+    {
+      "id": "6b1d6ef6000000000902f915",
+      "title": "GPT-6.3 Astra (max) 不到40分钟做出来的",
+      "author": "鶏白湯Solo Dev",
+      "read": "2026-12-14T09:22:52Z",
+      "likes": 1403,
+      "saves": 603,
+      "comments": 150,
+      "kind": "repost",
+      "topic": [
+        "Kōenji Station in two eras",
+        "高圆寺站的两个年代"
+      ],
+      "description": [
+        "The station sign and walkthrough match @norio’s scene. The public project includes a present-day platform and a version a century later. The author also calls out an odd sign direction.",
+        "站牌和漫游画面对应 @norio 的高圆寺站。公开工程包含相隔一百年的两个版本。原作者还指出了站名方向标示的异常。"
+      ],
+      "x": "2131707015533871262",
+      "project": {
+        "repo": "norio/tokyo-platform",
+        "sha": "7108fac20b84eff79ce883fa3d9161f4b738f5e5",
+        "checked": "2026-12-14",
+        "site": "https://norio.github.io/tokyo-platform/"
+      },
+      "where": [
+        "Follow the X post to the author’s later project link. The repository describes the 2026 and 2126 views. We checked the project page response and pinned the source revision.",
+        "从 X 原帖可以追到作者后续发布的项目链接。仓库说明列了 2026 和 2126 两个视角。已核对项目页响应，并固定源码版本。"
+      ]
+    },
+    {
+      "id": "6b1e9c77000000000901df26",
+      "title": "6.3 Astra 干出来了个这",
+      "author": "陆三金",
+      "read": "2026-12-14T09:25:22Z",
+      "likes": 405,
+      "saves": 228,
+      "comments": 115,
+      "kind": "reply-text",
+      "topic": [
+        "A water course with two surprise stages",
+        "水上闯关的两个彩蛋"
+      ],
+      "description": [
+        "The Blender brief calls for ten regular stages and two comic surprises. A follow-up explains the moving camera. This cut is promotional footage. A public playable build was not visible in the thread we read.",
+        "作者贴出的 Blender 指令要求十个常规关卡和两个搞笑彩蛋。有人问游戏镜头为什么在漫游，作者解释这是宣传片。本次看到的讨论里没有公开试玩地址。"
+      ],
+      "where": [
+        "Look for the creator’s long reply about stages. Then expand the question about the moving camera to distinguish a fly-through from player control.",
+        "先看作者写关卡数量的长回复，再展开问镜头为什么漫游的那一层，核实画面里的视角由谁控制。"
+      ]
+    },
+    {
       "id": "6b1f6e5100000000290129a7",
       "title": "gpt-astra 6.3修复后的山威校园数字模型",
       "author": "Nulladev Official",
@@ -125,6 +659,157 @@
       ]
     },
     {
+      "id": "6b1e8d3e000000000d0390fc",
+      "title": "GPT-6.3 Astra 连手绘过程都能模拟了",
+      "author": "韦拉酷爸",
+      "read": "2026-12-14T09:53:05Z",
+      "likes": 6,
+      "saves": 6,
+      "comments": 3,
+      "kind": "reply-text",
+      "topic": [
+        "A drawing replay made after the picture",
+        "先有成图，再有手绘过程"
+      ],
+      "description": [
+        "The creator asks for a finished illustration first, then a simulated drawing sequence. The post points to the fading sketch at 0:16 and two eye highlights at 0:24. A convincing replay can be constructed after the fact.",
+        "评论里的指令先要一张成图，再模拟绘制过程。正文让读者留意 0:16 淡下去的草稿和 0:24 出现的两处眼部高光。看似连贯的绘制录像也可以事后制作。"
+      ],
+      "where": [
+        "The creator reply contains both steps. The clip lasts 31 seconds. Compare the two time marks with the final drawing.",
+        "评论区带作者标记的回复写了先后两步。视频共 31 秒，可按这两个时间点与末帧对照。"
+      ]
+    },
+    {
+      "id": "6b1ea085000000002a007437",
+      "title": "6.3 Astra直出的视频，提示词放评论区啦",
+      "author": "职场干饭人",
+      "read": "2026-12-14T09:52:49Z",
+      "likes": 13,
+      "saves": 12,
+      "comments": 3,
+      "kind": "reply-text",
+      "topic": [
+        "Twenty seconds with no subject specified",
+        "不限题材的 20 秒动效"
+      ],
+      "description": [
+        "The author specifies duration and leaves the subject open. Light trails converge into a bright center around 0:05. Two later comments by the maker flag stutter during 4K playback.",
+        "作者只限定时长和视觉目标，题材交给模型自选。约 0:05，青金色光轨在画面中心聚集。作者又在两条评论中补充了 4K 播放卡顿的问题。"
+      ],
+      "where": [
+        "Look for the long creator comment mentioning 20 seconds. The two shorter replies describe playback quality.",
+        "看提到 20 秒的作者长评，另外两条短评补充了播放体验。"
+      ]
+    },
+    {
+      "id": "6b1ca2d900000000130040a8",
+      "title": "单条提示词生成空间站漫游｜GPT-6.3",
+      "author": "轴",
+      "read": "2026-12-14T09:53:14Z",
+      "likes": 6,
+      "saves": 4,
+      "comments": 1,
+      "kind": "repost",
+      "topic": [
+        "A walk through an orbital greenhouse",
+        "从栽培舱走到环形舷窗"
+      ],
+      "description": [
+        "A 90-second tour goes from growing lights to a command deck. The Chinese summary credits @notjazii. The original mentions one hour in Three.js with no outside assets. The maker confirms one prompt in a reply without giving its wording.",
+        "90 秒漫游从栽培灯一路走到指挥台。整理者在正文里标了 @notjazii。X 原帖提到一小时、Three.js 和不使用外部素材。作者在追问下确认只用了一条指令，没有贴出原文。"
+      ],
+      "x": "2131508389771460956",
+      "where": [
+        "The RedNote reply is the curator’s summary. Follow the X entry to check the maker’s own description.",
+        "小红书回复为整理者的转述。点 X 同作查看原发布者对实现方式的描述。"
+      ]
+    },
+    {
+      "id": "6b1f68e4000000001203b4ed",
+      "title": "6.3Astra游戏强1000倍的提示词",
+      "author": "知名财经（AI版）",
+      "read": "2026-12-14T09:51:52Z",
+      "likes": 121,
+      "saves": 193,
+      "comments": 10,
+      "kind": "on-screen",
+      "topic": [
+        "Blind playtesting in two posts",
+        "从评论到独立帖的游戏盲评指令"
+      ],
+      "description": [
+        "The image shows a later post by Matt Shumer. His earlier comment describes separating the editor and a blind reviewer. The “1000×” headline sets an ambition and supplies no measured gain.",
+        "截图对应 Matt Shumer 后来单独发布的帖子。更早的一条评论就写了让修改游戏的智能体和盲评者分工。标题中的「1000 倍」是目标，帖子没有给出测量结果。"
+      ],
+      "refs": [
+        {
+          "id": "2132208873868292126",
+          "type": "source",
+          "label": [
+            "Standalone prompt",
+            "独立帖"
+          ]
+        },
+        {
+          "id": "2131993243126522223",
+          "type": "source",
+          "label": [
+            "Earlier reply",
+            "更早的评论"
+          ]
+        }
+      ],
+      "where": [
+        "Compare the X reply with the standalone version. Ask who chose the inputs and whether the reviewer knew which build was new.",
+        "对照 X 评论版和独立帖，特别看由谁选取测试片段、盲评者是否知道哪版更新。"
+      ],
+      "exercise": [
+        "Prepare two unlabelled builds of my own puzzle. Replay the same three input sequences in both. Randomize left and right, record where the goal becomes clear and note any blocked move. Reveal the versions only after the written verdict.",
+        "拿我自己的解谜游戏做两版，隐藏版本名。用同样的三段输入分别回放，随机交换左右顺序。先记录何时看懂目标、哪一步卡住，再揭晓版本。"
+      ]
+    },
+    {
+      "id": "6b1d2bf6000000002503806e",
+      "title": "gpt6.3 生成真实场景视频的提示词",
+      "author": "每天聊点正事",
+      "read": "2026-12-14T09:54:07Z",
+      "likes": 5,
+      "saves": 10,
+      "comments": null,
+      "kind": "body",
+      "topic": [
+        "Sea Train · a second pass for realism",
+        "海上列车的第二轮真实感检查"
+      ],
+      "description": [
+        "The attached screenshot names @alin_zone. The follow-up asks reviewers to inspect separate cuts for details that look artificial. The earlier post links to the first Blender brief.",
+        "配图保留了 @alin_zone 的署名。第二轮要求把片段拆开，让评审各自指出哪里有渲染感。往前追能看到最初的 Blender 要求。"
+      ],
+      "refs": [
+        {
+          "id": "2131613273611247986",
+          "type": "source",
+          "label": [
+            "Revision",
+            "修订指令"
+          ]
+        },
+        {
+          "id": "2131582405899419696",
+          "type": "source",
+          "label": [
+            "First cut",
+            "首版与回复"
+          ]
+        }
+      ],
+      "where": [
+        "The still of a seat by the water belongs to the revision. The opening scene and export instructions are in the earlier thread.",
+        "水边车厢座椅的画面属于修订版。海岸场景和导出要求写在早先那条作品的回复里。"
+      ]
+    },
+    {
       "id": "6b1e9568000000001100c63d",
       "title": "GPT-6.3 Astra用Blender做的动态分镜",
       "author": "jay",
@@ -237,6 +922,356 @@
       "exercise": [
         "Build six visible steps and a landing. Walk up, pause on the third step and come back down. From the side, check whether the feet float and whether a switch on the landing works from below.",
         "搭六级台阶和平台。走到第三级停一下，登顶再下楼。从侧面看脚底是否悬空，再检查站在楼下能否误触平台上的开关。"
+      ]
+    },
+    {
+      "id": "6b1e5ef80000000009017702",
+      "title": "GPT6.3Astra写出《三体》二向箔",
+      "author": "苗mwh",
+      "read": "2026-12-14T09:12:29Z",
+      "likes": 3616,
+      "saves": 943,
+      "comments": 479,
+      "kind": "reply-method",
+      "topic": [
+        "When the bottom edge flattens first",
+        "从底部开始的降维"
+      ],
+      "description": [
+        "Look at the lower edge at 0:20. The maker describes a Python mesh, a Metal shader and a separate fall time for each vertex. The on-screen counter reads 919,845 vertices. The prompt sequence was staged for the film.",
+        "留意 0:20 先被压平的底边。作者提到 Python 网格、Metal 着色器和每个顶点各自的落下时刻。画面自报 919,845 个顶点，作者还说明片中输入提示词的过程是重演。"
+      ],
+      "where": [
+        "Compare the changing silhouette with the author’s comments on the mesh, outside assets and separately generated cover. The overlay supplies the count.",
+        "对着轮廓变化看作者谈网格、外部素材和单独生成封面的几条回复。顶点数取自片中标注。"
+      ]
+    },
+    {
+      "id": "6b1e6f5d0000000028021d11",
+      "title": "字都没漏，GPT6.3竟然全猜对了！",
+      "author": "小五Rachel",
+      "read": "2026-12-14T09:14:14Z",
+      "likes": 1861,
+      "saves": 577,
+      "comments": 225,
+      "kind": "on-screen",
+      "topic": [
+        "One repeated character, three traces",
+        "三个「日」的笔画对照"
+      ],
+      "description": [
+        "Three instances of the same character occur at positions one, two and five in a short writing exercise. Around 0:17, the clip compares the timing of those strokes. The repeated pattern gives the task an extra clue.",
+        "这段书写练习里，第 1、2、5 个字都是「日」。约 0:17，画面把三处的笔画时序放到一起比较。重复结构也给猜测提供了一条线索。"
+      ],
+      "where": [
+        "Pause at the three aligned traces near the bottom. Compare the repeated shapes with the initial question on screen.",
+        "暂停看底部并排的三组轨迹，再往前对照画面里最初的问题。"
+      ],
+      "exercise": [
+        "Make three short recordings of my own invented symbols. Repeat one symbol in two positions. Shuffle the recordings and ask a reviewer to match the repeats before showing the originals. Track wrong matches and abstentions separately.",
+        "我自己写三个虚构符号并录下过程，其中一个符号在不同位置重复。打乱片段，让观察者先找重复项，最后才看答案。分开记录配错和无法判断的次数。"
+      ]
+    },
+    {
+      "id": "6b1d8ed1000000002903f452",
+      "title": "gpt 6.3astra 神之一笔",
+      "author": "向日葵",
+      "read": "2026-12-14T09:10:15Z",
+      "likes": null,
+      "saves": 1968,
+      "comments": 2027,
+      "kind": "work",
+      "topic": [
+        "What the English hint gives away",
+        "一句英文提示透露了多少"
+      ],
+      "description": [
+        "In this 18-second example the writer gives a language hint. The clip also carries pen and room sounds. The answer is a familiar English phrase. A single success does not isolate which clue helped.",
+        "18 秒示例提前给出了英语线索，也保留了笔声和环境声，答案是常见短句。凭这一次猜中，无法单独判断是哪一种线索起了作用。"
+      ],
+      "rounded": {
+        "likes": "1万"
+      },
+      "where": [
+        "Check the language hint in the post before comparing the last reveal with the repeated-character example.",
+        "先看正文中的语言提示，再把结尾揭晓和另一篇重复汉字的例子放在一起看。"
+      ]
+    },
+    {
+      "id": "6b1eb2980000000026012564",
+      "title": "字都挡住了，gpt6.3astra还能猜对",
+      "author": "翔子玩ai，真好玩",
+      "read": "2026-12-14T09:15:58Z",
+      "likes": null,
+      "saves": 2352,
+      "comments": 461,
+      "kind": "work",
+      "topic": [
+        "A final character supplied by context",
+        "最后一个字靠什么补全"
+      ],
+      "description": [
+        "At about 0:53 this explanation reaches the first two characters of a phrase about rain. Around 0:58 the last character follows naturally from context. The explanation offers one possible strategy. The recording alone cannot establish what the model relied on.",
+        "约 0:53 讲到「下雨」，0:58 左右最后一个「了」也能由语境补出。视频演示了一种可行的推断方式，无法从成片确认模型内部实际用了哪一步。"
+      ],
+      "rounded": {
+        "likes": "1.3万"
+      },
+      "where": [
+        "Watch the last 13 seconds of the 1:06 clip twice. Pause before the last character appears and try supplying it from the phrase alone.",
+        "看 1 分 06 秒视频的最后 13 秒。最后一个字出现前暂停，试试仅凭前半句能不能补出来。"
+      ]
+    },
+    {
+      "id": "6b1eb309000000001300519a",
+      "title": "GPT6.3-Astra是神",
+      "author": "J\"\"",
+      "read": "2026-12-14T09:30:08Z",
+      "likes": 1863,
+      "saves": 397,
+      "comments": 400,
+      "kind": "on-screen",
+      "topic": [
+        "Leave room for a question mark",
+        "给问号留一个位置"
+      ],
+      "description": [
+        "The response still shows uncertainty near 0:26. The replay around 0:31 reveals the request and the full English question. This is a useful comparison with a clip that only shows the final answer.",
+        "约 0:26，画面中的回答还带着问号。到 0:31 左右，回放显示原先的书写猜测要求和完整英文问句。可以对照只给最终答案的视频，看中途还有哪些不确定。"
+      ],
+      "where": [
+        "Pause on the uncertain character before the replay and note which words are already visible.",
+        "回放开始前先暂停，记下哪些位置还没确定，哪些英文单词已经出现。"
+      ]
+    },
+    {
+      "id": "6b1e2ca40000000016008eb4",
+      "title": "暂停视频。狗就消失了",
+      "author": "Metaphysicae",
+      "read": "2026-12-14T09:29:17Z",
+      "likes": 3226,
+      "saves": 1097,
+      "comments": 436,
+      "kind": "work",
+      "topic": [
+        "Pause and the dog disappears",
+        "一按暂停，狗就消失了"
+      ],
+      "description": [
+        "Follow the dog in moving dots, then freeze the image. We found similar clips under more than one X account. No single source was clear enough to credit. Try the same perceptual test with the animals in Ghost Current.",
+        "盯住点阵里移动的狗，再按暂停。多个 X 账号都出现过类似片段，现有线索不足以指定原作。本站的「幽流」可以换几种动物做同样的知觉测试。"
+      ],
+      "caption": true,
+      "study": "drift",
+      "where": [
+        "The post has no separate title. Search by the short caption excerpt and match the byline. In our study, turn Trace off before pausing.",
+        "原笔记没有单列标题，搜索时使用正文节选并核对署名。在本站实验中先关闭轨迹，再暂停观察。"
+      ]
+    },
+    {
+      "id": "6b1cfb6f000000000901ee57",
+      "title": "来自GPT-6.3 Astra前端之神的炫技之作",
+      "author": "云川",
+      "read": "2026-12-14T09:38:45Z",
+      "likes": 999,
+      "saves": 301,
+      "comments": 44,
+      "kind": "reply-method",
+      "topic": [
+        "Wisteria above a cascade",
+        "紫藤垂落的小瀑布"
+      ],
+      "description": [
+        "The maker used photos of real cascades and revised the color, geometry and camera in separate passes. The replies mention a Three.js scene and work on lighting in Blender.",
+        "作者用实景瀑布照片做参考，分别调整颜色、立体造型和机位。回复提到 Three.js 场景和在 Blender 里打磨光线。"
+      ],
+      "where": [
+        "Find the author’s answer to the request for a single prompt. The maker describes the iterations. A public play link was not visible in the thread we read.",
+        "看索要一条提示词的评论下面，作者分步解释了修改过程。本次查看的回复中没找到公开试玩链接。"
+      ]
+    },
+    {
+      "id": "6b1d1f5e000000000c00ef7d",
+      "title": "GPT-6.3 建模已经离谱到能造城了？",
+      "author": "饿霸猪",
+      "read": "2026-12-14T09:25:46Z",
+      "likes": 726,
+      "saves": 334,
+      "comments": 99,
+      "kind": "reply-method",
+      "topic": [
+        "Turning around at a gate in Quanzhou",
+        "泉州寺门回望街道"
+      ],
+      "description": [
+        "The creator reports ten revisions over roughly four hours and 14 views selected from 42 cameras. The reverse angle looking back through the gate tests how much of the surrounding street was built.",
+        "作者自述约四小时、十轮修改，从 42 个机位里用了 14 个。最值得看的角度是穿过寺门再回头，刚才看不到的街道也进入画面。"
+      ],
+      "where": [
+        "Read the camera discussion and the clarification about distances in the model. The maker flags deviations from the real city.",
+        "看谈相机数量的回复，再看作者对距离的说明。模型中的距离与真实城市有偏差。"
+      ],
+      "exercise": [
+        "Build the corner of a fictional market from my plan. Show the entrance from the street, walk through it and turn back. Keep the same stalls and roofline visible through the arch. Export both views with the cameras marked on the plan.",
+        "按我的平面图搭一处虚构市集。先从街上看入口，穿过拱门再回头。核对门洞里的摊位和屋顶线是否一致。导出正反两张图，附上平面图里的机位。"
+      ]
+    },
+    {
+      "id": "6b1c6cec000000002903eb31",
+      "title": "gpt6.3astra 震撼发布，鹈鹕测试",
+      "author": "好玩的 ai",
+      "read": "2026-12-14T09:23:25Z",
+      "likes": 281,
+      "saves": 61,
+      "comments": 123,
+      "kind": "reply-method",
+      "topic": [
+        "What is inside the pelican SVG?",
+        "鹈鹕 SVG 里装了什么"
+      ],
+      "description": [
+        "The author confirms the first sunset picture uses a generated PNG. A second lighthouse attempt asks for no image tool. Without the source files, the second image’s vector construction remains unverified.",
+        "作者确认第一张日落图使用了生成的 PNG。第二张灯塔图加上了不使用生图工具的要求。没有拿到第二张的文件，无法确认是否全部由矢量路径组成。"
+      ],
+      "where": [
+        "Expand the question challenging the first image’s vector format. Compare that answer with the instructions given for image two.",
+        "展开质疑图一能否为矢量图的评论，对照第二张的新增要求。"
+      ],
+      "exercise": [
+        "Draw a ferry at dusk in one SVG. Make the wake, cabin lights and clouds independently editable. List all embedded images and external dependencies. Hide the wake group and verify that the hull remains intact.",
+        "用一个 SVG 画傍晚的渡船。水迹、舱灯、云层分别可编辑。列出所有嵌入位图和外部依赖。隐藏水迹分组，检查船体是否完整。"
+      ]
+    },
+    {
+      "id": "6b1cfe5300000000260131d5",
+      "title": "gpt6.3Astra思考强度拉满五分钟干出来了",
+      "author": "yw",
+      "read": "2026-12-14T09:26:08Z",
+      "likes": 778,
+      "saves": 246,
+      "comments": 109,
+      "kind": "reply-method",
+      "topic": [
+        "A bell in the rain",
+        "雨中的金属铃"
+      ],
+      "description": [
+        "Rain and movement animate still artwork in a 30-second piece. The maker credits Python, reports about five minutes of work and acknowledges a continuity problem across shots.",
+        "30 秒短片在静态画面上添加雨和运动。作者说使用 Python、耗时约五分钟，也承认前后分镜有连贯性问题。"
+      ],
+      "where": [
+        "Look for the author’s explanation of the animation and the exchange about continuity. The reply rules out Blender for this run.",
+        "看解释如何做动效的作者回复，再看讨论分镜衔接的分支。作者说明这次没用 Blender。"
+      ]
+    },
+    {
+      "id": "6b1cf1c3000000000202e7ec",
+      "title": "被Astra 6.3吓哭 纯代码生成",
+      "author": "KiraKira",
+      "read": "2026-12-14T09:27:09Z",
+      "likes": 1276,
+      "saves": 444,
+      "comments": 179,
+      "kind": "reply-method",
+      "topic": [
+        "Which part came from Blender?",
+        "渲染和配乐各从哪里来"
+      ],
+      "description": [
+        "The creator describes invoking Blender from the command line. The music heard on RedNote was added on the platform. Later experiments with outside assets belong to a separate attempt.",
+        "作者说明这一版通过命令行调用 Blender，发布时又在小红书加了音乐。后来提到的外部素材实验要与这版分开看。"
+      ],
+      "where": [
+        "Read the reply to the MCP question and the separate answer about music before attributing the soundtrack to the model.",
+        "先看问 MCP 的分支，再看追问配乐的回复，就能区分制作阶段和发布阶段。"
+      ]
+    },
+    {
+      "id": "6b1e851e0000000025039702",
+      "title": "GPT-6.3 Astra 1小时制作的 3D 鼠鼠搜打撤",
+      "author": "大远游戏",
+      "read": "2026-12-14T09:38:28Z",
+      "likes": 302,
+      "saves": 248,
+      "comments": 80,
+      "kind": "reply-method",
+      "topic": [
+        "A mouse in a Godot world",
+        "Godot 里的小鼠探险"
+      ],
+      "description": [
+        "The first Godot build ran, according to the maker. Three or four more passes followed. The author mentions web export but we did not see a public build in the replies.",
+        "作者说 Godot 首版已经能运行，之后又改了三四轮。回复中提到可以导出网页，本次阅读时没有看到公开试玩地址。"
+      ],
+      "where": [
+        "Find the questions about the engine and the number of attempts. The export discussion describes an option.",
+        "看问引擎和修改次数的两条回复。提到网页导出的那层讲的是可用选项。"
+      ]
+    },
+    {
+      "id": "6b1e76b50000000009019853",
+      "title": "小摩尔集合！6.3Astra复原摩尔庄园",
+      "author": "AI律师(换了5个名都违规)",
+      "read": "2026-12-14T09:29:54Z",
+      "likes": 1198,
+      "saves": 362,
+      "comments": 213,
+      "kind": "reply-method",
+      "topic": [
+        "Three interiors in a familiar farm",
+        "农场里三处可以进的室内"
+      ],
+      "description": [
+        "Watch the move from an outdoor view into the three interiors. In a reply, the maker rules out Blender. The clip alone does not establish which other tools produced every asset.",
+        "看室外切进三个室内空间时的连接。作者在回复中排除了 Blender，仅凭这段画面还不能确认每种素材用了哪些工具。"
+      ],
+      "where": [
+        "Find the question about Blender. The post is a fan project. Follow the original on RedNote to view it.",
+        "找问是否用了 Blender 的那一层。原帖为同人展示，可回小红书查看。"
+      ]
+    },
+    {
+      "id": "6b1ec7e8000000001003c119",
+      "title": "6.3 Astra+Blender生成75秒一镜到底AI视频",
+      "author": "探路AI",
+      "read": "2026-12-14T09:40:07Z",
+      "likes": 65,
+      "saves": 110,
+      "comments": 9,
+      "kind": "reply-method",
+      "topic": [
+        "How one continuous shot was edited",
+        "看似一镜到底的接缝"
+      ],
+      "description": [
+        "Eight references informed a rough Blender preview. The maker describes passing each final frame into the next segment and retiming the edit. The plan was 75 seconds. The reported cut runs 81.39 seconds.",
+        "作者提到 8 张参考图和 Blender 白模预演。上一段的尾帧作为下一段起点，剪辑时再调速度。方案写的是 75 秒，作者给出的成片时长为 81.39 秒。"
+      ],
+      "where": [
+        "Look for the creator’s reply on handoffs between clips. Track the horizon across a transition and compare it with the preview.",
+        "看作者解释怎样衔接片段的回复。选一个过渡，沿地平线比对前后画面和白模预演。"
+      ]
+    },
+    {
+      "id": "6b1e37f7000000000e0028ee",
+      "title": "😱 GPT-6.3 astra 犀牛建模实测……",
+      "author": "汉堡呸设计",
+      "read": "2026-12-14T09:40:00Z",
+      "likes": 124,
+      "saves": 103,
+      "comments": 15,
+      "kind": "reply-method",
+      "topic": [
+        "A Rhino modeling walkthrough reconstructed later",
+        "事后重演的 Rhino 建模过程"
+      ],
+      "description": [
+        "The maker describes a reference image and two custom skills. The visible modeling sequence was reconstructed after the work, so it cannot establish a continuous generation time.",
+        "作者提到一张参考图和两个自定义 Skill，又说明展示的建模过程是事后还原。不能按画面长度推算连续生成时间。"
+      ],
+      "where": [
+        "Read the reply about capturing the steps and the answers about the skills. No public skill download was visible in the replies we reviewed.",
+        "对照解释如何录下过程和如何使用 Skill 的几条回复。本次可见回复里没有公开下载地址。"
       ]
     },
     {

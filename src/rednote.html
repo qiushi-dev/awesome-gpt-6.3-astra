@@ -40,7 +40,15 @@ select{min-width:105px}
 #reset,.exercise button,.context a{color:var(--accent);font-weight:550}
 .status div{display:flex;gap:16px}
 #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
-.single .tools{display:none}
+.single .toolbar,.single #total,.single #intro{display:none}
+.single .hero{padding:19px 4%;background-position:center,right 35%,center}
+.single h1{font-size:clamp(25px,3.5vw,44px);margin:7px 0 0}
+.single .status{max-width:780px;margin:auto;padding:16px 0}
+.single .actions{padding-bottom:12px}
+.single .original{margin:0}
+.single .note-id+.note-id{margin-top:0}
+.single .note-id{margin-top:8px}
+.single #reset{padding:5px 0}
 .single #list{grid-template-columns:minmax(0,1fr)}
 .single article{max-width:780px;width:100%;margin:auto}
 .where{color:var(--muted);padding:10px 0 12px;border-top:1px dashed var(--rule);font-size:14px}
@@ -79,6 +87,22 @@ summary{font-weight:540;line-height:1.7}
 .plan small,.plan .range{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .plan .range{color:var(--ink);font-weight:600}
 .plan small{white-space:nowrap}
+.cue{margin:0 0 14px;border-top:1px solid var(--rule);padding-top:11px}
+.cue summary{color:#116454;font-weight:620}
+.cue .hint{color:var(--muted);font-size:13px;margin:6px 0 12px}
+.cue ol{list-style:none;padding:0;margin:0}
+.cue li{display:grid;grid-template-columns:3.1em minmax(0,1fr) auto;align-items:center;gap:8px;border-top:1px solid #e1e7df;padding:8px 0}
+.cue li:last-child{padding-bottom:0}
+.cue .stamp{align-self:start;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);padding-top:1px}
+.cue .reference,.cue .byline{display:block;max-width:fit-content}
+.cue .reference{font-weight:610}
+.cue .byline{font-size:13px;color:#41635b;margin-top:1px}
+.cue .more{font-size:13px;color:var(--accent);text-align:end;font-weight:550;padding:6px 0;max-width:7em}
+.cue a:hover{text-decoration:underline;text-underline-offset:3px}
+@container (max-width:318px){
+ .cue li{column-gap:6px;grid-template-columns:2.65em minmax(0,1fr) auto}
+ .cue .more{max-width:5em}
+}
 .rail{display:flex;height:7px;margin:12px 0;gap:2px;border-radius:5px;overflow:hidden}
 .rail span{background:#217364}
 .rail span:nth-child(even){background:#88ad9e}
@@ -98,7 +122,12 @@ footer{gap:14px;padding:22px 0 46px;color:var(--muted);margin-top:32px;border-to
 footer p{max-width:78ch}
 footer a{white-space:nowrap}
 @media(min-width:831px){
- .tools{min-width:310px}
+ body:not(.single) main{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ body:not(.single) main>*{grid-column:1/-1;min-width:0}
+ body:not(.single) main .toolbar{display:contents}
+ body:not(.single) #filters{grid-column:1/-1;grid-row:2;padding:18px 0 12px;border-bottom:1px solid var(--rule)}
+ body:not(.single) main .status{grid-column:1;grid-row:3;justify-content:start;gap:20px}
+ .tools{min-width:310px;grid-column:2;grid-row:3;padding:12px 0}
 }
 @media(max-width:1000px){
  .toolbar{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -135,6 +164,11 @@ footer a{white-space:nowrap}
  #filters button{font-size:12px}
  .actions{gap:9px}dl{gap:7px}dl div{gap:2px}
 }
+@media(max-width:570px){
+ .single .hero{padding:15px 17px;background-position:65% 45%}
+ .single .status{padding:8px 0}
+ .single h1{font-size:25px}
+}
 </style>
 <header>
  <a class="brand" href="index.html">Astra Studies</a>
@@ -159,15 +193,17 @@ const {notes,labels,sampled}=/*REDNOTE*/
 const $=selector=>document.querySelector(selector)
 const el=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text})
 const a=(label,href,cls='')=>Object.assign(el('a',cls,label),{href})
+const metric=(note,field)=>note[field]??(note.rounded?.[field]?parseFloat(note.rounded[field])*10000:-1)
 const filters={
  all:['All','全部',()=>true],
  projects:['Demos & code','体验与源码',n=>!!(n.project||n.demo||n.study)],
- reply:['Replies','作者回复',n=>['reply-text','reply-image','fragment','followup','reply-project','reply-method','reply-followup'].includes(n.kind)],
- body:['In post','正文提示词',n=>n.kind==='body'],
+ reply:['Replies','作者回复',n=>['reply-text','reply-image','fragment','followup','body-reply','reply-project','reply-method','reply-followup'].includes(n.kind)],
+ body:['In post','正文提示词',n=>n.kind==='body'||n.kind==='body-reply'],
  cards:['On screen','图里有指令',n=>['on-screen','card','reply-image'].includes(n.kind)],
- hot:['Popular','热门',n=>n.likes>300||n.saves>300||n.comments>100],
+ hot:['Popular','热门',n=>metric(n,'likes')>300||metric(n,'saves')>300||metric(n,'comments')>100],
  exercise:['Exercises','复现练习',n=>!!n.exercise],
- x:['X links','X 溯源',n=>!!(n.x||n.refs)]
+ x:['X links','X 溯源',n=>!!(n.x||n.refs)],
+ timeline:['Timecodes','合集时间轴',n=>!!n.duration]
 }
 const fields={likes:['Likes','赞'],saves:['Saves','收藏'],comments:['Comments','评论']}
 const order={featured:['Curated','精选顺序'],read:['Recently checked','最近采样'],likes:['Most liked','点赞最多'],saves:['Most saved','收藏最多'],comments:['Most discussed','评论最多']}
@@ -212,6 +248,26 @@ function storyboard(plan){
  }
  return block
 }
+const xRoute=id=>route('radar.html')+'&pick=all&q='+id
+function cues(n,single){
+ const block=el('details','cue'),list=el('ol')
+ const seconds=n.duration,duration=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+ block.open=single||filter==='timeline'
+ block.append(el('summary','',T('Find '+n.refs.length+' sources',n.refs.length+' 个出处')+' · '+T('Timeline','视频时间轴')+' '+duration),
+  el('p','hint',T('Times point into the RedNote video. Select a title for evidence, or the handle for the post on X.','按小红书视频进度定位。点作品名查看收录资料，点署名直达 X 帖子。')),list)
+ for(const ref of n.refs){
+  const li=el('li'),col=el('div')
+  col.append(a(T(...ref.label)+' →',xRoute(ref.id),'reference'),a('@'+ref.by+' ↗',ref.url,'byline'))
+  li.append(el('span','stamp',ref.time),col)
+  if(ref.more){
+   const more=a(T(...ref.more.label)+' ↗',ref.more.url,'more')
+   more.setAttribute('aria-label',T(...ref.label)+' · '+T(...ref.more.label))
+   li.append(more)
+  }
+  list.append(li)
+ }
+ return block
+}
 function card(n,single){
  const result=el('article'),line=el('div','line'),context=el('div','context')
  result.dataset.id=n.id
@@ -227,9 +283,9 @@ function card(n,single){
   context.append(g)
  }
  if(n.pair)context.append(a(T(...n.pair.label)+' →',noteUrl(n.pair.id),'companion'))
- if(n.x)context.append(a(T('Same work on X','对照 X 同作')+' →',route('radar.html')+'&pick=all&q='+n.x,'cross'))
+ if(n.x)context.append(a(T('Same work on X','对照 X 同作')+' →',xRoute(n.x),'cross'))
  if(n.correction)context.append(a(T('Read the correction','先看作者更正')+' ↗',n.correction,'correction'))
- for(const ref of n.refs||[])context.append(a((ref.label?T(...ref.label):T('X source','追溯 X 原文'))+' →',route('radar.html')+'&pick=all&q='+ref.id,'reference'))
+ if(!n.duration)for(const ref of n.refs||[])context.append(a((ref.label?T(...ref.label):T('X source','追溯 X 原文'))+' →',xRoute(ref.id),'reference'))
  if(n.project){
   if(n.project.site)context.append(a((n.project.preview?T('Try the demo','在线体验'):T('Project page','项目页'))+' ↗',n.project.site,'demo'))
   if(n.code)context.append(a(T('Pinned code','固定版源码')+' ↗',n.code,'code'))
@@ -240,25 +296,28 @@ function card(n,single){
  if(n.demo)context.append(a(T('Creator demo','作者体验页')+' ↗',n.demo,'demo'))
  const source=el('div','original'),title=a(n.title,n.search,'title')
  title.lang='zh-CN'
- title.title=T('Search RedNote for this title','在小红书搜索原题')
- const cp=copy(T('Copy title','复制原题'),n.title)
+ title.title=n.caption?T('Search RedNote using this excerpt','用正文节选在小红书搜索'):T('Search RedNote for this title','在小红书搜索原题')
+ const cp=copy(n.caption?T('Copy excerpt','复制节选'):T('Copy title','复制原题'),n.title)
  cp.setAttribute('aria-label',cp.textContent+' · '+n.title)
  source.append(title,cp)
  const row=el('div','actions'),numbers=el('dl')
  for(const [key,words] of Object.entries(fields)){
   const metric=el('div')
-  metric.append(el('dt','',T(...words)),el('dd','',fmt(n[key])))
+  const digits=n.rounded?.[key]
+  metric.append(el('dt','',T(...words)),el('dd','',digits?T('≈'+Number((parseFloat(digits)*10).toFixed(2))+'k',digits):fmt(n[key])))
   numbers.append(metric)
  }
- row.append(a(T('Search RedNote','小红书搜原题')+' ↗',n.search,'search'),numbers)
+ row.append(a(T('Search RedNote',n.caption?'小红书搜正文':'小红书搜原题')+' ↗',n.search,'search'),numbers)
  result.append(line,heading,el('p','description',T(...n.description)),context)
+ if(single)result.append(source,row)
  if(n.where){
   const more=el('details','where')
   more.open=single||filter==='reply'||filter==='cards'||filter==='projects'||!!n.correction
   more.append(el('summary','',T('Where to look','去哪里看')),el('p','',T(...n.where)))
   result.append(more)
  }
- result.append(source,row)
+ if(n.duration)result.append(cues(n,single))
+ if(!single)result.append(source,row)
  if(n.plan){
   const plan=storyboard(n.plan)
   plan.open=single
@@ -279,14 +338,14 @@ function card(n,single){
 function render(){
  const query=lookup($('#q').value),sort=$('#sort').value
  if(query.match(/^[a-f0-9]{24}$/)&&query!==$('#q').value)$('#q').value=query
- const found=notes.filter(n=>filters[filter][2](n)&&[n.author,n.title,n.id,n.x,...(n.refs||[]).flatMap(ref=>[ref.id,ref.reply,...(ref.label||[])]),n.guide?.id,n.guide?.title,n.project?.repo,n.paper,...n.topic,...n.description,...(n.where||[])].join(' ').toLowerCase().includes(query))
+ const found=notes.filter(n=>filters[filter][2](n)&&[n.author,n.title,n.id,n.x,...(n.refs||[]).flatMap(ref=>[ref.id,ref.reply,ref.time,ref.by&&'@'+ref.by,ref.more?.url,...(ref.label||[])]),n.guide?.id,n.guide?.title,n.project?.repo,n.paper,...n.topic,...n.description,...(n.where||[])].join(' ').toLowerCase().includes(query))
  if(sort==='read')found.sort((a,b)=>timeOf(b).localeCompare(timeOf(a)))
- else if(sort!=='featured')found.sort((a,b)=>(b[sort]??-1)-(a[sort]??-1))
+ else if(sort!=='featured')found.sort((a,b)=>metric(b,sort)-metric(a,sort))
  const single=!!initialNote&&found.length===1&&initialNote.id===query&&filter==='all'
  document.body.classList.toggle('single',single)
  $('#list').replaceChildren(...found.map(n=>card(n,single)))
  $('#empty').hidden=found.length>0
- put('#reset',single?'Show all':'Reset',single?'查看全部':'重置')
+ put('#reset',single?'← All notes':'Reset',single?'← 全部笔记':'重置')
  $('#reset').hidden=!query&&filter==='all'&&sort==='featured'
  $('#total').textContent=found.length+T(' of '+notes.length+' notes',' / '+notes.length+' 篇笔记')
  for(const b of $('#filters').children)b.setAttribute('aria-pressed',b.dataset.filter===filter)
@@ -321,14 +380,22 @@ function labelsAndList(){
  }))
  put('#empty','No matches. Reset to see all notes.','没有符合条件的笔记。点击重置查看全部。')
  $('#sample').textContent=T('As of ','更新至 ')+latest.slice(0,10)
- put('#scope','Creator reports and public counters on RedNote only. A dash means unknown. Popular means over 300 likes or saves, or over 100 comments. Title searches may require sign-in and their order can vary. Exercise prompts were written by Astra Studies.','制作信息来自作者自述。互动数只计小红书，缺失显示为 —。热门指赞或藏超过 300，或评论超过 100。站内搜索可能需要登录，排序会变化。复现练习由本站独立编写。')
+ put('#scope','Creator reports and RedNote counts only. ≈ marks a rounded figure. A dash means unknown. Popular means over 300 likes or saves, or over 100 comments. Search results can vary and may require sign-in. Exercise prompts are by Astra Studies.','制作信息来自作者自述。互动数只计小红书，「万」是页面显示的约数，— 表示未知。热门指赞或藏超过 300，或评论超过 100。站内搜索可能需要登录，排序会变化。复现练习由本站独立编写。')
  put('#source','Notes and sources ↗','收录记录与来源 ↗')
  render()
 }
 $('#reset').onclick=()=>{$('#q').value='';$('#sort').value='featured';filter='all';render()}
 $('#q').oninput=render
 $('#sort').onchange=render
-$('#lang').onclick=()=>{zh=!zh;labelsAndList()}
+$('#lang').onclick=()=>{
+ const states=new Map([...document.querySelectorAll('#list details')].map(d=>[d.closest('article').dataset.id+':'+d.className,d.open]))
+ zh=!zh
+ labelsAndList()
+ for(const d of document.querySelectorAll('#list details')){
+  const key=d.closest('article').dataset.id+':'+d.className
+  if(states.has(key))d.open=states.get(key)
+ }
+}
 labelsAndList()
 </script>
 </html>
