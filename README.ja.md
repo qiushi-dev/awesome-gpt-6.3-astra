@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/collection.html?lang=en#gallery?p=scroll.sand.phase.drift"><strong>映像の4作品</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip">オフライン ZIP ↓</a>
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/film.html?lang=en"><strong>映像の4作品</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip">オフライン ZIP ↓</a>
 </p>
 
 <p align="center">
@@ -37,6 +37,10 @@
 <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all">X 4,756 件</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en">小紅書 120 件</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves">指示文付き返信 126 件</a>
 
 独自のイラストから、原投稿や公開されたデモ、指示文、ソースコードを開けます。
+
+<p align="center">
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/prompts.html?lang=en">指示文 8 選</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/code.html?lang=en">コード付き 8 選</a>
+</p>
 
 <p align="center">
   <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#case-remix"><picture><source media="(max-width: 740px)" srcset="assets/guide/remix-ja.svg" width="48%"><img src="assets/guide/remix-ja.svg" width="24%" alt="動くポスター · @redkendl"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#case-station"><picture><source media="(max-width: 740px)" srcset="assets/guide/station-ja.svg" width="48%"><img src="assets/guide/station-ja.svg" width="24%" alt="高円寺駅 · @norio"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#case-guitar"><picture><source media="(max-width: 740px)" srcset="assets/guide/guitar-ja.svg" width="48%"><img src="assets/guide/guitar-ja.svg" width="24%" alt="ギターの演奏分析 · @gakonst"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#case-forest"><picture><source media="(max-width: 740px)" srcset="assets/guide/forest-ja.svg" width="48%"><img src="assets/guide/forest-ja.svg" width="24%" alt="雲霧林の展示室 · @RobinDenmark"></picture></a><br>
@@ -128,7 +132,7 @@ Codex で制作した独立プロジェクトです。実験の再現用プロ�
 </p>
 
 <p align="center">
-  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/collection.html?lang=en#gallery?p=scroll.sand.phase.drift"><strong>Four from the film</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip">Offline ZIP ↓</a>
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/film.html?lang=en"><strong>Four from the film</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip">Offline ZIP ↓</a>
 </p>
 
 <p align="center">
@@ -149,6 +153,10 @@ Codex で制作した独立プロジェクトです。実験の再現用プロ�
 <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all">4,756 X posts</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en">120 RedNote posts</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves">126 with prompt replies</a>
 
 Open a cover to see the original post, available demos, prompts and source code. The illustrations are ours.
+
+<p align="center">
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/prompts.html?lang=en">8 prompts</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/code.html?lang=en">8 demos with code</a>
+</p>
 
 <p align="center">
   <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#case-remix"><picture><source media="(max-width: 740px)" srcset="assets/guide/remix-en.svg" width="48%"><img src="assets/guide/remix-en.svg" width="24%" alt="Motion Remix · @redkendl"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#case-station"><picture><source media="(max-width: 740px)" srcset="assets/guide/station-en.svg" width="48%"><img src="assets/guide/station-en.svg" width="24%" alt="Kōenji Station · @norio"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#case-guitar"><picture><source media="(max-width: 740px)" srcset="assets/guide/guitar-en.svg" width="48%"><img src="assets/guide/guitar-en.svg" width="24%" alt="Little Wing · @gakonst"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#case-forest"><picture><source media="(max-width: 740px)" srcset="assets/guide/forest-en.svg" width="48%"><img src="assets/guide/forest-en.svg" width="24%" alt="Cloud Forest · @RobinDenmark"></picture></a><br>
@@ -240,7 +248,7 @@ An independent collection built with Codex. Reconstruction prompts describe the 
 </p>
 
 <p align="center">
-  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/collection.html?lang=zh#gallery?p=scroll.sand.phase.drift"><strong>试玩片中四个实验</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip">下载离线包 ↓</a>
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/film.html?lang=zh"><strong>试玩片中四个实验</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip">下载离线包 ↓</a>
 </p>
 
 <p align="center">
@@ -261,6 +269,10 @@ An independent collection built with Codex. Reconstruction prompts describe the 
 <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&amp;pick=all">4,756 条 X 帖子</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh">120 篇小红书</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&amp;pick=all&amp;only=reply&amp;sort=saves">126 个案例附作者提示词</a>
 
 点击本站绘制的导览封面，直达作品资料，查看原帖、试玩地址、提示词或源码。
+
+<p align="center">
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/prompts.html?lang=zh">8 条作者提示词</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/code.html?lang=zh">8 个试玩附源码</a>
+</p>
 
 <p align="center">
   <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=zh#case-remix"><picture><source media="(max-width: 740px)" srcset="assets/guide/remix-zh.svg" width="48%"><img src="assets/guide/remix-zh.svg" width="24%" alt="动态海报 · @redkendl"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=zh#case-station"><picture><source media="(max-width: 740px)" srcset="assets/guide/station-zh.svg" width="48%"><img src="assets/guide/station-zh.svg" width="24%" alt="高圆寺站 · @norio"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=zh#case-guitar"><picture><source media="(max-width: 740px)" srcset="assets/guide/guitar-zh.svg" width="48%"><img src="assets/guide/guitar-zh.svg" width="24%" alt="现场吉他课 · @gakonst"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=zh#case-forest"><picture><source media="(max-width: 740px)" srcset="assets/guide/forest-zh.svg" width="48%"><img src="assets/guide/forest-zh.svg" width="24%" alt="云雾林展箱 · @RobinDenmark"></picture></a><br>

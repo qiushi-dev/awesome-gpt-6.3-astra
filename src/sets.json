@@ -1,0 +1,27 @@
+[
+ {
+  "id":"film",
+  "tab":["In the film","短片试玩"],
+  "name":["Four offline experiments","四个离线互动实验"],
+  "lead":["Pull a river through the mountains. Then turn the hourglass. Each piece runs in a single HTML file.","拖动画卷，翻转星砂漏。每件作品都能单独下载成一个 HTML 文件，断网也能玩。"],
+  "projects":["scroll","sand","phase","drift"]
+ },
+ {
+  "id":"prompts",
+  "tab":["Prompts","作者提示词"],
+  "name":["Eight prompts from the replies","作者在评论区留下的八条提示词"],
+  "lead":["Open the creator’s reply first. Then compare it with the original post, from a guitar lesson to a working métro.","点开作者写下要求的那条回复，再对照原帖里的成品。试着找出吉他课的同步要求，或地铁进站的动作顺序。"],
+  "projects":["guitar","shibuya","metro","glass","forest","car","music","echoes"]
+ },
+ {
+  "id":"code",
+  "tab":["Demos & code","试玩与源码"],
+  "name":["Eight demos with source code","八个有试玩和源码的项目"],
+  "lead":["Try each project, then open a saved revision on GitHub. The live demo may have changed since that commit.","先打开演示动手试，再看收录时固定的 GitHub 提交。在线版可能已经更新。"],
+  "projects":["station","cloud","boat","tree","printer","sundrive","keyboard","nightshift"],
+  "htmlSamples":{
+   "boat":{"url":"https://starknightt.github.io/storm-run","bytes":5227379,"date":"2026-12-15"},
+   "tree":{"url":"https://samg-coder.github.io/ProcThreeTree/","bytes":25960829,"date":"2026-12-15"}
+  }
+ }
+]

@@ -99,6 +99,10 @@ The link stores either the two counts or the total. A hand picked directly in th
 
 ### Film and gallery maker
 
+The [film](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/film.html), [creator replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/prompts.html) and [demos with code](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/code.html) have short links and separate preview images. These pages work as static HTML. Select **Remix this set** to start a custom collection, make a poster or export Markdown.
+
+To change a selection, edit the project keys in [sets.json](../src/sets.json). The build checks that prompt links go to a separate post by the creator and that each code entry has a demo and a specific Git revision. Use `npm run build`, then `node scripts/set-posters.cjs` to render the previews from the local covers. A live demo can diverge from an archived revision.
+
 The [15-second film](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#film) renders four of our studies directly at 30 frames per second. The clock, camera positions and original synthesized music are in [the film script](../scripts/reel.cjs). The soundtrack is separate from the controls in the interactive studies.
 
 After building the site, use Chromium and Playwright with Node to run `node scripts/study-posters.cjs`, `node scripts/cover.cjs` and `node scripts/showcase.cjs`. With FFmpeg installed, `node scripts/reel.cjs` and `node scripts/reel.cjs --zh` generate the two masters under `.cache/reel/`. Set `CHROME_BIN` or `FFMPEG_BIN` for nonstandard executable paths. The player uses 960 × 640 H.264 copies with AAC audio, loaded on demand.

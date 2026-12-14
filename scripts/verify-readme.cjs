@@ -31,6 +31,7 @@ const repo='https://github.com/qiushi-dev/awesome-gpt-6.3-astra'
      for(const img of [cover,feature,...tiles])img.loading='eager'
      await Promise.all([cover,feature,...tiles].map(i=>i.decode()))
      const rows=[section.querySelector('summary'),...Array.from(section.querySelectorAll('p')).slice(1,4)]
+     rows.push(section.querySelector('a[href*="/prompts.html?lang="]').closest('p'))
      return {
       overflow:document.documentElement.scrollWidth>innerWidth,
       navFits:rows.every(n=>n.offsetHeight<=Math.ceil(parseFloat(getComputedStyle(n).lineHeight))),

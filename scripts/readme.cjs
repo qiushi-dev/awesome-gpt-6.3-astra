@@ -54,7 +54,7 @@ function panel(lang,open){
   center('<br>'+link(url(),'<picture><source media="(max-width: 560px)" srcset="assets/cover-mobile.jpg"><img src="assets/cover.jpg" width="100%" alt="Astra Studies · GPT-6.3 Astra · '+alt+'"></picture>'),'user-content-astra-'+id),
   center(languages),
   center(nav),
-  center(link(url('collection.html','#gallery?p=scroll.sand.phase.drift'),'<strong>'+['Four from the film','试玩片中四个实验','映像の4作品'][i]+'</strong>')+' · '+
+  center(link(url('film.html'),'<strong>'+['Four from the film','试玩片中四个实验','映像の4作品'][i]+'</strong>')+' · '+
    link('https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip',['Offline ZIP ↓','下载离线包 ↓','オフライン ZIP ↓'][i])),
   grid(tiles.slice(0,-1)),
   grid([tiles.at(-1),...workshop]),
@@ -65,6 +65,7 @@ function panel(lang,open){
   ])),
   '## '+['Community picks','社区精选','コミュニティ作品'][i]+' · '+link(url('index.html','#find'),['Search all','全站搜索','横断検索'][i]),
   stats+'\n\n'+subtitle,
+  center(link(url('prompts.html'),['8 prompts','8 条作者提示词','指示文 8 選'][i])+' · '+link(url('code.html'),['8 demos with code','8 个试玩附源码','コード付き 8 選'][i])),
   grid(chosen.map(community)),
   '### '+['From RedNote','小红书精选','小紅書から'][i]+' · '+link(url('rednote.html','&amp;filter=timeline'),['Video timecodes','合集时间轴','動画のタイムコード'][i]),
   grid(red.map(community)),

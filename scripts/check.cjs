@@ -51,7 +51,7 @@ for(const [i,entry]of locales.entries()){
   assert.equal(!!open,id===lang)
   assert(body.includes('title="'+locale.label+'">'+locale.summary+'</summary>'))
   assert(body.includes('#remix"><img src="assets/motion-'+id+'.svg"'))
-  assert(body.includes('collection.html?lang='+(id==='zh'?'zh':'en')+'#gallery?p=scroll.sand.phase.drift"'))
+  for(const route of ['film','prompts','code'])assert(body.includes('/'+route+'.html?lang='+(id==='zh'?'zh':'en')+'"'))
   assert(body.includes('issues/new?template=suggest-a-case.md"'))
   assert(body.includes('srcset="assets/cover-mobile.jpg"')&&body.includes('src="assets/cover.jpg"'))
   assert.deepEqual([...body.matchAll(/href="#user-content-astra-(\w+)"/g)].map(m=>m[1]),locales.map(l=>l.id).filter(x=>x!==id))
@@ -86,6 +86,18 @@ for(const [i,entry]of locales.entries()){
  }
 }
 console.log('All three READMEs switch languages in place and match the gallery and play routes')
+const sets=require('./sets.cjs')
+for(const group of sets.groups){
+ const filename=group.id+'.html'
+ const html=fs.readFileSync(filename,'utf8')
+ assert.equal(html,sets.html(group),filename+' is stale')
+ assert(!html.includes('%%'))
+ assert.equal((html.match(/<article>/g)||[]).length,group.projects.length)
+ for(const s of html.matchAll(/<script>([\s\S]+?)<\/script>/g))new vm.Script(s[1],{filename})
+ assert(fs.statSync('assets/share-'+group.id+'.jpg').size>25000)
+ for(const row of sets.list(group))assert(fs.existsSync(row.image))
+}
+console.log('Film, prompt replies and pinned demo collections match the source index')
 
 const pack=require('./offline.cjs')
 assert(fs.readFileSync(pack.target).equals(pack.archive(pack.files())),'Rebuild the offline ZIP with npm run build')

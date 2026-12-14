@@ -39,7 +39,7 @@ const root=process.env.BASE_URL?new URL(process.env.BASE_URL):pathToFileURL(reso
    assert(Math.abs(v.secs-15)<.05)
    const filmList='scroll.sand.phase.drift'
    const filmStart='collection.html?lang='+lang+'#gallery?p='+filmList
-   assert.equal(await q('#filmStart').getAttribute('href'),filmStart)
+   assert.equal(await q('#filmStart').getAttribute('href'),'film.html?lang='+lang)
    assert.equal(await q('#filmFork').getAttribute('href'),filmStart.replace('#gallery','#edit'))
    assert(await fits())
    await q('video').evaluate(movie=>{movie.pause();movie.currentTime=10})
