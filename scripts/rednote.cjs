@@ -2,7 +2,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const data=require('../data/rednote.json')
 const labels={
- 'reply-project':['Creator reply · live project','作者回复 · 项目链接'],
+ 'reply-project':['Creator reply · project link','作者回复 · 项目链接'],
+ 'reply-followup':['Creator reply · companion post','作者回复 · 配套作品'],
  correction:['Curator’s card · creator correction','整理者样卡 · 原作者已更正'],
  'on-screen':['On-screen instruction','画面里的指令'],
  'reply-method':['Creator reply · method','作者回复 · 制作方法'],
@@ -22,6 +23,9 @@ const lookup=/^[0-9a-f]{24}$/
 const matched={}
 const cited={}
 const ids=new Set()
+const byNote=new Map(data.notes.map(n=>[n.id,n]))
+const codeUrl=project=>'https://github.com/'+project.repo+'/tree/'+project.sha
+const fileUrl=project=>'https://github.com/'+project.repo+'/blob/'+project.sha+'/'+project.file
 assert(Date.parse(data.sampled.start)<Date.parse(data.sampled.end))
 const xposts=new Map(require('../data/posts.json').rows.map(row=>[row.id,row]))
 const notes=data.notes.map(n=>{
@@ -43,11 +47,21 @@ const notes=data.notes.map(n=>{
  if(n.paper)assert(/^\d{4}\.\d{5}$/.test(n.paper))
  if(n.study)assert(fs.existsSync('play/'+n.study+'.html')&&/^[a-z]+$/.test(n.study))
  if(n.project){
-  const {site,repo,sha,checked}=n.project
-  assert(/^https:\/\/[a-zA-Z0-9.-]+\/[a-zA-Z0-9_./~-]*$/.test(site))
-  assert(/^[\w.-]+\/[\w.-]+$/.test(repo)&&/^[a-f0-9]{40}$/.test(sha))
+  const {site,repo,sha,checked,file,preview}=n.project
+  assert((site||repo)&&n.where,n.id)
+  if(site)assert(/^https:\/\/[a-zA-Z0-9.-]+\/[a-zA-Z0-9_./~-]*$/.test(site))
+  assert.equal(!!repo,!!sha)
+  if(repo)assert(/^[\w.-]+\/[\w.-]+$/.test(repo)&&/^[a-f0-9]{40}$/.test(sha))
+  if(file)assert(repo&&/^(?:[\w-]+\/)*[\w-]+\.md$/.test(file))
+  if(preview)assert(site&&preview===true)
   assert(Number.isFinite(Date.parse(checked)))
  }
+ if(n.pair){
+  const other=byNote.get(n.pair.id)
+  assert(other&&other!==n&&other.author===n.author&&other.pair?.id===n.id,n.id)
+  assert(n.pair.label?.length===2&&n.pair.label.every(t=>t.trim()))
+ }
+ if(n.kind==='reply-followup')assert(n.pair&&n.where)
  if(n.refs){
   assert(!n.x&&Array.isArray(n.refs)&&n.refs.length)
   for(const ref of n.refs){
@@ -74,7 +88,9 @@ const notes=data.notes.map(n=>{
  assert.equal(!!n.guide,n.kind==='followup')
  if(n.guide)assert(lookup.test(n.guide.id)&&n.guide.title&&n.guide.pages.every(p=>Number.isInteger(p)&&p>0))
  const correction=n.refs?.find(r=>r.type==='correction')
- return {...n,search:search(n.title),guideSearch:n.guide&&search(n.guide.title),demo:n.x&&xposts.get(n.x).demo,
+ const demo=n.x&&xposts.get(n.x).demo
+ return {...n,search:search(n.title),guideSearch:n.guide&&search(n.guide.title),demo:demo&&demo.replace(/\/$/,'')!==n.project?.site?.replace(/\/$/,'')?demo:undefined,
+  code:n.project?.repo&&codeUrl(n.project),file:n.project?.file&&fileUrl(n.project),
   correction:correction&&'https://x.com/'+xposts.get(correction.id).by+'/status/'+correction.reply}
 })
 const payload={notes,labels,sampled:data.sampled}
@@ -88,7 +104,7 @@ function markdown(){
  return [
   '# 小红书作品索引 · RedNote',
   '',
-  '[浏览作品]('+page+') · [作者回复]('+page+'&filter=reply) · [正文提示词]('+page+'&filter=body) · [复现练习]('+page+'&filter=exercise) · [原始记录](../data/rednote.json)',
+  '[浏览作品]('+page+') · [体验与源码]('+page+'&filter=projects) · [作者回复]('+page+'&filter=reply) · [正文提示词]('+page+'&filter=body) · [复现练习]('+page+'&filter=exercise) · [原始记录](../data/rednote.json)',
   '',
   '共 '+notes.length+' 篇，最近采样于 '+stamp(dates.at(-1))+' UTC。首批仅记录采样区间 '+stamp(data.sampled.start)+' 至 '+stamp(data.sampled.end)+' UTC，其余按篇记录采样时刻。所有互动数均为笔记详情页的可见整数。每篇笔记只计一次，另发的补充材料随原作列出。缺失数字以 — 表示。互动数仅反映当时的小红书页面。热度筛选采用点赞超过 300、收藏超过 300 或评论超过 100，任一达标即可。',
   '',
@@ -103,7 +119,11 @@ function markdown(){
    (n.x?' · [X 同作](https://x.com/'+xposts.get(n.x).by+'/status/'+n.x+')':'')+
    (n.refs||[]).map(r=>' · ['+md(r.label?.[1]||'X 原文')+']('+xLink(r.id)+')').join('')+
    (n.correction?' · [作者更正]('+n.correction+')':'')+
-   (n.project?' · [体验]('+n.project.site+') · [固定版源码](https://github.com/'+n.project.repo+'/tree/'+n.project.sha+')':'')+
+   (n.pair?' · ['+md(n.pair.label[1])+']('+page+'&note='+n.pair.id+')':'')+
+   (n.project?.site?' · ['+(n.project.preview?'在线体验':'项目页')+']('+n.project.site+')':'')+
+   (n.code?' · [固定版源码]('+n.code+')':'')+
+   (n.file?' · [查看文档]('+n.file+')':'')+
+   (n.study?' · [相关实验](../play/'+n.study+'.html)':'')+
    (n.paper?' · [论文](https://arxiv.org/abs/'+n.paper+')':'')+
    ' | '+[n.likes,n.saves,n.comments].map(v=>v??'—').join(' | ')+' |'),
   ''

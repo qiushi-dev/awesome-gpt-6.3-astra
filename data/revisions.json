@@ -14,15 +14,35 @@
     "readme": true,
     "sha": "6bb03aaab6c88f83bb48378265efb0a040dc3bb0"
   },
+  "https://github.com/BigAL1486/flinch": {
+    "checked": "2026-12-14T08:58:02Z",
+    "readme": false,
+    "sha": "c8a5b503d945dcc2be48b1e4bd8c1bff7bea9b92"
+  },
+  "https://github.com/BigAL1486/parallax": {
+    "checked": "2026-12-14T08:58:10Z",
+    "readme": false,
+    "sha": "0b14d7913439a76fd1d282b12918f632f8634deb"
+  },
   "https://github.com/Burntgogi/Cassini-Huygens": {
     "checked": "2026-12-14T01:58:12Z",
     "readme": true,
     "sha": "54147e814fb8bce1881c505cc883e0abfe422afd"
   },
+  "https://github.com/DarthJML/viking-fjord-bench": {
+    "checked": "2026-12-14T08:57:52Z",
+    "readme": true,
+    "sha": "5d72548e94af3f73626ba3e9bc5c7453f23177f9"
+  },
   "https://github.com/DeaglePC/ares-mars-ride": {
     "checked": "2026-12-13T22:04:39Z",
     "readme": true,
     "sha": "d82e6404f8ff5760b1517ff7373cbbdfee312992"
+  },
+  "https://github.com/DegeninBtc/yuanmingyuan-reborn": {
+    "checked": "2026-12-14T08:57:45Z",
+    "readme": true,
+    "sha": "4239683e4b85ecfac7d8ad70257509ca616204d5"
   },
   "https://github.com/HLgangban/slay-the-singularity": {
     "checked": "2026-12-13T19:50:17Z",
@@ -149,6 +169,11 @@
     "readme": true,
     "sha": "29e3abe70d5daa39678fd143a2dcc0335fafbb1b"
   },
+  "https://github.com/ashlikesai/unbuilt-empires": {
+    "checked": "2026-12-14T08:57:58Z",
+    "readme": true,
+    "sha": "0e39894a591ca36cb069308c418ce84389f6ab27"
+  },
   "https://github.com/avenoxai/subway-game": {
     "checked": "2026-12-14T08:26:10Z",
     "readme": true,
@@ -178,6 +203,21 @@
     "checked": "2026-12-13T19:50:36Z",
     "readme": true,
     "sha": "4293acec55c96c79c74c641f3bde5e8e6d07bf4c"
+  },
+  "https://github.com/dhalishiva/loopline-studio": {
+    "checked": "2026-12-14T08:57:41Z",
+    "readme": true,
+    "sha": "3871ac47ace15ea44efbb3480707d5fe4a805be7"
+  },
+  "https://github.com/dilemma017/ai-demos/tree/main/demos/little-orbit": {
+    "checked": "2026-12-14T08:57:48Z",
+    "readme": true,
+    "sha": "464ef34ab443059fad89a2c9e874d0021f01aeae"
+  },
+  "https://github.com/dilemma017/ai-demos/tree/main/demos/rainy-night-market": {
+    "checked": "2026-12-14T08:57:54Z",
+    "readme": true,
+    "sha": "464ef34ab443059fad89a2c9e874d0021f01aeae"
   },
   "https://github.com/dwt6734/queen-domination-75": {
     "checked": "2026-12-14T00:59:26Z",
@@ -228,6 +268,11 @@
     "checked": "2026-12-13T19:51:00Z",
     "readme": true,
     "sha": "11aadd1982617e59f93e03a1594b317704a86a08"
+  },
+  "https://github.com/grandvisionsai/SkyFire-Descent-Astra": {
+    "checked": "2026-12-14T08:57:37Z",
+    "readme": true,
+    "sha": "2a5c5161bbd7efc40fe5f905156b6a4fa20a45c6"
   },
   "https://github.com/iammary52/kta6": {
     "checked": "2026-12-14T02:56:27Z",
@@ -308,6 +353,11 @@
     "checked": "2026-12-14T02:56:11Z",
     "readme": false,
     "sha": "74802a413039d9435febd24295245cc8122f2539"
+  },
+  "https://github.com/mustafaakben/NYC-traffic-simulation": {
+    "checked": "2026-12-14T08:58:06Z",
+    "readme": true,
+    "sha": "289a35c12a04a8fb692c5c072220c8609758e1ab"
   },
   "https://github.com/mweinbach/meridian": {
     "checked": "2026-12-13T19:51:35Z",

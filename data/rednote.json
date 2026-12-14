@@ -5,6 +5,64 @@
   },
   "notes": [
     {
+      "id": "6b1f6e5100000000290129a7",
+      "title": "gpt-astra 6.3修复后的山威校园数字模型",
+      "author": "Nulladev Official",
+      "read": "2026-12-14T08:42:16Z",
+      "likes": 6,
+      "saves": null,
+      "comments": 1,
+      "kind": "reply-project",
+      "topic": [
+        "A campus rebuilt from student photos",
+        "学生照片修补的像素校园"
+      ],
+      "description": [
+        "The campus began with 6.2. The maker describes using building heights, satellite imagery and local photos for the 6.3 repairs. We tried the South Gate as a guest and found the project files in About.",
+        "校园初版用 6.2 搭建。作者介绍了建筑高度、卫星影像和实地照片在 6.3 修补中的用处。我们用访客模式点开了南门介绍，又从「关于」找到了源码。"
+      ],
+      "project": {
+        "repo": "Kanbe-Kotori/pixel-sdu-wh",
+        "sha": "7e74de06f01cc80c7c8e0530431aabb5447ee247",
+        "checked": "2026-12-14",
+        "site": "https://pixel-sdu-wh-beta-361917-10-1252286618.sh.run.tcloudbase.com/",
+        "preview": true
+      },
+      "where": [
+        "The demo is in a reply by Nulladev Official. Open the visitor view and select a landmark. The GitHub link in About points to pixel-sdu-wh.",
+        "体验网址在 Nulladev Official 的回复里。选访客模式，点一个地标。「关于」里的 GitHub 链接指向 pixel-sdu-wh。"
+      ]
+    },
+    {
+      "id": "6b1e9156000000001201e2df",
+      "title": "当GPT-6.3 Astra接管Blender...我已投降",
+      "author": "jay",
+      "read": "2026-12-14T08:59:55Z",
+      "likes": 76,
+      "saves": 53,
+      "comments": 4,
+      "kind": "reply-followup",
+      "topic": [
+        "Folded Light · the finished cut",
+        "《折光》成片里的纸鹤"
+      ],
+      "description": [
+        "Astra scripted the Blender camera moves. HappyWan used the preview and 18 boards to generate five segments. The editor cut a repeated passage through the whale’s eye and realigned the crane.",
+        "Astra 写脚本控制 Blender 运镜。HappyWan 参考预演和 18 张美术分镜分五段生成画面。作者发现穿过鲸眼的动作重复了，剪掉一遍，再对齐纸鹤的位置。"
+      ],
+      "pair": {
+        "id": "6b1e9568000000001100c63d",
+        "label": [
+          "See the Blender preview",
+          "看 Blender 预演"
+        ]
+      },
+      "where": [
+        "The maker’s reply leads to the separate Blender preview. In both 53-second clips look for the whale, then the crane’s position at the cut. The maker’s cost estimate excludes tests and stills.",
+        "作者在回复里指向另发的 Blender 预演。两版都是 53 秒，先找到鲸鱼，再比剪辑点前后纸鹤的位置。作者给出的价格只含正式生成，不含试片和出图。"
+      ]
+    },
+    {
       "id": "6b1d3d3a000000002503bfdc",
       "title": "震惊瘫坐了，gpt 6.3 Astra 国风庭院建模",
       "author": "泠泠是冷冷",
@@ -64,6 +122,121 @@
       "exercise": [
         "Run the same small layout task twice in fresh sessions. Change only the requested time budget. Keep the brief, inputs and checks fixed. Record elapsed time, broken links and overflow at 320 pixels, then repeat before comparing.",
         "给两个新会话完全相同的排版任务，只改变要求的用时。固定素材和验收项，记录实际耗时、失效链接和 320 像素宽度下的溢出。重复几次再比较。"
+      ]
+    },
+    {
+      "id": "6b1e9568000000001100c63d",
+      "title": "GPT-6.3 Astra用Blender做的动态分镜",
+      "author": "jay",
+      "read": "2026-12-14T09:00:44Z",
+      "likes": 19,
+      "saves": 9,
+      "comments": 2,
+      "kind": "work",
+      "topic": [
+        "Folded Light · the 18-shot preview",
+        "《折光》的 18 镜动态分镜"
+      ],
+      "description": [
+        "The companion post shows the 3D camera rehearsal. At about 23 seconds a reflected city fills the whale’s eye. A red crane flies past a pagoda and paper fragments on the other side.",
+        "配套笔记展示摄影机在三维环境中的预演。约 23 秒，鲸眼映出倒立的城市，穿过后能看到红纸鹤、楼阁与碎纸。"
+      ],
+      "pair": {
+        "id": "6b1e9156000000001201e2df",
+        "label": [
+          "Compare the final cut",
+          "对照成片"
+        ]
+      },
+      "where": [
+        "Find the eye before comparing the two clips. Follow the crane relative to the frame. The editor adjusted the timing in the finished cut.",
+        "对照两版时可以先找鲸眼，再跟踪纸鹤相对画框的位置。成片的剪辑调过时间。"
+      ],
+      "exercise": [
+        "Sketch a flight through a circular opening in three shots. Mark the crossing frame and the object’s size at each cut. Generate the shots separately and join them so the object crosses the opening exactly once.",
+        "画三个镜头让一片叶子穿过圆形洞口，标出穿越那一帧和剪辑点上叶子的大小。分段生成再拼接，检查叶子恰好穿过一次。"
+      ]
+    },
+    {
+      "id": "6b1d2f020000000028021747",
+      "title": "6.3Astra开源了我做B-Roll的家底⚠️",
+      "author": "你的AI阿舟",
+      "read": "2026-12-14T08:40:51Z",
+      "likes": 16,
+      "saves": 18,
+      "comments": 1,
+      "kind": "work",
+      "topic": [
+        "Forma · two transitions you can trace",
+        "Forma · 找到转场对应的组件"
+      ],
+      "description": [
+        "Thin slats cross the image around 0:20. A magnifying lens follows around 0:42. Both effects have entries in the Forma component catalog.",
+        "约 0:20，细条切过画面。约 0:42，局部被放大镜圈出。两个效果都能在 Forma 的组件目录里找到。"
+      ],
+      "project": {
+        "repo": "ai-azhou/forma",
+        "sha": "60a755685782f569a3bdb5581cdb8c828c3b0bd0",
+        "checked": "2026-12-14",
+        "file": "docs/Catalog.md"
+      },
+      "where": [
+        "The repo name appears around 1:00 near the end of the clip. Search the linked catalog for micro-slats and loupe. The catalog also contains effects outside this demonstration.",
+        "仓库名在结尾约 1:00 出现。打开组件文档查 micro-slats 和 loupe。目录中还包含这条演示没有展示的效果。"
+      ]
+    },
+    {
+      "id": "6b1e4a6200000000130085e4",
+      "title": "我给AI造了一门画图语言",
+      "author": "zzz01",
+      "read": "2026-12-14T09:03:10Z",
+      "likes": 25,
+      "saves": 32,
+      "comments": 9,
+      "kind": "work",
+      "topic": [
+        "VELA · a pavilion described twice",
+        "VELA · 对照湖心亭的两种写法"
+      ],
+      "description": [
+        "A camera orbits a pavilion beside a passing boat. The repo pairs the VELA description with its compiled SVG. Compare which part changes when the camera path changes.",
+        "镜头绕着湖心亭移动，乌篷船从前景划过。仓库同时提供 VELA 描述和编译后的 SVG。可以对照两份文件，找出改动镜头路径时要改哪里。"
+      ],
+      "project": {
+        "repo": "baiyeweiguang/VELA",
+        "sha": "1416c2fd4934cadeeedbc2ad81432819168b6917",
+        "checked": "2026-12-14",
+        "file": "docs/native-3d.md"
+      },
+      "where": [
+        "The repository is at the bottom of the post. In examples, look for west-lake.vela and west-lake.svg. The native 3D guide describes the compiler.",
+        "仓库名在正文末尾。到 examples 下对照 west-lake.vela 和 west-lake.svg。链接的文档解释三维计算如何在编译时完成。"
+      ]
+    },
+    {
+      "id": "6b1e9d2f00000000130056b0",
+      "title": "ASTRA 6.3把仙侠原画做成了关卡",
+      "author": "呆某人",
+      "read": "2026-12-14T08:58:19Z",
+      "likes": 106,
+      "saves": 88,
+      "comments": 44,
+      "kind": "reply-method",
+      "topic": [
+        "Can you climb the steps in a painting?",
+        "画里的石阶能走上去吗？"
+      ],
+      "description": [
+        "The team assembled a level from concept art and used hidden ramps for walking. In another scene they grouped thousands of meshes into 71 FBX files. The creator describes scripting Blender and UE5 directly.",
+        "作者把概念图搭成关卡，用隐藏坡面让角色能走上台阶。另一个场景里，数千个网格分组导出为 71 份 FBX。作者在评论中说明用脚本直接控制 Blender 和 UE5。"
+      ],
+      "where": [
+        "Look for the reply about MCP. At 0:52 watch the gap in the gate as the lamp comes on. Compare that interaction with simply moving a camera up the stairs.",
+        "找问到 MCP 的回复。约 0:52 点灯时看门缝，再和只让摄影机飞过台阶的效果比较。"
+      ],
+      "exercise": [
+        "Build six visible steps and a landing. Walk up, pause on the third step and come back down. From the side, check whether the feet float and whether a switch on the landing works from below.",
+        "搭六级台阶和平台。走到第三级停一下，登顶再下楼。从侧面看脚底是否悬空，再检查站在楼下能否误触平台上的开关。"
       ]
     },
     {
@@ -152,7 +325,8 @@
         "sha": "acf9e1593a957335ce9cc9717a52f90a2b81d0c1",
         "checked": "2026-12-14",
         "preview": true
-      }
+      },
+      "x": "2131645777445519772"
     },
     {
       "id": "6b1cbc84000000001b029911",
@@ -174,6 +348,317 @@
       "where": [
         "Under the request for a prompt, the creator specifies a 3D room, airflow visualization and repeated visual checks.",
         "找“提示词能分享下吗”下的作者回复，里面有房间建模、气流可视化和多轮自检要求。"
+      ]
+    },
+    {
+      "id": "6b1f7d3d0000000004027597",
+      "title": "彻底杀穿！6.3Astra写代码建模89张顶刊封面",
+      "author": "川柏同学",
+      "read": "2026-12-14T08:44:42Z",
+      "likes": 14,
+      "saves": 13,
+      "comments": null,
+      "kind": "work",
+      "topic": [
+        "CoverLab · revising a scientific illustration",
+        "CoverLab · 科学封面的局部修改"
+      ],
+      "description": [
+        "The presentation separates 82 reconstruction studies and seven original designs. Near 1:33 it shows a local edit. The project notes document revisions, including studies omitted from the gallery.",
+        "视频将 82 张临摹练习和 7 张原创设计分开。约 1:33 展示局部修改。项目文档还记录了没有入选画廊的习作和修改过程。"
+      ],
+      "project": {
+        "repo": "Rimagination/3d-cover",
+        "sha": "9a21433d22b106999c83c24f1d749462dcc4a90b",
+        "checked": "2026-12-14",
+        "site": "https://coverlab.scansci.com/",
+        "file": "references/cases.md"
+      },
+      "where": [
+        "The site and code appear near 4:41. Read the linked case notes to see which structure, material or lighting choices changed.",
+        "约 4:41 能看到画廊和仓库。查看案例文档，核对作者改过的结构、材质和光照。"
+      ]
+    },
+    {
+      "id": "6b1e32b1000000000f02a0d8",
+      "title": "astra6.3 搓的仿雷电的网页游戏，已开源",
+      "author": "星空守护者",
+      "read": "2026-12-14T08:42:51Z",
+      "likes": 9,
+      "saves": 5,
+      "comments": 9,
+      "kind": "reply-method",
+      "topic": [
+        "Skybreak · a launch control without a click",
+        "Skybreak · 悬停启动的网页游戏"
+      ],
+      "description": [
+        "The creator reports several attempts to make a cursor-only arcade game. The published README describes holding the pointer over Launch for about 0.8 seconds.",
+        "作者在评论区解释了只靠悬停操作的约束，前后尝试过几次。公开的 README 说明，在启动区停留约 0.8 秒就能开始。"
+      ],
+      "project": {
+        "repo": "thsun6/skybreak-raiden-like-html-game---",
+        "sha": "fa2226ba543f4b60fbbb57d4090bd4726827e611",
+        "checked": "2026-12-14"
+      },
+      "where": [
+        "The reply about interaction mentions the input restrictions. The repository contains a large index.html. We checked the files and instructions only.",
+        "留意问到交互方式的回复。仓库里有一个较大的 index.html，此处核对了目录和启动说明，未运行游戏。"
+      ]
+    },
+    {
+      "id": "6b1ea4bf000000000b03a3c3",
+      "title": "直播GPT 6.3 Astra芯片设计打榜太好玩了",
+      "author": "EDA茶话会",
+      "read": "2026-12-14T08:58:31Z",
+      "likes": 161,
+      "saves": 144,
+      "comments": 13,
+      "kind": "reply-method",
+      "topic": [
+        "OpenIC · what goes into a public report?",
+        "OpenIC · 公开报告里交什么？"
+      ],
+      "description": [
+        "The maker describes a challenge run with local tools. Progress and a report can be shared separately from design files. The linked code is for the command-line client.",
+        "作者介绍了在本地跑挑战、公开进展和报告的做法。评论区讨论了设计文件和公开报告如何分开。这里链接的是命令行客户端源码。"
+      ],
+      "project": {
+        "repo": "OpenIC-Lab/oic",
+        "sha": "ea30d7c62d3f97d475a912bdad117e1d19de4ed2",
+        "checked": "2026-12-14",
+        "site": "https://openic.tech/"
+      },
+      "where": [
+        "The homepage is in the body. The author’s replies on what is made public are under the question about sharing designs. The project page links to the oic client.",
+        "主页在正文。问到是否公开设计数据的讨论下有作者补充。项目主页链接到 oic 客户端。"
+      ]
+    },
+    {
+      "id": "6b1d2f36000000000f02bdb7",
+      "title": "GPT-6.3 Astra 工业数字孪生大屏",
+      "author": "Mays",
+      "read": "2026-12-14T08:57:36Z",
+      "likes": 104,
+      "saves": 116,
+      "comments": 10,
+      "kind": "reply-method",
+      "topic": [
+        "A dashboard linked to a moving camera",
+        "能带着镜头移动的工业看板"
+      ],
+      "description": [
+        "Switching a process highlights its path. Choosing a piece of equipment changes both the camera and the data panel. A reply mentions simulation and reference material.",
+        "切换流程时对应管线亮起，点设备时镜头和参数面板一起切换。作者在问答中提到模拟和参考素材，不能据此认定数据来自实时生产环境。"
+      ],
+      "where": [
+        "Open the question about whether the scene used real data. Follow the selection as it moves between the bottom strip and the view.",
+        "展开问到是否参考真实数据的讨论。留意底部栏的选中项与场景高亮是否始终一致。"
+      ]
+    },
+    {
+      "id": "6b1e8ee80000000013007fbf",
+      "title": "🎬GPT-Astra 6.3的3D逆天了！代码也开源",
+      "author": "贾凡-AI爱好者",
+      "read": "2026-12-14T08:40:35Z",
+      "likes": 7,
+      "saves": 9,
+      "comments": null,
+      "kind": "repost",
+      "topic": [
+        "Watershed · follow the terrain back to its code",
+        "Watershed · 从地形视频追到渲染代码"
+      ],
+      "description": [
+        "The landscape example leads back to Watershed. The creator links the Python and GLSL project in a reply on X.",
+        "这条地形展示对应 Watershed。原作者在 X 回复中给出 Python 与 GLSL 渲染项目。"
+      ],
+      "refs": [
+        {
+          "id": "2131793126889271687",
+          "type": "source",
+          "label": [
+            "Watershed on X",
+            "查看原帖和源码"
+          ]
+        }
+      ],
+      "where": [
+        "Follow the source link to the original post and open the code in the creator reply.",
+        "点进 X 原帖条目，在作者回复处打开固定版本的代码。"
+      ]
+    },
+    {
+      "id": "6b1f8e090000000004019c09",
+      "title": "6.3 Astra UI能力测试🤔",
+      "author": "AskCat",
+      "read": "2026-12-14T08:56:13Z",
+      "likes": 12,
+      "saves": 4,
+      "comments": 2,
+      "kind": "work",
+      "topic": [
+        "A UI style guide that misses the corners",
+        "设计规范里的圆角偏差"
+      ],
+      "description": [
+        "The author supplied full pages, components and type details, then asked for a reusable specification. The generated interface exposed a discrepancy in the corner radius and smoothing.",
+        "作者先提供页面、组件和排版细节，让模型提取设计规范，再按规范做新界面。回看时发现圆角大小和平滑参数都有偏差。"
+      ],
+      "exercise": [
+        "Extract a button’s radius from a screenshot and use it at two widths. Align a rendered corner with the original at 400% zoom. Vary radius and smoothing separately to see which changes the contour.",
+        "从截图估算按钮圆角，用同一参数做两种宽度。放大到 400% 对齐原图边角，分别调整半径和平滑，观察轮廓变化。"
+      ]
+    },
+    {
+      "id": "6b1f536e000000000401acc8",
+      "title": "G-6.3 Astra 是怎么做出来这段滑雪视频的",
+      "author": "chyxin",
+      "read": "2026-12-14T08:39:36Z",
+      "likes": 7,
+      "saves": 4,
+      "comments": null,
+      "kind": "guide",
+      "topic": [
+        "The sound that should stop in midair",
+        "滑雪板腾空时，哪一层声音该停？"
+      ],
+      "description": [
+        "A first-person ski film runs on rails. The note explains the camera and audio design, including why the scraping sound should stop when the board leaves the surface.",
+        "这是自动行进的第一人称滑雪短片。笔记拆开讲相机与声音，特别解释了雪板离地时，摩擦声为什么应该消失。"
+      ],
+      "exercise": [
+        "Animate one jump with 0.4 seconds of airtime. Keep the wind continuous, stop the scrape on takeoff and add one impact at landing. Hide the picture and tap when you hear contact return.",
+        "做一次腾空 0.4 秒的跳跃。风声持续，起跳时停掉摩擦声，落地时只加一次冲击。遮住画面，听到重新接触地面时点一下。"
+      ]
+    },
+    {
+      "id": "6b1ed733000000001100f9d9",
+      "title": "GPT6.3 Astra 带我重回富士山",
+      "author": "Rafferty",
+      "read": "2026-12-14T08:37:38Z",
+      "likes": 33,
+      "saves": 17,
+      "comments": 3,
+      "kind": "body",
+      "topic": [
+        "Kawaguchiko · walking into a photograph",
+        "河口湖 · 走进照片直到天黑"
+      ],
+      "description": [
+        "The short request asks to walk inside a photograph until nightfall. The account also mentions stereo footage and photos taken at different times in the room, useful context for the changing light.",
+        "正文的短指令要求走进照片，待到天黑。作者还写到房间的立体影像和不同时段的照片，理解光线变化时要把这些输入也算上。"
+      ],
+      "exercise": [
+        "Use your own two views of one room at different times of day. Keep the window corners and chair fixed while moving the camera. Compare the far shore against the frame as daylight fades.",
+        "用自己在两个时段拍下的房间照片。固定窗框和椅子的位置再移动镜头，观察入夜时远岸相对窗框的位置。"
+      ]
+    },
+    {
+      "id": "6b1ecb2f000000001203df8f",
+      "title": "GPT-6.3 Astra 让我提前住进收藏夹里的酒店",
+      "author": "William.M",
+      "read": "2026-12-14T08:38:30Z",
+      "likes": 81,
+      "saves": 30,
+      "comments": 1,
+      "kind": "work",
+      "topic": [
+        "Mount Fuji · light through the glass doors",
+        "富士山 · 透过玻璃门的光线"
+      ],
+      "description": [
+        "A hotel-room walkthrough uses time and brightness controls. Follow the edge of the door and the reflection on the water while the settings change.",
+        "这段酒店房间漫游里有时刻和亮度控制。切换时可以同时观察玻璃门边缘和水面倒影。"
+      ],
+      "where": [
+        "Look for the controls around 0:23. The note shows footage of the interaction.",
+        "约 0:23 留意控制栏。笔记中展示了交互录屏。"
+      ]
+    },
+    {
+      "id": "6b1d28c1000000000b007447",
+      "title": "使用Astra 6.3用代码画出了山河",
+      "author": "阿野在造",
+      "read": "2026-12-14T09:03:04Z",
+      "likes": 9,
+      "saves": 8,
+      "comments": 1,
+      "kind": "guide",
+      "topic": [
+        "From an ink drop to a moving landscape",
+        "从一滴墨到一方山河"
+      ],
+      "description": [
+        "The author describes a 30-second ink animation, from Python-drawn textures to a Metal shader and AVFoundation. A short list of sound layers includes water, wind and plucked strings.",
+        "作者介绍了一支 30 秒水墨动画，从 Python 绘制纹理，到 Metal 着色器渲染和 AVFoundation 编码。声音也分成水、风和拨弦几层。"
+      ],
+      "study": "scroll",
+      "where": [
+        "Look for the tool list near the bottom. Compare the movement of the boat with its reflection.",
+        "工具清单在正文后半段。留意小船与倒影怎样一起移动。"
+      ]
+    },
+    {
+      "id": "6b1e8b2600000000120398be",
+      "title": "带你看看我眼中的未来｜6.3 Astra",
+      "author": "希彼赫",
+      "read": "2026-12-14T08:36:39Z",
+      "likes": 349,
+      "saves": 176,
+      "comments": 91,
+      "kind": "work",
+      "topic": [
+        "A view of the future through a headset",
+        "透过头显看未来"
+      ],
+      "description": [
+        "The creator lists GPT-6.3, Tripo and PICO Space Pro. In the replies the maker discusses preparing a tutorial. The visible replies do not include a complete prompt.",
+        "作者列出 GPT-6.3、Tripo 与 PICO Space Pro。展开评论可见作者提到准备教程，已查看的回复里未看到完整指令。"
+      ]
+    },
+    {
+      "id": "6b1f78c2000000000d03352b",
+      "title": "6.3Astra耗时1h制作｜可交互式月球空间站✨",
+      "author": "小路Ai艺术",
+      "read": "2026-12-14T08:34:21Z",
+      "likes": 8,
+      "saves": 3,
+      "comments": 3,
+      "kind": "work",
+      "topic": [
+        "A lunar station and a brief eclipse",
+        "月面空间站与短暂的日食"
+      ],
+      "description": [
+        "A drone view travels around the station. The eclipse, a burst of particles and a brief line of text change what you see from the same orbit.",
+        "无人机视角绕过空间站。日食、粒子烟花和短暂出现的文字让同一条轨道有了不同的景致。"
+      ]
+    },
+    {
+      "id": "6b1fa6ab000000001201c009",
+      "title": "GPT6.3 封神！！！提示词仅有一句话",
+      "author": "Z.",
+      "read": "2026-12-14T09:05:35Z",
+      "likes": 1,
+      "saves": null,
+      "comments": null,
+      "kind": "body",
+      "topic": [
+        "Glasgow in fifteen seconds",
+        "一句话里的十五秒格拉斯哥"
+      ],
+      "description": [
+        "The short brief names a city, a running time and the kind of city films the creator had seen. The maker reports about half an hour and four percent of a weekly allowance for this run.",
+        "这条短指令只提了地点、时长和作者看过的城市宣传片风格。作者自报这次运行约半小时，消耗当周额度的 4%。"
+      ],
+      "where": [
+        "The wording and usage estimate appear in the last paragraph. Allowance percentages depend on the account and time of the run.",
+        "指令和用量都在正文最后一段。额度百分比只对应当时的账号与这一次运行。"
+      ],
+      "exercise": [
+        "Make two 15-second films about one city. Give the first run only the city name and duration. For the second, specify three local landmarks and a path joining them. Compare how many places a viewer can name without captions.",
+        "给同一座城市做两支 15 秒短片。第一轮只给地名和时长，第二轮补三个地标和连接路线。遮住字幕，比较观众能认出多少地点。"
       ]
     },
     {

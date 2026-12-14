@@ -161,7 +161,8 @@ const el=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{classN
 const a=(label,href,cls='')=>Object.assign(el('a',cls,label),{href})
 const filters={
  all:['All','全部',()=>true],
- reply:['Replies','作者回复',n=>['reply-text','reply-image','fragment','followup','reply-project','reply-method'].includes(n.kind)],
+ projects:['Demos & code','体验与源码',n=>!!(n.project||n.demo||n.study)],
+ reply:['Replies','作者回复',n=>['reply-text','reply-image','fragment','followup','reply-project','reply-method','reply-followup'].includes(n.kind)],
  body:['In post','正文提示词',n=>n.kind==='body'],
  cards:['On screen','图里有指令',n=>['on-screen','card','reply-image'].includes(n.kind)],
  hot:['Popular','热门',n=>n.likes>300||n.saves>300||n.comments>100],
@@ -225,11 +226,14 @@ function card(n,single){
   g.title=n.guide.id
   context.append(g)
  }
+ if(n.pair)context.append(a(T(...n.pair.label)+' →',noteUrl(n.pair.id),'companion'))
  if(n.x)context.append(a(T('Same work on X','对照 X 同作')+' →',route('radar.html')+'&pick=all&q='+n.x,'cross'))
  if(n.correction)context.append(a(T('Read the correction','先看作者更正')+' ↗',n.correction,'correction'))
  for(const ref of n.refs||[])context.append(a((ref.label?T(...ref.label):T('X source','追溯 X 原文'))+' →',route('radar.html')+'&pick=all&q='+ref.id,'reference'))
  if(n.project){
-  context.append(a(T('Try the demo','体验示例')+' ↗',n.project.site,'demo'),a(T('Pinned code','固定版源码')+' ↗','https://github.com/'+n.project.repo+'/tree/'+n.project.sha,'code'))
+  if(n.project.site)context.append(a((n.project.preview?T('Try the demo','在线体验'):T('Project page','项目页'))+' ↗',n.project.site,'demo'))
+  if(n.code)context.append(a(T('Pinned code','固定版源码')+' ↗',n.code,'code'))
+  if(n.file)context.append(a(T('Read the docs','查看文档')+' ↗',n.file,'doc'))
  }
  if(n.paper)context.append(a(T('Method paper','方法论文')+' ↗','https://arxiv.org/abs/'+n.paper,'method'))
  if(n.study)context.append(a(T('Try our related study','体验本站相关实验')+' →',route('play/'+n.study+'.html'),'study'))
@@ -250,7 +254,7 @@ function card(n,single){
  result.append(line,heading,el('p','description',T(...n.description)),context)
  if(n.where){
   const more=el('details','where')
-  more.open=single||filter==='reply'||filter==='cards'||!!n.correction
+  more.open=single||filter==='reply'||filter==='cards'||filter==='projects'||!!n.correction
   more.append(el('summary','',T('Where to look','去哪里看')),el('p','',T(...n.where)))
   result.append(more)
  }

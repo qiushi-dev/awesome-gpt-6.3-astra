@@ -4,7 +4,9 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path')
 const assert=require('node:assert/strict')
 const {notes}=require('../data/rednote.json')
 const url=file=>process.env.BASE_URL?new URL(file,process.env.BASE_URL).href:pathToFileURL(resolve(file)).href
-const isReply=n=>['reply-text','reply-image','fragment','followup','reply-project','reply-method'].includes(n.kind)
+const isReply=n=>['reply-text','reply-image','fragment','followup','reply-project','reply-method','reply-followup'].includes(n.kind)
+const posts=new Map(require('../data/posts.json').rows.map(row=>[row.id,row]))
+const hasProject=n=>n.project||n.study||posts.get(n.x)?.demo
 const hot=n=>n.likes>300||n.saves>300||n.comments>100
 ;(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined})
@@ -33,7 +35,7 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
     assert.deepEqual([...u.searchParams],[['keyword',notes[i].title]])
    }
    const clickFilter=key=>page.click('[data-filter="'+key+'"]')
-   for(const [key,rule] of Object.entries({reply:isReply,body:n=>n.kind==='body',cards:n=>['on-screen','card','reply-image'].includes(n.kind),hot,exercise:n=>n.exercise,x:n=>n.x||n.refs})){
+   for(const [key,rule] of Object.entries({projects:hasProject,reply:isReply,body:n=>n.kind==='body',cards:n=>['on-screen','card','reply-image'].includes(n.kind),hot,exercise:n=>n.exercise,x:n=>n.x||n.refs})){
     await clickFilter(key)
     assert.equal(await count(),notes.filter(rule).length)
     assert(await fits(),width+' '+key)
@@ -43,13 +45,24 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
    const recent=[...notes].filter(n=>n.read).sort((a,b)=>b.read.localeCompare(a.read))[0]
    if(recent)assert.equal(await page.locator('article').first().getAttribute('data-id'),recent.id)
    await page.click('#reset')
-   await clickFilter('reply')
+   for(const n of notes.filter(n=>n.pair)){
+    const link=page.locator('article[data-id="'+n.id+'"] .companion')
+    assert.equal(await link.getAttribute('href'),'rednote.html?lang='+lang+'&note='+n.pair.id)
+    assert((await link.innerText()).includes(n.pair.label[+(lang==='zh')]))
+   }
+   await clickFilter('projects')
    for(const n of notes.filter(n=>n.project)){
     const project=page.locator('article[data-id="'+n.id+'"]')
-    assert.equal(await project.locator('.code').getAttribute('href'),'https://github.com/'+n.project.repo+'/tree/'+n.project.sha)
-    assert.equal(await project.locator('.demo').getAttribute('href'),n.project.site)
+    const {repo,sha,site,file}=n.project
+    assert.equal(await project.locator('.code').count(),+!!repo)
+    if(repo)assert.equal(await project.locator('.code').getAttribute('href'),'https://github.com/'+repo+'/tree/'+sha)
+    assert.equal(await project.locator('.doc').count(),+!!file)
+    if(file)assert.equal(await project.locator('.doc').getAttribute('href'),'https://github.com/'+repo+'/blob/'+sha+'/'+file)
+    const destinations=await project.locator('.demo').evaluateAll(list=>list.map(a=>a.href.replace(/\/$/,'')))
+    assert.deepEqual(destinations,[...new Set([site,posts.get(n.x)?.demo].filter(Boolean).map(s=>s.replace(/\/$/,'')))])
     assert(await project.locator('.where[open]').count())
    }
+   await clickFilter('reply')
    const plan=notes.find(n=>n.plan).plan
    await page.locator('.plan summary').first().click()
    const cuts=page.locator('.plan').first()
