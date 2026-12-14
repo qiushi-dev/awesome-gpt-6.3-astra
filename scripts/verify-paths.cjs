@@ -10,6 +10,7 @@ const url=name=>process.env.BASE_URL?new URL(name,process.env.BASE_URL).href:pat
   for(const [width,height,lang] of [[1366,850,'en'],[390,844,'zh'],[320,660,'en']]){
    const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<600})
    p.setDefaultTimeout(8000)
+   if(process.env.BASE_URL)p.setDefaultNavigationTimeout(45000)
    const errors=[]
    p.on('pageerror',e=>errors.push(e.message))
    p.on('request',r=>{if(/^https?:/.test(r.url())&&(!process.env.BASE_URL||!r.url().startsWith(process.env.BASE_URL)))errors.push(r.url())})

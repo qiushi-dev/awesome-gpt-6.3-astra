@@ -5,6 +5,127 @@
   },
   "notes": [
     {
+      "id": "6b1d3d3a000000002503bfdc",
+      "title": "震惊瘫坐了，gpt 6.3 Astra 国风庭院建模",
+      "author": "泠泠是冷冷",
+      "read": "2026-12-14T07:58:49Z",
+      "likes": 500,
+      "saves": 317,
+      "comments": 74,
+      "kind": "reply-text",
+      "topic": [
+        "A courtyard through a round window",
+        "从书房圆窗看苏式庭院"
+      ],
+      "description": [
+        "The pinned reply asks for views from several angles before modeling. The study window connects a furnished interior to a garden just after rain. Three more replies repeat this brief.",
+        "置顶评论里，作者要求建模前先看多个角度的概念图，室内外都要完整，书房圆窗要能框住雨后的庭院。楼下三条回复重复了同一份指令。"
+      ],
+      "where": [
+        "Look for the pinned comment by the maker or the replies about what materials to supply.",
+        "找作者置顶的提示词参考，也可展开问“需要提供哪些素材”的回复。"
+      ],
+      "exercise": [
+        "Build one room looking onto a garden. Show the view from the desk, the doorway and the far side of the window. Keep the same tree and stone bench fixed. Check which objects a circular opening hides as the viewer moves.",
+        "做一间望向庭院的书房，从书桌、门口、窗外三个位置各看一次。树和石凳始终不动，镜头移动时检查圆窗挡住了什么。"
+      ]
+    },
+    {
+      "id": "6b1f6cc1000000000401b305",
+      "title": "Codex 提示词写明时限，Astra 会按要求调整",
+      "author": "骑小红的LAwLi3t",
+      "read": "2026-12-14T08:27:52Z",
+      "likes": 2,
+      "saves": 2,
+      "comments": null,
+      "kind": "repost",
+      "topic": [
+        "Two minutes or twenty?",
+        "两分钟与二十分钟"
+      ],
+      "description": [
+        "The last link in the note leads to Tibo’s two examples of expressing time pressure. The X post gives wording. It does not report a timed comparison.",
+        "顺着笔记文末的原帖链接，能找到 Tibo 给出的两种时间要求。原帖只举了两种说法，没有公布计时对照结果。"
+      ],
+      "refs": [
+        {
+          "id": "2131634402371518654",
+          "type": "source",
+          "label": [
+            "Tibo’s examples",
+            "Tibo 原帖"
+          ]
+        }
+      ],
+      "where": [
+        "Use the X link at the end of the post to distinguish the two requests from the writer’s suggestions about longer tasks.",
+        "在文末找原帖一栏，把原作者的两句要求和笔记另写的长任务操作建议分开。"
+      ],
+      "exercise": [
+        "Run the same small layout task twice in fresh sessions. Change only the requested time budget. Keep the brief, inputs and checks fixed. Record elapsed time, broken links and overflow at 320 pixels, then repeat before comparing.",
+        "给两个新会话完全相同的排版任务，只改变要求的用时。固定素材和验收项，记录实际耗时、失效链接和 320 像素宽度下的溢出。重复几次再比较。"
+      ]
+    },
+    {
+      "id": "6b1cd04e000000002501f8d7",
+      "title": "6.3astra弱爆了！实测没吹的那么强附提示词",
+      "author": "无问硅基行",
+      "read": "2026-12-14T08:22:54Z",
+      "likes": 16,
+      "saves": 5,
+      "comments": 24,
+      "kind": "body",
+      "topic": [
+        "A candy puzzle with two answers",
+        "糖果题里的两条规则"
+      ],
+      "description": [
+        "The note combines a drawing task with a counting problem. We checked all 201,600 feasible count vectors. Choosing 9 circles and 12 stars guarantees the pair. Drawing blindly requires 29 in total.",
+        "原题把绘图和计数放在一起。我们枚举了 201,600 种数量组合。能按手感挑形状时，9 颗圆形加 12 颗星形就能保证凑对。完全盲取时，要拿 29 颗。"
+      ],
+      "where": [
+        "The shape clue is near the start of the question. Read the six inventory values and the two valid pairings before checking any model answer.",
+        "注意题干里能用手感区分形状的条件。先读清六个库存数和允许的两种搭配，再看模型答案。"
+      ],
+      "exercise": [
+        "For circles use 7 apple, 9 peach and 8 melon sweets. For stars use 7, 6 and 4. You need apple and peach in different shapes. Find the smallest guaranteed draw with shape selection and again without it. Give a counterexample for each smaller total.",
+        "圆形糖的苹果、桃子、西瓜库存分别为 7、9、8，星形分别为 7、6、4。要拿到一颗苹果和一颗桃子，且形状不同。分别求按形状选取和完全盲取时的最小保证数，并给出少拿一颗的反例。"
+      ]
+    },
+    {
+      "id": "6b1d07ec0000000028011eda",
+      "title": "速览6.3Astra视频，10大提示词整理🔥(1)",
+      "author": "料到Ai",
+      "read": "2026-12-14T08:18:13Z",
+      "likes": 293,
+      "saves": 303,
+      "comments": 115,
+      "kind": "correction",
+      "topic": [
+        "A dragon brief from the wrong session",
+        "机械龙样卡贴错了会话"
+      ],
+      "description": [
+        "A public sample under this roundup credits @Avenoxai. In the original thread the author later corrected the attribution. The dragon instructions came from another session. We exclude them from this work’s prompt list.",
+        "合集评论的公开样卡署名 @Avenoxai。追到 X 上那条长回复，作者又回了一层，说明自己贴错会话。这里保留更正，机械龙指令不计入这条作品的提示词。"
+      ],
+      "refs": [
+        {
+          "id": "2131493992152088818",
+          "type": "correction",
+          "reply": "2131567504375890283",
+          "label": [
+            "See the thread",
+            "对照原讨论"
+          ]
+        }
+      ],
+      "where": [
+        "Expand the compiler’s top comment and open the attached card. Compare the text, then read the creator’s next reply. Part two shows the same sample.",
+        "展开整理者关于公开资料的评论，打开下面的配图。对照机械龙文字，再看 X 作者的下一层回复。下篇也放了这张样卡。"
+      ]
+    },
+    {
       "id": "6b1cfc54000000000901bac8",
       "title": "DexGuitar 🎸 如果让灵巧手教人类弹吉他？",
       "author": "Mporridge",
@@ -53,6 +174,345 @@
       "where": [
         "Under the request for a prompt, the creator specifies a 3D room, airflow visualization and repeated visual checks.",
         "找“提示词能分享下吗”下的作者回复，里面有房间建模、气流可视化和多轮自检要求。"
+      ]
+    },
+    {
+      "id": "6b1c8737000000001b0297ad",
+      "title": "6.3Astra 一条真机遥操轨迹，自动重建仿真",
+      "author": "Na2S",
+      "read": "2026-12-14T08:01:45Z",
+      "likes": 235,
+      "saves": 155,
+      "comments": 25,
+      "kind": "fragment",
+      "topic": [
+        "A conveyor replay needs two inputs",
+        "重建传送带还需要轨迹"
+      ],
+      "description": [
+        "Asked what the model received, the creator names both a teleoperation video and its trajectory. The demonstration shows a gripper and a moving conveyor in simulation. No numerical accuracy test is reported.",
+        "有人问交给模型哪些信息。作者回复除了遥操作视频还给了轨迹，要求在 Isaac Sim 中重建。夹爪和传送带的画面可以看，运动误差没有量化。"
+      ],
+      "where": [
+        "Expand the question asking whether collected data went in together with the video.",
+        "找询问采集数据是否与视频一同提交的评论，展开作者回复。"
+      ],
+      "exercise": [
+        "Animate a block moving on a belt from timestamped coordinates. Compare its position with three frames from a reference clip and report pixel error for each frame.",
+        "用一份带时间戳的坐标表在传送带上回放方块。选三个时间点和参考视频对齐，逐帧报告位置误差。"
+      ]
+    },
+    {
+      "id": "6b1cb194000000000b005d66",
+      "title": "GPT 6.3 Astra 辅助分析钢琴练习",
+      "author": "张路 Lu",
+      "read": "2026-12-14T07:58:07Z",
+      "likes": 173,
+      "saves": 166,
+      "comments": 8,
+      "kind": "repost",
+      "topic": [
+        "Fingering in a Satie performance",
+        "萨蒂演奏中的指法估计"
+      ],
+      "description": [
+        "The note credits Michael Wall. His Satie performance appears in a Blender visualization with hands, keys and the action of an upright piano. The finger assignments are estimates.",
+        "笔记列出演奏和录音者 Michael Wall。对上本人发布的萨蒂演奏，能看到手、琴键和立式钢琴击弦机构。指法和动作来自估算。"
+      ],
+      "refs": [
+        {
+          "id": "2131475534291083549",
+          "type": "source",
+          "label": [
+            "Michael Wall on X",
+            "演奏者原帖"
+          ]
+        }
+      ],
+      "where": [
+        "Use the piece title and performer credit in the second paragraph. The motion is an interpretation of a performance.",
+        "按第二段的曲名和演奏署名核对原帖。可挑换指时刻对照实拍，不能把估算当作指法标注真值。"
+      ]
+    },
+    {
+      "id": "6b1df0400000000028013122",
+      "title": "GPT-6.3 Astra + Blender 复原圆明园",
+      "author": "山林野人",
+      "read": "2026-12-14T08:00:48Z",
+      "likes": 441,
+      "saves": 234,
+      "comments": 64,
+      "kind": "fragment",
+      "topic": [
+        "A curtain in the Old Summer Palace",
+        "圆明园里的一幅纱帘"
+      ],
+      "description": [
+        "At 0:25 watch the light on the moving curtain. In a reply about material detail, the creator describes a separate review of each shot and says research materials were gathered during production.",
+        "看第 25 秒光影如何落在纱帘上。作者在材质问题下补充了独立审看、逐镜检查和强调现场摄影感的要求，另一条回复说没有预先提供素材。"
+      ],
+      "where": [
+        "Look under the question about fine material detail. Other replies distinguish a Python-driven Blender scene from a generated still.",
+        "找询问材质为什么这么细腻的评论。另一条作者回复解释了没有提供现成素材。"
+      ]
+    },
+    {
+      "id": "6b1fa113000000001203da26",
+      "title": "GPT-6.3 Astra 一句提示词生成宣传片",
+      "author": "扫地僧",
+      "read": "2026-12-14T08:19:51Z",
+      "likes": 1,
+      "saves": null,
+      "comments": null,
+      "kind": "card",
+      "topic": [
+        "Three advertising briefs on slide six",
+        "第六张图里的三种广告模板"
+      ],
+      "description": [
+        "The last slide separates a brand film, a product demonstration and a data animation. Slide four cites two other creators. The bathhouse and football clips are separate from the outdoor ad.",
+        "末页给出品牌片、产品演示和数据动画三种模板。第 4 张图引用的浴场复建和进球复盘各有原作者，和户外品牌片是不同的作品。"
+      ],
+      "refs": [
+        {
+          "id": "2131470229683548483",
+          "type": "source",
+          "label": [
+            "Sutro Baths",
+            "浴场复建原帖"
+          ]
+        },
+        {
+          "id": "2131471102853722370",
+          "type": "source",
+          "label": [
+            "Goal analysis",
+            "进球复盘原帖"
+          ]
+        }
+      ],
+      "where": [
+        "Use slide 6 for adaptable briefs. Compare slide 1 with slide 3 before citing the runtime. They describe different inputs and durations.",
+        "想改写模板，直接看第 6 张。第 1 和第 3 张描述了不同的输入与时长，引用制作时间前要先分清是哪条。"
+      ]
+    },
+    {
+      "id": "6b1cd68d000000000e001c1d",
+      "title": "GPT-6.3 Astra 3小时做出来的《清明上河图》",
+      "author": "Eric的AI进化论",
+      "read": "2026-12-14T07:56:57Z",
+      "likes": 505,
+      "saves": 237,
+      "comments": 166,
+      "kind": "repost",
+      "topic": [
+        "The three-hour river scroll",
+        "清明上河图的三小时版本"
+      ],
+      "description": [
+        "The note names the original artist. The three-hour version matches the first river world by @Khazix0918. A later version adds a street crowd. A separate creator’s four-hour film has its own brief.",
+        "笔记补注了数字生命卡兹克的署名。对照 X，这里对应三小时的初版。后来有行人的版本，以及另一位作者的四小时故事短片，都要分开看。"
+      ],
+      "refs": [
+        {
+          "id": "2131535183144996911",
+          "type": "source",
+          "label": [
+            "Three-hour original",
+            "三小时版原帖"
+          ]
+        }
+      ],
+      "where": [
+        "The credit is in the first line of the description. For the four-hour project look up @CuiMao separately.",
+        "出处补在正文第一行。四小时版另搜 @CuiMao，其回复里的指令属于自己的短片。"
+      ]
+    },
+    {
+      "id": "6b1d5d960000000013005a24",
+      "title": "GPT-6.3 Astra 的图像复刻也太牛了！",
+      "author": "SI小小将",
+      "read": "2026-12-14T08:28:45Z",
+      "likes": 29,
+      "saves": 25,
+      "comments": 6,
+      "kind": "body",
+      "topic": [
+        "Building a mooncake relief in Canvas",
+        "画出月饼花纹的起伏"
+      ],
+      "description": [
+        "A reference poster and one sentence start the experiment. The third slide breaks down grid placement, lettering, relief, light and surface grain. The author reports a 69 KB HTML file. We did not inspect that file.",
+        "作者把一张海报和一句要求交给模型。第 3 张图拆开了网格定位、字形、浮雕、光照和表面颗粒。69 KB 的 HTML 大小来自作者自述，未取得文件核对。"
+      ],
+      "where": [
+        "On slide 3, follow the same ridge through mask, height field, lighting and baked color.",
+        "直接到第 3 张图的第 03 步，从纹样遮罩一路对照到高度、光影和烘烤色。"
+      ],
+      "exercise": [
+        "Draw an embossed biscuit with a single curved ridge. Show the mask, height field and shaded surface together. Rotate the light independently and check that highlights switch sides without moving the ridge.",
+        "用一条弯曲凸纹画块饼干。并列显示遮罩、高度场和带光照的表面。只转动光源，检查凸纹位置不变、高光是否换边。"
+      ]
+    },
+    {
+      "id": "6b1e9f33000000000901b053",
+      "title": "6.3astra 24h把整个清华1:1建出来了?！",
+      "author": "诶嘿QwQ",
+      "read": "2026-12-14T07:54:00Z",
+      "likes": 356,
+      "saves": 195,
+      "comments": 2,
+      "kind": "work",
+      "topic": [
+        "A campus at metric scale",
+        "米制尺度下的清华园"
+      ],
+      "description": [
+        "The maker describes a 45-shot Blender film, including 11 interiors, built from photos and GIS data. A scene at metric scale alone cannot establish survey accuracy. The author also describes manually checking intersections.",
+        "作者说从照片和 GIS 数据开始，在 Blender 里做了 45 个镜头，其中有 11 个室内镜头，并亲自找穿模。米制尺度能说明建模单位，实际尺寸还需要实测点来校验。"
+      ]
+    },
+    {
+      "id": "6b1d48580000000013004f29",
+      "title": "GPT-6.3Astra建模渲染 用blender完成",
+      "author": "白无常C4D",
+      "read": "2026-12-14T07:59:52Z",
+      "likes": 408,
+      "saves": 214,
+      "comments": 52,
+      "kind": "reply-method",
+      "topic": [
+        "Separate tools for the figure and the set",
+        "角色和场景用了不同工具"
+      ],
+      "description": [
+        "In a reply about modeling quality the maker explains that Hunyuan 3D supplied the figure. The scene was built and rendered in Blender, starting from a reference image.",
+        "从一张参考图开始，人物由混元 3D 建模，其他场景和渲染由 Blender 完成。作者在评论里再次确认了角色模型的来源。"
+      ],
+      "where": [
+        "The reply about character sculpting makes the division of work explicit.",
+        "展开询问人物建模质量的评论，作者进一步说明了工具分工。"
+      ]
+    },
+    {
+      "id": "6b1c948f0000000013005732",
+      "title": "GPT6.3 Astra 全代码打造实时交互艺术装置",
+      "author": "lepadphone",
+      "read": "2026-12-14T08:10:24Z",
+      "likes": 135,
+      "saves": 143,
+      "comments": 16,
+      "kind": "work",
+      "topic": [
+        "A field of flowers in a browser",
+        "花海互动装置的参考图疑问"
+      ],
+      "description": [
+        "The post describes procedural geometry, synthesised sound and reactive lighting. In replies the author also discusses Midjourney images. The role of image references is unresolved. We have no source file or performance test.",
+        "正文介绍了程序化几何、合成声音和交互光照。作者在回复提示词问题时又提到 Midjourney。参考图具体用于哪一步仍不清楚，也没有源码或帧率测试可供核实。"
+      ],
+      "where": [
+        "Compare the description with both replies under the request for a prompt.",
+        "将作品说明和求提示词下面的两条作者回复放在一起看。"
+      ]
+    },
+    {
+      "id": "6b1f8d87000000000b0395f7",
+      "title": "提示词分享：Codex+6.3Astra动效设计",
+      "author": "GenAI共生人",
+      "read": "2026-12-14T08:12:48Z",
+      "likes": 4,
+      "saves": 6,
+      "comments": 1,
+      "kind": "card",
+      "topic": [
+        "Planning a scene before rendering",
+        "先做镜头测试，再出终稿"
+      ],
+      "description": [
+        "Two cards cover motion design and environment reconstruction. The second suggests low-cost previews before the final render. The attributions on the cards have not been independently confirmed.",
+        "两张卡片分别整理动效设计和场景重建。第二张提出先做低成本预览，再安排终稿渲染。卡面署名没有独立核实。"
+      ],
+      "where": [
+        "Read the workflow on card 2. Treat both as edited templates.",
+        "看第 2 张右栏的工作流，两张都按整理模板阅读。"
+      ]
+    },
+    {
+      "id": "6b1e8b13000000002903c937",
+      "title": "GPT6.3 Astra，10大热门提示词整理🔥(2)",
+      "author": "料到Ai",
+      "read": "2026-12-14T08:19:46Z",
+      "likes": 289,
+      "saves": 262,
+      "comments": 83,
+      "kind": "correction",
+      "topic": [
+        "The same sample appears in part two",
+        "第二辑沿用了同一张样卡"
+      ],
+      "description": [
+        "This second roundup includes a different set of clips. Its public sample in the comments repeats the mechanical dragon text from part one, including the same output constraints. The original author corrected that reply.",
+        "第二辑的作品集合另有内容，但评论样卡的机械龙文字和输出限制与第一辑相同。X 作者已在原回复后更正，两辑都不按新的可用指令计数。"
+      ],
+      "refs": [
+        {
+          "id": "2131493992152088818",
+          "type": "correction",
+          "reply": "2131567504375890283",
+          "label": [
+            "See the thread",
+            "对照原讨论"
+          ]
+        }
+      ],
+      "where": [
+        "Open the picture under the compiler’s comment about public sources, then follow the correction.",
+        "在整理者说按公开信息整理的评论下打开配图，再读 X 原作者的更正。"
+      ]
+    },
+    {
+      "id": "6b1e872d0000000025039de6",
+      "title": "6.3 Astra，一句提示词我让gpt搓出了这些！",
+      "author": "大哈",
+      "read": "2026-12-14T08:23:49Z",
+      "likes": 9,
+      "saves": 3,
+      "comments": 3,
+      "kind": "on-screen",
+      "topic": [
+        "A snack bag turns into a card draw",
+        "拆包装，抽出立体卡片"
+      ],
+      "description": [
+        "The opening overlay asks for a bag to open and five 3D cards to come out. This is a visible direction within a longer montage. The full conversation is unavailable.",
+        "开场字幕要求撕开零食袋、抽出五张立体卡片。视频接着展示其他效果，这一行只对应开场片段，完整对话没有公开。"
+      ],
+      "where": [
+        "Pause on the packet at the beginning. Read the small line across the bottom before the cut.",
+        "开头出现包装袋时暂停，切到下一镜之前看底部那行字幕。"
+      ]
+    },
+    {
+      "id": "6b1eaa59000000000d00567d",
+      "title": "GPT 6.3 Astra 一句话做出了上海宣传片！",
+      "author": "Reborn AIGC",
+      "read": "2026-12-14T08:27:16Z",
+      "likes": 18,
+      "saves": 4,
+      "comments": 2,
+      "kind": "body",
+      "topic": [
+        "Shanghai in arcs",
+        "用弧线串起上海"
+      ],
+      "description": [
+        "A short instruction asks for a Shanghai city film and names an existing arc-based visual reference. The reference carries much of the intended editing style.",
+        "作者在正文只给出一句要求，点名参考已有的圆弧主题宣传片，再把城市换成上海。复现时要留意这句指令对参考作品的依赖。"
+      ],
+      "exercise": [
+        "Cut three original views of a city around the same arc, moving from a bicycle wheel to a bridge and finally a lit window. Keep the arc tangent at each cut. Check the transition one frame at a time.",
+        "拍三段原创城市画面，从车轮切到拱桥，再切到发亮的圆窗。剪辑点让三段弧线相切，逐帧检查衔接时边缘有没有跳动。"
       ]
     },
     {
@@ -266,13 +726,15 @@
         "A Chinese breakdown of reference footage, still-frame planning and review. The creator’s reply image shows Dominik Kundel’s byline and article title. Read the original on X.",
         "笔记整理了参考视频、静帧预演和回看片段的方法。作者在回复配图里展示了 Dominik Kundel 的文章署名和标题，下面可回到 X 原文。"
       ],
-      "ref": {
-        "id": "2131522632688291959",
-        "type": "source"
-      },
       "where": [
         "The source is pictured under a question asking who the employee was. These five takeaways are the RedNote writer’s summary.",
         "原文截图在追问员工身份的那条评论下。五点归纳出自小红书作者。"
+      ],
+      "refs": [
+        {
+          "id": "2131522632688291959",
+          "type": "source"
+        }
       ]
     },
     {
@@ -292,13 +754,15 @@
         "The uploader labels this a repost and shows the source in a reply about real-time rendering. The handle, twelve-hour duration and Unreal, fal and Blender credits match @xikhar’s post.",
         "发布者注明视频转自 X。问及是否为实时画面时，发布者贴出了 @xikhar 原帖截图。署名、时长和 Unreal、fal、Blender 三种工具都对得上。"
       ],
-      "ref": {
-        "id": "2131710174582960467",
-        "type": "source"
-      },
       "where": [
         "The original calls it an early preview. Frame rate and real-time performance are unverified.",
         "X 原作者称其为早期预览。现有材料不足以确认实时帧率。"
+      ],
+      "refs": [
+        {
+          "id": "2131710174582960467",
+          "type": "source"
+        }
       ]
     },
     {

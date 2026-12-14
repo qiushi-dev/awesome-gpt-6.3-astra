@@ -51,6 +51,8 @@ article{display:flex;flex-direction:column;container-type:inline-size;background
 .kind{color:var(--accent);display:flex;align-items:center;gap:8px;font-weight:570}
 .kind:before{content:'';width:8px;height:8px;background:currentColor;border-radius:50%;flex:none}
 .kind.plain{color:var(--muted)}
+.kind.caution,.correction{color:#974826}
+.correction{font-weight:630}
 h2 a:hover{text-decoration:underline;text-underline-offset:5px}
 h2{font:normal 29px/1.25 var(--serif);letter-spacing:-.02em;margin:12px 0 8px}
 :lang(zh-CN) h2{font-weight:620;font-size:25px;letter-spacing:.01em}
@@ -159,11 +161,12 @@ const el=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{classN
 const a=(label,href,cls='')=>Object.assign(el('a',cls,label),{href})
 const filters={
  all:['All','全部',()=>true],
- reply:['Replies','作者回复',n=>['reply-text','reply-image','fragment','followup','reply-project'].includes(n.kind)],
+ reply:['Replies','作者回复',n=>['reply-text','reply-image','fragment','followup','reply-project','reply-method'].includes(n.kind)],
  body:['In post','正文提示词',n=>n.kind==='body'],
+ cards:['On screen','图里有指令',n=>['on-screen','card','reply-image'].includes(n.kind)],
  hot:['Popular','热门',n=>n.likes>300||n.saves>300||n.comments>100],
  exercise:['Exercises','复现练习',n=>!!n.exercise],
- x:['X links','X 溯源',n=>!!(n.x||n.ref)]
+ x:['X links','X 溯源',n=>!!(n.x||n.refs)]
 }
 const fields={likes:['Likes','赞'],saves:['Saves','收藏'],comments:['Comments','评论']}
 const order={featured:['Curated','精选顺序'],read:['Recently checked','最近采样'],likes:['Most liked','点赞最多'],saves:['Most saved','收藏最多'],comments:['Most discussed','评论最多']}
@@ -212,7 +215,7 @@ function card(n,single){
  const result=el('article'),line=el('div','line'),context=el('div','context')
  result.dataset.id=n.id
  const plain=['guide','work','pointer'].includes(n.kind)
- line.append(el('span','kind'+(plain?' plain':''),T(...labels[n.kind])),el('span','author',n.author))
+ line.append(el('span','kind'+(plain?' plain':n.correction?' caution':''),T(...labels[n.kind])),el('span','author',n.author))
  const heading=el('h2')
  const perma=a(T(...n.topic),noteUrl(n.id))
  perma.title=T('Note ID','笔记编号')+' · '+n.id
@@ -223,7 +226,8 @@ function card(n,single){
   context.append(g)
  }
  if(n.x)context.append(a(T('Same work on X','对照 X 同作')+' →',route('radar.html')+'&pick=all&q='+n.x,'cross'))
- if(n.ref)context.append(a(T('X source','追溯 X 原文')+' →',route('radar.html')+'&pick=all&q='+n.ref.id,'reference'))
+ if(n.correction)context.append(a(T('Read the correction','先看作者更正')+' ↗',n.correction,'correction'))
+ for(const ref of n.refs||[])context.append(a((ref.label?T(...ref.label):T('X source','追溯 X 原文'))+' →',route('radar.html')+'&pick=all&q='+ref.id,'reference'))
  if(n.project){
   context.append(a(T('Try the demo','体验示例')+' ↗',n.project.site,'demo'),a(T('Pinned code','固定版源码')+' ↗','https://github.com/'+n.project.repo+'/tree/'+n.project.sha,'code'))
  }
@@ -246,7 +250,7 @@ function card(n,single){
  result.append(line,heading,el('p','description',T(...n.description)),context)
  if(n.where){
   const more=el('details','where')
-  more.open=single||filter==='reply'
+  more.open=single||filter==='reply'||filter==='cards'||!!n.correction
   more.append(el('summary','',T('Where to look','去哪里看')),el('p','',T(...n.where)))
   result.append(more)
  }
@@ -271,7 +275,7 @@ function card(n,single){
 function render(){
  const query=lookup($('#q').value),sort=$('#sort').value
  if(query.match(/^[a-f0-9]{24}$/)&&query!==$('#q').value)$('#q').value=query
- const found=notes.filter(n=>filters[filter][2](n)&&[n.author,n.title,n.id,n.x,n.ref?.id,n.guide?.id,n.guide?.title,n.project?.repo,n.paper,...n.topic,...n.description,...(n.where||[])].join(' ').toLowerCase().includes(query))
+ const found=notes.filter(n=>filters[filter][2](n)&&[n.author,n.title,n.id,n.x,...(n.refs||[]).flatMap(ref=>[ref.id,ref.reply,...(ref.label||[])]),n.guide?.id,n.guide?.title,n.project?.repo,n.paper,...n.topic,...n.description,...(n.where||[])].join(' ').toLowerCase().includes(query))
  if(sort==='read')found.sort((a,b)=>timeOf(b).localeCompare(timeOf(a)))
  else if(sort!=='featured')found.sort((a,b)=>(b[sort]??-1)-(a[sort]??-1))
  const single=!!initialNote&&found.length===1&&initialNote.id===query&&filter==='all'

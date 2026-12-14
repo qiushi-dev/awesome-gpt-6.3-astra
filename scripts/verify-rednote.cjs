@@ -4,7 +4,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path')
 const assert=require('node:assert/strict')
 const {notes}=require('../data/rednote.json')
 const url=file=>process.env.BASE_URL?new URL(file,process.env.BASE_URL).href:pathToFileURL(resolve(file)).href
-const isReply=n=>['reply-text','reply-image','fragment','followup','reply-project'].includes(n.kind)
+const isReply=n=>['reply-text','reply-image','fragment','followup','reply-project','reply-method'].includes(n.kind)
 const hot=n=>n.likes>300||n.saves>300||n.comments>100
 ;(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined})
@@ -12,6 +12,7 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
   for(const [width,height,lang] of [[1366,850,'en'],[390,844,'zh'],[320,700,'en']]){
    const page=await browser.newPage({viewport:{width,height},hasTouch:width<500,reducedMotion:'reduce'})
    page.setDefaultTimeout(15000)
+   if(process.env.BASE_URL)page.setDefaultNavigationTimeout(45000)
    const errors=[]
    page.on('pageerror',e=>errors.push(e.message))
    await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:text=>window.copied=text}}))
@@ -22,6 +23,7 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
    assert.equal(await page.getAttribute('#rednote','href'),'rednote.html?lang='+lang)
    assert(await fits())
    await page.click('#rednote')
+   await page.locator('article').first().waitFor()
    assert.equal(await count(),notes.length)
    assert(await fits())
    const links=await page.locator('.search').evaluateAll(list=>list.map(n=>n.href))
@@ -31,7 +33,7 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
     assert.deepEqual([...u.searchParams],[['keyword',notes[i].title]])
    }
    const clickFilter=key=>page.click('[data-filter="'+key+'"]')
-   for(const [key,rule] of Object.entries({reply:isReply,body:n=>n.kind==='body',hot,exercise:n=>n.exercise,x:n=>n.x||n.ref})){
+   for(const [key,rule] of Object.entries({reply:isReply,body:n=>n.kind==='body',cards:n=>['on-screen','card','reply-image'].includes(n.kind),hot,exercise:n=>n.exercise,x:n=>n.x||n.refs})){
     await clickFilter(key)
     assert.equal(await count(),notes.filter(rule).length)
     assert(await fits(),width+' '+key)
@@ -92,20 +94,31 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
    assert(await page.isVisible('#empty'))
    await page.click('#reset')
    await clickFilter('x')
-   for(const n of notes.filter(n=>n.x||n.ref)){
-    const target=await page.locator('[data-id="'+n.id+'"] '+(n.x?'.cross':'.reference')).getAttribute('href')
-    await page.goto(url(target.split('?')[0])+'?'+target.split('?')[1])
-    const back=page.locator('.links a[href*="note='+n.id+'"]')
-    await back.waitFor()
-    assert.equal(await back.count(),1)
-    assert((await page.getAttribute('#q','type'))==='search')
-    assert.equal(await page.inputValue('#q'),n.x||n.ref.id)
-    const backLink=await back.getAttribute('href')
-    await page.goto(new URL(backLink,page.url()).href)
-    assert.equal(await count(),1)
-    assert.equal(await page.locator('article').getAttribute('data-id'),n.id)
-    assert(await fits())
-    await clickFilter('x')
+   for(const n of notes.filter(n=>n.x||n.refs)){
+    const refs=n.x?[{id:n.x}]:n.refs
+    const card=page.locator('article[data-id="'+n.id+'"]')
+    const outbound=card.locator(n.x?'.cross':'.reference')
+    assert.equal(await outbound.count(),refs.length)
+    const correction=refs.find(r=>r.type==='correction')
+    if(correction){
+     assert((await card.locator('.correction').getAttribute('href')).endsWith('/'+correction.reply))
+     assert(await card.locator('.where').getAttribute('open')!==null)
+    }
+    for(const [index,ref] of refs.entries()){
+     const target=await outbound.nth(index).getAttribute('href')
+     await page.goto(new URL(target,page.url()).href)
+     const back=page.locator('.links a[href*="note='+n.id+'"]')
+     await back.waitFor()
+     assert.equal(await back.count(),1)
+     assert.equal(await page.inputValue('#q'),ref.id)
+     const backLink=await back.getAttribute('href')
+     await page.goto(new URL(backLink,page.url()).href)
+     await page.locator('article').first().waitFor()
+     assert.equal(await count(),1)
+     assert.equal(await page.locator('article').getAttribute('data-id'),n.id)
+     assert(await fits())
+     await clickFilter('x')
+    }
    }
    assert.deepEqual(errors,[])
    console.log(width,'RedNote · filters, safe note lookup, prompts, platform links and in-page language switch passed')

@@ -17,6 +17,7 @@ const original='https://x.com/'+sample.by+'/status/'+sample.id
   for(const [width,height,lang] of [[1366,820,'en'],[390,844,'zh'],[320,740,'en']]){
    const p=await browser.newPage({viewport:{width,height},acceptDownloads:true,hasTouch:width<600})
    p.setDefaultTimeout(8000)
+   if(process.env.BASE_URL)p.setDefaultNavigationTimeout(45000)
    const errors=[]
    p.on('pageerror',e=>errors.push(e.message))
    p.on('request',r=>{if(/^https?:/.test(r.url())&&(!process.env.BASE_URL||!r.url().startsWith(process.env.BASE_URL)))errors.push(r.url())})

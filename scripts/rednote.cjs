@@ -3,6 +3,10 @@ const fs=require('node:fs'),assert=require('node:assert/strict')
 const data=require('../data/rednote.json')
 const labels={
  'reply-project':['Creator reply · live project','作者回复 · 项目链接'],
+ correction:['Curator’s card · creator correction','整理者样卡 · 原作者已更正'],
+ 'on-screen':['On-screen instruction','画面里的指令'],
+ 'reply-method':['Creator reply · method','作者回复 · 制作方法'],
+ card:['Prompt cards','图文模板'],
  repost:['Repost · source traced','转载 · 已追溯原帖'],
  'reply-text':['Creator reply · text','作者回复 · 文字'],
  'reply-image':['Creator reply · images','作者回复 · 配图'],
@@ -44,17 +48,34 @@ const notes=data.notes.map(n=>{
   assert(/^[\w.-]+\/[\w.-]+$/.test(repo)&&/^[a-f0-9]{40}$/.test(sha))
   assert(Number.isFinite(Date.parse(checked)))
  }
- if(n.ref){
-  assert(!n.x&&xposts.has(n.ref.id)&&n.ref.type==='source'&&!cited[n.ref.id],n.id)
-  cited[n.ref.id]=n.id
+ if(n.refs){
+  assert(!n.x&&Array.isArray(n.refs)&&n.refs.length)
+  for(const ref of n.refs){
+   const post=xposts.get(ref.id)
+   assert(post&&['source','correction'].includes(ref.type),n.id)
+   assert(!ref.label||(ref.label.length===2&&ref.label.every(s=>s.trim())))
+   assert(n.refs.length===1||ref.label,n.id)
+   const links=cited[ref.id]??=[]
+   assert(!links.includes(n.id),n.id)
+   links.push(n.id)
+   if(ref.type==='correction'){
+    const all=[post.authorReply,...post.additionalReplies]
+    const reply=all.find(r=>r.url.endsWith('/'+ref.reply))
+    assert(n.kind==='correction'&&reply?.kind==='process'&&reply.path.length>1)
+    assert(all.some(r=>r.url.endsWith('/'+reply.path.at(-2))&&r.kind==='process'))
+   }
+  }
  }
+ assert.equal(n.kind==='correction',!!n.refs?.some(r=>r.type==='correction'))
  if(n.x){
   assert(xposts.has(n.x)&&!matched[n.x],n.x)
   matched[n.x]=n.id
  }
  assert.equal(!!n.guide,n.kind==='followup')
  if(n.guide)assert(lookup.test(n.guide.id)&&n.guide.title&&n.guide.pages.every(p=>Number.isInteger(p)&&p>0))
- return {...n,search:search(n.title),guideSearch:n.guide&&search(n.guide.title),demo:n.x&&xposts.get(n.x).demo}
+ const correction=n.refs?.find(r=>r.type==='correction')
+ return {...n,search:search(n.title),guideSearch:n.guide&&search(n.guide.title),demo:n.x&&xposts.get(n.x).demo,
+  correction:correction&&'https://x.com/'+xposts.get(correction.id).by+'/status/'+correction.reply}
 })
 const payload={notes,labels,sampled:data.sampled}
 const dates=notes.map(n=>n.read||data.sampled.end).sort()
@@ -80,7 +101,8 @@ function markdown(){
   ...notes.map(n=>'| ['+md(n.title)+']('+n.search+') | '+md(n.author)+' | ['+labels[n.kind][1]+']('+page+'&note='+n.id+')'+
    (n.guide?' · [第 '+n.guide.pages.join('、')+' 页]('+n.guideSearch+')':'')+
    (n.x?' · [X 同作](https://x.com/'+xposts.get(n.x).by+'/status/'+n.x+')':'')+
-   (n.ref?' · [X 原文]('+xLink(n.ref.id)+')':'')+
+   (n.refs||[]).map(r=>' · ['+md(r.label?.[1]||'X 原文')+']('+xLink(r.id)+')').join('')+
+   (n.correction?' · [作者更正]('+n.correction+')':'')+
    (n.project?' · [体验]('+n.project.site+') · [固定版源码](https://github.com/'+n.project.repo+'/tree/'+n.project.sha+')':'')+
    (n.paper?' · [论文](https://arxiv.org/abs/'+n.paper+')':'')+
    ' | '+[n.likes,n.saves,n.comments].map(v=>v??'—').join(' | ')+' |'),

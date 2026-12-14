@@ -434,7 +434,8 @@ function render(){
     const links=cell('div','links')
     if(r.id==='2131508106660303136')links.append(link(T('Try a line call','试判网球落点'),'play/line.html?lang='+T('en','zh')))
     if(redLinks[r.id])links.append(link(T('On RedNote','小红书同作'),'rednote.html?lang='+T('en','zh')+'&note='+redLinks[r.id]))
-    if(redCitations[r.id])links.append(link(T('Cited on RedNote','小红书引用'),'rednote.html?lang='+T('en','zh')+'&note='+redCitations[r.id]))
+    const citations=redCitations[r.id]||[]
+    citations.forEach((note,i)=>links.append(link(T('Cited on RedNote','小红书引用')+(citations.length>1?' '+(i+1):''),'rednote.html?lang='+T('en','zh')+'&note='+note)))
     if(worksheets[r.id])links.append(link(T('Try the check','做复现实验'),'checks.html?lang='+T('en','zh')+'#'+worksheets[r.id]))
     const reply=shortcut(r)
     if(reply)links.append(link(T(...replyTypes[reply.kind]),reply.url))
