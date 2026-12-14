@@ -2,7 +2,7 @@
 
 [简体中文](picks.zh-CN.md) · [Full index](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en) · [Sources and limits](index.md)
 
-Snapshot 2026-12-14 09:31 UTC
+Snapshot 2026-12-14 10:50 UTC
 
 ## Six things to try
 
@@ -46,9 +46,9 @@ Guitar fingerings can be ambiguous. Start with a simpler sound. Raise the detect
 
 ## What the filters catch
 
-This snapshot has 4,552 unique post IDs. 727 exceed 300 likes, 444 exceed 300 bookmarks and 129 exceed 100 replies. After overlap, 752 match at least one condition. Bookmarks are available for 4,550 posts.
+This snapshot has 4,594 unique post IDs. 738 exceed 300 likes, 453 exceed 300 bookmarks and 131 exceed 100 replies. After overlap, 763 match at least one condition. Bookmarks are available for 4,592 posts.
 
-Among the qualifying posts, 535 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json). This is an ID comparison. Several posts can describe the same project.
+Among the qualifying posts, 546 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json). This is an ID comparison. Several posts can describe the same project.
 
 Counts are observations from different times. The details link shows field sources in the current index. A demo or code link may be unverified.
 
@@ -80,9 +80,9 @@ Counts are observations from different times. The details link shows field sourc
 | [Aftershock · browser demolition game](https://x.com/mattshumer_/status/2131474253505573013) | 16,673 | 10,107 | 908 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131474253505573013) · [Demo](https://www.spawn.co/@mattshumer/aftershock) |
 | [Afterlight · walking through a global illumination study](https://x.com/Dimillian/status/2131676819099361417) | 11,714 | 9,788 | 415 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131676819099361417) · [Demo](https://afterlight-piscine-des-ormes.openai.chatgpt.site/) |
 | [Goal replay → narrated defensive breakdown](https://x.com/TheMoustafa_/status/2131471102853722370) | 18,926 | 9,019 | 446 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131471102853722370) |
+| [An audit prompt for inherited Codex rules](https://x.com/EianLu/status/2131627484479438968) | 5,328 | 7,436 | 229 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131627484479438968) |
 | [A drawing timelapse test](https://x.com/toyxyz3/status/2131669576094249384) | 11,204 | 6,441 | 724 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131669576094249384) · [Prompt file](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/toyxyz3-f6daa7.md) |
 | [One-pass submission](https://x.com/adrianabelarde/status/2131606865507414464) | 8,048 | 6,004 | 184 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131606865507414464) |
-| [Rebuilding the Sutro Baths from archival plans](https://x.com/sharifshameem/status/2131470229683548483) | 14,920 | 5,989 | 611 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131470229683548483) · [Prompt file](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/sharifshameem-5d2f8a.md) |
 
 [Browse related posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=en)
 
@@ -131,9 +131,9 @@ Counts are observations from different times. The details link shows field sourc
 | [Aftershock · browser demolition game](https://x.com/mattshumer_/status/2131474253505573013) | 16,673 | 10,107 | 908 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131474253505573013) · [Demo](https://www.spawn.co/@mattshumer/aftershock) |
 | [Afterlight · walking through a global illumination study](https://x.com/Dimillian/status/2131676819099361417) | 11,714 | 9,788 | 415 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131676819099361417) · [Demo](https://afterlight-piscine-des-ormes.openai.chatgpt.site/) |
 | [Goal replay → narrated defensive breakdown](https://x.com/TheMoustafa_/status/2131471102853722370) | 18,926 | 9,019 | 446 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131471102853722370) |
+| [An audit prompt for inherited Codex rules](https://x.com/EianLu/status/2131627484479438968) | 5,328 | 7,436 | 229 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131627484479438968) |
 | [A drawing timelapse test](https://x.com/toyxyz3/status/2131669576094249384) | 11,204 | 6,441 | 724 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131669576094249384) · [Prompt file](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/toyxyz3-f6daa7.md) |
 | [One-pass submission](https://x.com/adrianabelarde/status/2131606865507414464) | 8,048 | 6,004 | 184 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131606865507414464) |
-| [Rebuilding the Sutro Baths from archival plans](https://x.com/sharifshameem/status/2131470229683548483) | 14,920 | 5,989 | 611 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131470229683548483) · [Prompt file](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/sharifshameem-5d2f8a.md) |
 
 [Browse related posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves&lang=en)
 
@@ -175,6 +175,8 @@ Counts are observations from different times. The details link shows field sourc
 
 | Post | Likes | Saves | Replies | Links |
 |---|---:|---:|---:|---|
+| [A teacher’s take on @dotey’s Peach Blossom Spring](https://x.com/shupeng/status/2132424041235464692) | 1 | 0 | 2 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132424041235464692) · [Demo](https://jimliu.github.io/taohuayuan/) |
+| [Sunfall · an early playable build of the city district](https://x.com/maoyang01233685/status/2132402696837894531) | 0 | 0 | 2 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132402696837894531) · [Demo](https://sunfall-07.franktamarind4.chatgpt.site) |
 | [Veloce IV · a single lap from sixth place in an Alpine storm](https://x.com/Jackson77li/status/2132322185171886496) | 12 | 1 | 19 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132322185171886496) · [Demo](https://veloce-iv.chuanhongli800.chatgpt.site) |
 | [Guitar Lessons · a Mac app with shareable lesson files](https://x.com/eranshir/status/2132305675355373992) | 161 | 266 | 15 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132305675355373992) · [Demo](https://guitar-lessons.studio/) · [Code](https://github.com/eranshir/GuitarLessons) |
 | [The Iris Well · an observatory in five-dimensional geometry](https://x.com/SIGKITTEN/status/2132277176489980166) | 63 | 27 | 9 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132277176489980166) · [Demo](https://iris-well.sigkitten.chatgpt.site/) |
@@ -183,7 +185,5 @@ Counts are observations from different times. The details link shows field sourc
 | [Autumn Forest · a miniature train, paper boats and floating lanterns](https://x.com/cgnot996/status/2132267575501611180) | 9 | 3 | 2 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132267575501611180) · [Demo](https://post.tiezhu.dev/autumn/) |
 | [Godspeed · a rhythm game on a running course](https://x.com/AIandDesign/status/2132262707709751618) | 93 | 27 | 19 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132262707709751618) · [Demo](https://www.spawn.co/@aianddesign/godspeed) |
 | [Rubcraft · from a flight through a voxel landscape to a playable world](https://x.com/theLazyLuigi/status/2132220618103992455) | 52 | 34 | 4 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132220618103992455) · [Prompt file](https://github.com/LazyLuigi/Rubcraft/blob/6eb7f162b07e2647c493a3ca088fc6cf41d9a555/PROMPT.md) · [Demo](https://lazyluigi.github.io/Rubcraft/) · [Code](https://github.com/LazyLuigi/Rubcraft) |
-| [Atlas · moving from flight to a street-level walk](https://x.com/talkaboutdesign/status/2132218523053350975) | 26 | 19 | 6 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132218523053350975) · [Demo](https://atlas-by-talkaboutdesign.designhunt.chatgpt.site) |
-| [Last Stand · surviving waves in a 3D arena](https://x.com/victor_vibing/status/2132214046002987034) | 7 | 0 | 0 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132214046002987034) · [Demo](https://last-stand.cc) |
 
 [Browse related posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&only=demo&sort=at&lang=en)

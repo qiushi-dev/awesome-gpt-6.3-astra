@@ -272,3 +272,36 @@ id	by	topic	kind	source	read	en	zh
 2131636378396213690	studio_yebisu	av	case	https://x.com/studio_yebisu/status/2131637077339177133	2026-12-14T09:21:31Z	A C++ scene and the renderer used to film it	C++ 场景与作者使用的渲染工具
 2131526392219386280	PolymarketFC	av	discussion	https://xitter.gq/PolymarketFC/status/2131526392219386280	2026-12-14T09:21:46Z	A second posting of the goal analysis against Egypt	对埃及队进球分析的转发介绍
 2131676829018976501	Dimillian	3d	case	https://x.com/Dimillian/status/2131676835276878004	2026-12-14T09:30:55Z	Afterlight · what indirect light changes	Afterlight · 间接光对场景的影响
+2132098269362741530	seeconvm	av	discussion	https://x.com/seeconvm/status/2132098269362741530	2026-12-14T10:47:05Z	A second list of 20 motion tools · overlaps with the 0xMovez post	另一份动态影像工具表 · 与 0xMovez 清单部分重合
+2132191656073974269	Gal1an0	games	discussion	https://x.com/Gal1an0/status/2132191656073974269	2026-12-14T10:47:19Z	A panda game workflow with Blender · a tool list, earnings unverified	熊猫游戏的 Blender 工具清单 · 收益说法未核实
+2131679160867467718	sundyme	av	discussion	https://x.com/sundyme/status/2131679160867467718	2026-12-14T10:47:02Z	Commentary on @techguyver’s hidden handwriting experiment	转述 @techguyver 的隐藏笔迹实验
+2132167844708417675	hmmmmmm1458	av	discussion	https://x.com/hmmmmmm1458/status/2132167844708417675	2026-12-14T10:48:10Z	A Korean rendering of @gabrielchua’s continuous-shot introduction brief	@gabrielchua 一镜到底自我介绍的韩文提示词转述
+2131886817352024288	0xMovez	av	discussion	https://x.com/0xMovez/status/2131886817352024288	2026-12-14T10:50:02Z	A 20-repository motion toolkit · Codex, plugins and rendering	动态影像工具表 · 从 Codex、插件到渲染的 20 个仓库
+2132240846791774615	0xclayo	ui	discussion	https://x.com/0xclayo/status/2132240846791774615	2026-12-14T10:50:08Z	A design toolkit of UI layouts and motion components	从界面布局到动效组件的设计资源清单
+2131524785276633390	YxzRainy	games	discussion	https://x.com/YxzRainy/status/2131524785276633390	2026-12-14T10:50:05Z	A report on opening a ten-player physics demo to a crowd	十人联机物理演示开放后的访问压力 · 转述
+2132187278172979377	Morax_Hub	games	case	https://madewiththreejs.com/	2026-12-14T10:38:08Z	Meridian Drive · a 51 MB free drive around Kitano	Meridian Drive · 51 MB 的北野自由驾驶
+2131738492812288397	norio	3d	case	https://madewiththreejs.com/	2026-12-14T10:38:56Z	Another pass on a Three.js scene · a still beside the result	Three.js 场景再加工 · 静帧与成片并排看
+2132118845913448605	cfenghub	3d	case	https://madewiththreejs.com/	2026-12-14T10:38:19Z	Rainy residential alley · a Chinese adaptation of @norio’s prompt	雨后住宅小巷 · 对 @norio 提示词的中文转述
+2132331944327156138	oguzsai	games	case	https://madewiththreejs.com/	2026-12-14T10:38:12Z	Three.js runner · five iterations with a separate gameplay review	Three.js 跑酷 · 五轮迭代与单独的玩法复核
+2132228600535658751	kabutaro1294	games	case	https://madewiththreejs.com/	2026-12-14T10:38:16Z	A comparison of Three.js and an earlier Unreal Engine build	Three.js 试作与先前 Unreal Engine 版本对照
+2132057023185637550	oguzsai	games	case	https://madewiththreejs.com/	2026-12-14T10:38:31Z	From running on a dragon’s back to taking flight	从龙背上奔跑到起飞的单文件游戏
+2132126225581682786	MrMrKlNG	games	case	https://madewiththreejs.com/	2026-12-14T10:38:40Z	Formula Racer · an Arabic introduction to the browser demo	Formula Racer · 浏览器赛车的阿拉伯语介绍
+2132203269237993891	0xcloudvex	ui	case	https://www.promptshipped.com/	2026-12-14T10:39:20Z	WOBBL · fill a jar with translucent candy in Three.js	WOBBL · 用 Three.js 往罐子里装透明软糖
+2132195661244182531	0chob	compare	case	https://madewiththreejs.com/	2026-12-14T10:38:50Z	A red car, cracking ice and two takes on the same prompt	红色跑车与碎裂冰湖的两版同题短片
+2132139230109249556	Densitylucky	games	discussion	https://madewiththreejs.com/	2026-12-14T10:38:23Z	A Chinese account of the two-prompt city racer	两轮提示的城市赛车项目中文转述
+2132309736699641887	isagi1000x	games	discussion	https://madewiththreejs.com/	2026-12-14T10:38:27Z	Another account of a two-prompt city racing project	两轮提示城市赛车的另一条转述
+2131819558705262653	filipe_almeida	games	case	https://www.promptshipped.com/	2026-12-14T10:39:54Z	Vesper · a space exploration game in progress	Vesper · 仍在迭代的太空探索游戏
+2132186054081880215	scottstts	games	case	https://www.promptshipped.com/	2026-12-14T10:39:23Z	Maple’s World · a procedural golden retriever in Three.js	Maple’s World · Three.js 生成的金毛犬
+2132164334554071222	vladikk	games	case	https://www.promptshipped.com/	2026-12-14T10:39:28Z	Flurry · a browser snowball game	Flurry · 浏览器里的雪球游戏
+2131544961351090506	emmanueltaiwo	games	case	https://www.promptshipped.com/	2026-12-14T10:40:32Z	Ikorodu Garage · driving on real streets in Lagos	Ikorodu Garage · 驶上拉各斯的真实街道
+2132072661690073559	hirodotyamada	games	case	https://www.promptshipped.com/	2026-12-14T10:39:42Z	Final Call · race to an airport gate before the flight leaves	Final Call · 在起飞前赶到登机口
+2131552384514204114	zswang24	games	case	https://www.promptshipped.com/	2026-12-14T10:40:29Z	Riptide · a freedive to watch the surface light	Riptide · 从水下仰望阳光和浪花
+2132215080309899621	yogeshsingla481	games	case	https://www.promptshipped.com/	2026-12-14T10:39:14Z	Dead Transit · the last stop on the line	Dead Transit · 最后一站
+2132148810432303544	danmpunk	games	case	https://www.promptshipped.com/	2026-12-14T10:39:34Z	Ducky Egg · a 3D egg hunt built for iOS	Ducky Egg · iOS 上的三维找蛋游戏
+2131514751708795026	matthen2	av	case	https://github.com/frank-zy-dou/awesome-ai-3d-modeling-robotics/blob/91be064777f23ec338d60fe398697573e05b331b/README.md	2026-12-14T10:03:02Z	EARS-bench · testing audio inputs	EARS-bench · 音频输入评测
+2131638404324737075	wenhaocha1	av	case	https://github.com/frank-zy-dou/awesome-ai-3d-modeling-robotics/blob/91be064777f23ec338d60fe398697573e05b331b/README.md	2026-12-14T10:03:14Z	Penalty Bench · comparing interpretations of a soccer clip	Penalty Bench · 对照足球片段的理解结果
+2131569063864451099	sievedata	av	case	https://github.com/frank-zy-dou/awesome-ai-3d-modeling-robotics/blob/91be064777f23ec338d60fe398697573e05b331b/README.md	2026-12-14T10:03:05Z	EgoReality-Bench · counting actions and explaining their purpose	EgoReality-Bench · 识别动作与解释动机
+2132047471564206338	lixf888	games	case	https://github.com/theolundqvist/frontier-games/blob/a6cf88d0e005d8305b34d192bfe534d9a8c70025/data/games.yaml	2026-12-14T10:02:04Z	Last Train · the ten minutes from 03:17 to departure	最后一班地铁 · 从 03:17 到发车的十分钟
+2131800456435552457	jackQwe0724	games	case	https://github.com/theolundqvist/frontier-games/blob/a6cf88d0e005d8305b34d192bfe534d9a8c70025/README.md	2026-12-14T10:01:56Z	Light and Rain · an explorable browser scene	光与雨 · 浏览器中的探索场景
+2131917626687336501	hassanhorbane	games	case	https://github.com/theolundqvist/frontier-games/blob/a6cf88d0e005d8305b34d192bfe534d9a8c70025/data/games.yaml	2026-12-14T10:02:08Z	Keyflow · a rhythm typing experiment with seven modes	Keyflow · 七种模式的节奏打字实验
+2131917015191560285	lokichris2046	games	case	https://github.com/theolundqvist/frontier-games/blob/a6cf88d0e005d8305b34d192bfe534d9a8c70025/README.md	2026-12-14T10:02:00Z	Twin-star gravity · recording a rare encounter after 148 runs	万有坠落 · 自动运行 148 局捕捉罕见画面

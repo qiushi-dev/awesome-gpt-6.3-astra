@@ -517,6 +517,216 @@
       ]
     },
     {
+      "id": "6b1f0cdc000000000d039f0d",
+      "title": "AI&Three.js&3D每日精选Top20（第43期）",
+      "author": "Web3D朋友圈",
+      "read": "2026-12-14T10:55:07Z",
+      "likes": 4,
+      "saves": 3,
+      "comments": null,
+      "kind": "guide",
+      "topic": [
+        "Ten credits from a 20-work Web3D reel",
+        "20 段 Web3D 合集里的十处原帖"
+      ],
+      "description": [
+        "This collection spans several tools and models. We matched ten credited clips with posts on X. Check the canoe’s lighting notes at 0:18 and the procedural crowd source at 2:42. At 0:45 the Storm Run creator also credits Opus for orchestration.",
+        "合集中有多种工具和模型。我们按画面署名和作品内容对上了十条 X 帖子。0:18 可读独木舟场景的布光过程，2:42 可看程序化人群源码。0:45 的 Storm Run 作者也注明 Opus 参与了任务调度。"
+      ],
+      "duration": 261,
+      "refs": [
+        {
+          "seconds": 5,
+          "id": "2132062028676112460",
+          "type": "source",
+          "label": [
+            "Shuto Edenfall · two prompts",
+            "Shuto Edenfall · 两轮指令"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2132063169350615307"
+          }
+        },
+        {
+          "seconds": 18,
+          "id": "2132068458120847505",
+          "type": "source",
+          "label": [
+            "Canoe in WebGPU water",
+            "独木舟与 WebGPU 水面"
+          ],
+          "more": {
+            "kind": "method",
+            "id": "2132185175371260248"
+          }
+        },
+        {
+          "seconds": 45,
+          "id": "2131815679796052441",
+          "type": "source",
+          "label": [
+            "Storm Run · a boat in the dark",
+            "Storm Run · 渔船夜航"
+          ],
+          "more": {
+            "kind": "source",
+            "id": "2131816877664145573"
+          }
+        },
+        {
+          "seconds": 58,
+          "id": "2131515350026260753",
+          "type": "source",
+          "label": [
+            "A panorama of Carthage",
+            "迦太基全景"
+          ],
+          "more": {
+            "kind": "method",
+            "id": "2131881599708839989"
+          }
+        },
+        {
+          "seconds": 71,
+          "id": "2131851686276956167",
+          "type": "source",
+          "label": [
+            "Hiyori Mart · wide aisles",
+            "Hiyori Mart 便利店"
+          ]
+        },
+        {
+          "seconds": 84,
+          "id": "2131953259095204072",
+          "type": "source",
+          "label": [
+            "Shibuya Afterglow",
+            "涩谷雨夜行车"
+          ],
+          "more": {
+            "kind": "prompt",
+            "id": "2131953276686049459"
+          }
+        },
+        {
+          "seconds": 123,
+          "id": "2132134233363873956",
+          "type": "source",
+          "label": [
+            "Parallax · rooftop parkour",
+            "Parallax · 屋顶跑酷"
+          ]
+        },
+        {
+          "seconds": 149,
+          "id": "2132092254265512359",
+          "type": "source",
+          "label": [
+            "A second trip through time",
+            "第二次时间旅行"
+          ]
+        },
+        {
+          "seconds": 162,
+          "id": "2132077682850755055",
+          "type": "source",
+          "label": [
+            "Ashes of Heaven · procedural crowds",
+            "Ashes of Heaven · 程序化人群"
+          ],
+          "more": {
+            "kind": "source",
+            "id": "2132078514988044774"
+          }
+        },
+        {
+          "seconds": 214,
+          "id": "2132187278172979377",
+          "type": "source",
+          "label": [
+            "Meridian Drive · Kitano",
+            "Meridian Drive · 北野行车"
+          ]
+        }
+      ],
+      "where": [
+        "These timestamps locate a checked frame inside each segment. For the two posts by @norio, use the store sign and the direction of time travel to tell the clips apart.",
+        "时间点对应每段中核过的画面。@norio 有两条入选，分别看便利店招牌和时间旅行的方向，就能对上原帖。"
+      ]
+    },
+    {
+      "id": "6b1e8a81000000002a00f10d",
+      "title": "GPT6.3 Astra一次直出爆火3D破坏游戏",
+      "author": "小派的科技星球",
+      "read": "2026-12-14T10:56:50Z",
+      "likes": 39,
+      "saves": 12,
+      "comments": 1,
+      "kind": "repost",
+      "topic": [
+        "Aftershock · straight to the original build",
+        "Aftershock · 直接打开原作"
+      ],
+      "description": [
+        "The repost credits Matt Shumer but asks readers to leave a comment for access. The original post has the browser link and the maker adds a longer video walkthrough in a reply.",
+        "笔记标明原作者 Matt Shumer，想玩需要评论。我们在原帖找到了公开的浏览器版，作者还在回复里补了制作过程视频。"
+      ],
+      "x": "2131474253505573013",
+      "where": [
+        "Open the original via the X link or go straight to the demo. No comment is needed to follow the public link.",
+        "可以查看 X 原帖，也可以直接打开试玩页，无需在笔记下留言。"
+      ]
+    },
+    {
+      "id": "6b1d365e000000001b02a887",
+      "title": "一句话用6.3astra做了个3D游戏",
+      "author": "Will Cheng",
+      "read": "2026-12-14T10:56:33Z",
+      "likes": 110,
+      "saves": 129,
+      "comments": 18,
+      "kind": "body",
+      "topic": [
+        "What changes when the game moves to a phone?",
+        "从电脑到手机，手势怎么分工"
+      ],
+      "description": [
+        "The creator describes the initial idea and one follow-up about phones. The second picture shows a virtual stick under the left thumb and a separate area for rotating the camera with the right thumb.",
+        "作者交代了初始设想和一次关于手机的追问。第二张图里左侧是虚拟摇杆，右侧用来滑动调整视角。"
+      ],
+      "where": [
+        "Compare the two paragraphs beside the second picture. The playable entry is an in-app card named 极昼防线. We reviewed the pictures and text only.",
+        "看第二张图和正文里相邻的两次提问。作者提到站内的「极昼防线」卡片，本次只核对了图文。"
+      ],
+      "exercise": [
+        "Make a mobile camera for a small garden. Move with the left thumb and look around with the right. Start both touches, lift one and verify the other still controls its own action.",
+        "给小花园做一组手机操作，左手移动，右手转动视角。双指同时按下，分别松开其中一只手，确认另一只手仍能操作。"
+      ]
+    },
+    {
+      "id": "6b1f79b4000000002501f218",
+      "title": "我用GPT搓了个 RPG游戏，僵尸得等我钓完鱼",
+      "author": "乔帮主Joey",
+      "read": "2026-12-14T10:56:19Z",
+      "likes": 2,
+      "saves": 1,
+      "comments": null,
+      "kind": "work",
+      "topic": [
+        "A save file that travels between devices",
+        "《风栖谷·九野灯火》的跨设备存档"
+      ],
+      "description": [
+        "The maker describes a first prototype in a day with features added later. A portable save moves from desktop to a phone or tablet. The post shows gameplay and leaves public release open.",
+        "作者说用一天做了雏形，再逐步添加玩法。存档可以导出后带到手机或平板。笔记是实录剪辑，是否开放试玩和源码还没定。"
+      ],
+      "exercise": [
+        "Make a tiny fishing log that exports a JSON save. Reopen it in a different browser at phone width and verify the same catch, time and inventory. Keep the old save when import fails.",
+        "做一本钓鱼日志，能导出 JSON 存档。换一个浏览器，用手机宽度导入，核对鱼获、时间和背包。导入失败时应保留原存档。"
+      ]
+    },
+    {
       "id": "6b1f40d10000000001031400",
       "title": "我用6.3Astra大人把UBC做成了可玩的游戏",
       "author": "sishenx",

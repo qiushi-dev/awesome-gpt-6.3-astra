@@ -2,7 +2,7 @@
 
 [浏览作品](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh) · [体验与源码](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&filter=projects) · [作者回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&filter=reply) · [正文提示词](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&filter=body) · [复现练习](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&filter=exercise) · [原始记录](../data/rednote.json)
 
-共 109 篇，最近采样于 2026-12-14 10:14 UTC。首批仅记录采样区间 2026-12-14 06:37 至 2026-12-14 06:47 UTC，其余按篇记录采样时刻。每篇笔记只计一次。互动数取自小红书详情页，「万」是页面显示的约数，— 表示未知。热度筛选采用点赞超过 300、收藏超过 300 或评论超过 100，任一达标即可。
+共 113 篇，最近采样于 2026-12-14 10:56 UTC。首批仅记录采样区间 2026-12-14 06:37 至 2026-12-14 06:47 UTC，其余按篇记录采样时刻。每篇笔记只计一次。互动数取自小红书详情页，「万」是页面显示的约数，— 表示未知。热度筛选采用点赞超过 300、收藏超过 300 或评论超过 100，任一达标即可。
 
 点击原题在小红书搜索，再对照署名。部分笔记直链在其他浏览器中无法打开，搜索顺序也可能变化。点材料栏进入单篇，查看编号、采样时间和寻找材料的方法。只有在作者署名和作者标记都吻合时，才将回复列为作者提供的材料。正文、评论图片、指令片段与另文分别标注。耗时和制作方式来自作者自述。本站另写的练习可单独复制。
 
@@ -43,6 +43,21 @@ Search by title or by a short caption excerpt for untitled notes. Verify the cre
 - `3:17` [照片转低多边形瓶子](https://x.com/ghosttyped/status/2131543893795639654) · @ghosttyped
 - `3:41` [手机上的玻璃界面](https://x.com/jaimintf/status/2131503341771645090) · @jaimintf · [提示词](https://x.com/jaimintf/status/2131504810549711274)
 
+### [20 段 Web3D 合集里的十处原帖](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1f0cdc000000000d039f0d) · 4:21
+
+时间点取自小红书成片。点作品看原作者的 X 帖子，点补充材料直接看相应回复或另帖。
+
+- `0:05` [Shuto Edenfall · 两轮指令](https://x.com/TokenGremlin/status/2132062028676112460) · @TokenGremlin · [提示词](https://x.com/TokenGremlin/status/2132063169350615307)
+- `0:18` [独木舟与 WebGPU 水面](https://x.com/chetanankola/status/2132068458120847505) · @chetanankola · [制作说明](https://x.com/chetanankola/status/2132185175371260248)
+- `0:45` [Storm Run · 渔船夜航](https://x.com/prasenx/status/2131815679796052441) · @prasenx · [源码](https://x.com/prasenx/status/2131816877664145573)
+- `0:58` [迦太基全景](https://x.com/cbot_build/status/2131515350026260753) · @cbot_build · [制作说明](https://x.com/cbot_build/status/2131881599708839989)
+- `1:11` [Hiyori Mart 便利店](https://x.com/norio/status/2131851686276956167) · @norio
+- `1:24` [涩谷雨夜行车](https://x.com/SuguruKun_ai/status/2131953259095204072) · @SuguruKun_ai · [提示词](https://x.com/SuguruKun_ai/status/2131953276686049459)
+- `2:03` [Parallax · 屋顶跑酷](https://x.com/DannyLimanseta/status/2132134233363873956) · @DannyLimanseta
+- `2:29` [第二次时间旅行](https://x.com/norio/status/2132092254265512359) · @norio
+- `2:42` [Ashes of Heaven · 程序化人群](https://x.com/RyanSael/status/2132077682850755055) · @RyanSael · [源码](https://x.com/RyanSael/status/2132078514988044774)
+- `3:34` [Meridian Drive · 北野行车](https://x.com/Morax_Hub/status/2132187278172979377) · @Morax_Hub
+
 ## 笔记目录
 
 | 笔记原题 ↗ | 作者 | 材料与观察 | 赞 | 藏 | 评 |
@@ -55,6 +70,10 @@ Search by title or by a short caption excerpt for untitled notes. Verify the cre
 | [GPT-6.3Astra18分钟万神庙建模渲染](https://www.xiaohongshu.com/search_result?keyword=GPT-6.3Astra18%E5%88%86%E9%92%9F%E4%B8%87%E7%A5%9E%E5%BA%99%E5%BB%BA%E6%A8%A1%E6%B8%B2%E6%9F%93) | AI.Simplify | [正文提示词 · 作者答疑](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1cefb80000000012038293) · [看 45 秒漫游](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1ce160000000000901c76f) | 122 | 130 | 12 |
 | [【实测】GPT-6.3Astra18分钟万神庙建模渲染](https://www.xiaohongshu.com/search_result?keyword=%E3%80%90%E5%AE%9E%E6%B5%8B%E3%80%91GPT-6.3Astra18%E5%88%86%E9%92%9F%E4%B8%87%E7%A5%9E%E5%BA%99%E5%BB%BA%E6%A8%A1%E6%B8%B2%E6%9F%93) | AI.Simplify | [正文提示词 · 作者答疑](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1ce160000000000901c76f) · [看 58 秒建模过程](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1cefb80000000012038293) | 83 | 103 | 13 |
 | [GPT-6.3 Astra (max) 不到40分钟做出来的](https://www.xiaohongshu.com/search_result?keyword=GPT-6.3%20Astra%20(max)%20%E4%B8%8D%E5%88%B040%E5%88%86%E9%92%9F%E5%81%9A%E5%87%BA%E6%9D%A5%E7%9A%84) | 鶏白湯Solo Dev | [转载 · 已追溯原帖](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1d6ef6000000000902f915) · [X 同作](https://x.com/norio/status/2131707015533871262) · [项目页](https://norio.github.io/tokyo-platform/) · [固定版源码](https://github.com/norio/tokyo-platform/tree/7108fac20b84eff79ce883fa3d9161f4b738f5e5) | 1403 | 603 | 150 |
+| [AI&Three.js&3D每日精选Top20（第43期）](https://www.xiaohongshu.com/search_result?keyword=AI%26Three.js%263D%E6%AF%8F%E6%97%A5%E7%B2%BE%E9%80%89Top20%EF%BC%88%E7%AC%AC43%E6%9C%9F%EF%BC%89) | Web3D朋友圈 | [制作教程](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1f0cdc000000000d039f0d) · 10 个时间点 | 4 | 3 | — |
+| [GPT6.3 Astra一次直出爆火3D破坏游戏](https://www.xiaohongshu.com/search_result?keyword=GPT6.3%20Astra%E4%B8%80%E6%AC%A1%E7%9B%B4%E5%87%BA%E7%88%86%E7%81%AB3D%E7%A0%B4%E5%9D%8F%E6%B8%B8%E6%88%8F) | 小派的科技星球 | [转载 · 已追溯原帖](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1e8a81000000002a00f10d) · [X 同作](https://x.com/mattshumer_/status/2131474253505573013) | 39 | 12 | 1 |
+| [一句话用6.3astra做了个3D游戏](https://www.xiaohongshu.com/search_result?keyword=%E4%B8%80%E5%8F%A5%E8%AF%9D%E7%94%A86.3astra%E5%81%9A%E4%BA%86%E4%B8%AA3D%E6%B8%B8%E6%88%8F) | Will Cheng | [正文提示词](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1d365e000000001b02a887) | 110 | 129 | 18 |
+| [我用GPT搓了个 RPG游戏，僵尸得等我钓完鱼](https://www.xiaohongshu.com/search_result?keyword=%E6%88%91%E7%94%A8GPT%E6%90%93%E4%BA%86%E4%B8%AA%20RPG%E6%B8%B8%E6%88%8F%EF%BC%8C%E5%83%B5%E5%B0%B8%E5%BE%97%E7%AD%89%E6%88%91%E9%92%93%E5%AE%8C%E9%B1%BC) | 乔帮主Joey | [作品展示](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1f79b4000000002501f218) | 2 | 1 | — |
 | [我用6.3Astra大人把UBC做成了可玩的游戏](https://www.xiaohongshu.com/search_result?keyword=%E6%88%91%E7%94%A86.3Astra%E5%A4%A7%E4%BA%BA%E6%8A%8AUBC%E5%81%9A%E6%88%90%E4%BA%86%E5%8F%AF%E7%8E%A9%E7%9A%84%E6%B8%B8%E6%88%8F) | sishenx | [作品展示](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1f40d10000000001031400) · [项目页](https://playubc.com/) | 58 | 11 | 6 |
 | [6.3astra一天搓出一个纸做的北大湖滑雪场！](https://www.xiaohongshu.com/search_result?keyword=6.3astra%E4%B8%80%E5%A4%A9%E6%90%93%E5%87%BA%E4%B8%80%E4%B8%AA%E7%BA%B8%E5%81%9A%E7%9A%84%E5%8C%97%E5%A4%A7%E6%B9%96%E6%BB%91%E9%9B%AA%E5%9C%BA%EF%BC%81) | 小萨摩耶 | [作者回复 · 制作方法](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1b9549000000002903e263) | 57 | 31 | 8 |
 | [6.3 Astra 干出来了个这](https://www.xiaohongshu.com/search_result?keyword=6.3%20Astra%20%E5%B9%B2%E5%87%BA%E6%9D%A5%E4%BA%86%E4%B8%AA%E8%BF%99) | 陆三金 | [作者回复 · 文字](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1e9c77000000000901df26) | 405 | 228 | 115 |

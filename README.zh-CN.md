@@ -26,7 +26,7 @@
 
 ## 社区精选
 
-<a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&amp;pick=all">4,552 条 X 帖子</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh">109 篇小红书</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&amp;pick=all&amp;only=reply&amp;sort=saves">98 个案例附作者提示词</a>
+<a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&amp;pick=all">4,594 条 X 帖子</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh">113 篇小红书</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&amp;pick=all&amp;only=reply&amp;sort=saves">116 个案例附作者提示词</a>
 
 点击本站绘制的导览封面，直达作品资料，查看原帖、试玩地址、提示词或源码。
 
@@ -124,7 +124,7 @@ npm test
 
 ## Community picks
 
-<a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all">4,552 X posts</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en">109 RedNote posts</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves">98 with prompt replies</a>
+<a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all">4,594 X posts</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en">113 RedNote posts</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves">116 with prompt replies</a>
 
 Open a cover to see the original post, available demos, prompts and source code. The illustrations are ours.
 
@@ -222,7 +222,7 @@ An independent collection built with Codex. Reconstruction prompts describe the 
 
 ## コミュニティ作品
 
-<a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all">X 4,552 件</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en">小紅書 109 件</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves">指示文付き返信 98 件</a>
+<a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all">X 4,594 件</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en">小紅書 113 件</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves">指示文付き返信 116 件</a>
 
 独自のイラストから、原投稿や公開されたデモ、指示文、ソースコードを開けます。
 
