@@ -23,18 +23,19 @@ const repo='https://github.com/qiushi-dev/awesome-gpt-6.3-astra'
     assert.equal(page.context().pages().length,1)
     assert(await page.evaluate(old=>old===document,initial))
     const layout=await panel.evaluate(async section=>{
-     const [cover,...tiles]=section.querySelectorAll('img')
-     await Promise.all([cover,...tiles].map(i=>i.decode()))
+     const [cover,feature,...tiles]=section.querySelectorAll('img')
+     await Promise.all([cover,feature,...tiles].map(i=>i.decode()))
      const rows=[section.querySelector('summary'),...Array.from(section.querySelectorAll('p')).slice(1,3)]
      return {
       overflow:document.documentElement.scrollWidth>innerWidth,
       navFits:rows.every(n=>n.offsetHeight<=Math.ceil(parseFloat(getComputedStyle(n).lineHeight))),
       width:cover.naturalWidth,
+      motion:feature.closest('a').hash==='#remix'&&feature.clientWidth===cover.clientWidth&&feature.naturalWidth===1040,
       tiles:tiles.length,
       lines:new Set(tiles.map(n=>n.offsetTop)).size
      }
     })
-    assert.deepEqual(layout,{overflow:false,navFits:true,width:width<=560?960:1920,tiles:gallery.length,lines:4})
+    assert.deepEqual(layout,{overflow:false,navFits:true,width:width<=560?960:1920,motion:true,tiles:gallery.length,lines:4})
    }
    console.log(width,'GitHub README · English → 简体中文 → 日本語 → English in the same document')
   }

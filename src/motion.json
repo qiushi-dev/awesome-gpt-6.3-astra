@@ -1,0 +1,16 @@
+{
+  "sourcePost": "2132097856182132875",
+  "revision": "dea6de98b55d43e8f8a7d1185218c09515a3d387",
+  "fps": 25,
+  "frames": 737,
+  "scenes": [
+    [0, "Opening type", "片头动字", "opening.py", "opening", 52],
+    [160, "Studio", "工作台", "studio.py", "studio", 99],
+    [250, "Search", "搜索框", "studio.py", "search", 286],
+    [357, "Progress", "进度列表", "progress.py", "progress", 12],
+    [419, "Dot grid", "点阵", "progress.py", "dots", 51],
+    [442, "Prints", "海报", "editions.py", "insert", 98],
+    [610, "End card", "片尾", "finale.py", "ending", 165]
+  ],
+  "prints": [442,453,460,470,477,483,490,502,510,514,518,520,527,535,539,543,547,550,553,559,563,567,570,574,577,580,584,585]
+}

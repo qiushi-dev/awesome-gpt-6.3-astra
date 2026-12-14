@@ -180,8 +180,10 @@ assert.equal(packed.snapshot,db.snapshot)
 assert.deepEqual(packed.stories,stories)
 assert.deepEqual(new Set(Object.keys(packed.posts)),members)
 for(const id of members){
- const {by,at,likes,saves,replies,demo,revision}=byId.get(id)
- assert.deepEqual(packed.posts[id],{by,at,likes,saves,replies,...(demo?{demo}:{}),...(revision?{source:revision.url}:{})})
+ const {by,at,likes,saves,replies,demo,revision,authorReply,additionalReplies=[]}=byId.get(id)
+ const story=stories.find(s=>s.steps.some(([post])=>post===id))
+ const thread=[authorReply,...additionalReplies].filter(a=>a&&!story.steps.some(([k])=>a.url.endsWith('/'+k))).map(({kind,url})=>({kind,url}))
+ assert.deepEqual(packed.posts[id],{by,at,likes,saves,replies,thread,...(demo?{demo}:{}),...(revision?{source:revision.url}:{})})
 }
 console.log(stories.length,'stories linking',members.size,'posts in chronological order')
 const readingLog=sourceFile('readings.tsv').slice(1)

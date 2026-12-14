@@ -1,6 +1,6 @@
 ## From the creators
 
-**[Motion Remix](https://x.com/redkendl/status/2131810927817466221)** by @redkendl. Watch the transition from a stack of prints to the final card. The [author’s reply](https://x.com/redkendl/status/2132097856182132875) points to the [editable project](https://github.com/MaksZeD/motion-remix/tree/dea6de98b55d43e8f8a7d1185218c09515a3d387). Compare frames 609 and 610 in this version. [Follow the project →](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#remix)
+**[Motion Remix](https://x.com/redkendl/status/2131810927817466221)** by @redkendl. Watch the transition from a stack of prints to the final card. The [author’s reply](https://x.com/redkendl/status/2132097856182132875) points to the [editable project](https://github.com/MaksZeD/motion-remix/tree/dea6de98b55d43e8f8a7d1185218c09515a3d387). Print 27 lasts one frame. Print 28 lasts a full second. [Find the cuts in the source →](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#remix)
 
 | Project | Prompt shared in the replies |
 | --- | --- |
@@ -8,6 +8,8 @@
 | [A guitar lesson](https://x.com/gakonst/status/2131513729556815971) | [Synchronizing the fretboard with a performance](https://x.com/gakonst/status/2131516434417398239) |
 | [Glass onboarding](https://x.com/jaimintf/status/2131503341771645090) | [Displacement effect and tools](https://x.com/jaimintf/status/2131504810549711274) |
 | [Shibuya Afterglow](https://x.com/SuguruKun_ai/status/2131953259095204072) | [Driving mechanics and visual direction](https://x.com/SuguruKun_ai/status/2131953276686049459) |
+| [A train at sea](https://x.com/alin_zone/status/2131582405899419696) | [A Blender brief for lighting, camera and export](https://x.com/alin_zone/status/2131588082101297499) |
+| [Bellmore](https://x.com/theo/status/2131600272317468776) | [An open world built around bells](https://x.com/theo/status/2131600403985002533) |
 
 [Browse reply prompts](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [Read the project stories](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [Try the replay notebook](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
 
@@ -26,8 +28,6 @@ npm run build
 npm test
 ```
 
-[Replays and tests](notes/replay.md) · [Source](src/) · [MIT](LICENSE)
+[Replays and tests](notes/replay.md) · [Source](src/) · [MIT](LICENSE) · [Credits](notes/replay.md#artwork)
 
 An independent collection built with Codex. Reconstruction prompts describe the intended behavior. They are separate from creators’ published prompts.
-
-<sub>The [OpenAI logo](https://openai.com/brand/) belongs to OpenAI.</sub>

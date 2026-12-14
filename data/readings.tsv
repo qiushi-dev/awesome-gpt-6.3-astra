@@ -131,3 +131,23 @@ id	by	topic	kind	source	read	en	zh
 2132306489494925777	dotey	av	discussion	https://followatlas.ai/zh/discover/2026-12-14	2026-12-14T04:13:19Z	A listener questions an engine sound diagnosis	转述与讨论引擎声音诊断案例
 2132310765893759469	emollick	av	case	https://followatlas.ai/zh/discover/2026-12-14	2026-12-14T04:13:16Z	Annotating drone footage of a construction site	为工地航拍录像添加标注
 2132317680632009024	adilinthewild	av	case	https://maomaoailab.com/zh/news/	2026-12-14T05:10:58Z	A short made with an external rendering tool	结合外部渲染工具制作短片
+2131472348197114134	tomkrcha	ui	case	https://agi-labo.com/articles/n8d5f3ca186c6	2026-12-14T06:08:41Z	Pencil · exploring variations in Experiment Mode	Pencil 新模式下的多版设计探索
+2132338929043165317	nicekate8888	av	case	https://maomaoailab.com/zh/news/	2026-12-14T06:08:53Z	Eleven videos · from quadruped motion to product animation	11 条视频的制作复盘，含四足动物步态和产品动效
+2132338781021761722	lxfater	3d	case	https://maomaoailab.com/zh/news/	2026-12-14T06:08:55Z	Rendering the river scroll on a remote GPU	《清明上河图》复现，转到云端渲染一分钟长镜头
+2132007163874681307	openmys	agents	case	https://maomaoailab.com/zh/news/	2026-12-14T06:08:57Z	JoJo Office · one 3D desk per terminal	JoJo Office · 把每个终端变成三维办公室里的一个工位
+2131966051957211351	bojie_li	engineering	discussion	https://maomaoailab.com/zh/news/	2026-12-14T06:09:01Z	Why initial placement matters in a board layout	布线前先分组摆放元件，读者的布局经验
+2132339531898908709	dashiAIxz	games	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:02Z	Early driving prototype from a single brief	单轮需求生成的驾驶原型
+2132049352973545977	javilopen	3d	discussion	https://maomaoailab.com/zh/news/	2026-12-14T06:09:02Z	Commentary on the Sagrada Família construction film	读者解读圣家堂施工延时短片
+2132148435075924476	MeshyAI	games	discussion	https://maomaoailab.com/zh/news/	2026-12-14T06:09:04Z	Meshy on Stefan’s Unity foliage tool	Meshy 团队介绍 Stefan 的 Unity 植被工具
+2132331308303155545	Jackywine	games	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:08Z	An evolving three-level game in 677 KB	677 KB 的三关游戏原型
+2131972448086282438	cellinlab	3d	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:16Z	Print Lab · inspecting the sensor beneath the print head	Print Lab · 拆下打印头旁的传感器看底面
+2132277503318462803	madmadhere	av	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:20Z	A dancer and a reflection · a brief spanning two tools	舞者与倒影，原帖含分镜和动画的跨工具指令
+2132165150291767303	apekshik	3d	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:21Z	Blender study of a two-storey station hall	Blender 双层大厅空间习作
+2132157600557133973	apekshik	3d	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:22Z	Coffee shop set built with AnyScene and Blender	用 AnyScene 和 Blender 搭建咖啡馆布景
+2132150805902082508	apekshik	3d	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:23Z	Porter · a two-legged pack robot in Blender	Porter 双足载物机器人的 Blender 模型
+2132174447792755091	martin_casado	games	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:27Z	Keeping a sprite collection consistent at 48 pixels	像素角色制作流程，检查 48 像素下的比例与风格
+2132178048770355385	skalskip92	av	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:28Z	A second test with drawings instead of handwriting	从笔迹到图案，再测一次绘图过程还原
+2132286174949695669	madmadhere	av	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:29Z	A single smear frame in a manga animation	漫画动起来时，留意跳跃瞬间的拖影
+2132104281272861177	leaf_sanren	av	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:32Z	Bilingual presenter workflow · five failure modes	中英文数字人工作流及五种失败情况
+2132333048163381439	waylybaye	engineering	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:37Z	Migrating iOS test jobs to x86 runners	把部分 iOS 测试任务迁至 x86 环境的实录
+2131936432948425144	wshuyi	education	case	https://maomaoailab.com/zh/news/	2026-12-14T06:09:39Z	Chinese chess commentary · two ways to use a screen	象棋讲解，第 15 和 21 回合的炮架变化

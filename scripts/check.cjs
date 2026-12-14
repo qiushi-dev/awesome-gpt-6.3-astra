@@ -2,7 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('nod
 const files=['radar.html','paths.html','checks.html','index.html','compare.html','play/echo.html','play/pool.html','play/sand.html','play/line.html',...JSON.parse(fs.readFileSync('src/studies.json','utf8')).map(m=>'play/'+m.id+'.html')]
 for (const f of files){
  const html=fs.readFileSync(f,'utf8')
- assert(!/\/\*(CONFIG|CATALOG|FEATURED|SHORTLIST|THREADS|STUDY|PLAYER|ACOUSTICS|FACTORIES|OPTICS|TILES|GRAINS|BRASS|PARTICLES|VARIATIONS|PATHS|RELATED|LINEART|LINEPHYS|CHECKBOOK|WORKSHEETS)\*\//.test(html))
+ assert(!/\/\*(CONFIG|CATALOG|CUTS|MOTION|FEATURED|SHORTLIST|THREADS|STUDY|PLAYER|ACOUSTICS|FACTORIES|OPTICS|TILES|GRAINS|BRASS|PARTICLES|VARIATIONS|PATHS|RELATED|LINEART|LINEPHYS|CHECKBOOK|WORKSHEETS)\*\//.test(html))
  for(const s of html.matchAll(/<script>([\s\S]+?)<\/script>/g))new vm.Script(s[1],{filename:f})
  if(f.startsWith('play/')){
    assert(!/<(script|link|iframe|img|video|audio)\s+[^>]*(src|href)=/i.test(html))
@@ -24,19 +24,24 @@ assert(fs.statSync('assets/line-0.jpg').size>5000)
 const gallery=require('./gallery.cjs')
 assert.deepEqual(gallery.map(c=>c.page).sort(),files.filter(name=>name==='compare.html'||name.startsWith('play/')).sort())
 const {locales,readme}=require('./readme.cjs')
+const spotlight=require('./spotlight.cjs')
 for(const asset of ['cover.jpg','cover-mobile.jpg','openai-blossom-white.svg','openai-blossom-black.svg']){
  assert(fs.statSync('assets/'+asset).size>2000)
 }
 for(const [i,entry]of locales.entries()){
  const {id:lang,file}=entry,document=fs.readFileSync(file,'utf8')
  assert.equal(document,readme(entry),file+' is stale. Run npm run build.')
+ assert.equal(fs.readFileSync('assets/motion-'+lang+'.svg','utf8'),spotlight(lang))
  assert(!/href="README|GPT-6\.3 ASTRA|target="_blank"/.test(document))
  const panels=[...document.matchAll(/<details name="astra-language"( open)?>([\s\S]*?)<\/details>/g)]
  assert.equal(panels.length,locales.length)
  assert.deepEqual(panels.map(p=>!!p[1]),[true,false,false])
  for(const [,open,body]of panels){
   const id=body.match(/id="user-content-astra-(\w+)"/)[1]
+  const locale=locales.find(l=>l.id===id)
   assert.equal(!!open,id===lang)
+  assert(body.includes('title="'+locale.label+'">'+locale.summary+'</summary>'))
+  assert(body.includes('#remix"><img src="assets/motion-'+id+'.svg"'))
   assert(body.includes('srcset="assets/cover-mobile.jpg"')&&body.includes('src="assets/cover.jpg"'))
   assert.deepEqual([...body.matchAll(/href="#user-content-astra-(\w+)"/g)].map(m=>m[1]),locales.map(l=>l.id).filter(x=>x!==id))
  }

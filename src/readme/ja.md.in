@@ -1,6 +1,6 @@
 ## 制作者の投稿からたどる
 
-**[Motion Remix](https://x.com/redkendl/status/2131810927817466221)** は @redkendl による映像作品です。[作者の返信](https://x.com/redkendl/status/2132097856182132875)に[編集可能なコード](https://github.com/MaksZeD/motion-remix/tree/dea6de98b55d43e8f8a7d1185218c09515a3d387)があります。609 フレーム目と 610 フレーム目を比較してみてください。[制作ノート →](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#remix)
+**[Motion Remix](https://x.com/redkendl/status/2131810927817466221)** は @redkendl による映像作品です。[作者の返信](https://x.com/redkendl/status/2132097856182132875)に[編集可能なコード](https://github.com/MaksZeD/motion-remix/tree/dea6de98b55d43e8f8a7d1185218c09515a3d387)があります。27 枚目のポスターは 1 フレーム、28 枚目は 1 秒間表示されます。[ソースで確かめる →](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#remix)
 
 | 作品の投稿 | 返信で共有されたプロンプト |
 | --- | --- |
@@ -8,6 +8,8 @@
 | [ギターレッスン](https://x.com/gakonst/status/2131513729556815971) | [演奏と指板を同期する方法](https://x.com/gakonst/status/2131516434417398239) |
 | [ガラスの質感を使った UI](https://x.com/jaimintf/status/2131503341771645090) | [変位効果と使用ツール](https://x.com/jaimintf/status/2131504810549711274) |
 | [雨の渋谷を走る](https://x.com/SuguruKun_ai/status/2131953259095204072) | [ゲームの操作と見た目の指示](https://x.com/SuguruKun_ai/status/2131953276686049459) |
+| [海上列車](https://x.com/alin_zone/status/2131582405899419696) | [光、カメラ、書き出しの指定](https://x.com/alin_zone/status/2131588082101297499) |
+| [Bellmore](https://x.com/theo/status/2131600272317468776) | [鐘を軸にしたオープンワールドの指示文](https://x.com/theo/status/2131600403985002533) |
 
 [返信のプロンプト一覧](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [制作ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [再現ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
 
@@ -26,8 +28,6 @@ npm run build
 npm test
 ```
 
-[再現とテスト](notes/replay.md) · [ソース](src/) · [MIT](LICENSE)
+[再現とテスト](notes/replay.md) · [ソース](src/) · [MIT](LICENSE) · [クレジット](notes/replay.md#artwork)
 
 Codex で制作した独立プロジェクトです。実験の再現用プロンプトと、X で作者が公開したプロンプトは区別して掲載しています。
-
-<sub>[OpenAI のロゴ](https://openai.com/brand/)は OpenAI に帰属します。</sub>

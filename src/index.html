@@ -198,7 +198,10 @@ function paint(){
   row.append(anchor(L('Original ↗','看原帖 ↗'),p.url,'action'),anchor(code?L('Code reply ↗','源码回复 ↗'):L('Prompt ↗','提示词回复 ↗'),p.reply.url,'action'))
   if(p.demo)row.append(anchor(L('Demo ↗','在线体验 ↗'),p.demo,'action'))
   if(code)row.append(anchor(L('GitHub ↗','固定版源码 ↗'),p.source,'action'))
-  box.append(el('span','status','@'+p.by),el('h3','',L(...p.title).split(' · ')[0]),el('p','',L(...p.reply.note)),row)
+  const heading=el('h3'),name=L(...p.title).split(' · ')[0]
+  heading.append(anchor(name+' ↗',p.story?url('paths.html','#'+p.story):p.url))
+  if(p.story==='remix')row.prepend(anchor(L('Frame map →','逐帧看源码 →'),url('paths.html','#remix'),'action'))
+  box.append(el('span','status','@'+p.by),heading,el('p','',L(...p.reply.note)),row)
   $('#links').append(box)
  }
  fill('#saves','Most bookmarked →','高收藏 →',url('radar.html','&pick=saves&sort=saves'))

@@ -55,7 +55,15 @@ The ball follows two ballistic arcs with a prescribed rebound. The painted court
 
 Run `npm run build && npm test` with Node 20+. No network or dependencies are needed for this step. For optional desktop and mobile-size regression checks, install Playwright in your development environment and run `npx playwright install chromium` then `npm run verify`. Alternatively set `CHROME_BIN` to a Chromium executable. `BASE_URL` can target a deployed gallery with a trailing slash. Tests instrument only the local clipboard method. They check pause, timestamp reload, permalink state, two frame sizes, and the zero-contrast and 60 s control pairs. Pixel hashes are compared within a browser session. Antialiasing and layout vary across devices.
 
+### Artwork
+
 To render the gallery artwork after rebuilding, run `node scripts/posters.cjs` and then `node scripts/cover.cjs` with Playwright available. Use `node scripts/cover.cjs --banner-only` to render just the desktop and mobile headers. All scenes come from the included studies. The two unmodified Blossom SVGs in the model credit belong to OpenAI and come from its [logo package](https://openai.com/brand/). The project license does not cover those marks.
+
+### Motion Remix frame map
+
+The [interactive diagram](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#remix) follows the public [dispatch table](https://github.com/MaksZeD/motion-remix/blob/dea6de98b55d43e8f8a7d1185218c09515a3d387/film.py#L27-L43) and [print cues](https://github.com/MaksZeD/motion-remix/blob/dea6de98b55d43e8f8a7d1185218c09515a3d387/editions.py#L8-L37). A bar represents the number of frames until the next cut. Frame 584 is a one-frame hold. The next hold spans 585–609 inclusive, or one second at 25 fps. Frame 610 starts the end card. The diagram uses the template's zero-based numbering and contains no footage.
+
+Run `python3 scripts/check-motion.py` to compare the local timing data to the six pinned Python files. This optional network check parses the source without executing it. The frame export command shown on the page runs in a separate, configured checkout of the creator's project. It writes three PNGs to its preview folder, replacing those frame numbers if they already exist.
 
 ### README languages
 

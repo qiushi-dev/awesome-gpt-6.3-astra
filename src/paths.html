@@ -36,6 +36,9 @@ figure{margin:0;float:right;width:28%;max-width:225px;padding:3px 0 8px 22px}#pr
 h3{font-size:21px;font-weight:550;margin:6px 0 8px;line-height:1.35;text-wrap:balance}
 h3 a span{font-size:16px;color:var(--rust)}.detail{gap:13px;flex-wrap:wrap}
 .metrics{font-size:13px;color:var(--muted);text-decoration:underline;text-decoration-color:#b5c4bb;text-underline-offset:3px}
+.receipts{display:flex;gap:5px 16px;flex-wrap:wrap;margin-top:9px}
+.receipts a{color:var(--rust);font-size:14px;font-weight:550}
+.receipts a:hover{text-decoration:underline}
 .demo,.go{display:inline-block;color:white;background:var(--leaf);font-size:14px;border:1px solid var(--leaf);padding:9px 16px;border-radius:23px;white-space:nowrap}
 .demo:hover,.go:hover{color:white;background:var(--rust);border-color:var(--rust)}
 .try{margin-top:24px;padding:21px 24px 23px;color:#183e33;background:#e5ede3;border-radius:8px}
@@ -56,6 +59,54 @@ h3 a span{font-size:16px;color:var(--rust)}.detail{gap:13px;flex-wrap:wrap}
  .demo{font-size:13px;padding:8px 16px}.actions{gap:6px}button{padding:8px 12px}footer{gap:8px;flex-wrap:wrap}
 }
 @media(max-width:380px){.brand{font-size:18px}nav{gap:9px}.actions button,.trail a{font-size:13px}#back,.go{padding:9px 11px}.trail{gap:6px}.meta{font-size:10px}#index{font-size:12px}}
+#timing{background:#102f2c;color:#fffcf0;border-radius:15px;padding:clamp(18px,3vw,32px);margin:20px 0 4px}
+#timing-title{font:normal clamp(26px,3.2vw,40px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:8px 0;text-wrap:balance}
+#motion-links:not(:empty){display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-top:15px;font-size:14px;font-weight:550;color:var(--rust)}
+#motion-links a:hover{text-decoration:underline;text-underline-offset:4px}
+:lang(zh) #timing-title{font:600 clamp(22px,3vw,32px)/1.35 "Songti SC",serif;letter-spacing:.02em}
+#timing-credit,#scene-name,#timing a,.render-details summary{color:#ffbea0}
+#timing a:hover,.render-details summary:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#timing-guide{color:#dfebe3;font-size:15px;max-width:66ch;text-wrap:pretty}
+#timing a,.render-details summary{font-weight:500;font-size:14px}
+#timing :focus-visible{outline:2px solid #ffbe94;outline-offset:4px}
+#timing button{color:white;border-color:#89ada0;font-size:14px;padding:6px 14px;min-height:38px;min-width:48px}
+#timing button:hover,#timing [aria-pressed="true"]{background:#fff2dc;color:#11342f;border-color:#fff2dc}
+#timing button:disabled{opacity:.5;cursor:default}
+.timing-face,.frame-board,.frame-reading,.frame-moves,.cut-links,.render-line{display:flex;align-items:center;gap:12px}
+.timing-face,.frame-board,.render-line{justify-content:space-between}
+.timing-face{border-block:1px solid #4c6961;margin:20px 0 16px;padding:18px 0;gap:26px}
+#scene-name{font-size:20px;font-weight:600}
+#scene-range,.frame-reading,#bars-label,.frame-moves button{font:13px/1.6 ui-monospace,Menlo,monospace}
+#scene-range{margin:4px 0;color:#fff5df}
+.print-view{flex:1;max-width:53%}
+#print-bars{height:70px;display:flex;align-items:end;gap:clamp(2px,.3vw,5px);border-bottom:1px solid #a4c9ba}
+#print-bars span{flex:1;background:#83baaa;border-radius:2px 2px 0 0}
+#print-bars .here{background:#ffa16c;box-shadow:0 0 0 1px #ffa16c;position:relative}
+#print-bars .here:after{content:"";position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#ffa16c}
+#bars-label{font-size:11px;color:#bcd6ca;margin-top:5px}
+.frame-reading{gap:9px;font-variant-numeric:tabular-nums}
+#frame-value{font:500 27px/1 ui-monospace,Menlo,monospace}
+#seconds{color:#bcd6ca}
+.frame-moves{gap:7px}
+#film-frame{display:block;appearance:none;width:100%;height:40px;margin:4px 0 6px;cursor:ew-resize;background:var(--film) center/100% 8px no-repeat;touch-action:pan-y}
+#film-frame::-webkit-slider-thumb{appearance:none;width:14px;height:24px;background:white;box-shadow:0 0 0 2px #103632;border-radius:4px}
+#film-frame::-moz-range-thumb{width:14px;height:24px;background:white;border:2px solid #103632;border-radius:4px}
+#jumps{flex-wrap:wrap}
+#timing-caveat,#render-note{font-size:13px;color:#c5d9cf;margin:17px 0 9px}
+.cut-links,.render-line{flex-wrap:wrap}
+.render-details{margin-top:15px;padding-top:13px;border-top:1px solid #4c6961}
+.render-details summary{cursor:pointer}
+#frame-command{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:660px){
+ .with-timing figure{display:none}
+ :lang(zh) .with-timing h1{font-size:clamp(23px,7vw,31px)}
+ #motion-links:not(:empty){gap:12px;font-size:13px}
+ .timing-face{flex-direction:column;align-items:stretch;gap:14px;margin:15px 0 12px;padding:13px 0}
+ .print-view{max-width:none}#print-bars{height:52px}
+ #timing button{min-height:40px;padding:5px 10px;min-width:43px}
+ #timing-guide{font-size:14px}#frame-value{font-size:22px}.frame-reading{gap:6px;font-size:12px}
+ #jumps button{flex:1}#timing a,.render-details summary{font-size:13px}
+}
 </style>
 <header><a class="brand" id="home">Astra Studies</a><nav><a id="gallery"></a><a id="index"></a><button id="lang"></button></nav></header>
 <main>
@@ -67,8 +118,32 @@ h3 a span{font-size:16px;color:var(--rust)}.detail{gap:13px;flex-wrap:wrap}
 <div class="hero">
 <figure aria-hidden="true"><svg id="print" viewBox="0 0 210 120"></svg></figure>
 <div id="type" class="mono"></div>
-<h1 aria-live="polite"></h1><p id="intro"></p>
+<h1 aria-live="polite"></h1><p id="intro"></p><div id="motion-links"></div>
 </div>
+<section id="timing" aria-labelledby="timing-title" hidden>
+ <div id="timing-credit" class="mono"></div>
+ <h2 id="timing-title"></h2>
+ <p id="timing-guide"></p>
+ <div class="timing-face">
+  <div>
+   <div id="scene-name"></div><div id="scene-range"></div>
+   <a id="scene-source" target="_blank" rel="noopener noreferrer"></a>
+  </div>
+  <div class="print-view">
+   <div id="print-bars" aria-hidden="true"></div><div id="bars-label"></div>
+  </div>
+ </div>
+ <div class="frame-board">
+  <div class="frame-reading"><label for="film-frame" id="film-label"></label> <output id="frame-value" for="film-frame"></output><span id="seconds"></span></div>
+  <div class="frame-moves"><button id="frame-prev">−1</button><button id="frame-next">+1</button></div>
+ </div>
+ <input type="range" id="film-frame" min="0" step="1">
+ <div class="frame-moves" id="jumps"><button data-frame="584">584</button><button data-frame="585">585</button><button data-frame="609">609</button><button data-frame="610">610</button></div>
+ <p id="timing-caveat"></p>
+ <div class="cut-links"><a id="cut-sheet" target="_blank" rel="noopener noreferrer"></a><a id="cut-times" target="_blank" rel="noopener noreferrer"></a></div>
+ <details class="render-details"><summary id="render-label"></summary>
+ <p id="render-note"></p><div class="render-line"><code id="frame-command"></code><button id="take-command"></button></div></details>
+</section>
 <ol id="steps"></ol>
 <section class="try"><div class="mono" id="try"></div><p id="check"></p></section>
 <div class="actions"><button id="copy"></button><div class="trail"><a id="back"></a><a id="next" class="go"></a></div></div>
@@ -126,10 +201,15 @@ function illustration(id,n){
   dot(70,60,5)
  }
 }
+/*CUTS*/
 const kinds={
  same:['Same creator','同一作者'],remix:['Two creators','两位作者'],curator:['Curator selections','同一整理者'],comment:['Work and commentary','作品与解读']
 }
 function copyLabel(){text('#copy','Copy link','复制链接')}
+const materials={
+ prompt:['Prompt in reply','提示词回复'],source:['Source in reply','源码回复'],
+ demo:['Demo in reply','体验链接回复'],process:['Process notes','制作说明']
+}
 function show(){
  clearTimeout(timer);copyLabel()
  const n=Math.max(0,stories.findIndex(s=>s.id===location.hash.slice(1)))
@@ -156,6 +236,7 @@ function show(){
  $('#type').textContent=two(n+1)+'  /  '+T(...kinds[story.kind])
  $('h1').textContent=name
  text('#intro',...story.intro)
+ showTiming(story.id)
  $('#steps').replaceChildren()
  for(const [id,en,cn] of story.steps){
   const r=posts[id],row=el('li','step'),div=el('div')
@@ -174,6 +255,15 @@ function show(){
    if(id==='2132097856182132875'){
     const notebook=r.source.replace('https://github.com/','https://colab.research.google.com/github/').replace('/tree/','/blob/')+'/remix.ipynb'
     group.append(' · ',link('metrics',T('View Colab notebook ↗','查看 Colab 笔记本 ↗'),notebook))
+   }
+   div.append(group)
+  }
+  if(r.thread.length){
+   const group=el('div','receipts'),seen={}
+   for(const {kind,url} of r.thread){
+    seen[kind]=(seen[kind]||0)+1
+    const number=r.thread.filter(a=>a.kind===kind).length>1?' '+seen[kind]:''
+    group.append(link('',T(...materials[kind])+number+' ↗',url))
    }
    div.append(group)
   }
@@ -199,6 +289,7 @@ $('#select').onchange=e=>{location.hash=e.target.value}
 $('#copy').onclick=async()=>{
  const url=new URL(location.protocol==='file:'?'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html':location.href)
  url.hash=$('#select').value;url.search='?lang='+T('en','zh')
+ if(!footage.hidden)url.searchParams.set('frame',scrub.value)
  try{
   await navigator.clipboard.writeText(url.href);text('#copy','Copied','已复制')
   clearTimeout(timer);timer=setTimeout(copyLabel,1600)

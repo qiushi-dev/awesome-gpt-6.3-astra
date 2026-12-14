@@ -16,15 +16,22 @@ for (const cfg of meta) {
 const index = JSON.parse(fs.readFileSync('data/posts.json','utf8'))
 const stories=JSON.parse(read('paths.json'))
 const related=Object.fromEntries(stories.flatMap(s=>s.steps.map(([id])=>[id,s.id])))
-const posts=Object.fromEntries(index.rows.filter(r=>related[r.id]).map(({id,by,at,likes,saves,replies,demo,revision})=>[id,{by,at,likes,saves,replies,demo,source:revision?.url}]))
+const posts=Object.fromEntries(index.rows.filter(r=>related[r.id]).map(({id,by,at,likes,saves,replies,demo,revision,authorReply,additionalReplies})=>{
+  const thread=[authorReply,...(additionalReplies||[])].filter(a=>a&&related[a.url.split('/').pop()]!==related[id])
+    .map(({kind,url})=>({kind,url}))
+  return [id,{by,at,likes,saves,replies,demo,source:revision?.url,thread}]
+}))
 const embedded=data=>JSON.stringify(data).replaceAll('<','\\u003c')
 const picks=['2131810927817466221','2131953259095204072','2131513729556815971'].map(id=>{
   const r=index.rows.find(x=>x.id===id)
   if(!r?.authorReply)throw Error('Missing reply for '+id)
-  return {by:r.by,title:r.title,reply:r.authorReply,source:r.revision?.url,demo:r.demo,url:'https://x.com/'+r.by+'/status/'+id}
+  return {by:r.by,title:r.title,reply:r.authorReply,source:r.revision?.url,demo:r.demo,story:related[id],url:'https://x.com/'+r.by+'/status/'+id}
 })
 fs.writeFileSync('index.html',read('index.html').replace('/*CATALOG*/',()=>embedded(require('./gallery.cjs'))).replace('/*FEATURED*/',()=>embedded(picks)))
-fs.writeFileSync('paths.html',read('paths.html').replace('/*PATHS*/',()=>embedded({stories,posts,snapshot:index.snapshot})))
+const timing=require('../src/motion.json')
+if(!posts[timing.sourcePost].source.endsWith('/tree/'+timing.revision))throw Error('Verify the frame map against the new version first')
+const cuts=read('motion.js').replace('/*MOTION*/',()=>embedded(timing))
+fs.writeFileSync('paths.html',read('paths.html').replace('/*CUTS*/',()=>cuts).replace('/*PATHS*/',()=>embedded({stories,posts,snapshot:index.snapshot})))
 const cards=JSON.parse(read('checks.json')).map(item=>{
   const r=index.rows.find(r=>r.id===item.id)
   if(!r?.demo||!r.revision?.readme||r.code!=='https://github.com/'+item.repo)throw Error('Missing sources for '+item.slug)

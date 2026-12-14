@@ -27,6 +27,7 @@ const root=process.env.BASE_URL?new URL('index.html',process.env.BASE_URL).href:
    const sources=await page.locator('#links a').evaluateAll(list=>list.map(x=>x.href))
    assert(sources.includes('https://x.com/redkendl/status/2132097856182132875'))
    assert(sources.some(url=>url.startsWith('https://github.com/MaksZeD/motion-remix/tree/')))
+   assert.equal(await page.getAttribute('#links .project h3 a','href'),'paths.html?lang='+language+'#remix')
    for(const [n,c] of cards.entries()){
     const slot=page.locator('.card').nth(n)
     assert.equal(await slot.locator('.thumb').getAttribute('href'),c.page+'?lang='+language)

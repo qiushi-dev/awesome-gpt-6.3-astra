@@ -2,7 +2,7 @@
 
 [简体中文](picks.zh-CN.md) · [Full index](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en) · [Sources and limits](index.md)
 
-Snapshot 2026-12-14 05:28 UTC
+Snapshot 2026-12-14 06:12 UTC
 
 ## Six things to try
 
@@ -46,9 +46,9 @@ Guitar fingerings can be ambiguous. Start with a simpler sound. Raise the detect
 
 ## What the filters catch
 
-This snapshot has 4,248 unique post IDs. 639 exceed 300 likes, 386 exceed 300 bookmarks and 121 exceed 100 replies. After overlap, 659 match at least one condition. Bookmarks are available for 4,246 posts.
+This snapshot has 4,277 unique post IDs. 651 exceed 300 likes, 394 exceed 300 bookmarks and 123 exceed 100 replies. After overlap, 672 match at least one condition. Bookmarks are available for 4,275 posts.
 
-Among the qualifying posts, 443 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json). This is an ID comparison. Several posts can describe the same project.
+Among the qualifying posts, 455 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json). This is an ID comparison. Several posts can describe the same project.
 
 Counts are observations from different times. The details link shows field sources in the current index. A demo or code link may be unverified.
 
@@ -93,13 +93,13 @@ Counts are observations from different times. The details link shows field sourc
 | [A code-only visual experiment without a 3D editor](https://x.com/Dr_Singularity/status/2132124571159716048) | 321 | 58 | 14 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132124571159716048) |
 | [An absurd second round of AI comedy clips](https://x.com/justalexoki/status/2132104260523557052) | 328 | 78 | 18 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132104260523557052) |
 | [Multiple agents build a single-file world set in the year 10000](https://x.com/RezAIT00/status/2132096974149104007) | 320 | 161 | 41 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132096974149104007) |
+| [Reconstructing a pencil sketch from a phone recording](https://x.com/UniverseIce/status/2132086979034767730) | 303 | 60 | 15 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132086979034767730) |
 | [An informal comparison of one-pass results over time](https://x.com/j4kcdq/status/2132081812608626897) | 302 | 119 | 95 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132081812608626897) |
 | [A Unity plugin for creating game foliage from one photo](https://x.com/Stefan_3D_AI/status/2132073866931712415) | 308 | 264 | 16 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132073866931712415) |
 | [A falcon’s view of Lublin reconstructed from maps and photos](https://x.com/jaron_michal/status/2132064139136696623) | 308 | 182 | 34 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132064139136696623) |
 | [Matching a single reference frame in Blender](https://x.com/Stefan_3D_AI/status/2132044261692698654) | 316 | 212 | 39 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132044261692698654) |
 | [An imagined product launch for Apple](https://x.com/0xBenniee/status/2131980677218509107) | 304 | 181 | 15 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131980677218509107) · [Prompt file](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/0xbenniee-95fb71.md) |
 | [An interactive Three.js whale mascot shared by a viewer](https://x.com/zane_os/status/2131970307892416823) | 314 | 91 | 11 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131970307892416823) · [Demo](https://banipest.github.io/deepseek-chan-3d/) · [Code](https://github.com/banipest/deepseek-chan-3d) |
-| [A walkthrough inferred from vacation rental photos](https://x.com/zuhayeer/status/2131969782937448635) | 291 | 352 | 10 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131969782937448635) |
 
 [Browse related posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=crossed&sort=at&lang=en)
 
@@ -160,6 +160,7 @@ Counts are observations from different times. The details link shows field sourc
 |---|---:|---:|---:|---|
 | [Optical illusion · a dog disappears on pause](https://x.com/Elizaveta_ai/status/2131841074440118479) | 47,338 | 18,308 | 1,109 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131841074440118479) |
 | [12-hour cinematic preview · Unreal, fal and Blender](https://x.com/xikhar/status/2131710174582960467) | 40,959 | 16,241 | 1,538 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131710174582960467) |
+| [First-person follow-up · model unconfirmed](https://x.com/coolish/status/2132016365913702618) | 22,489 | 5,506 | 88 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132016365913702618) |
 | [Goal replay → narrated defensive breakdown](https://x.com/TheMoustafa_/status/2131471102853722370) | 18,926 | 9,019 | 446 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131471102853722370) |
 | [Aftershock · browser demolition game](https://x.com/mattshumer_/status/2131474253505573013) | 16,673 | 10,107 | 908 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131474253505573013) · [Demo](https://www.spawn.co/@mattshumer/aftershock) |
 | [Theo’s first impressions of the release](https://x.com/theo/status/2131468497335316838) | 15,931 | 2,363 | 729 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131468497335316838) |
@@ -167,7 +168,6 @@ Counts are observations from different times. The details link shows field sourc
 | [Concert footage → synchronized guitar lesson](https://x.com/gakonst/status/2131513729556815971) | 12,522 | 11,789 | 422 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131513729556815971) |
 | [A supposed lie detector · entertainment only](https://x.com/aimikoda/status/2131560823101546625) | 12,377 | 4,797 | 587 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131560823101546625) |
 | [Afterlight · walking through a global illumination study](https://x.com/Dimillian/status/2131676819099361417) | 11,714 | 9,788 | 415 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131676819099361417) · [Demo](https://afterlight-piscine-des-ormes.openai.chatgpt.site/) |
-| [A drawing timelapse test](https://x.com/toyxyz3/status/2131669576094249384) | 11,204 | 6,441 | 724 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131669576094249384) · [Prompt file](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/toyxyz3-f6daa7.md) |
 
 [Browse related posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=likes&sort=likes&lang=en)
 

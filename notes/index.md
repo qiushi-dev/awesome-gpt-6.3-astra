@@ -52,6 +52,15 @@ The displayed counts belong to the original post. A reply can also have its own 
 
 [Motion Remix](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#remix) illustrates the separate **Source in reply** label. The [creator's reply](https://x.com/redkendl/status/2132097856182132875) links the repository. Its [pinned README](https://github.com/MaksZeD/motion-remix/blob/dea6de98b55d43e8f8a7d1185218c09515a3d387/README.md) links back to the original edit. The author reports 29 minutes 56 seconds of work, while the public template specifies 737 frames at 25 fps, or 29.48 seconds. The template has not been run here.
 
+The [frame map](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en&frame=584#remix) uses the template’s source, with zero-based frame numbers. The 27th print lasts 40 milliseconds, while the next lasts one second. Each bar is proportional to its hold time. The [verification notes](replay.md#motion-remix-frame-map) explain how to check those cuts without running the project.
+
+### Reading the replies in context
+
+- [A two-pass card game](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&q=2131681016695931359) has separate briefs for the initial build and the revision, followed by source. The two replies describe different stages.
+- [A motion workflow](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&q=2131696412610248958) includes an English template and the author’s Japanese translation. Count this as one project.
+- [The river scroll](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#river) links a shared prompt to an earlier scene and a later independent attempt. The person sharing the brief credits another creator.
+- [The Print Lab close-up](https://cellinlab.github.io/bambu-print-lab/?machine=x1c&model=cube&view=exploded&part=core-head-optics) preserves the four display options from the [author’s post](https://x.com/cellinlab/status/2131972448086282438). The index stores the base address. Both returned the project HTML. We did not operate the simulator.
+
 ## Prompt files
 
 [Prompt file](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=prompt&sort=saves) opens a community transcription at a specific [MotionVideo repository revision](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design). The [manifest](../data/prompt-paths.tsv) matches X post ID, handle, model label, a nonempty prompt field and a corresponding nonempty Markdown file in the Git tree. Topic hints use the same catalog. This checks the reference only. Confirm whether the text was shared by the creator, whether it is complete and whether you can reuse it. The broader Flowith prompt signal has a separate filter. No third-party prompt text is embedded in the page.
@@ -137,6 +146,13 @@ Pass `--source motionvideohq/awesome-gpt-6-3-astra-motion-design` to `scripts/le
 `authorReply` 按提示词、源码、体验、制作说明的顺序选出主要入口，其余内容放在 `additionalReplies`。如果回复中的体验地址直接返回了匹配的 HTML，会标注 `htmlAt`。只有重定向时留空。检查链接时未运行第三方工程，也没有验证外部交互效果。
 
 [Motion Remix](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#remix)标为「看源码回复」。[作者回复](https://x.com/redkendl/status/2132097856182132875)给出了仓库，[固定版说明](https://github.com/MaksZeD/motion-remix/blob/dea6de98b55d43e8f8a7d1185218c09515a3d387/README.md)也回链原帖。作者自述用时 29 分 56 秒，公开模板共 737 帧，按每秒 25 帧播放，片长 29.48 秒。这里核对了源码入口和说明，未运行第三方渲染工程。
+
+[逐帧看源码](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh&frame=584#remix)按零起始帧号定位绘图函数。第 27 张海报只停留 40 毫秒，下一张停留一秒，柱高代表各自的持续时间。[核对步骤](replay.md#motion-remix-frame-map)说明如何在不运行作者工程的情况下核实切点。
+
+- [两轮卡牌游戏指令](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&q=2131681016695931359)分别对应初次实现和后续修改，作者又在第三条回复中公开源码。
+- [动效工作流](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&q=2131696412610248958)同时附有英文模板和作者翻译的日语版本，按一个作品计数。
+- [《清明上河图》](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#river)把原作、他人转述的提示词和后来者的复现放在一起。转述者注明了原作者。
+- [打印头特写](https://cellinlab.github.io/bambu-print-lab/?machine=x1c&model=cube&view=exploded&part=core-head-optics)保留[原帖](https://x.com/cellinlab/status/2131972448086282438)中指定机型、模型、视图和部件的四个参数。作品库保留基础地址，两条链接均已核对 HTML，未操作仿真程序。
 
 [公开选集与日榜线索](../data/readings.tsv)逐条保留发现页面、作者、帖子 ID 和正文读取时间。入选部分已按 FxEmbed 返回的公开内容核对作者、ID 和型号。热度数值与发现页面分开采集。页面之后可能变化。讨论与转述包括评测榜单、复测失败和个人观点。部分作品混用了多种工具，不能把结果全部归给单一模型。
 

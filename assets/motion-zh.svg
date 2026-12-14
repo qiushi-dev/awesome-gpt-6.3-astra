@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh" viewBox="0 0 1040 168" width="1040" height="168">
+<title>Motion Remix · @redkendl · 逐帧拆解</title>
+<rect width="1040" height="168" fill="#e7efe6"/>
+<g font-family="Helvetica Neue, Arial, sans-serif" fill="#103d35">
+ <text x="38" y="62" font-size="30" font-weight="500">@redkendl · 逐帧拆解</text>
+ <text x="36" y="128" font-size="57" letter-spacing="-2" font-weight="600">Motion Remix</text>
+</g>
+<g>
+  <rect x="448" y="89" width="12" height="44" rx="2" fill="#207565"/>
+  <rect x="465" y="105" width="12" height="28" rx="2" fill="#2f806e"/>
+  <rect x="482" y="93" width="12" height="40" rx="2" fill="#679989"/>
+  <rect x="499" y="105" width="12" height="28" rx="2" fill="#257a68"/>
+  <rect x="516" y="109" width="12" height="24" rx="2" fill="#207565"/>
+  <rect x="533" y="105" width="12" height="28" rx="2" fill="#2f806e"/>
+  <rect x="550" y="85" width="12" height="48" rx="2" fill="#679989"/>
+  <rect x="567" y="101" width="12" height="32" rx="2" fill="#257a68"/>
+  <rect x="584" y="117" width="12" height="16" rx="2" fill="#207565"/>
+  <rect x="601" y="117" width="12" height="16" rx="2" fill="#2f806e"/>
+  <rect x="618" y="125" width="12" height="8" rx="2" fill="#679989"/>
+  <rect x="635" y="105" width="12" height="28" rx="2" fill="#257a68"/>
+  <rect x="652" y="101" width="12" height="32" rx="2" fill="#207565"/>
+  <rect x="669" y="117" width="12" height="16" rx="2" fill="#2f806e"/>
+  <rect x="686" y="117" width="12" height="16" rx="2" fill="#679989"/>
+  <rect x="703" y="117" width="12" height="16" rx="2" fill="#257a68"/>
+  <rect x="720" y="121" width="12" height="12" rx="2" fill="#207565"/>
+  <rect x="737" y="121" width="12" height="12" rx="2" fill="#2f806e"/>
+  <rect x="754" y="109" width="12" height="24" rx="2" fill="#679989"/>
+  <rect x="771" y="117" width="12" height="16" rx="2" fill="#257a68"/>
+  <rect x="788" y="117" width="12" height="16" rx="2" fill="#207565"/>
+  <rect x="805" y="121" width="12" height="12" rx="2" fill="#2f806e"/>
+  <rect x="822" y="117" width="12" height="16" rx="2" fill="#679989"/>
+  <rect x="839" y="121" width="12" height="12" rx="2" fill="#257a68"/>
+  <rect x="856" y="121" width="12" height="12" rx="2" fill="#207565"/>
+  <rect x="873" y="117" width="12" height="16" rx="2" fill="#2f806e"/>
+  <rect x="890" y="129" width="12" height="4" rx="2" fill="#c6481c"/>
+  <rect x="907" y="33" width="12" height="100" rx="2" fill="#257a68"/>
+</g>
+<path d="M448 137H920" stroke="#84ab9c" stroke-width="2"/>
+<path d="M885 107h20l-10 13Z" fill="#c6481c"/>
+<circle cx="979" cy="84" r="35" fill="#103d35"/>
+<path d="M965 98l28-28m-25 0h25v25" stroke="#fffbef" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+</svg>
