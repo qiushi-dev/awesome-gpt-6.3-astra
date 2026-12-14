@@ -82,7 +82,7 @@ input{grid-column:1/-1}select{width:100%;padding:9px;font-size:13px}.tab{font-si
 .intro{padding:22px 0 13px}.intro .row{align-items:baseline}
 h1,:lang(zh) h1{font-size:clamp(36px,4vw,58px)}
 .stats{padding:17px 7px;margin-bottom:12px}.stats b{font-size:34px}
-.shortcuts{display:flex;align-items:center;gap:16px;font-size:13px}
+.shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:13px}
 .shortcuts a{text-decoration:none}.shortcuts a:hover{text-decoration:underline}
 form{margin:16px 0 12px}
 .filter-row,#extra{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -190,6 +190,7 @@ const topics={games:['Games','游戏'],av:['Audio & video','音视频'], '3d':['
 const fields={likes:['Likes','点赞'],saves:['Bookmarks','收藏'],replies:['Replies','回复'],views:['Views','浏览'],at:['Newest','最新发布']}
 const groups={hot:r=>r.hits.length>0,likes:r=>r.likes>300,saves:r=>r.saves>300,replies:r=>r.replies>100,new:r=>{let age=Date.parse(db.snapshot)-Date.parse(r.at);return age>=0&&age<=86400000},all:()=>true}
 const worksheets=/*WORKSHEETS*/
+const redLinks=/*REDLINKS*/
 const routes=/*RELATED*/
 const storyLink=r=>'paths.html?lang='+T('en','zh')+'#'+routes[r.id]
 /*THREADS*/
@@ -271,7 +272,9 @@ function labels(){
   path.href='paths.html?lang='+T('en','zh')
   const notebook=cell('a','stories',T('Replay notebook →','复现实验簿 →'))
   notebook.href='checks.html?lang='+T('en','zh')
-  $('.shortcuts').replaceChildren(path,notebook)
+  const redIndex=cell('a','stories',T('RedNote →','小红书 →'))
+  redIndex.href='rednote.html?lang='+T('en','zh')
+  $('.shortcuts').replaceChildren(path,notebook,redIndex)
   $('#q').placeholder=T('Search or paste an X link','搜索作者、标题、工具或粘贴 X 链接');$('#q').setAttribute('aria-label',$('#q').placeholder)
   options($('#language'),{...langs,all:[innerWidth<380?'Lang.':'Language','全部语种']},$('#language').value||qs.get('language')||'all')
   $('#language').setAttribute('aria-label',T('Post language','帖子语言'))
@@ -419,6 +422,7 @@ function render(){
     const name=cell('div','name');name.append(link(title(r),xurl(r)))
     const links=cell('div','links')
     if(r.id==='2131508106660303136')links.append(link(T('Try a line call','试判网球落点'),'play/line.html?lang='+T('en','zh')))
+    if(redLinks[r.id])links.append(link(T('On RedNote','小红书同作'),'rednote.html?lang='+T('en','zh')+'&note='+redLinks[r.id]))
     if(worksheets[r.id])links.append(link(T('Try the check','做复现实验'),'checks.html?lang='+T('en','zh')+'#'+worksheets[r.id]))
     const reply=shortcut(r)
     if(reply)links.append(link(T(...replyTypes[reply.kind]),reply.url))

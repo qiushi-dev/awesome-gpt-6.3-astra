@@ -3,9 +3,9 @@ const fs=require('node:fs')
 const gallery=require('./gallery.cjs')
 const spotlight=require('./spotlight.cjs')
 const locales=[
- {id:'en',file:'README.md',label:'English',summary:'English edition',links:['Play','X index','Prompt replies'],alt:'Interactive collection'},
- {id:'zh',file:'README.zh-CN.md',label:'简体中文',summary:'简体中文版',links:['试玩','X 作品库','评论区提示词'],alt:'互动作品集'},
- {id:'ja',file:'README.ja.md',label:'日本語',summary:'日本語版',links:['作品一覧','X 一覧','返信の指示文'],alt:'作品集'}
+ {id:'en',file:'README.md',label:'English',summary:'English edition',links:['Play','X','RedNote','Prompts'],alt:'Interactive collection'},
+ {id:'zh',file:'README.zh-CN.md',label:'简体中文',summary:'简体中文版',links:['试玩','X','小红书','提示词'],alt:'互动作品集'},
+ {id:'ja',file:'README.ja.md',label:'日本語',summary:'日本語版',links:['作品','X','小紅書','指示文'],alt:'作品集'}
 ]
 const row=items=>items.join(' &nbsp;·&nbsp; ')
 const center=(html,id='')=>'<p align="center"'+(id?' id="'+id+'"':'')+'>\n  '+html+'\n</p>'
@@ -18,8 +18,8 @@ function panel(lang,open){
  const i=locales.indexOf(lang)
  const url=(path='',q='')=>'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'+path+'?lang='+(id==='zh'?'zh':'en')+q
  const languages=row(locales.map(x=>x===lang?'<strong>'+label+'</strong>':link('#user-content-astra-'+x.id,x.label)))
- const routes=[url(),url('radar.html'),url('radar.html','&amp;pick=all&amp;only=reply&amp;sort=saves')]
- const nav=row(links.map((text,n)=>link(routes[n],'<strong>'+text+'</strong>')))
+ const routes=[url(),url('radar.html'),url('rednote.html'),url('radar.html','&amp;pick=all&amp;only=reply&amp;sort=saves')]
+ const nav=links.map((text,n)=>link(routes[n],'<strong>'+text+'</strong>')).join(' · ')
  const tiles=gallery.map(c=>link(url(c.page),'<img src="assets/gallery/'+c.id+'-'+id+'.jpg" width="49%" alt="'+c.name[i]+' · '+c.line[i]+'">'))
  const pairs=[]
  for(let n=0;n<tiles.length;n+=2)pairs.push(tiles.slice(n,n+2).join(' '))

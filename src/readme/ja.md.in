@@ -13,6 +13,12 @@
 
 [返信のプロンプト一覧](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [制作ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [再現ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
 
+## 小紅書でプロンプトを探す
+
+[ドライブのデモ](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&note=6b1f735d0000000009015c5a)は作者の返信 7 件に指示が分かれています。[猫の広告](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&note=6b1e505a00000000160091a6)は返信の画像、[夢の島](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&note=6b1cbfee000000002a013cc3)は作者が別に公開した解説の 4、5 ページを参照してください。
+
+[作者の返信](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&filter=reply) · [本文のプロンプト](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&filter=body) · [当サイトの練習問題](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&filter=exercise) · [収録記録](notes/rednote.md)
+
 ## X の投稿を探す
 
 [ブックマーク順](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=saves&sort=saves) · [新着](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=new&sort=at) · [公開デモ](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=direct) · [ソースコード](notes/repositories.md)

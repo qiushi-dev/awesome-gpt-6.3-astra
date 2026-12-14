@@ -2,6 +2,8 @@
 
 [Browse](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html) · [JSON](../data/posts.json) · [Pinned sources](../data/sources.json) · [Observations](../data/observations.tsv)
 
+The [RedNote index](rednote.md) tracks 小红书 separately. Matched projects link to both posts. Its counters and prompt locations stay with the original platform.
+
 This is a **discovery sample** of public posts attributed to GPT-6.3 Astra. The unit is one X status ID. It can be a work, a follow-up, a comparison or a discussion. It does not count distinct projects or claim complete X coverage.
 
 ## Inclusion and interpretation

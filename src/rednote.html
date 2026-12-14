@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<meta name="referrer" content="no-referrer">
+<title>小红书作品集 · Astra Studies</title>
+<meta name="description" content="Browse GPT-6.3 Astra projects on RedNote. Find prompts in the original posts, creator replies and follow-up guides.">
+<style>
+:root{--paper:#faf9f4;--ink:#12342f;--muted:#50645d;--rule:#d2dad2;--accent:#a13d17;--serif:Georgia,'Songti SC',STSong,serif}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1160px,92%);background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+a,button,select,summary{cursor:pointer;color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit;border:0;background:none;min-width:0;padding:0}
+a:hover,summary:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #c95826;outline-offset:3px}
+h1,h2,p,dl,dd{margin:0}
+header,nav,.toolbar,#filters,footer,.actions,.line,.original,.status,.tools,dl,.context{display:flex;align-items:center;gap:18px}
+header,.toolbar,.line,footer,.original,.status{justify-content:space-between}
+header{min-height:76px;font-size:14px}
+.brand{font:26px/1 var(--serif);letter-spacing:-1.1px}
+#lang{border:1px solid #b6c3b9;border-radius:30px;padding:5px 13px}
+.hero{background:linear-gradient(90deg,#082925 0% 29%,#082925de 42%,#08292500 77%),url('assets/scroll-0.jpg') right 38%/72% auto no-repeat,#082925;border-radius:16px;padding:30px 4%;color:#fffcef}
+.model{display:flex;align-items:center;font-size:15px;font-weight:540;letter-spacing:-.02em}
+.model img{width:2.85em;margin:-.68em 0 -.68em -.68em}
+h1{font:normal clamp(38px,5vw,70px)/1.12 var(--serif);letter-spacing:-.045em;margin:10px 0}
+:lang(zh-CN) h1{font-weight:600;letter-spacing:.03em}
+.hero p{color:#e0eee8;font-size:15px;max-width:48%;text-wrap:balance}
+.toolbar{flex-wrap:wrap;padding:24px 0 15px;border-bottom:1px solid var(--rule);gap:14px}
+#filters{gap:5px;flex-wrap:wrap}
+#filters button{font-size:14px;padding:8px 11px;border-radius:7px;white-space:nowrap}
+#filters button span{font-variant-numeric:tabular-nums;margin-left:6px;font-size:12px;color:var(--muted)}
+#filters [aria-pressed=true]{background:var(--ink);color:white}
+#filters [aria-pressed=true] span{color:#cbddd5}
+.tools{gap:9px;flex:1;justify-content:flex-end}
+input,select{height:40px;padding:0 11px;border:1px solid #b9c5bc;border-radius:7px;background:#fffefb;font-size:14px}
+input{width:clamp(180px,21vw,255px)}
+select{min-width:105px}
+.status{color:var(--muted);font-size:13px;padding:13px 0;gap:10px;flex-wrap:wrap}
+#reset,.exercise button,.guide,.cross,.demo{color:var(--accent);font-weight:550}
+.status div{display:flex;gap:16px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+.single .tools{display:none}
+.single #list{grid-template-columns:minmax(0,1fr)}
+.single article{max-width:780px;width:100%;margin:auto}
+.note-id{font-size:12px;color:var(--muted);margin-top:16px;overflow-wrap:anywhere}
+article{display:flex;flex-direction:column;container-type:inline-size;background:#fffefb;border:1px solid var(--rule);border-radius:14px;min-width:0;padding:21px 25px 16px;overflow-wrap:anywhere}
+.line{gap:10px;font-size:13px;color:var(--muted)}
+.kind{color:var(--accent);display:flex;align-items:center;gap:8px;font-weight:570}
+.kind:before{content:'';width:8px;height:8px;background:currentColor;border-radius:50%;flex:none}
+.kind.plain{color:var(--muted)}
+h2 a:hover{text-decoration:underline;text-underline-offset:5px}
+h2{font:normal 29px/1.25 var(--serif);letter-spacing:-.02em;margin:12px 0 8px}
+:lang(zh-CN) h2{font-weight:620;font-size:25px;letter-spacing:.01em}
+.description{font-size:15px;color:#354f47;line-height:1.6;text-wrap:pretty}
+.context{font-size:14px;flex-wrap:wrap;gap:6px 18px;margin-top:9px}
+.context:empty{margin:0}
+.context{padding-bottom:15px}
+.original{align-items:baseline;gap:8px;padding:13px 0 9px;border-top:1px solid #dfe5dd;margin-top:auto;font-size:14px}
+.title{font-weight:530;text-decoration:underline;text-decoration-color:#b1c0b7;text-underline-offset:4px}
+.copy{color:var(--muted);font-size:13px;flex-shrink:0;min-height:30px}
+.actions{justify-content:space-between;gap:5px 10px;font-size:14px;flex-wrap:wrap}
+.search{color:#116454;font-weight:620}
+dl{gap:16px;font-variant-numeric:tabular-nums}
+dl div{display:flex;flex-direction:row-reverse;align-items:baseline;gap:4px}
+dt{font-size:12px;color:var(--muted)}
+dd{font-weight:550}
+details{font-size:14px}
+summary{font-weight:540;line-height:1.7}
+.plan,.exercise{margin-top:13px;border-top:1px dashed var(--rule);padding-top:10px}
+.exercise summary,.plan summary{color:#116454}
+.plan p{color:var(--muted);margin:8px 0}
+.plan ol{margin:0;list-style:none;padding:0}
+.plan li{display:grid;grid-template-columns:67px 1fr auto;gap:8px;padding:7px 0;border-top:1px solid #e8ece4;align-items:baseline}
+.plan small,.plan .range{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.plan .range{color:var(--ink);font-weight:600}
+.plan small{white-space:nowrap}
+.rail{display:flex;height:7px;margin:12px 0;gap:2px;border-radius:5px;overflow:hidden}
+.rail span{background:#217364}
+.rail span:nth-child(even){background:#88ad9e}
+.rail span:nth-child(4){background:#bf592c}
+.exercise p{margin:10px 0;line-height:1.7}
+.exercise[open]{padding-bottom:5px}
+@container (max-width:360px){
+ .actions:lang(en){flex-direction:column;align-items:flex-start;gap:8px}
+ .actions:lang(en) dl{width:100%;justify-content:space-between}
+}
+@container (max-width:300px){
+ .actions:lang(zh-CN){flex-direction:column;align-items:flex-start;gap:8px}
+ .actions:lang(zh-CN) dl{width:100%;justify-content:space-between}
+}
+#empty{padding:40px 0}
+footer{gap:14px;padding:22px 0 46px;color:var(--muted);margin-top:32px;border-top:1px solid var(--rule);font-size:14px;align-items:baseline}
+footer p{max-width:78ch}
+footer a{white-space:nowrap}
+@media(min-width:831px){
+ .tools{min-width:310px}
+}
+@media(max-width:1000px){
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr)}
+ .tools input{flex:1}
+ article{padding:18px}
+}
+@media(max-width:830px){
+ body{max-width:680px}#list{grid-template-columns:minmax(0,1fr);gap:14px}
+ .hero{background-size:auto,cover,auto}.hero p{max-width:61%}
+ .tools{order:-1}
+ nav{gap:15px}
+}
+@media(max-width:570px){
+ header{min-height:61px;font-size:13px}.brand{font-size:21px}nav{gap:14px}#lang{padding:4px 10px}
+ .hero{padding:24px 18px 20px;background-image:linear-gradient(90deg,#082925fa 0%,#082925b0 40%,#0829251c 100%),linear-gradient(0deg,#082925bd,transparent 75%),url('assets/scroll-0.jpg');background-size:cover;background-position:65% 45%}
+ .hero p{max-width:92%;font-size:13px}.model{font-size:14px}h1{font-size:34px;margin:8px 0}
+ .toolbar{padding:15px 0 10px;gap:11px}
+ #filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #filters button{font-size:13px;padding:8px 0;border:1px solid var(--rule)}
+ #filters button span{font-size:11px;margin-left:4px}
+ #filters button{min-height:40px}.search,.copy,.plan summary,.exercise summary,.exercise button{padding:6px 0}
+ input{font-size:16px}select{padding:0 6px;max-width:42%}
+ .status{font-size:12px;padding:10px 0}.status div{gap:9px}
+ article{padding:16px}
+ h2,:lang(zh-CN) h2{font-size:23px}
+ .original{margin-top:12px;padding:10px 0}
+ .description{font-size:14px}
+ .actions{font-size:13px}dl{gap:10px}dt{font-size:11px}
+ footer{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ header{gap:7px}nav{gap:10px}.brand{font-size:19px}#lang{padding:4px 8px}
+ article{padding:14px}.status{gap:5px}
+ #filters button{font-size:12px}
+ .actions{gap:9px}dl{gap:7px}dl div{gap:2px}
+}
+</style>
+<header>
+ <a class="brand" href="index.html">Astra Studies</a>
+ <nav><a id="gallery"></a><a id="radar"></a><button id="lang"></button></nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="model"><img alt="" src="assets/openai-blossom-white.svg">GPT-6.3 Astra</div>
+  <h1></h1>
+  <p id="intro"></p>
+ </section>
+ <div class="toolbar">
+  <div id="filters" role="group"></div>
+  <div class="tools"><input type="search" id="q" autocomplete="off" spellcheck="false"><select id="sort"></select></div>
+ </div>
+ <div class="status"><div><span id="total" role="status"></span><button id="reset"></button></div><span id="sample"></span></div>
+ <div id="list"></div><p id="empty" hidden></p>
+</main>
+<footer><p id="scope"></p><a id="source" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/notes/rednote.md"></a></footer>
+<script>
+const {notes,labels,sampled}=/*REDNOTE*/
+const $=selector=>document.querySelector(selector)
+const el=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text})
+const a=(label,href,cls='')=>Object.assign(el('a',cls,label),{href})
+const filters={
+ all:['All','全部',()=>true],
+ reply:['Replies','作者回复',n=>['reply-text','reply-image','fragment','followup'].includes(n.kind)],
+ body:['In post','正文提示词',n=>n.kind==='body'],
+ hot:['Popular','热门',n=>n.likes>300||n.saves>300||n.comments>100],
+ exercise:['Exercises','复现练习',n=>!!n.exercise],
+ x:['Also on X','X 同作',n=>!!n.x]
+}
+const fields={likes:['Likes','赞'],saves:['Saves','收藏'],comments:['Comments','评论']}
+const order={featured:['Curated','精选顺序'],likes:['Most liked','点赞最多'],saves:['Most saved','收藏最多'],comments:['Most discussed','评论最多']}
+const params=new URLSearchParams(location.search)
+let zh=(params.get('lang')||navigator.language).startsWith('zh')
+let filter=Object.hasOwn(filters,params.get('filter'))?params.get('filter'):'all'
+const initialNote=notes.find(n=>n.id===params.get('note'))
+const T=(en,cn)=>zh?cn:en
+const put=(s,...words)=>$(s).textContent=T(...words)
+const route=file=>file+'?lang='+T('en','zh')
+const noteUrl=id=>route('rednote.html')+'&note='+id
+const fmt=n=>n==null?'—':n.toLocaleString('en-US')
+const lookup=value=>value.match(/\b[\da-f]{24}\b/i)?.[0]?.toLowerCase()||value.trim().toLowerCase()
+if(initialNote){$('#q').value=initialNote.id;filter='all'}
+else $('#q').value=lookup(params.get('q')||'')
+function copy(label,value,cls='copy'){
+ const b=el('button',cls,label)
+ b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(value);b.textContent=T('Copied','已复制')}
+  catch{window.prompt(T('Copy this text','请复制下面的文字'),value);return}
+  setTimeout(()=>b.textContent=label,1600)
+ }
+ return b
+}
+function storyboard(plan){
+ const block=el('details','plan'),list=el('ol'),rail=el('div','rail')
+ const seconds=plan.at(-1)[0]
+ const intro=T('This is the creator’s shot plan. Times refer to the brief. Image numbers point to the reply.','时间来自作者的分镜要求，成片时长未核验。图号对应评论区配图。')
+ block.append(el('summary','',T('Shot plan · '+seconds+' seconds',seconds+' 秒分镜 · 看对应图号')),el('p','',intro),rail,list)
+ rail.setAttribute('aria-hidden','true')
+ let start=0
+ for(const [end,image,en,cn] of plan){
+  const li=el('li'),bar=el('span')
+  bar.style.flex=end-start
+  rail.append(bar)
+  li.append(el('span','range',start+'–'+end+T(' s',' 秒')),el('span','',T(en,cn)),el('small','',T('Img. ','图 ')+image))
+  list.append(li)
+  start=end
+ }
+ return block
+}
+function card(n,single){
+ const result=el('article'),line=el('div','line'),context=el('div','context')
+ result.dataset.id=n.id
+ const plain=['guide','work','pointer'].includes(n.kind)
+ line.append(el('span','kind'+(plain?' plain':''),T(...labels[n.kind])),el('span','author',n.author))
+ const heading=el('h2')
+ const perma=a(T(...n.topic),noteUrl(n.id))
+ perma.title=T('Note ID','笔记编号')+' · '+n.id
+ heading.append(perma)
+ if(n.guide){
+  const g=a(T('Find the guide','搜作者长文')+' · '+n.guide.title+' ↗',n.guideSearch,'guide')
+  g.title=n.guide.id
+  context.append(g)
+ }
+ if(n.x)context.append(a(T('Same work on X','对照 X 同作')+' →',route('radar.html')+'&pick=all&q='+n.x,'cross'))
+ if(n.demo)context.append(a(T('Creator demo','作者体验页')+' ↗',n.demo,'demo'))
+ const source=el('div','original'),title=a(n.title,n.search,'title')
+ title.lang='zh-CN'
+ title.title=T('Search RedNote for this title','在小红书搜索原题')
+ const cp=copy(T('Copy title','复制原题'),n.title)
+ cp.setAttribute('aria-label',cp.textContent+' · '+n.title)
+ source.append(title,cp)
+ const row=el('div','actions'),numbers=el('dl')
+ for(const [key,words] of Object.entries(fields)){
+  const metric=el('div')
+  metric.append(el('dt','',T(...words)),el('dd','',fmt(n[key])))
+  numbers.append(metric)
+ }
+ row.append(a(T('Search RedNote','小红书搜原题')+' ↗',n.search,'search'),numbers)
+ result.append(line,heading,el('p','description',T(...n.description)),context,source,row)
+ if(n.plan){
+  const plan=storyboard(n.plan)
+  plan.open=single
+  result.append(plan)
+ }
+ if(n.exercise){
+  const details=el('details','exercise')
+  details.append(el('summary','',T('Try our own brief','试试本站另写的复现练习')),el('p','',T(...n.exercise)),copy(T('Copy our brief','复制本站练习'),T(...n.exercise),'brief'))
+  details.open=filter==='exercise'
+  result.append(details)
+ }
+ if(single)result.append(el('p','note-id',T('Note ID','笔记编号')+' · '+n.id))
+ return result
+}
+function render(){
+ const query=lookup($('#q').value),sort=$('#sort').value
+ if(query.match(/^[a-f0-9]{24}$/)&&query!==$('#q').value)$('#q').value=query
+ const found=notes.filter(n=>filters[filter][2](n)&&[n.author,n.title,n.id,n.x,n.guide?.id,n.guide?.title,...n.topic,...n.description].join(' ').toLowerCase().includes(query))
+ if(sort!=='featured')found.sort((a,b)=>(b[sort]??-1)-(a[sort]??-1))
+ const single=!!initialNote&&found.length===1&&initialNote.id===query&&filter==='all'
+ document.body.classList.toggle('single',single)
+ $('#list').replaceChildren(...found.map(n=>card(n,single)))
+ $('#empty').hidden=found.length>0
+ put('#reset',single?'Show all':'Reset',single?'查看全部':'重置')
+ $('#reset').hidden=!query&&filter==='all'&&sort==='featured'
+ $('#total').textContent=found.length+T(' of '+notes.length+' notes',' / '+notes.length+' 篇笔记')
+ for(const b of $('#filters').children)b.setAttribute('aria-pressed',b.dataset.filter===filter)
+ const p=new URLSearchParams({lang:T('en','zh')})
+ if(filter!=='all')p.set('filter',filter)
+ if(sort!=='featured')p.set('sort',sort)
+ if(query&&notes.some(n=>n.id===query)&&filter==='all')p.set('note',query)
+ else if(query&&!/[?&=:/]/.test(query))p.set('q',query)
+ history.replaceState(null,'','?'+p)
+}
+function labelsAndList(){
+ document.documentElement.lang=T('en','zh-CN')
+ put('h1','RedNote studies','小红书作品集')
+ document.title=$('h1').textContent+' · Astra Studies'
+ put('#intro','Find prompts in posts and creator replies. Search by the original title and match the author on RedNote.','点原题去小红书搜索，按署名找到作品和作者的提示词。')
+ put('#lang','中文','English');put('#gallery','Gallery','试玩');put('#radar','X index','X 作品库')
+ $('#gallery').href=$('.brand').href=route('index.html')
+ $('#radar').href=route('radar.html')
+ $('#q').placeholder=T('Title or author','搜标题、作者或编号')
+ $('#q').setAttribute('aria-label',$('#q').placeholder)
+ $('#sort').setAttribute('aria-label',T('Sort by','排序'))
+ const sort=$('#sort').value||params.get('sort')
+ $('#sort').replaceChildren(...Object.entries(order).map(([k,v])=>new Option(T(...v),k)))
+ $('#sort').value=Object.hasOwn(order,sort)?sort:'featured'
+ $('#filters').setAttribute('aria-label',T('Filter notes','筛选笔记'))
+ $('#filters').replaceChildren(...Object.entries(filters).map(([key,[en,cn,test]])=>{
+  const b=el('button','',T(en,cn))
+  b.dataset.filter=key
+  b.append(el('span','',notes.filter(test).length))
+  b.onclick=()=>{filter=key;if(notes.some(n=>n.id===$('#q').value))$('#q').value='';render()}
+  return b
+ }))
+ put('#empty','No matches. Reset to see all notes.','没有符合条件的笔记。点击重置查看全部。')
+ $('#sample').textContent=T('Snapshot · ','采样 · ')+sampled.start.slice(0,10)
+ put('#scope','Creator reports and public counters on RedNote only. A dash means unknown. Popular means over 300 likes or saves, or over 100 comments. Title searches may require sign-in and their order can vary. Exercise prompts were written by Astra Studies.','制作信息来自作者自述。互动数只计小红书，缺失显示为 —。热门指赞或藏超过 300，或评论超过 100。站内搜索可能需要登录，排序会变化。复现练习由本站独立编写。')
+ put('#source','Notes and sources ↗','收录记录与来源 ↗')
+ render()
+}
+$('#reset').onclick=()=>{$('#q').value='';$('#sort').value='featured';filter='all';render()}
+$('#q').oninput=render
+$('#sort').onchange=render
+$('#lang').onclick=()=>{zh=!zh;labelsAndList()}
+labelsAndList()
+</script>
+</html>

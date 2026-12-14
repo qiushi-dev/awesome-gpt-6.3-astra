@@ -1,0 +1,478 @@
+{
+  "sampled": {
+    "start": "2026-12-14T06:37:00Z",
+    "end": "2026-12-14T06:47:00Z"
+  },
+  "notes": [
+    {
+      "id": "6b1f735d0000000009015c5a",
+      "title": "附提示词，30分钟GPT6.3 Astra生成",
+      "author": "赛博大喇叭",
+      "likes": 5,
+      "saves": 6,
+      "comments": 7,
+      "kind": "reply-text",
+      "topic": [
+        "On the open road",
+        "公路追车"
+      ],
+      "description": [
+        "Seven replies from the creator cover steering, a chase camera, dusk lighting and a rendering budget. Try changing just the camera lag and watch how a turn feels.",
+        "作者把英文指令拆在 7 条回复里。对照车辆转向、跟车镜头和黄昏光线，再看画质要求如何受渲染预算限制。"
+      ],
+      "exercise": [
+        "Build a short, looping coastal drive in one HTML file. Use the arrow keys for a simple car and give the chase camera a configurable delay. Add a switch between 0 and 180 ms. Keep the track and speed fixed. At the tightest turn, check when the car first leaves the center of the frame.",
+        "在一个 HTML 里做一段循环的滨海公路，用方向键操控一辆小车。给跟车镜头加一个延迟开关，在 0 和 180 毫秒之间切换。固定路线和速度，观察最急的弯道上，小车何时偏离画面中央。"
+      ]
+    },
+    {
+      "id": "6b1e505a00000000160091a6",
+      "title": "GPT Astra 6.3 给我家猫做的Apple广告",
+      "author": "礼核桃",
+      "likes": 2126,
+      "saves": 1343,
+      "comments": 200,
+      "kind": "reply-image",
+      "topic": [
+        "A product launch for a cat",
+        "给家猫拍一支发布会广告"
+      ],
+      "description": [
+        "The creator reports using 15 photos. Nine prompt images cover visual identity, seven shots and sound. In the 55-second plan, the music stops as the cat goes from sprinting to sleeping.",
+        "作者说用了 15 张照片。评论里的 9 张图写了外观、分镜和声音要求。按 55 秒的分镜计划，猫从飞奔切到睡着时，音乐也要戛然而止。"
+      ],
+      "exercise": [
+        "Use three photos of my own pet to make a 12-second launch film. Cut from a detail to a silhouette, then a wide reveal. Use a quiet pause before the last cut. Export a silent version too. Check if the reveal still works without sound.",
+        "用我提供的三张自家宠物照片，做一支 12 秒的发布短片。从局部特写切到轮廓，最后给全景，揭晓前留一拍安静。再导出静音版，比较最后一镜是否仍然让人惊喜。"
+      ],
+      "plan": [
+        [
+          6,
+          3,
+          "A sliver of light reveals the face.",
+          "一道光引出面部细节。"
+        ],
+        [
+          14,
+          3,
+          "A slow orbit picks out whiskers and fur.",
+          "环绕拍摄胡须和绒毛。"
+        ],
+        [
+          22,
+          4,
+          "A faint sound catches the cat’s attention, briefly.",
+          "听声寻物，很快又失去兴趣。"
+        ],
+        [
+          30,
+          5,
+          "Cut from sprinting to sleep as the music drops out.",
+          "急跑切到熟睡，音乐骤停。"
+        ],
+        [
+          37,
+          5,
+          "Use breathing to set the pace of a charging graphic.",
+          "让呼吸节奏配合充电图形。"
+        ],
+        [
+          47,
+          6,
+          "The cat nuzzles a hand as the score warms.",
+          "配乐转暖，猫蹭过手心。"
+        ],
+        [
+          55,
+          7,
+          "Return to the studio for one last look.",
+          "回到影棚，用一次凝视收尾。"
+        ]
+      ]
+    },
+    {
+      "id": "6b1f4dd4000000000f03016b",
+      "title": "GPT-6.3 Astra 24小时复原圆明园",
+      "author": "数字生命卡兹克",
+      "likes": 4874,
+      "saves": 1199,
+      "comments": 169,
+      "kind": "work",
+      "topic": [
+        "A flight over Yuanmingyuan",
+        "从大水法飞向福海"
+      ],
+      "description": [
+        "Ruins give way to fountains before the camera flies over Fuhai. The creator’s 92.5 seconds, 2,220 frames and shot sequence match the film on X.",
+        "从遗址切到喷泉，再飞越福海。作者给出的 92.5 秒、2,220 帧和镜头顺序与 X 版一致，两处可对照看同一部作品。"
+      ],
+      "x": "2132275712455540912"
+    },
+    {
+      "id": "6b1f52980000000015027044",
+      "title": "GPT 6.3 Astra 还原虚拟钢琴",
+      "author": "Knarve",
+      "likes": 203,
+      "saves": 48,
+      "comments": 25,
+      "kind": "body",
+      "topic": [
+        "Scoring silent fingers",
+        "给无声的手指配琴声"
+      ],
+      "description": [
+        "The English brief withholds the title and asks for sound from a silent clip of fingers tapping a desk. Listen for two things, the identity of the tune and the timing of the trill.",
+        "正文给出英文指令。作者隐去曲名，只提供手指敲桌的无声视频。分开听两件事，曲子猜对了吗，颤音跟手吗？"
+      ],
+      "exercise": [
+        "Analyze my silent recording of fingers tapping a desk. Before guessing the tune, list the time and finger for each tap you can see. Flag uncertain beats. Add a click track, then a melody. Check the fastest trill against the original video at half speed.",
+        "分析我上传的无声敲桌视频。猜曲名前，先列出每次能看清的落指时间和手指，标出不确定的节拍。先配节拍音，再配旋律。把视频放慢一倍，对照最快一段颤音和手指。"
+      ]
+    },
+    {
+      "id": "6b1cbfee000000002a013cc3",
+      "title": "GPT-6.3 纯代码生成，已瘫坐",
+      "author": "歸藏",
+      "likes": 3973,
+      "saves": 1517,
+      "comments": 314,
+      "kind": "followup",
+      "topic": [
+        "A dream island in shaders",
+        "一座中式梦境小岛"
+      ],
+      "description": [
+        "The creator’s reply points to a guide. Pages 2–3 show the same demo URL as the X post and the reference image. Pages 4–5 give the opening prompt and revisions for lighting, motion and controls.",
+        "作者在评论里指向另发的长文。第 2–3 页的体验网址与 X 原帖相同，还有参考图。第 4–5 页给出首轮指令、去掉切换按钮和调整光影动效的要求。"
+      ],
+      "guide": {
+        "id": "6b1e2b64000000002503aecb",
+        "title": "藏师傅的 6.3 Astra 玩法和提示词大全",
+        "pages": [
+          4,
+          5
+        ],
+        "checked": "2026-12-14"
+      },
+      "x": "2131590027503436112",
+      "exercise": [
+        "Design a tiny navigable garden from my own landscape sketch. Let visitors rotate the view and change the hour by moving a shadow across a sundial. Keep controls inside the scene. Compare the light on the pavilion with its reflection before and after sunset.",
+        "用我提供的山水草图搭一座可旋转的小花园。让访客拖动日晷的影子改变时间，把交互放在场景内。分别在日落前后截图，核对亭子的受光面和水中的倒影。"
+      ]
+    },
+    {
+      "id": "6b1f8025000000001600945f",
+      "title": "测试GPT-6.3 Astra性能，附千字提示词",
+      "author": "乐图",
+      "likes": 4,
+      "saves": 4,
+      "comments": 2,
+      "kind": "body",
+      "topic": [
+        "A city in a record groove",
+        "唱片纹路里有一座城"
+      ],
+      "description": [
+        "The long brief moves through a vinyl groove, a city and an ocean. On the return to the record, check whether the picture and the beat both loop cleanly.",
+        "正文的长指令把唱片、城市和海面连成循环。看镜头返回唱片时，画面接缝和音乐节拍能不能同时对齐。"
+      ],
+      "exercise": [
+        "Animate a 10-second continuous loop. Follow a groove into a city street, travel along the shore, then pull back into the record. Use a 96 BPM pulse. Play three loops in a row and report any jump in camera direction or pause in the beat at the seam.",
+        "做一个 10 秒无缝循环。镜头沿唱片纹路进入街道，贴着岸边移动，再拉回唱片。按每分钟 96 拍配乐，连播三次，检查接缝处有没有运镜跳变或节拍停顿。"
+      ]
+    },
+    {
+      "id": "6b1e7964000000000f0338fa",
+      "title": "GPT 6.3Astra + Blender已经不是最优解了",
+      "author": "玩AI的Ronan",
+      "likes": 461,
+      "saves": 646,
+      "comments": 35,
+      "kind": "fragment",
+      "topic": [
+        "Rendering Tujia brocade",
+        "把西兰卡普织进画面"
+      ],
+      "description": [
+        "The creator suggests a custom OpenGL and GLSL renderer in a reply. This is one part of the brief. Source textures and the GPU also affect the result.",
+        "作者在回复里建议自写 OpenGL 和 GLSL 渲染器，只给了这部分指令。看纹样与丝线的明暗时，也要考虑素材和显卡的影响。"
+      ]
+    },
+    {
+      "id": "6b1e5cab000000000e000928",
+      "title": "头疼很久的作品集网站，几句话就聊出来了？",
+      "author": "脆脆脆脆香米",
+      "likes": 570,
+      "saves": 502,
+      "comments": 15,
+      "kind": "fragment",
+      "topic": [
+        "From a PDF to a spatial portfolio",
+        "让平面作品集有纵深"
+      ],
+      "description": [
+        "A creator reply describes adapting a PDF portfolio for the web and using Three.js for depth. Compare the two versions to see which work stays easy to read in motion.",
+        "作者回复补充了把 PDF 做成作品集网站、用 Three.js 增加纵深的要求。可以对照前后版本，看动效有没有遮住作品。"
+      ]
+    },
+    {
+      "id": "6b1e3513000000001203c66e",
+      "title": "GPT 6.3 Astra 视频生成案例 （附提示词）",
+      "author": "沐霖萱",
+      "likes": 68,
+      "saves": 27,
+      "comments": 2,
+      "kind": "body",
+      "topic": [
+        "A camera at wave height",
+        "让镜头随浪起伏"
+      ],
+      "description": [
+        "A one-line brief specifies a WebGPU ocean and a floating viewpoint. Watch the horizon as a crest passes to tell whether the camera rides the surface.",
+        "正文用一句话指定 WebGPU 水面和漂浮视角。观察浪峰经过时地平线怎样变化，就能判断镜头是否真的随水面起伏。"
+      ],
+      "exercise": [
+        "Render waves in a browser. Give me fixed and floating cameras with the same field of view. Freeze both at the same wave crest and mark the horizon. Compare how far it shifts when I increase the swell.",
+        "在浏览器里画一片海，提供视角相同的固定镜头和漂浮镜头。在同一个浪峰暂停两种视角并标出地平线，增大浪高后比较地平线的位移。"
+      ]
+    },
+    {
+      "id": "6b1ce8bf00000000280130f3",
+      "title": "用 GPT6.3 一句话组了支毛球乐队！太可爱了",
+      "author": "早睡",
+      "likes": 26,
+      "saves": 20,
+      "comments": null,
+      "kind": "body",
+      "topic": [
+        "Five fuzzy bandmates",
+        "五只毛球即兴合奏"
+      ],
+      "description": [
+        "The brief leaves the theme of an interactive site open. The five furry musicians of Fuzz Jam appeared in the result, so another run could take a different direction.",
+        "正文只要求做一个可互动的网站，给了很大的创作空间。五只毛球组成的 Fuzz Jam 乐队是输出中出现的创意。"
+      ]
+    },
+    {
+      "id": "6b1d48bf0000000028010f77",
+      "title": "GPT-6.3 Astra 生成可交互帆船网页",
+      "author": "一画",
+      "likes": 13,
+      "saves": 6,
+      "comments": null,
+      "kind": "body",
+      "topic": [
+        "A ship and its wake",
+        "帆船和水面怎样一起动"
+      ],
+      "description": [
+        "The brief describes timber, rigging, reflections and swell. Change perspective and check that the waterline and reflection follow the hull as it rolls.",
+        "正文从木材、索具写到倒影和浪涌。换一个观察角度，留意船身倾斜时水线和倒影是否一起移动。"
+      ]
+    },
+    {
+      "id": "6b1e05f8000000000a03d9fc",
+      "title": "被 astra6.3 狠狠震撼到了",
+      "author": "ICE白熊",
+      "likes": 3230,
+      "saves": 1319,
+      "comments": 232,
+      "kind": "work",
+      "topic": [
+        "A studio compares tools",
+        "同事们各自试了什么"
+      ],
+      "description": [
+        "A studio shared several experiments together. The author rendered in Unreal, while colleagues explored web lighting and hand modeling in Blender. Check the caption on each result.",
+        "同一篇图集中有多人的尝试。作者做 Unreal 渲染，同事分别试了网页布光和 Blender 手部建模，读图时要区分作者和工具。"
+      ]
+    },
+    {
+      "id": "6b1d140f0000000009019ed6",
+      "title": "6.3 Astra把《成龙历险记》做成了3D游戏",
+      "author": "yangle",
+      "likes": 1640,
+      "saves": 465,
+      "comments": 200,
+      "kind": "work",
+      "topic": [
+        "A 3D game in one file",
+        "单文件 3D 游戏"
+      ],
+      "description": [
+        "The creator reports about two hours for a Three.js game in one HTML file under 40 MB. Look at movement across scene changes. The file size has not been independently checked.",
+        "作者称大约两小时做出不到 40 MB 的 Three.js 单文件游戏。可从演示观察连续移动和场景切换，文件体积尚未独立验证。"
+      ]
+    },
+    {
+      "id": "6b1eaefd0000000006026bbc",
+      "title": "5070Ti跑了16小时！GPT-6.3手搓4K Dota2",
+      "author": "Arcane",
+      "likes": 997,
+      "saves": 341,
+      "comments": 173,
+      "kind": "work",
+      "topic": [
+        "Light on a deserted arena",
+        "战场散场后的地形与光"
+      ],
+      "description": [
+        "Terrain, materials and lighting meet in Blender. The creator reports 16 hours of local rendering on a 5070 Ti. Look for how distant props establish scale.",
+        "作者用 Blender 处理地形、材质和灯光，称本地 5070 Ti 渲染花掉 16 小时。观察远景里的道具如何交代空间。"
+      ]
+    },
+    {
+      "id": "6b1ca4e4000000001203bacd",
+      "title": "GPT-Astra6.3 19分钟制作的demo",
+      "author": "阳阳",
+      "likes": 909,
+      "saves": 602,
+      "comments": 102,
+      "kind": "pointer",
+      "topic": [
+        "A 19-minute web prototype",
+        "19 分钟的网页游戏原型"
+      ],
+      "description": [
+        "The creator reports building the Three.js demo without special assets. The post points to a prompt file in external storage. Its contents have not been checked.",
+        "作者称用 Three.js 制作，没另备专门素材。笔记把提示词放在外部网盘，当前只核对了说明，未读取网盘文件。"
+      ]
+    },
+    {
+      "id": "6b1d7fd40000000006027564",
+      "title": "GPT-6.3-Astra，控制灵巧手完成工业级插销任",
+      "author": "盒子桥",
+      "likes": 586,
+      "saves": 322,
+      "comments": 91,
+      "kind": "work",
+      "topic": [
+        "Lining up a peg",
+        "灵巧手对准插孔"
+      ],
+      "description": [
+        "The creator describes switching to the left hand after several failed trials. Watch grasp, alignment and insertion separately. Success rates cannot be inferred from a single clip.",
+        "作者在评论里提到多次失败后换用左手。看抓取、对齐和插入分别在哪一步完成。单次演示无法得出任务成功率。"
+      ]
+    },
+    {
+      "id": "6b1e79070000000029013f36",
+      "title": "GPT6.3 Astra 让空间音频再一次伟大",
+      "author": "极Greed",
+      "likes": 499,
+      "saves": 417,
+      "comments": 46,
+      "kind": "work",
+      "topic": [
+        "From stereo to spatial audio",
+        "从立体声到空间混音"
+      ],
+      "description": [
+        "The creator reports five to seven rounds of mixing with specialist input. On headphones, listen for changes in the direction and distance of each sound.",
+        "作者说经过 5 到 7 轮调整才完成混音，并提到专业判断的作用。戴耳机听声源的位置和远近。"
+      ]
+    },
+    {
+      "id": "6b1e87420000000014020660",
+      "title": "Gpt 6.3 Astra视频生成教学",
+      "author": "jackyetsum",
+      "likes": 328,
+      "saves": 525,
+      "comments": 15,
+      "kind": "guide",
+      "topic": [
+        "Choosing a rendering workflow",
+        "先选实时预览还是离线渲染"
+      ],
+      "description": [
+        "The guide compares a browser-based Three.js workflow with Blender and Python on local hardware. The creator confirms in a reply that the tutorial omits the prompt.",
+        "这篇教程比较浏览器里的 Three.js 和 Blender 配合 Python 的制作条件。作者在回复中说明没有附提示词。"
+      ]
+    },
+    {
+      "id": "6b1d4a33000000000901f8eb",
+      "title": "GPT 6.3-astra 一小时制作魂系游戏关卡",
+      "author": "Vanso AI",
+      "likes": 216,
+      "saves": 103,
+      "comments": 46,
+      "kind": "work",
+      "topic": [
+        "Blocking out a level in an hour",
+        "一小时搭起一个关卡"
+      ],
+      "description": [
+        "The creator says the prototype is playable. Trace the route through the level in the demo. A public build has yet to be verified.",
+        "作者在回复里称关卡已经可操作。可以看演示中的路径与空间衔接，当前没有核对到公开试玩地址。"
+      ]
+    },
+    {
+      "id": "6b1e7aae000000000b039758",
+      "title": "GPT-6.3 Astra | 纯代码重建霍格沃茨",
+      "author": "艺雨YiLight",
+      "likes": 188,
+      "saves": 55,
+      "comments": 12,
+      "kind": "work",
+      "topic": [
+        "A walk through 31 spaces",
+        "穿过 31 个空间"
+      ],
+      "description": [
+        "The creator traces 31 spaces from wireframes to lighting. Follow the first-person camera and compare scale as it moves between interiors and the outside.",
+        "从线框到布光，作者展示了 31 个空间的构建过程。沿着第一人称视角，看室内外的尺度和转场是否连贯。"
+      ]
+    },
+    {
+      "id": "6b1eb732000000001203b5b2",
+      "title": "让GPT 6.3 Astra做的 Voice UI",
+      "author": "观默",
+      "likes": 89,
+      "saves": 133,
+      "comments": 4,
+      "kind": "work",
+      "topic": [
+        "Motion in a voice interface",
+        "声音界面里的细小反馈"
+      ],
+      "description": [
+        "Watch how motion signals the beginning and end of a turn. The clip demonstrates visual feedback. Speech recognition would need a separate test.",
+        "看界面怎样提示用户开始和结束说话。这里能观察到的是动效反馈，语音识别能力仍需单独测试。"
+      ]
+    },
+    {
+      "id": "6b1e729c0000000004024b3b",
+      "title": "用ChatGPT6.3Astra做一条广州城市短片",
+      "author": "司辰",
+      "likes": 87,
+      "saves": 41,
+      "comments": 17,
+      "kind": "work",
+      "topic": [
+        "Guangzhou through a teacup",
+        "一杯茶串起广州"
+      ],
+      "description": [
+        "Watch the shape matches around the fourth second. Hills meet dim sum and an arch meets a teacup. Pause at the cut to compare silhouettes.",
+        "在第 4 秒附近逐帧看茶山与点心、拱门与茶杯的连接。形状怎样对齐，在哪一帧切换，决定了转场是否顺畅。"
+      ]
+    },
+    {
+      "id": "6b1ebf33000000000f02a08d",
+      "title": "让GPT6.3Astra猜繁体字书写",
+      "author": "奉旨搬砖鸭学士",
+      "likes": 27,
+      "saves": 1,
+      "comments": 4,
+      "kind": "work",
+      "topic": [
+        "Guessing a character from pen strokes",
+        "听笔声猜繁体字"
+      ],
+      "description": [
+        "The creator reports a correct traditional character after follow-up clues about pen motion and sound. A variant stumped the model. Compare how much each follow-up revealed.",
+        "作者给出笔的运动和书写声，多轮追问后猜中了繁体字，换到异体字时失败。两轮对照能看出追问提供了多少线索。"
+      ]
+    }
+  ]
+}

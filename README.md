@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en"><strong>Play</strong></a> &nbsp;·&nbsp; <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en"><strong>X index</strong></a> &nbsp;·&nbsp; <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves"><strong>Prompt replies</strong></a>
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en"><strong>Play</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en"><strong>X</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en"><strong>RedNote</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves"><strong>Prompts</strong></a>
 </p>
 
 <p align="center">
@@ -40,6 +40,12 @@
 | [Bellmore](https://x.com/theo/status/2131600272317468776) | [An open world built around bells](https://x.com/theo/status/2131600403985002533) |
 
 [Browse reply prompts](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [Read the project stories](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [Try the replay notebook](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
+
+## Find prompts on RedNote
+
+The [driving demo](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&note=6b1f735d0000000009015c5a) has seven replies from its creator. The [cat commercial](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&note=6b1e505a00000000160091a6) has prompt images in the comments. For [Guizang Isle](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&note=6b1cbfee000000002a013cc3), see pages 4 and 5 of the creator’s follow-up guide.
+
+[Creator replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&filter=reply) · [Prompts in posts](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&filter=body) · [Our practice briefs](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&filter=exercise) · [Source notes](notes/rednote.md)
 
 ## Explore the X index
 
@@ -74,7 +80,7 @@ An independent collection built with Codex. Reconstruction prompts describe the 
 </p>
 
 <p align="center">
-  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh"><strong>试玩</strong></a> &nbsp;·&nbsp; <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh"><strong>X 作品库</strong></a> &nbsp;·&nbsp; <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&amp;pick=all&amp;only=reply&amp;sort=saves"><strong>评论区提示词</strong></a>
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh"><strong>试玩</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh"><strong>X</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh"><strong>小红书</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&amp;pick=all&amp;only=reply&amp;sort=saves"><strong>提示词</strong></a>
 </p>
 
 <p align="center">
@@ -102,6 +108,12 @@ An independent collection built with Codex. Reconstruction prompts describe the 
 | [Bellmore](https://x.com/theo/status/2131600272317468776) | [让钟声贯穿开放世界的原始指令](https://x.com/theo/status/2131600403985002533) |
 
 [查看全部提示词回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=reply&sort=saves) · [创作手记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh) · [复现实验簿](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh)
+
+## 在小红书找提示词
+
+[公路追车](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1f735d0000000009015c5a)的作者把指令分成 7 条回复。[家猫广告](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1e505a00000000160091a6)的提示词在评论配图里。[梦境小岛](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&note=6b1cbfee000000002a013cc3)要顺着作者回复看另发长文的第 4、5 页。
+
+[作者回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&filter=reply) · [正文提示词](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&filter=body) · [本站复现练习](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh&filter=exercise) · [收录记录](notes/rednote.md)
 
 ## 逛 X 作品库
 
@@ -136,7 +148,7 @@ npm test
 </p>
 
 <p align="center">
-  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en"><strong>作品一覧</strong></a> &nbsp;·&nbsp; <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en"><strong>X 一覧</strong></a> &nbsp;·&nbsp; <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves"><strong>返信の指示文</strong></a>
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en"><strong>作品</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en"><strong>X</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en"><strong>小紅書</strong></a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves"><strong>指示文</strong></a>
 </p>
 
 <p align="center">
@@ -164,6 +176,12 @@ npm test
 | [Bellmore](https://x.com/theo/status/2131600272317468776) | [鐘を軸にしたオープンワールドの指示文](https://x.com/theo/status/2131600403985002533) |
 
 [返信のプロンプト一覧](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [制作ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [再現ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
+
+## 小紅書でプロンプトを探す
+
+[ドライブのデモ](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&note=6b1f735d0000000009015c5a)は作者の返信 7 件に指示が分かれています。[猫の広告](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&note=6b1e505a00000000160091a6)は返信の画像、[夢の島](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&note=6b1cbfee000000002a013cc3)は作者が別に公開した解説の 4、5 ページを参照してください。
+
+[作者の返信](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&filter=reply) · [本文のプロンプト](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&filter=body) · [当サイトの練習問題](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&filter=exercise) · [収録記録](notes/rednote.md)
 
 ## X の投稿を探す
 

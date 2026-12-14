@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<meta name="referrer" content="no-referrer">
+<title>小红书作品集 · Astra Studies</title>
+<meta name="description" content="Browse GPT-6.3 Astra projects on RedNote. Find prompts in the original posts, creator replies and follow-up guides.">
+<style>
+:root{--paper:#faf9f4;--ink:#12342f;--muted:#50645d;--rule:#d2dad2;--accent:#a13d17;--serif:Georgia,'Songti SC',STSong,serif}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1160px,92%);background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+a,button,select,summary{cursor:pointer;color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit;border:0;background:none;min-width:0;padding:0}
+a:hover,summary:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #c95826;outline-offset:3px}
+h1,h2,p,dl,dd{margin:0}
+header,nav,.toolbar,#filters,footer,.actions,.line,.original,.status,.tools,dl,.context{display:flex;align-items:center;gap:18px}
+header,.toolbar,.line,footer,.original,.status{justify-content:space-between}
+header{min-height:76px;font-size:14px}
+.brand{font:26px/1 var(--serif);letter-spacing:-1.1px}
+#lang{border:1px solid #b6c3b9;border-radius:30px;padding:5px 13px}
+.hero{background:linear-gradient(90deg,#082925 0% 29%,#082925de 42%,#08292500 77%),url('assets/scroll-0.jpg') right 38%/72% auto no-repeat,#082925;border-radius:16px;padding:30px 4%;color:#fffcef}
+.model{display:flex;align-items:center;font-size:15px;font-weight:540;letter-spacing:-.02em}
+.model img{width:2.85em;margin:-.68em 0 -.68em -.68em}
+h1{font:normal clamp(38px,5vw,70px)/1.12 var(--serif);letter-spacing:-.045em;margin:10px 0}
+:lang(zh-CN) h1{font-weight:600;letter-spacing:.03em}
+.hero p{color:#e0eee8;font-size:15px;max-width:48%;text-wrap:balance}
+.toolbar{flex-wrap:wrap;padding:24px 0 15px;border-bottom:1px solid var(--rule);gap:14px}
+#filters{gap:5px;flex-wrap:wrap}
+#filters button{font-size:14px;padding:8px 11px;border-radius:7px;white-space:nowrap}
+#filters button span{font-variant-numeric:tabular-nums;margin-left:6px;font-size:12px;color:var(--muted)}
+#filters [aria-pressed=true]{background:var(--ink);color:white}
+#filters [aria-pressed=true] span{color:#cbddd5}
+.tools{gap:9px;flex:1;justify-content:flex-end}
+input,select{height:40px;padding:0 11px;border:1px solid #b9c5bc;border-radius:7px;background:#fffefb;font-size:14px}
+input{width:clamp(180px,21vw,255px)}
+select{min-width:105px}
+.status{color:var(--muted);font-size:13px;padding:13px 0;gap:10px;flex-wrap:wrap}
+#reset,.exercise button,.guide,.cross,.demo{color:var(--accent);font-weight:550}
+.status div{display:flex;gap:16px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+.single .tools{display:none}
+.single #list{grid-template-columns:minmax(0,1fr)}
+.single article{max-width:780px;width:100%;margin:auto}
+.note-id{font-size:12px;color:var(--muted);margin-top:16px;overflow-wrap:anywhere}
+article{display:flex;flex-direction:column;container-type:inline-size;background:#fffefb;border:1px solid var(--rule);border-radius:14px;min-width:0;padding:21px 25px 16px;overflow-wrap:anywhere}
+.line{gap:10px;font-size:13px;color:var(--muted)}
+.kind{color:var(--accent);display:flex;align-items:center;gap:8px;font-weight:570}
+.kind:before{content:'';width:8px;height:8px;background:currentColor;border-radius:50%;flex:none}
+.kind.plain{color:var(--muted)}
+h2 a:hover{text-decoration:underline;text-underline-offset:5px}
+h2{font:normal 29px/1.25 var(--serif);letter-spacing:-.02em;margin:12px 0 8px}
+:lang(zh-CN) h2{font-weight:620;font-size:25px;letter-spacing:.01em}
+.description{font-size:15px;color:#354f47;line-height:1.6;text-wrap:pretty}
+.context{font-size:14px;flex-wrap:wrap;gap:6px 18px;margin-top:9px}
+.context:empty{margin:0}
+.context{padding-bottom:15px}
+.original{align-items:baseline;gap:8px;padding:13px 0 9px;border-top:1px solid #dfe5dd;margin-top:auto;font-size:14px}
+.title{font-weight:530;text-decoration:underline;text-decoration-color:#b1c0b7;text-underline-offset:4px}
+.copy{color:var(--muted);font-size:13px;flex-shrink:0;min-height:30px}
+.actions{justify-content:space-between;gap:5px 10px;font-size:14px;flex-wrap:wrap}
+.search{color:#116454;font-weight:620}
+dl{gap:16px;font-variant-numeric:tabular-nums}
+dl div{display:flex;flex-direction:row-reverse;align-items:baseline;gap:4px}
+dt{font-size:12px;color:var(--muted)}
+dd{font-weight:550}
+details{font-size:14px}
+summary{font-weight:540;line-height:1.7}
+.plan,.exercise{margin-top:13px;border-top:1px dashed var(--rule);padding-top:10px}
+.exercise summary,.plan summary{color:#116454}
+.plan p{color:var(--muted);margin:8px 0}
+.plan ol{margin:0;list-style:none;padding:0}
+.plan li{display:grid;grid-template-columns:67px 1fr auto;gap:8px;padding:7px 0;border-top:1px solid #e8ece4;align-items:baseline}
+.plan small,.plan .range{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.plan .range{color:var(--ink);font-weight:600}
+.plan small{white-space:nowrap}
+.rail{display:flex;height:7px;margin:12px 0;gap:2px;border-radius:5px;overflow:hidden}
+.rail span{background:#217364}
+.rail span:nth-child(even){background:#88ad9e}
+.rail span:nth-child(4){background:#bf592c}
+.exercise p{margin:10px 0;line-height:1.7}
+.exercise[open]{padding-bottom:5px}
+@container (max-width:360px){
+ .actions:lang(en){flex-direction:column;align-items:flex-start;gap:8px}
+ .actions:lang(en) dl{width:100%;justify-content:space-between}
+}
+@container (max-width:300px){
+ .actions:lang(zh-CN){flex-direction:column;align-items:flex-start;gap:8px}
+ .actions:lang(zh-CN) dl{width:100%;justify-content:space-between}
+}
+#empty{padding:40px 0}
+footer{gap:14px;padding:22px 0 46px;color:var(--muted);margin-top:32px;border-top:1px solid var(--rule);font-size:14px;align-items:baseline}
+footer p{max-width:78ch}
+footer a{white-space:nowrap}
+@media(min-width:831px){
+ .tools{min-width:310px}
+}
+@media(max-width:1000px){
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr)}
+ .tools input{flex:1}
+ article{padding:18px}
+}
+@media(max-width:830px){
+ body{max-width:680px}#list{grid-template-columns:minmax(0,1fr);gap:14px}
+ .hero{background-size:auto,cover,auto}.hero p{max-width:61%}
+ .tools{order:-1}
+ nav{gap:15px}
+}
+@media(max-width:570px){
+ header{min-height:61px;font-size:13px}.brand{font-size:21px}nav{gap:14px}#lang{padding:4px 10px}
+ .hero{padding:24px 18px 20px;background-image:linear-gradient(90deg,#082925fa 0%,#082925b0 40%,#0829251c 100%),linear-gradient(0deg,#082925bd,transparent 75%),url('assets/scroll-0.jpg');background-size:cover;background-position:65% 45%}
+ .hero p{max-width:92%;font-size:13px}.model{font-size:14px}h1{font-size:34px;margin:8px 0}
+ .toolbar{padding:15px 0 10px;gap:11px}
+ #filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #filters button{font-size:13px;padding:8px 0;border:1px solid var(--rule)}
+ #filters button span{font-size:11px;margin-left:4px}
+ #filters button{min-height:40px}.search,.copy,.plan summary,.exercise summary,.exercise button{padding:6px 0}
+ input{font-size:16px}select{padding:0 6px;max-width:42%}
+ .status{font-size:12px;padding:10px 0}.status div{gap:9px}
+ article{padding:16px}
+ h2,:lang(zh-CN) h2{font-size:23px}
+ .original{margin-top:12px;padding:10px 0}
+ .description{font-size:14px}
+ .actions{font-size:13px}dl{gap:10px}dt{font-size:11px}
+ footer{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ header{gap:7px}nav{gap:10px}.brand{font-size:19px}#lang{padding:4px 8px}
+ article{padding:14px}.status{gap:5px}
+ #filters button{font-size:12px}
+ .actions{gap:9px}dl{gap:7px}dl div{gap:2px}
+}
+</style>
+<header>
+ <a class="brand" href="index.html">Astra Studies</a>
+ <nav><a id="gallery"></a><a id="radar"></a><button id="lang"></button></nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="model"><img alt="" src="assets/openai-blossom-white.svg">GPT-6.3 Astra</div>
+  <h1></h1>
+  <p id="intro"></p>
+ </section>
+ <div class="toolbar">
+  <div id="filters" role="group"></div>
+  <div class="tools"><input type="search" id="q" autocomplete="off" spellcheck="false"><select id="sort"></select></div>
+ </div>
+ <div class="status"><div><span id="total" role="status"></span><button id="reset"></button></div><span id="sample"></span></div>
+ <div id="list"></div><p id="empty" hidden></p>
+</main>
+<footer><p id="scope"></p><a id="source" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/notes/rednote.md"></a></footer>
+<script>
+const {notes,labels,sampled}={"notes":[{"id":"6b1f735d0000000009015c5a","title":"附提示词，30分钟GPT6.3 Astra生成","author":"赛博大喇叭","likes":5,"saves":6,"comments":7,"kind":"reply-text","topic":["On the open road","公路追车"],"description":["Seven replies from the creator cover steering, a chase camera, dusk lighting and a rendering budget. Try changing just the camera lag and watch how a turn feels.","作者把英文指令拆在 7 条回复里。对照车辆转向、跟车镜头和黄昏光线，再看画质要求如何受渲染预算限制。"],"exercise":["Build a short, looping coastal drive in one HTML file. Use the arrow keys for a simple car and give the chase camera a configurable delay. Add a switch between 0 and 180 ms. Keep the track and speed fixed. At the tightest turn, check when the car first leaves the center of the frame.","在一个 HTML 里做一段循环的滨海公路，用方向键操控一辆小车。给跟车镜头加一个延迟开关，在 0 和 180 毫秒之间切换。固定路线和速度，观察最急的弯道上，小车何时偏离画面中央。"],"search":"https://www.xiaohongshu.com/search_result?keyword=%E9%99%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C30%E5%88%86%E9%92%9FGPT6.3%20Astra%E7%94%9F%E6%88%90"},{"id":"6b1e505a00000000160091a6","title":"GPT Astra 6.3 给我家猫做的Apple广告","author":"礼核桃","likes":2126,"saves":1343,"comments":200,"kind":"reply-image","topic":["A product launch for a cat","给家猫拍一支发布会广告"],"description":["The creator reports using 15 photos. Nine prompt images cover visual identity, seven shots and sound. In the 55-second plan, the music stops as the cat goes from sprinting to sleeping.","作者说用了 15 张照片。评论里的 9 张图写了外观、分镜和声音要求。按 55 秒的分镜计划，猫从飞奔切到睡着时，音乐也要戛然而止。"],"exercise":["Use three photos of my own pet to make a 12-second launch film. Cut from a detail to a silhouette, then a wide reveal. Use a quiet pause before the last cut. Export a silent version too. Check if the reveal still works without sound.","用我提供的三张自家宠物照片，做一支 12 秒的发布短片。从局部特写切到轮廓，最后给全景，揭晓前留一拍安静。再导出静音版，比较最后一镜是否仍然让人惊喜。"],"plan":[[6,3,"A sliver of light reveals the face.","一道光引出面部细节。"],[14,3,"A slow orbit picks out whiskers and fur.","环绕拍摄胡须和绒毛。"],[22,4,"A faint sound catches the cat’s attention, briefly.","听声寻物，很快又失去兴趣。"],[30,5,"Cut from sprinting to sleep as the music drops out.","急跑切到熟睡，音乐骤停。"],[37,5,"Use breathing to set the pace of a charging graphic.","让呼吸节奏配合充电图形。"],[47,6,"The cat nuzzles a hand as the score warms.","配乐转暖，猫蹭过手心。"],[55,7,"Return to the studio for one last look.","回到影棚，用一次凝视收尾。"]],"search":"https://www.xiaohongshu.com/search_result?keyword=GPT%20Astra%206.3%20%E7%BB%99%E6%88%91%E5%AE%B6%E7%8C%AB%E5%81%9A%E7%9A%84Apple%E5%B9%BF%E5%91%8A"},{"id":"6b1f4dd4000000000f03016b","title":"GPT-6.3 Astra 24小时复原圆明园","author":"数字生命卡兹克","likes":4874,"saves":1199,"comments":169,"kind":"work","topic":["A flight over Yuanmingyuan","从大水法飞向福海"],"description":["Ruins give way to fountains before the camera flies over Fuhai. The creator’s 92.5 seconds, 2,220 frames and shot sequence match the film on X.","从遗址切到喷泉，再飞越福海。作者给出的 92.5 秒、2,220 帧和镜头顺序与 X 版一致，两处可对照看同一部作品。"],"x":"2132275712455540912","search":"https://www.xiaohongshu.com/search_result?keyword=GPT-6.3%20Astra%2024%E5%B0%8F%E6%97%B6%E5%A4%8D%E5%8E%9F%E5%9C%86%E6%98%8E%E5%9B%AD"},{"id":"6b1f52980000000015027044","title":"GPT 6.3 Astra 还原虚拟钢琴","author":"Knarve","likes":203,"saves":48,"comments":25,"kind":"body","topic":["Scoring silent fingers","给无声的手指配琴声"],"description":["The English brief withholds the title and asks for sound from a silent clip of fingers tapping a desk. Listen for two things, the identity of the tune and the timing of the trill.","正文给出英文指令。作者隐去曲名，只提供手指敲桌的无声视频。分开听两件事，曲子猜对了吗，颤音跟手吗？"],"exercise":["Analyze my silent recording of fingers tapping a desk. Before guessing the tune, list the time and finger for each tap you can see. Flag uncertain beats. Add a click track, then a melody. Check the fastest trill against the original video at half speed.","分析我上传的无声敲桌视频。猜曲名前，先列出每次能看清的落指时间和手指，标出不确定的节拍。先配节拍音，再配旋律。把视频放慢一倍，对照最快一段颤音和手指。"],"search":"https://www.xiaohongshu.com/search_result?keyword=GPT%206.3%20Astra%20%E8%BF%98%E5%8E%9F%E8%99%9A%E6%8B%9F%E9%92%A2%E7%90%B4"},{"id":"6b1cbfee000000002a013cc3","title":"GPT-6.3 纯代码生成，已瘫坐","author":"歸藏","likes":3973,"saves":1517,"comments":314,"kind":"followup","topic":["A dream island in shaders","一座中式梦境小岛"],"description":["The creator’s reply points to a guide. Pages 2–3 show the same demo URL as the X post and the reference image. Pages 4–5 give the opening prompt and revisions for lighting, motion and controls.","作者在评论里指向另发的长文。第 2–3 页的体验网址与 X 原帖相同，还有参考图。第 4–5 页给出首轮指令、去掉切换按钮和调整光影动效的要求。"],"guide":{"id":"6b1e2b64000000002503aecb","title":"藏师傅的 6.3 Astra 玩法和提示词大全","pages":[4,5],"checked":"2026-12-14"},"x":"2131590027503436112","exercise":["Design a tiny navigable garden from my own landscape sketch. Let visitors rotate the view and change the hour by moving a shadow across a sundial. Keep controls inside the scene. Compare the light on the pavilion with its reflection before and after sunset.","用我提供的山水草图搭一座可旋转的小花园。让访客拖动日晷的影子改变时间，把交互放在场景内。分别在日落前后截图，核对亭子的受光面和水中的倒影。"],"search":"https://www.xiaohongshu.com/search_result?keyword=GPT-6.3%20%E7%BA%AF%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%EF%BC%8C%E5%B7%B2%E7%98%AB%E5%9D%90","guideSearch":"https://www.xiaohongshu.com/search_result?keyword=%E8%97%8F%E5%B8%88%E5%82%85%E7%9A%84%206.3%20Astra%20%E7%8E%A9%E6%B3%95%E5%92%8C%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%A4%A7%E5%85%A8","demo":"https://guizang-isle.op7418.chatgpt.site/"},{"id":"6b1f8025000000001600945f","title":"测试GPT-6.3 Astra性能，附千字提示词","author":"乐图","likes":4,"saves":4,"comments":2,"kind":"body","topic":["A city in a record groove","唱片纹路里有一座城"],"description":["The long brief moves through a vinyl groove, a city and an ocean. On the return to the record, check whether the picture and the beat both loop cleanly.","正文的长指令把唱片、城市和海面连成循环。看镜头返回唱片时，画面接缝和音乐节拍能不能同时对齐。"],"exercise":["Animate a 10-second continuous loop. Follow a groove into a city street, travel along the shore, then pull back into the record. Use a 96 BPM pulse. Play three loops in a row and report any jump in camera direction or pause in the beat at the seam.","做一个 10 秒无缝循环。镜头沿唱片纹路进入街道，贴着岸边移动，再拉回唱片。按每分钟 96 拍配乐，连播三次，检查接缝处有没有运镜跳变或节拍停顿。"],"search":"https://www.xiaohongshu.com/search_result?keyword=%E6%B5%8B%E8%AF%95GPT-6.3%20Astra%E6%80%A7%E8%83%BD%EF%BC%8C%E9%99%84%E5%8D%83%E5%AD%97%E6%8F%90%E7%A4%BA%E8%AF%8D"},{"id":"6b1e7964000000000f0338fa","title":"GPT 6.3Astra + Blender已经不是最优解了","author":"玩AI的Ronan","likes":461,"saves":646,"comments":35,"kind":"fragment","topic":["Rendering Tujia brocade","把西兰卡普织进画面"],"description":["The creator suggests a custom OpenGL and GLSL renderer in a reply. This is one part of the brief. Source textures and the GPU also affect the result.","作者在回复里建议自写 OpenGL 和 GLSL 渲染器，只给了这部分指令。看纹样与丝线的明暗时，也要考虑素材和显卡的影响。"],"search":"https://www.xiaohongshu.com/search_result?keyword=GPT%206.3Astra%20%2B%20Blender%E5%B7%B2%E7%BB%8F%E4%B8%8D%E6%98%AF%E6%9C%80%E4%BC%98%E8%A7%A3%E4%BA%86"},{"id":"6b1e5cab000000000e000928","title":"头疼很久的作品集网站，几句话就聊出来了？","author":"脆脆脆脆香米","likes":570,"saves":502,"comments":15,"kind":"fragment","topic":["From a PDF to a spatial portfolio","让平面作品集有纵深"],"description":["A creator reply describes adapting a PDF portfolio for the web and using Three.js for depth. Compare the two versions to see which work stays easy to read in motion.","作者回复补充了把 PDF 做成作品集网站、用 Three.js 增加纵深的要求。可以对照前后版本，看动效有没有遮住作品。"],"search":"https://www.xiaohongshu.com/search_result?keyword=%E5%A4%B4%E7%96%BC%E5%BE%88%E4%B9%85%E7%9A%84%E4%BD%9C%E5%93%81%E9%9B%86%E7%BD%91%E7%AB%99%EF%BC%8C%E5%87%A0%E5%8F%A5%E8%AF%9D%E5%B0%B1%E8%81%8A%E5%87%BA%E6%9D%A5%E4%BA%86%EF%BC%9F"},{"id":"6b1e3513000000001203c66e","title":"GPT 6.3 Astra 视频生成案例 （附提示词）","author":"沐霖萱","likes":68,"saves":27,"comments":2,"kind":"body","topic":["A camera at wave height","让镜头随浪起伏"],"description":["A one-line brief specifies a WebGPU ocean and a floating viewpoint. Watch the horizon as a crest passes to tell whether the camera rides the surface.","正文用一句话指定 WebGPU 水面和漂浮视角。观察浪峰经过时地平线怎样变化，就能判断镜头是否真的随水面起伏。"],"exercise":["Render waves in a browser. Give me fixed and floating cameras with the same field of view. Freeze both at the same wave crest and mark the horizon. Compare how far it shifts when I increase the swell.","在浏览器里画一片海，提供视角相同的固定镜头和漂浮镜头。在同一个浪峰暂停两种视角并标出地平线，增大浪高后比较地平线的位移。"],"search":"https://www.xiaohongshu.com/search_result?keyword=GPT%206.3%20Astra%20%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%E6%A1%88%E4%BE%8B%20%EF%BC%88%E9%99%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%89"},{"id":"6b1ce8bf00000000280130f3","title":"用 GPT6.3 一句话组了支毛球乐队！太可爱了","author":"早睡","likes":26,"saves":20,"comments":null,"kind":"body","topic":["Five fuzzy bandmates","五只毛球即兴合奏"],"description":["The brief leaves the theme of an interactive site open. The five furry musicians of Fuzz Jam appeared in the result, so another run could take a different direction.","正文只要求做一个可互动的网站，给了很大的创作空间。五只毛球组成的 Fuzz Jam 乐队是输出中出现的创意。"],"search":"https://www.xiaohongshu.com/search_result?keyword=%E7%94%A8%20GPT6.3%20%E4%B8%80%E5%8F%A5%E8%AF%9D%E7%BB%84%E4%BA%86%E6%94%AF%E6%AF%9B%E7%90%83%E4%B9%90%E9%98%9F%EF%BC%81%E5%A4%AA%E5%8F%AF%E7%88%B1%E4%BA%86"},{"id":"6b1d48bf0000000028010f77","title":"GPT-6.3 Astra 生成可交互帆船网页","author":"一画","likes":13,"saves":6,"comments":null,"kind":"body","topic":["A ship and its wake","帆船和水面怎样一起动"],"description":["The brief describes timber, rigging, reflections and swell. Change perspective and check that the waterline and reflection follow the hull as it rolls.","正文从木材、索具写到倒影和浪涌。换一个观察角度，留意船身倾斜时水线和倒影是否一起移动。"],"search":"https://www.xiaohongshu.com/search_result?keyword=GPT-6.3%20Astra%20%E7%94%9F%E6%88%90%E5%8F%AF%E4%BA%A4%E4%BA%92%E5%B8%86%E8%88%B9%E7%BD%91%E9%A1%B5"},{"id":"6b1e05f8000000000a03d9fc","title":"被 astra6.3 狠狠震撼到了","author":"ICE白熊","likes":3230,"saves":1319,"comments":232,"kind":"work","topic":["A studio compares tools","同事们各自试了什么"],"description":["A studio shared several experiments together. The author rendered in Unreal, while colleagues explored web lighting and hand modeling in Blender. Check the caption on each result.","同一篇图集中有多人的尝试。作者做 Unreal 渲染，同事分别试了网页布光和 Blender 手部建模，读图时要区分作者和工具。"],"search":"https://www.xiaohongshu.com/search_result?keyword=%E8%A2%AB%20astra6.3%20%E7%8B%A0%E7%8B%A0%E9%9C%87%E6%92%BC%E5%88%B0%E4%BA%86"},{"id":"6b1d140f0000000009019ed6","title":"6.3 Astra把《成龙历险记》做成了3D游戏","author":"yangle","likes":1640,"saves":465,"comments":200,"kind":"work","topic":["A 3D game in one file","单文件 3D 游戏"],"description":["The creator reports about two hours for a Three.js game in one HTML file under 40 MB. Look at movement across scene changes. The file size has not been independently checked.","作者称大约两小时做出不到 40 MB 的 Three.js 单文件游戏。可从演示观察连续移动和场景切换，文件体积尚未独立验证。"],"search":"https://www.xiaohongshu.com/search_result?keyword=6.3%20Astra%E6%8A%8A%E3%80%8A%E6%88%90%E9%BE%99%E5%8E%86%E9%99%A9%E8%AE%B0%E3%80%8B%E5%81%9A%E6%88%90%E4%BA%863D%E6%B8%B8%E6%88%8F"},{"id":"6b1eaefd0000000006026bbc","title":"5070Ti跑了16小时！GPT-6.3手搓4K Dota2","author":"Arcane","likes":997,"saves":341,"comments":173,"kind":"work","topic":["Light on a deserted arena","战场散场后的地形与光"],"description":["Terrain, materials and lighting meet in Blender. The creator reports 16 hours of local rendering on a 5070 Ti. Look for how distant props establish scale.","作者用 Blender 处理地形、材质和灯光，称本地 5070 Ti 渲染花掉 16 小时。观察远景里的道具如何交代空间。"],"search":"https://www.xiaohongshu.com/search_result?keyword=5070Ti%E8%B7%91%E4%BA%8616%E5%B0%8F%E6%97%B6%EF%BC%81GPT-6.3%E6%89%8B%E6%90%934K%20Dota2"},{"id":"6b1ca4e4000000001203bacd","title":"GPT-Astra6.3 19分钟制作的demo","author":"阳阳","likes":909,"saves":602,"comments":102,"kind":"pointer","topic":["A 19-minute web prototype","19 分钟的网页游戏原型"],"description":["The creator reports building the Three.js demo without special assets. The post points to a prompt file in external storage. Its contents have not been checked.","作者称用 Three.js 制作，没另备专门素材。笔记把提示词放在外部网盘，当前只核对了说明，未读取网盘文件。"],"search":"https://www.xiaohongshu.com/search_result?keyword=GPT-Astra6.3%2019%E5%88%86%E9%92%9F%E5%88%B6%E4%BD%9C%E7%9A%84demo"},{"id":"6b1d7fd40000000006027564","title":"GPT-6.3-Astra，控制灵巧手完成工业级插销任","author":"盒子桥","likes":586,"saves":322,"comments":91,"kind":"work","topic":["Lining up a peg","灵巧手对准插孔"],"description":["The creator describes switching to the left hand after several failed trials. Watch grasp, alignment and insertion separately. Success rates cannot be inferred from a single clip.","作者在评论里提到多次失败后换用左手。看抓取、对齐和插入分别在哪一步完成。单次演示无法得出任务成功率。"],"search":"https://www.xiaohongshu.com/search_result?keyword=GPT-6.3-Astra%EF%BC%8C%E6%8E%A7%E5%88%B6%E7%81%B5%E5%B7%A7%E6%89%8B%E5%AE%8C%E6%88%90%E5%B7%A5%E4%B8%9A%E7%BA%A7%E6%8F%92%E9%94%80%E4%BB%BB"},{"id":"6b1e79070000000029013f36","title":"GPT6.3 Astra 让空间音频再一次伟大","author":"极Greed","likes":499,"saves":417,"comments":46,"kind":"work","topic":["From stereo to spatial audio","从立体声到空间混音"],"description":["The creator reports five to seven rounds of mixing with specialist input. On headphones, listen for changes in the direction and distance of each sound.","作者说经过 5 到 7 轮调整才完成混音，并提到专业判断的作用。戴耳机听声源的位置和远近。"],"search":"https://www.xiaohongshu.com/search_result?keyword=GPT6.3%20Astra%20%E8%AE%A9%E7%A9%BA%E9%97%B4%E9%9F%B3%E9%A2%91%E5%86%8D%E4%B8%80%E6%AC%A1%E4%BC%9F%E5%A4%A7"},{"id":"6b1e87420000000014020660","title":"Gpt 6.3 Astra视频生成教学","author":"jackyetsum","likes":328,"saves":525,"comments":15,"kind":"guide","topic":["Choosing a rendering workflow","先选实时预览还是离线渲染"],"description":["The guide compares a browser-based Three.js workflow with Blender and Python on local hardware. The creator confirms in a reply that the tutorial omits the prompt.","这篇教程比较浏览器里的 Three.js 和 Blender 配合 Python 的制作条件。作者在回复中说明没有附提示词。"],"search":"https://www.xiaohongshu.com/search_result?keyword=Gpt%206.3%20Astra%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%E6%95%99%E5%AD%A6"},{"id":"6b1d4a33000000000901f8eb","title":"GPT 6.3-astra 一小时制作魂系游戏关卡","author":"Vanso AI","likes":216,"saves":103,"comments":46,"kind":"work","topic":["Blocking out a level in an hour","一小时搭起一个关卡"],"description":["The creator says the prototype is playable. Trace the route through the level in the demo. A public build has yet to be verified.","作者在回复里称关卡已经可操作。可以看演示中的路径与空间衔接，当前没有核对到公开试玩地址。"],"search":"https://www.xiaohongshu.com/search_result?keyword=GPT%206.3-astra%20%E4%B8%80%E5%B0%8F%E6%97%B6%E5%88%B6%E4%BD%9C%E9%AD%82%E7%B3%BB%E6%B8%B8%E6%88%8F%E5%85%B3%E5%8D%A1"},{"id":"6b1e7aae000000000b039758","title":"GPT-6.3 Astra | 纯代码重建霍格沃茨","author":"艺雨YiLight","likes":188,"saves":55,"comments":12,"kind":"work","topic":["A walk through 31 spaces","穿过 31 个空间"],"description":["The creator traces 31 spaces from wireframes to lighting. Follow the first-person camera and compare scale as it moves between interiors and the outside.","从线框到布光，作者展示了 31 个空间的构建过程。沿着第一人称视角，看室内外的尺度和转场是否连贯。"],"search":"https://www.xiaohongshu.com/search_result?keyword=GPT-6.3%20Astra%20%7C%20%E7%BA%AF%E4%BB%A3%E7%A0%81%E9%87%8D%E5%BB%BA%E9%9C%8D%E6%A0%BC%E6%B2%83%E8%8C%A8"},{"id":"6b1eb732000000001203b5b2","title":"让GPT 6.3 Astra做的 Voice UI","author":"观默","likes":89,"saves":133,"comments":4,"kind":"work","topic":["Motion in a voice interface","声音界面里的细小反馈"],"description":["Watch how motion signals the beginning and end of a turn. The clip demonstrates visual feedback. Speech recognition would need a separate test.","看界面怎样提示用户开始和结束说话。这里能观察到的是动效反馈，语音识别能力仍需单独测试。"],"search":"https://www.xiaohongshu.com/search_result?keyword=%E8%AE%A9GPT%206.3%20Astra%E5%81%9A%E7%9A%84%20Voice%20UI"},{"id":"6b1e729c0000000004024b3b","title":"用ChatGPT6.3Astra做一条广州城市短片","author":"司辰","likes":87,"saves":41,"comments":17,"kind":"work","topic":["Guangzhou through a teacup","一杯茶串起广州"],"description":["Watch the shape matches around the fourth second. Hills meet dim sum and an arch meets a teacup. Pause at the cut to compare silhouettes.","在第 4 秒附近逐帧看茶山与点心、拱门与茶杯的连接。形状怎样对齐，在哪一帧切换，决定了转场是否顺畅。"],"search":"https://www.xiaohongshu.com/search_result?keyword=%E7%94%A8ChatGPT6.3Astra%E5%81%9A%E4%B8%80%E6%9D%A1%E5%B9%BF%E5%B7%9E%E5%9F%8E%E5%B8%82%E7%9F%AD%E7%89%87"},{"id":"6b1ebf33000000000f02a08d","title":"让GPT6.3Astra猜繁体字书写","author":"奉旨搬砖鸭学士","likes":27,"saves":1,"comments":4,"kind":"work","topic":["Guessing a character from pen strokes","听笔声猜繁体字"],"description":["The creator reports a correct traditional character after follow-up clues about pen motion and sound. A variant stumped the model. Compare how much each follow-up revealed.","作者给出笔的运动和书写声，多轮追问后猜中了繁体字，换到异体字时失败。两轮对照能看出追问提供了多少线索。"],"search":"https://www.xiaohongshu.com/search_result?keyword=%E8%AE%A9GPT6.3Astra%E7%8C%9C%E7%B9%81%E4%BD%93%E5%AD%97%E4%B9%A6%E5%86%99"}],"labels":{"reply-text":["Creator reply · text","作者回复 · 文字"],"reply-image":["Creator reply · images","作者回复 · 配图"],"fragment":["Partial instructions in reply","作者回复 · 片段"],"followup":["Guide via reply","作者回复 · 另文详解"],"body":["Prompt in post","正文提示词"],"pointer":["External lead","外部线索"],"work":["Showcase","作品展示"],"guide":["Tutorial","制作教程"]},"sampled":{"start":"2026-12-14T06:37:00Z","end":"2026-12-14T06:47:00Z"}}
+const $=selector=>document.querySelector(selector)
+const el=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text})
+const a=(label,href,cls='')=>Object.assign(el('a',cls,label),{href})
+const filters={
+ all:['All','全部',()=>true],
+ reply:['Replies','作者回复',n=>['reply-text','reply-image','fragment','followup'].includes(n.kind)],
+ body:['In post','正文提示词',n=>n.kind==='body'],
+ hot:['Popular','热门',n=>n.likes>300||n.saves>300||n.comments>100],
+ exercise:['Exercises','复现练习',n=>!!n.exercise],
+ x:['Also on X','X 同作',n=>!!n.x]
+}
+const fields={likes:['Likes','赞'],saves:['Saves','收藏'],comments:['Comments','评论']}
+const order={featured:['Curated','精选顺序'],likes:['Most liked','点赞最多'],saves:['Most saved','收藏最多'],comments:['Most discussed','评论最多']}
+const params=new URLSearchParams(location.search)
+let zh=(params.get('lang')||navigator.language).startsWith('zh')
+let filter=Object.hasOwn(filters,params.get('filter'))?params.get('filter'):'all'
+const initialNote=notes.find(n=>n.id===params.get('note'))
+const T=(en,cn)=>zh?cn:en
+const put=(s,...words)=>$(s).textContent=T(...words)
+const route=file=>file+'?lang='+T('en','zh')
+const noteUrl=id=>route('rednote.html')+'&note='+id
+const fmt=n=>n==null?'—':n.toLocaleString('en-US')
+const lookup=value=>value.match(/\b[\da-f]{24}\b/i)?.[0]?.toLowerCase()||value.trim().toLowerCase()
+if(initialNote){$('#q').value=initialNote.id;filter='all'}
+else $('#q').value=lookup(params.get('q')||'')
+function copy(label,value,cls='copy'){
+ const b=el('button',cls,label)
+ b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(value);b.textContent=T('Copied','已复制')}
+  catch{window.prompt(T('Copy this text','请复制下面的文字'),value);return}
+  setTimeout(()=>b.textContent=label,1600)
+ }
+ return b
+}
+function storyboard(plan){
+ const block=el('details','plan'),list=el('ol'),rail=el('div','rail')
+ const seconds=plan.at(-1)[0]
+ const intro=T('This is the creator’s shot plan. Times refer to the brief. Image numbers point to the reply.','时间来自作者的分镜要求，成片时长未核验。图号对应评论区配图。')
+ block.append(el('summary','',T('Shot plan · '+seconds+' seconds',seconds+' 秒分镜 · 看对应图号')),el('p','',intro),rail,list)
+ rail.setAttribute('aria-hidden','true')
+ let start=0
+ for(const [end,image,en,cn] of plan){
+  const li=el('li'),bar=el('span')
+  bar.style.flex=end-start
+  rail.append(bar)
+  li.append(el('span','range',start+'–'+end+T(' s',' 秒')),el('span','',T(en,cn)),el('small','',T('Img. ','图 ')+image))
+  list.append(li)
+  start=end
+ }
+ return block
+}
+function card(n,single){
+ const result=el('article'),line=el('div','line'),context=el('div','context')
+ result.dataset.id=n.id
+ const plain=['guide','work','pointer'].includes(n.kind)
+ line.append(el('span','kind'+(plain?' plain':''),T(...labels[n.kind])),el('span','author',n.author))
+ const heading=el('h2')
+ const perma=a(T(...n.topic),noteUrl(n.id))
+ perma.title=T('Note ID','笔记编号')+' · '+n.id
+ heading.append(perma)
+ if(n.guide){
+  const g=a(T('Find the guide','搜作者长文')+' · '+n.guide.title+' ↗',n.guideSearch,'guide')
+  g.title=n.guide.id
+  context.append(g)
+ }
+ if(n.x)context.append(a(T('Same work on X','对照 X 同作')+' →',route('radar.html')+'&pick=all&q='+n.x,'cross'))
+ if(n.demo)context.append(a(T('Creator demo','作者体验页')+' ↗',n.demo,'demo'))
+ const source=el('div','original'),title=a(n.title,n.search,'title')
+ title.lang='zh-CN'
+ title.title=T('Search RedNote for this title','在小红书搜索原题')
+ const cp=copy(T('Copy title','复制原题'),n.title)
+ cp.setAttribute('aria-label',cp.textContent+' · '+n.title)
+ source.append(title,cp)
+ const row=el('div','actions'),numbers=el('dl')
+ for(const [key,words] of Object.entries(fields)){
+  const metric=el('div')
+  metric.append(el('dt','',T(...words)),el('dd','',fmt(n[key])))
+  numbers.append(metric)
+ }
+ row.append(a(T('Search RedNote','小红书搜原题')+' ↗',n.search,'search'),numbers)
+ result.append(line,heading,el('p','description',T(...n.description)),context,source,row)
+ if(n.plan){
+  const plan=storyboard(n.plan)
+  plan.open=single
+  result.append(plan)
+ }
+ if(n.exercise){
+  const details=el('details','exercise')
+  details.append(el('summary','',T('Try our own brief','试试本站另写的复现练习')),el('p','',T(...n.exercise)),copy(T('Copy our brief','复制本站练习'),T(...n.exercise),'brief'))
+  details.open=filter==='exercise'
+  result.append(details)
+ }
+ if(single)result.append(el('p','note-id',T('Note ID','笔记编号')+' · '+n.id))
+ return result
+}
+function render(){
+ const query=lookup($('#q').value),sort=$('#sort').value
+ if(query.match(/^[a-f0-9]{24}$/)&&query!==$('#q').value)$('#q').value=query
+ const found=notes.filter(n=>filters[filter][2](n)&&[n.author,n.title,n.id,n.x,n.guide?.id,n.guide?.title,...n.topic,...n.description].join(' ').toLowerCase().includes(query))
+ if(sort!=='featured')found.sort((a,b)=>(b[sort]??-1)-(a[sort]??-1))
+ const single=!!initialNote&&found.length===1&&initialNote.id===query&&filter==='all'
+ document.body.classList.toggle('single',single)
+ $('#list').replaceChildren(...found.map(n=>card(n,single)))
+ $('#empty').hidden=found.length>0
+ put('#reset',single?'Show all':'Reset',single?'查看全部':'重置')
+ $('#reset').hidden=!query&&filter==='all'&&sort==='featured'
+ $('#total').textContent=found.length+T(' of '+notes.length+' notes',' / '+notes.length+' 篇笔记')
+ for(const b of $('#filters').children)b.setAttribute('aria-pressed',b.dataset.filter===filter)
+ const p=new URLSearchParams({lang:T('en','zh')})
+ if(filter!=='all')p.set('filter',filter)
+ if(sort!=='featured')p.set('sort',sort)
+ if(query&&notes.some(n=>n.id===query)&&filter==='all')p.set('note',query)
+ else if(query&&!/[?&=:/]/.test(query))p.set('q',query)
+ history.replaceState(null,'','?'+p)
+}
+function labelsAndList(){
+ document.documentElement.lang=T('en','zh-CN')
+ put('h1','RedNote studies','小红书作品集')
+ document.title=$('h1').textContent+' · Astra Studies'
+ put('#intro','Find prompts in posts and creator replies. Search by the original title and match the author on RedNote.','点原题去小红书搜索，按署名找到作品和作者的提示词。')
+ put('#lang','中文','English');put('#gallery','Gallery','试玩');put('#radar','X index','X 作品库')
+ $('#gallery').href=$('.brand').href=route('index.html')
+ $('#radar').href=route('radar.html')
+ $('#q').placeholder=T('Title or author','搜标题、作者或编号')
+ $('#q').setAttribute('aria-label',$('#q').placeholder)
+ $('#sort').setAttribute('aria-label',T('Sort by','排序'))
+ const sort=$('#sort').value||params.get('sort')
+ $('#sort').replaceChildren(...Object.entries(order).map(([k,v])=>new Option(T(...v),k)))
+ $('#sort').value=Object.hasOwn(order,sort)?sort:'featured'
+ $('#filters').setAttribute('aria-label',T('Filter notes','筛选笔记'))
+ $('#filters').replaceChildren(...Object.entries(filters).map(([key,[en,cn,test]])=>{
+  const b=el('button','',T(en,cn))
+  b.dataset.filter=key
+  b.append(el('span','',notes.filter(test).length))
+  b.onclick=()=>{filter=key;if(notes.some(n=>n.id===$('#q').value))$('#q').value='';render()}
+  return b
+ }))
+ put('#empty','No matches. Reset to see all notes.','没有符合条件的笔记。点击重置查看全部。')
+ $('#sample').textContent=T('Snapshot · ','采样 · ')+sampled.start.slice(0,10)
+ put('#scope','Creator reports and public counters on RedNote only. A dash means unknown. Popular means over 300 likes or saves, or over 100 comments. Title searches may require sign-in and their order can vary. Exercise prompts were written by Astra Studies.','制作信息来自作者自述。互动数只计小红书，缺失显示为 —。热门指赞或藏超过 300，或评论超过 100。站内搜索可能需要登录，排序会变化。复现练习由本站独立编写。')
+ put('#source','Notes and sources ↗','收录记录与来源 ↗')
+ render()
+}
+$('#reset').onclick=()=>{$('#q').value='';$('#sort').value='featured';filter='all';render()}
+$('#q').oninput=render
+$('#sort').onchange=render
+$('#lang').onclick=()=>{zh=!zh;labelsAndList()}
+labelsAndList()
+</script>
+</html>

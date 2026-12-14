@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f4">
-<title>Astra Studies · Interactive gallery and X projects</title>
+<title>Astra Studies · Interactive gallery, X and RedNote</title>
 <meta name="description" content="Play seven original experiments, try blind comparisons, and trace GPT-6.3 Astra projects to prompts and code shared by their creators.">
 <meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/cover.jpg">
 <style>
@@ -92,7 +92,7 @@ dialog .row:first-child{margin-bottom:12px}
  .brand{font-size:23px}nav,.tools{gap:15px;font-size:13px}
  .hero p{max-width:50%}.hero:after{background:linear-gradient(90deg,#092a26 0% 29%,#092a26cd 42%,#092a2622 74%)}
 }
-@media(max-width:760px){
+@media(max-width:810px){
  header{height:auto;flex-wrap:wrap;gap:12px;padding:17px 0}nav{order:3;width:100%;justify-content:flex-start;gap:19px}
  .tools{gap:15px}#lang{padding:5px 12px}
  .hero{padding:32px 6%}.hero:before{left:12%;background-position:60% center}
@@ -125,7 +125,7 @@ dialog .row:first-child{margin-bottom:12px}
 </style>
 <header>
  <a class="brand" href="./">Astra Studies</a>
- <nav><a id="collection" href="#gallery"></a><a id="radar"></a><a id="stories"></a><a id="notebook"></a></nav>
+ <nav><a id="collection" href="#gallery"></a><a id="radar"></a><a id="rednote"></a><a id="stories"></a><a id="notebook"></a></nav>
  <div class="tools"><a id="gh" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a><button id="lang"></button></div>
 </header>
 <main>
@@ -142,7 +142,7 @@ dialog .row:first-child{margin-bottom:12px}
  <section class="projects">
   <div class="section-head"><h2 id="picks"></h2><a class="more" id="more"></a></div>
   <div id="links"></div>
-  <div class="end"><a class="more" id="saves"></a><a class="more" id="direct"></a><a class="more" id="allReplies"></a></div>
+  <div class="end"><a class="more" id="saves"></a><a class="more" id="direct"></a><a class="more" id="allReplies"></a><a class="more" id="redReplies"></a></div>
  </section>
 </main>
 <footer><span id="about"></span><a id="sources"></a></footer>
@@ -171,9 +171,10 @@ function paint(){
  put('#lang','中文','English')
  put('#collection','Gallery','互动作品')
  fill('#radar','X index','X 作品库',url('radar.html'))
+ fill('#rednote','RedNote','小红书',url('rednote.html'))
  fill('#stories','Stories','创作手记',url('paths.html'))
  fill('#notebook','Notebook','复现实验簿',url('checks.html'))
- put('#intro','Play seven original studies. Follow the work on X back to its prompts and code.','试玩七个原创实验，沿着 X 上的作品找到作者公开的提示词和源码。')
+ put('#intro','Play seven original studies. Find prompts and code shared by creators on X and RedNote.','试玩七个原创实验，从 X 和小红书的作品找到作者公开的提示词和源码。')
  put('#explore','Gallery ↓','浏览作品 ↓')
  fill('#replies','Prompts in replies ↗','评论区提示词 ↗',replyLink())
  put('#original','The gallery','互动作品')
@@ -191,7 +192,7 @@ function paint(){
   card.append(tile,row,el('p','',L(...c.line)));$('#rail').append(card)
  }
  put('#picks','From the creators','作者公开的材料')
- fill('#more','X index →','全部作品 →',url('radar.html'))
+ fill('#more','X index →','X 作品库 →',url('radar.html'))
  $('#links').replaceChildren()
  for(const p of picks){
   const box=el('article','project'),row=el('div','row'),code=p.reply.kind==='source'
@@ -206,7 +207,8 @@ function paint(){
  }
  fill('#saves','Most bookmarked →','高收藏 →',url('radar.html','&pick=saves&sort=saves'))
  fill('#direct','Demos in posts →','原帖体验链接 →',url('radar.html','&pick=all&only=direct'))
- fill('#allReplies','All prompts in replies →','更多评论区提示词 →',replyLink())
+ fill('#allReplies','X prompt replies →','X 评论区提示词 →',replyLink())
+ fill('#redReplies','RedNote creator replies →','小红书作者回复 →',url('rednote.html','&filter=reply'))
  put('#about','Independent collection · Built with Codex · Seven offline studies and a blind test.','独立社区项目 · 使用 Codex 制作 · 原创实验与盲测均可下载离线体验。')
  fill('#sources','Sources and method ↗','来源与方法 ↗',gh+'/blob/main/notes/index.md')
 }

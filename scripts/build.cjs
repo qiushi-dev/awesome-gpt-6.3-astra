@@ -14,6 +14,8 @@ for (const cfg of meta) {
   fs.writeFileSync('play/'+cfg.id+'.html',html)
 }
 const index = JSON.parse(fs.readFileSync('data/posts.json','utf8'))
+const rednote=require('./rednote.cjs')
+rednote.build()
 const stories=JSON.parse(read('paths.json'))
 const related=Object.fromEntries(stories.flatMap(s=>s.steps.map(([id])=>[id,s.id])))
 const posts=Object.fromEntries(index.rows.filter(r=>related[r.id]).map(({id,by,at,likes,saves,replies,demo,revision,authorReply,additionalReplies})=>{
@@ -41,7 +43,7 @@ const cards=JSON.parse(read('checks.json')).map(item=>{
 })
 const worksheets=Object.fromEntries(cards.map(c=>[c.id,c.slug]))
 fs.writeFileSync('checks.html', read('checks.html').replace('/*CHECKBOOK*/',()=>embedded({cards,snapshot:index.snapshot})))
-fs.writeFileSync('radar.html', read('radar.html').replace('/*THREADS*/',()=>read('threads.js')).replace('/*WORKSHEETS*/',()=>embedded(worksheets)).replace('/*RELATED*/',()=>embedded(related)).replace('/*VARIATIONS*/',()=>JSON.stringify(JSON.parse(read('variations.json'))).replaceAll('<','\\u003c')).replace('/*SHORTLIST*/',()=>read('shortlist.js')).replace('__DATA__',()=>JSON.stringify(index).replaceAll('<','\\u003c')))
+fs.writeFileSync('radar.html', read('radar.html').replace('/*REDLINKS*/',()=>embedded(rednote.matched)).replace('/*THREADS*/',()=>read('threads.js')).replace('/*WORKSHEETS*/',()=>embedded(worksheets)).replace('/*RELATED*/',()=>embedded(related)).replace('/*VARIATIONS*/',()=>JSON.stringify(JSON.parse(read('variations.json'))).replaceAll('<','\\u003c')).replace('/*SHORTLIST*/',()=>read('shortlist.js')).replace('__DATA__',()=>JSON.stringify(index).replaceAll('<','\\u003c')))
 const factories = meta.map(c=>`(canvas,control)=>{
  const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true})
  ${read(c.id+'.js')}
