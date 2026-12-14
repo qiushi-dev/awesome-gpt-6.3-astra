@@ -83,6 +83,7 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
    await page.click('button.copy')
    assert.equal(await page.evaluate(()=>window.copied),first.title)
    await page.click('h2 a')
+   await page.locator('article[data-id="'+first.id+'"] .note-id').first().waitFor()
    assert.equal(await count(),1)
    assert.equal(new URL(page.url()).searchParams.get('note'),first.id)
    assert((await page.innerText('.note-id')).includes(first.id))

@@ -67,6 +67,8 @@ for(const r of db.rows.filter(row=>row.revision)){
 }
 const sourceFile=name=>fs.readFileSync('data/'+name,'utf8').trim().split('\n').filter(Boolean).map(row=>row.split('\t'))
 const firstReads=new Map(sourceFile('baselines.tsv').slice(1).map(([id,at,...metrics])=>[id,[at,...metrics.map(Number)]]))
+const projectFiles=new Map(sourceFile('project-prompts.tsv').slice(1).map(([id,sha,file])=>[id,{sha,file}]))
+assert.equal(projectFiles.size,sourceFile('project-prompts.tsv').length-1)
 const paths=new Map(sourceFile('prompt-paths.tsv').map(([id,...rest])=>[id,rest]))
 assert.equal(paths.size,sourceFile('prompt-paths.tsv').length)
 assert.equal(firstReads.size,sourceFile('baselines.tsv').length-1)
@@ -81,6 +83,16 @@ for(const r of db.rows){
  }
  const crossed=!!r.baseline&&keys.every(k=>!qualified(r.baseline,k))&&keys.some(k=>r.via[k]==='M'&&qualified(r.samples.M,k))
  assert.equal(!!r.crossed,crossed,r.id)
+ if(projectFiles.has(r.id)){
+  const {sha,file}=projectFiles.get(r.id)
+  assert(r.projectPrompt&&!paths.has(r.id)&&!r.motion.length)
+  assert.equal(r.revision.sha,sha)
+  assert.match(file,/^(?:[\w-]+\/)*[\w-]+\.(?:md|txt)$/)
+  assert.equal(r.promptLink,r.revision.url.replace('/tree/','/blob/')+'/'+file)
+  projectFiles.delete(r.id)
+  continue
+ }
+ assert(!r.projectPrompt)
  if(!paths.has(r.id)){assert(!r.promptLink);continue}
  const [sha,slug,terms]=paths.get(r.id)
  assert.match(sha,/^[0-9a-f]{40}$/)
@@ -88,6 +100,7 @@ for(const r of db.rows){
  assert.equal(r.promptLink,'https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/'+sha+'/prompts/'+slug+'.md')
  assert.deepEqual(r.motion,terms.split(','))
 }
+assert.equal(projectFiles.size,0)
 console.log(db.rows.filter(r=>r.promptLink).length,'prompt files;',db.rows.filter(r=>r.baseline).length,'rechecks;',db.rows.filter(r=>r.crossed).length,'new qualifiers')
 
 const reviewedLinks=sourceFile('pages-sources.tsv').slice(1)
@@ -227,6 +240,18 @@ assert(!/\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(/.test(notebook))
 console.log(assignments.length,'bilingual checks tied to demos, README files and specific commits')
 
 const replyRows=sourceFile('replies.tsv').slice(1),replyIDs=new Set()
+const traces=new Map()
+for(const [post,reply,path,checked] of sourceFile('reply-traces.tsv').slice(1)){
+ const chain=path.split(',')
+ assert.equal(chain.at(-1),reply)
+ let prev=post
+ for(const id of chain){
+  assert(/^\d{19}$/.test(id)&&id>prev)
+  prev=id
+ }
+ assert(!traces.has(reply)&&Number.isFinite(Date.parse(checked)))
+ traces.set(reply,{post,path:chain,traceRead:checked})
+}
 const materialTypes=['prompt','source','demo','process']
 const byWork=new Map()
 for(const [id,by,reply,kind,threadRead,replyRead,en,zh,topic,resource,html] of replyRows){
@@ -239,6 +264,13 @@ for(const [id,by,reply,kind,threadRead,replyRead,en,zh,topic,resource,html] of r
  const when=Number((BigInt(reply)>>22n)+1288834974657n)
  assert(when<=Date.parse(threadRead)&&when<=Date.parse(replyRead))
  const expected={url:'https://x.com/'+by+'/status/'+reply,kind,threadRead,replyRead,note:[en,zh]}
+ if(traces.has(reply)){
+  const {post,path,traceRead}=traces.get(reply)
+  assert.equal(id,post)
+  assert(Date.parse(traceRead)>=Math.max(Date.parse(threadRead),Date.parse(replyRead)))
+  Object.assign(expected,{path,traceRead})
+  traces.delete(reply)
+ }
  if(kind==='source'||kind==='demo'){
   expected.resource=resource
   assert.equal(new URL(resource).protocol,'https:')
@@ -266,4 +298,5 @@ for(const r of db.rows){
  assert.deepEqual(r.authorReply,expected[0])
  assert.deepEqual(r.additionalReplies,expected.length>1?expected.slice(1):undefined)
 }
+assert.equal(traces.size,0)
 console.log(replyRows.length,'creator replies matched to',byWork.size,'works')

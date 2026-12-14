@@ -2,7 +2,7 @@
 
 [简体中文](picks.zh-CN.md) · [Full index](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en) · [Sources and limits](index.md)
 
-Snapshot 2026-12-14 06:12 UTC
+Snapshot 2026-12-14 07:28 UTC
 
 ## Six things to try
 
@@ -46,9 +46,9 @@ Guitar fingerings can be ambiguous. Start with a simpler sound. Raise the detect
 
 ## What the filters catch
 
-This snapshot has 4,277 unique post IDs. 651 exceed 300 likes, 394 exceed 300 bookmarks and 123 exceed 100 replies. After overlap, 672 match at least one condition. Bookmarks are available for 4,275 posts.
+This snapshot has 4,427 unique post IDs. 706 exceed 300 likes, 428 exceed 300 bookmarks and 128 exceed 100 replies. After overlap, 729 match at least one condition. Bookmarks are available for 4,425 posts.
 
-Among the qualifying posts, 455 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json). This is an ID comparison. Several posts can describe the same project.
+Among the qualifying posts, 512 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json). This is an ID comparison. Several posts can describe the same project.
 
 Counts are observations from different times. The details link shows field sources in the current index. A demo or code link may be unverified.
 
@@ -64,7 +64,7 @@ Counts are observations from different times. The details link shows field sourc
 | [Astra techniques and prompt collection](https://x.com/op7418/status/2132042011633144070) | 270 | 427 | 8 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132042011633144070) |
 | [Short-form video format experiments](https://x.com/AveryRunsAI/status/2132042866725695689) | 200 | 358 | 9 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132042866725695689) · [Demo](https://kaomei.github.io/explainer-video/) · [Code](https://github.com/kaomei/explainer-video) |
 | [Blender realism workflow after two failed attempts](https://x.com/Mulight/status/2131963506815537478) | 280 | 356 | 33 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131963506815537478) · [Prompt file](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/mulight-d3028a.md) |
-| [A walkthrough inferred from vacation rental photos](https://x.com/zuhayeer/status/2131969782937448635) | 291 | 352 | 10 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131969782937448635) |
+| [A walkthrough inferred from vacation rental photos](https://x.com/zuhayeer/status/2131969782937448635) | 291 | 352 | 10 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131969782937448635) · [Demo](https://carnelian-crest-tour.plumpcherry64.chatgpt.site) |
 | [Faceless animation channel workflow](https://x.com/theozguratillay/status/2131752264427507827) | 248 | 351 | 7 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131752264427507827) |
 
 [Browse related posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=en)
@@ -175,15 +175,15 @@ Counts are observations from different times. The details link shows field sourc
 
 | Post | Likes | Saves | Replies | Links |
 |---|---:|---:|---:|---|
+| [Veloce IV · a single lap from sixth place in an Alpine storm](https://x.com/Jackson77li/status/2132322185171886496) | 12 | 1 | 19 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132322185171886496) · [Demo](https://veloce-iv.chuanhongli800.chatgpt.site) |
 | [The Iris Well · an observatory in five-dimensional geometry](https://x.com/SIGKITTEN/status/2132277176489980166) | 63 | 27 | 9 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132277176489980166) · [Demo](https://iris-well.sigkitten.chatgpt.site/) |
+| [Meridian · an orbital habitat to explore](https://x.com/nicdunz/status/2132276205303050267) | 46 | 21 | 6 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132276205303050267) · [Demo](https://meridian-haven-ridge.nicdunz.chatgpt.site/) |
 | [Autumn Forest · a miniature train, paper boats and floating lanterns](https://x.com/cgnot996/status/2132267575501611180) | 9 | 3 | 2 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132267575501611180) · [Demo](https://post.tiezhu.dev/autumn/) |
 | [Godspeed · a rhythm game on a running course](https://x.com/AIandDesign/status/2132262707709751618) | 93 | 27 | 19 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132262707709751618) · [Demo](https://www.spawn.co/@aianddesign/godspeed) |
 | [Atlas · moving from flight to a street-level walk](https://x.com/talkaboutdesign/status/2132218523053350975) | 26 | 19 | 6 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132218523053350975) · [Demo](https://atlas-by-talkaboutdesign.designhunt.chatgpt.site) |
 | [Last Stand · surviving waves in a 3D arena](https://x.com/victor_vibing/status/2132214046002987034) | 7 | 0 | 0 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132214046002987034) · [Demo](https://last-stand.cc) |
-| [Sound of Math · listening to mathematical patterns](https://x.com/ailker/status/2132166573490077993) | 112 | 45 | 8 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132166573490077993) · [Demo](https://soundofmath.vercel.app) |
-| [Nine passes on one video, with a record of the instructions](https://x.com/rileybrown/status/2132159015962448088) | 59 | 80 | 5 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132159015962448088) · [Demo](https://v2.video/riley/codex-test-gpt-6-3-astra/v9) |
-| [After Hours · a coded city at night](https://x.com/ramztd/status/2132154586165326239) | 17 | 1 | 5 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132154586165326239) · [Demo](https://afterhours-lights-7c4e.vercel.app/) |
-| [El Claustro · a virtual walk around Universidad del Rosario](https://x.com/camilocbarrera/status/2132150576100278386) | 84 | 12 | 6 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132150576100278386) · [Demo](https://ur.cris.fast) |
-| [GPT Valley · shared farming in a browser](https://x.com/yohakujpn/status/2132145376765321617) | 54 | 5 | 29 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132145376765321617) · [Demo](https://four-gates-valley-v15.vercel.app/) |
+| [A French retirement game and its trailer](https://x.com/vinceflibustier/status/2132208081438163182) | 174 | 47 | 16 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132208081438163182) · [Demo](https://vincentflibustier.com/retraitesgeantes/) |
+| [APEX · a futuristic San Francisco circuit](https://x.com/handotdev/status/2132199833381564776) | 156 | 41 | 19 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132199833381564776) · [Demo](https://sf-f1.vercel.app) |
+| [Storm Passage · sailing through a storm with the prompt and code](https://x.com/0xGoldTooth/status/2132183321002029304) | 255 | 204 | 23 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132183321002029304) · [Prompt file](https://github.com/0xGoldTooth/storm-passage/blob/d19e7d594603a177ae038a84e8d442b9b40ba220/prompt.md) · [Demo](https://storm-passage.pages.dev) · [Code](https://github.com/0xGoldTooth/storm-passage) |
 
 [Browse related posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&only=demo&sort=at&lang=en)

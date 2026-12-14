@@ -82,10 +82,11 @@ $('#save-list').onclick=()=>{
   if(r.context)lines.push('- ['+T(...evidence[r.context.basis])+']('+r.context.url+')')
   for(const a of repliesFor(r)){
    lines.push('- ['+T(...replyTypes[a.kind])+']('+a.url+') · '+replyTime(a)+' · '+T(...a.note))
+   if(a.path)lines.push('  - '+depthLabel(a)+' · '+T('Chain verified ','逐层核对 ')+a.traceRead+(nested(a)?' · ['+T('Previous reply','上一层')+'](https://x.com/i/status/'+a.path.at(-2)+')':''))
    lines.push('  - FxEmbed · '+T('Thread','讨论串')+' '+a.threadRead+' · '+T('Reply','回复')+' '+a.replyRead)
    if(a.resource)lines.push('  - ['+T('Linked project','项目链接')+']('+a.resource+')'+(a.htmlAt?' · HTML '+a.htmlAt:''))
   }
-  if(r.promptLink)lines.push('- ['+T('Community prompt file','社区整理的提示词文件')+']('+r.promptLink+')')
+  if(r.promptLink)lines.push('- ['+(r.projectPrompt?T('Creator’s brief','作者提示词文件'):T('Community prompt file','社区整理的提示词文件'))+']('+r.promptLink+')')
   if(r.revision){
    const rev=r.revision
    lines.push('- ['+T('Version ','固定版 ')+rev.sha.slice(0,8)+']('+rev.url+') · '+rev.checked)

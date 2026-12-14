@@ -41,6 +41,10 @@ We rerun a subset of posts near a cutoff, so the fraction of newly qualifying po
 
 [Browse works with prompt replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves). Each result links the work to instructions posted in its public thread by the same account. We read public thread data via FxEmbed, checked the handle and post IDs against the individual reply, and reviewed the text for an actual instruction. A promise to share, a prompt request and a link to a prompt library are insufficient. The [review log](../data/replies.tsv) keeps separate timestamps for the thread and reply, plus a short description of what to look for. No third-party prompt text is copied into this list.
 
+[Nested replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=nested&sort=saves) include only chains traced one public parent link at a time. A direct reply is level 1. The [path log](../data/reply-traces.tsv) lists public IDs in order starting just below the original and ending with the selected reply. Its time is the latest reading used to check the path. An unmarked reply has no published path yet.
+
+In [the avatar study](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#angles) the maker describes a failed revision at level 6 and gives more specific examples at level 9. In [Storm Passage](https://github.com/0xGoldTooth/storm-passage/blob/d19e7d594603a177ae038a84e8d442b9b40ba220/prompt.md) the brief lives inside the project, at the same commit as the code. See the [project files](../data/project-prompts.tsv) for the distinction from community transcriptions.
+
 Switch to [all reviewed replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=thread&sort=saves) for demo links, code and process notes as well. The tabs count distinct works by original post ID within the selected filters. A single work can appear in several tabs. The reply timeline uses the posting time encoded in each public X ID. Open the verification times to see when each source was read.
 
 - [Shibuya Afterglow](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&q=2131953259095204072) has separate replies for the brief, the maker’s process and the live game.
@@ -65,7 +69,7 @@ The [frame map](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?la
 
 ## Prompt files
 
-[Prompt file](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=prompt&sort=saves) opens a community transcription at a specific [MotionVideo repository revision](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design). The [manifest](../data/prompt-paths.tsv) matches X post ID, handle, model label, a nonempty prompt field and a corresponding nonempty Markdown file in the Git tree. Topic hints use the same catalog. This checks the reference only. Confirm whether the text was shared by the creator, whether it is complete and whether you can reuse it. The broader Flowith prompt signal has a separate filter. No third-party prompt text is embedded in the page.
+[Prompt file](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=prompt&sort=saves) combines two sources. Creator briefs open in the same revision as the project code. A community transcription opens at a specific [MotionVideo repository revision](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design). The [manifest](../data/prompt-paths.tsv) matches X post ID, handle, model label, a nonempty prompt field and a corresponding nonempty Markdown file in the Git tree. Topic hints use the same catalog. This checks the reference only. Confirm whether the text was shared by the creator, whether it is complete and whether you can reuse it. The broader Flowith prompt signal has a separate filter. No third-party prompt text is embedded in the page.
 
 ## My list
 
@@ -138,6 +142,10 @@ Pass `--source motionvideohq/awesome-gpt-6-3-astra-motion-design` to `scripts/le
 
 [评论区提示词](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=reply&sort=saves)展示作品原帖，点「看提示词回复」打开同一账号在评论区贴出的具体指令。通过 FxEmbed 分别读取公开讨论串与回复，核对账号、帖子编号、上下文和指令内容。[核对记录](../data/replies.tsv)保留两次读取的时间和中英文摘要。只说稍后分享、询问提示词或仅附提示词网站链接的回复不计入这个筛选。发帖者有时会沿用他人的提示词，也可能只给出第一轮指令。原帖和回复的热度分开记录，不保证已看完全部评论或取得所有输入素材。
 
+[楼中楼](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=nested&sort=saves)只收逐层查过父帖的回复。直接回复原帖算第 1 层。[路径记录](../data/reply-traces.tsv)按从浅到深的顺序列出原帖之后的公开编号，最后一个是目标回复。时间取核对这条路径用到的最后一次读取。没有层数标记的回复暂未公开路径。
+
+[角色建模手记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#angles)里，作者在第 6 层讲失败的修改，到第 9 层才贴出更细的指令示例。[Storm Passage 的提示词](https://github.com/0xGoldTooth/storm-passage/blob/d19e7d594603a177ae038a84e8d442b9b40ba220/prompt.md)放在游戏工程里，链接固定到和源码相同的提交。[作者提供的工程文件](../data/project-prompts.tsv)和社区整理的文本单独记录。
+
 [作者回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=thread&sort=saves)还可以按体验链接、源码和制作说明筛选。各组按筛选范围内的作品原帖 ID 去重，一项作品可以同时出现在多组。点开条目，按 X 编号对应的发布时间查看回复，展开「查看核对时间」可查每项记录的取样时间。
 
 - [涩谷雨夜驾驶](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&q=2131953259095204072)的作者先后给出提示词、迭代方法和体验链接。
@@ -178,7 +186,7 @@ M 表示通过 FxEmbed 接口读取的公开统计，时间为取数时刻，可
 
 「复查后达标」只比较同一条帖子在 FxEmbed 的两次完整计数。最早一次三项都未超过门槛，最新一次至少一项超过门槛，并且该项采用这次的实测值。展开行可见每项增减和两个取数时间。本次优先复查接近门槛的帖子，不能用这个样本估计全站增长率。缓存会影响数值，取数时刻也不能当成越线时刻。
 
-「含提示词文件」进入 MotionVideo 社区整理的固定版本。按原帖 ID、作者账号、模型名称、非空提示词字段和对应文件作了匹配。尚未逐一验证文字是否完整、是否来自原作者。只有「提示词线索」标签的条目则来自 Flowith 的提示词字段。使用前请核实原帖和授权。
+「含提示词文件」有两种来源。作者提示词文件和工程源码在同一次提交里。社区整理的提示词文件链接到 MotionVideo 的固定版本。按原帖 ID、作者账号、模型名称、非空提示词字段和对应文件作了匹配。尚未逐一验证文字是否完整、是否来自原作者。只有「提示词线索」标签的条目则来自 Flowith 的提示词字段。使用前请核实原帖和授权。
 
 对只提供 GitHub Pages 地址的帖子，我们按域名和项目路径查找公开仓库，核对是否启用了 Pages，并用主页链接、README 或 HTML 标题交叉核实。详情标明匹配依据，不能仅凭地址认定发帖人就是仓库维护者。
 

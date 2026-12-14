@@ -166,6 +166,14 @@ with (DATA/'labels.tsv').open() as f:
 reply_kinds=('prompt','source','demo','process')
 threads={}
 reply_ids=set()
+traces={}
+with (DATA/'reply-traces.tsv').open() as f:
+    for trace in csv.DictReader(f,delimiter='\t'):
+        key=trace['reply']
+        chain=trace['path'].split(',')
+        assert key not in traces and chain[-1]==key
+        assert all(re.fullmatch(r'\d{19}',b) and a<b for a,b in zip([trace['post']]+chain,chain))
+        traces[key]=(trace['post'],dict(path=chain,traceRead=trace['checked']))
 with (DATA/'replies.tsv').open() as f:
     for e in csv.DictReader(f,delimiter='\t'):
         row=items[e['post']]
@@ -177,6 +185,10 @@ with (DATA/'replies.tsv').open() as f:
         row['topic']=e['topic']
         item=dict(kind=kind,url='https://x.com/'+row['by']+'/status/'+e['reply'],
                   threadRead=e['threadRead'],replyRead=e['replyRead'],note=[e['en'],e['zh']])
+        if e['reply'] in traces:
+            root,evidence=traces.pop(e['reply'])
+            assert root==row['id'] and evidence['traceRead']>=max(e['threadRead'],e['replyRead'])
+            item.update(evidence)
         if kind in ('demo','source'):
             field='demo' if kind=='demo' else 'code'
             target=e['resource']
@@ -188,6 +200,7 @@ with (DATA/'replies.tsv').open() as f:
             assert kind=='demo'
             item['htmlAt']=e['html']
         threads.setdefault(e['post'],[]).append(item)
+assert not traces,'Reply path does not match a published reply'
 for key,links in threads.items():
     # Keep authorReply as the main shortcut for readers of earlier snapshots.
     links.sort(key=lambda a:(reply_kinds.index(a['kind']),a['url']))
@@ -267,6 +280,15 @@ if (DATA/'prompt-paths.tsv').exists():
             assert re.fullmatch('[a-f0-9]{40}',sha) and re.fullmatch('[A-Za-z0-9_-]{1,100}',slug)
             items[key]['motion']=terms.split(',')
             items[key]['promptLink']='https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/'+sha+'/prompts/'+slug+'.md'
+# Creator-published files have a different provenance from community transcriptions.
+with (DATA/'project-prompts.tsv').open() as fh:
+    for f in csv.DictReader(fh,delimiter='\t'):
+        r=items[f['post']]
+        assert r['revision']['sha']==f['sha'] and not r.get('promptLink')
+        assert re.fullmatch(r'(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+[.](?:md|txt)',f['file'])
+        r['promptLink']=r['revision']['url'].replace('/tree/','/blob/')+'/'+f['file']
+        r['projectPrompt']=True
+        r['motion']=[]
 for decision in reviewed:
     field=decision['skip']
     assert field in ('post','code','demo') and decision['reason']

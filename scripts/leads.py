@@ -15,6 +15,8 @@ p.add_argument('--source',help='Restrict discovery to one repository in the sour
 p.add_argument('--import-checked',action='store_true')
 args=p.parse_args()
 catalog={
+'xuanjia-liu/gpt-6.3-astra':'data.js',
+'Fangx-AI/fx-promo':'data/films.json',
 'motionvideohq/awesome-gpt-6-3-astra-motion-design':'README.md',
 'VR-Jobs/ChatGPT-6.3-Astra-1000-Video-Prompts':'README.md',
 'momozi1996/awesome-gpt-6.3-astra-games':'README.md',

@@ -89,6 +89,10 @@ form{margin:16px 0 12px}
 #extra{padding:12px 0 2px}#extra[hidden]{display:none}
 #more{color:var(--leaf);font-size:14px;font-weight:550;min-height:34px;padding:0 8px}
 .reply-note{font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 7px}
+.reply-depth{font-weight:600;font-size:12px;color:var(--leaf);white-space:nowrap}
+.reply-note .reply-depth{margin-inline-end:4px}
+.thread .reply-parent{font-size:13px;margin-inline-end:12px}
+#nested-guide{font-size:13px;line-height:1.5;color:var(--muted);margin:2px 0 12px}
 .links a{white-space:nowrap}
 #coverage{margin-top:10px}
 @media(max-width:820px){
@@ -130,6 +134,10 @@ form{margin:16px 0 12px}
  #reply-types button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;min-width:39px;min-height:45px;padding:5px 2px}
  .thread .reply-heading{flex-direction:column}
 }
+@media(max-width:420px){
+ #reply-types:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px}
+ #reply-types button{flex-direction:row;justify-content:center;min-width:0;min-height:40px;gap:5px}
+}
 .thread .reply-dates{font-size:12px;margin:14px 0 0}
 .reply-dates summary{display:list-item;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
 .reply-dates p{max-width:none}
@@ -153,6 +161,7 @@ form{margin:16px 0 12px}
 <div class="filter-row"><div class="tabs"></div><button id="more" aria-expanded="false" aria-controls="extra"></button></div>
 <div id="extra" hidden></div>
 <div id="reply-types" role="group" hidden></div>
+<p id="nested-guide" hidden></p>
 <p id="coverage" hidden></p>
 <div class="shelfbar">
 <button id="shelf" class="tab"></button><span id="memory"></span>
@@ -352,7 +361,9 @@ function expand(r){
     if(r.htmlAt)notes.append(cell('p','',T('Author-linked Pages URL returned HTML on ','仓库说明列出的 Pages 地址已返回 HTML，检查时间 ')+r.htmlAt.replace('T',' ')+T('. Gameplay and the deployed revision remain unverified.','。尚未验证实际交互或部署版本。')))
     else notes.append(cell('p','',T('The repository reference resolved at that time. We have not run this revision.','已核对仓库版本。尚未运行该版本。')))
   }
-  if(r.promptLink){
+  if(r.projectPrompt){
+    notes.append(cell('p','',T('The creator included the brief with the project. The link opens the same commit as the code.','作者把提示词放在工程中。这里打开的提示词文件和源码来自同一次提交。')))
+  }else if(r.promptLink){
     notes.append(cell('p','',T('MotionVideo community transcript. Compare it with the X post before reuse.','MotionVideo 社区整理的提示词。使用前请回到 X 原帖核对内容与授权。')))
     const practice=cell('p')
     for(const key of r.motion||[])if(variations[key]){
@@ -431,11 +442,11 @@ function render(){
     if(r.demo)links.append(link(T('Demo','体验'),r.demo))
     if(r.code)links.append(link(T('Code','源码'),r.code))
     if(r.revision)links.append(link(T('Pinned ','固定版 ')+r.revision.sha.slice(0,7),r.revision.url))
-    if(r.promptLink)links.append(link(T('Prompt file','提示词文件'),r.promptLink))
+    if(r.promptLink)links.append(link(r.projectPrompt?T('Creator’s brief','作者提示词文件'):T('Prompt file','提示词文件'),r.promptLink))
     else if(r.briefSignal&&r.authorReply?.kind!=='prompt')links.append(cell('span','',T('Prompt signal','提示词线索')))
     links.append(pinButton(r))
     left.append(meta,name)
-    if(inThreads()&&reply)left.append(cell('p','reply-note',T(...reply.note)))
+    if(inThreads()&&reply)left.append(replySummary(reply))
     left.append(links);main.append(left)
     for(let k of ['likes','saves','replies','views']){
       let num=cell('div','num'+(r.hits.includes(k)?' hit':''),(r.via[k]==='E'?'≈':'')+fmt(r[k]))

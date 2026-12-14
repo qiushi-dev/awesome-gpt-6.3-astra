@@ -11,6 +11,7 @@ const threadScopes={
  'reply-demo':['demo','Demos','体验'],
  'reply-source':['source','Code','源码'],
  'reply-process':['process','Process','过程'],
+ nested:['nested','Nested','楼中楼'],
  thread:['','All','全部']
 }
 const conversation=new Map(),replyOwners=new Map()
@@ -27,17 +28,37 @@ for(const row of rows){
 }
 const repliesFor=r=>conversation.get(r.id)||[]
 const inThreads=()=>Object.hasOwn(threadScopes,feature)
+const nested=a=>a.path?.length>1
+const inScope=(a,kind)=>kind==='nested'?nested(a):!kind||a.kind===kind
 const threadFeatures=Object.fromEntries(Object.entries(threadScopes).map(([key,[kind]])=>[
- key,r=>repliesFor(r).some(a=>!kind||a.kind===kind)
+ key,r=>repliesFor(r).some(a=>inScope(a,kind))
 ]))
 function shortcut(r){
  const kind=threadScopes[feature]?.[0]
+ if(kind==='nested'){
+  const options=repliesFor(r).filter(nested)
+  // Show the most deeply nested prompt in preference to a production note.
+  return options.sort((a,b)=>Number(b.kind==='prompt')-Number(a.kind==='prompt')||b.path.length-a.path.length)[0]
+ }
  return kind?repliesFor(r).find(a=>a.kind===kind):r.authorReply
+}
+function depthLabel(a){
+ if(!a.path)return ''
+ return a.path.length===1?T('Direct reply','直接回复'):T('Level '+a.path.length,'第 '+a.path.length+' 层')
+}
+function replySummary(a){
+ const p=cell('p','reply-note')
+ if(nested(a))p.append(cell('span','reply-depth',depthLabel(a)),' ')
+ p.append(T(...a.note))
+ return p
 }
 function replyTime(a){return new Date(a.ms).toISOString().slice(0,19).replace('T',' ')+' UTC'}
 function showScopes(candidates){
  const box=$('#reply-types')
  box.hidden=!inThreads()
+ const guide=$('#nested-guide')
+ guide.hidden=feature!=='nested'
+ if(!guide.hidden)guide.textContent=T('Only verified chains appear here. A direct reply is level 1. Open a work to see the preceding post.','这里只列出逐层核对过的回复。直接回复原帖算第 1 层，展开作品可看上一层。')
  const main=$('.tabs [data-key=reply]')
  main.textContent=inThreads()?T('Author replies','作者回复'):T('Prompt replies','评论区提示词')
  main.setAttribute('aria-pressed',String(inThreads()))
@@ -70,6 +91,15 @@ function replyTimeline(r){
   head.append(link(T(...replyTypes[a.kind]),a.url),time)
   li.append(head,cell('p','',T(...a.note)))
   const evidence=cell('p','dates',T(...replyTypes[a.kind])+' · FxEmbed · '+T('Thread ','讨论串 ')+a.threadRead+T(' · reply ',' · 回复 ')+a.replyRead)
+  if(a.path){
+   head.append(cell('span','reply-depth',depthLabel(a)))
+   evidence.append(T(' · Chain verified ',' · 逐层核对 ')+a.traceRead)
+   if(nested(a)){
+    const parent=link(T('Previous reply','看上一层'),'https://x.com/i/status/'+a.path.at(-2))
+    parent.className='reply-parent'
+    li.append(parent)
+   }
+  }
   if(a.resource){
    const target=link(a.kind==='source'?T('Repository','打开仓库'):T('Open demo','在线体验'),a.resource)
    li.append(target)

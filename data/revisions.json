@@ -1,4 +1,9 @@
 {
+  "https://github.com/0xGoldTooth/storm-passage": {
+    "checked": "2026-12-14T07:51:57Z",
+    "readme": true,
+    "sha": "d19e7d594603a177ae038a84e8d442b9b40ba220"
+  },
   "https://github.com/0xkernveil/Rift": {
     "checked": "2026-12-14T01:01:17Z",
     "readme": true,
@@ -28,6 +33,11 @@
     "checked": "2026-12-14T00:59:19Z",
     "readme": true,
     "sha": "2a05bebd0162566b0a06ee40368dea1f7d6c3afc"
+  },
+  "https://github.com/JimGHTB12/cincinnati-1848": {
+    "checked": "2026-12-14T07:51:53Z",
+    "readme": true,
+    "sha": "246abb2735d98f00a412923f4a6333a98a6da5d5"
   },
   "https://github.com/JimLiu/taohuayuan": {
     "checked": "2026-12-13T19:50:13Z",

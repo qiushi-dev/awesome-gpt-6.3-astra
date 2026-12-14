@@ -38,8 +38,10 @@
 | [Shibuya Afterglow](https://x.com/SuguruKun_ai/status/2131953259095204072) | [Driving mechanics and visual direction](https://x.com/SuguruKun_ai/status/2131953276686049459) |
 | [A train at sea](https://x.com/alin_zone/status/2131582405899419696) | [A Blender brief for lighting, camera and export](https://x.com/alin_zone/status/2131588082101297499) |
 | [Bellmore](https://x.com/theo/status/2131600272317468776) | [An open world built around bells](https://x.com/theo/status/2131600403985002533) |
+| [One face, different views](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#angles) | [A revision that went wrong](https://x.com/hajimetwi3/status/2132230693589757973) · [Level 9 examples](https://x.com/hajimetwi3/status/2132371267747721228) |
+| [Storm Passage](https://x.com/0xGoldTooth/status/2132183321002029304) | [Boat controls and spray](https://github.com/0xGoldTooth/storm-passage/blob/d19e7d594603a177ae038a84e8d442b9b40ba220/prompt.md) · [Source reply](https://x.com/0xGoldTooth/status/2132183323908915303) |
 
-[Browse reply prompts](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [Read the project stories](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [Try the replay notebook](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
+[Browse reply prompts](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [Nested replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=nested&sort=saves) · [Read the project stories](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [Try the replay notebook](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
 
 ## Find prompts on RedNote
 
@@ -108,8 +110,10 @@ An independent collection built with Codex. Reconstruction prompts describe the 
 | [雨中的涩谷街头](https://x.com/SuguruKun_ai/status/2131953259095204072) | [驾驶玩法和画面要求](https://x.com/SuguruKun_ai/status/2131953276686049459) |
 | [海上列车](https://x.com/alin_zone/status/2131582405899419696) | [海岸场景、光照、运镜与导出](https://x.com/alin_zone/status/2131588082101297499) |
 | [Bellmore](https://x.com/theo/status/2131600272317468776) | [让钟声贯穿开放世界的原始指令](https://x.com/theo/status/2131600403985002533) |
+| [同一张脸，多角度检查](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#angles) | [第 6 层的失败尝试](https://x.com/hajimetwi3/status/2132230693589757973) · [第 9 层的具体指令](https://x.com/hajimetwi3/status/2132371267747721228) |
+| [Storm Passage](https://x.com/0xGoldTooth/status/2132183321002029304) | [驾驶与浪花要求](https://github.com/0xGoldTooth/storm-passage/blob/d19e7d594603a177ae038a84e8d442b9b40ba220/prompt.md) · [作者的源码回复](https://x.com/0xGoldTooth/status/2132183323908915303) |
 
-[查看全部提示词回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=reply&sort=saves) · [创作手记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh) · [复现实验簿](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh)
+[查看全部提示词回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=reply&sort=saves) · [楼中楼](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=nested&sort=saves) · [创作手记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh) · [复现实验簿](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh)
 
 ## 在小红书找提示词
 
@@ -178,8 +182,10 @@ npm test
 | [雨の渋谷を走る](https://x.com/SuguruKun_ai/status/2131953259095204072) | [ゲームの操作と見た目の指示](https://x.com/SuguruKun_ai/status/2131953276686049459) |
 | [海上列車](https://x.com/alin_zone/status/2131582405899419696) | [光、カメラ、書き出しの指定](https://x.com/alin_zone/status/2131588082101297499) |
 | [Bellmore](https://x.com/theo/status/2131600272317468776) | [鐘を軸にしたオープンワールドの指示文](https://x.com/theo/status/2131600403985002533) |
+| [角度を変えて顔を確認](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#angles) | [6 階層目の失敗例](https://x.com/hajimetwi3/status/2132230693589757973) · [9 階層目の指示例](https://x.com/hajimetwi3/status/2132371267747721228) |
+| [Storm Passage](https://x.com/0xGoldTooth/status/2132183321002029304) | [操船と波しぶきの指定](https://github.com/0xGoldTooth/storm-passage/blob/d19e7d594603a177ae038a84e8d442b9b40ba220/prompt.md) · [作者のソース返信](https://x.com/0xGoldTooth/status/2132183323908915303) |
 
-[返信のプロンプト一覧](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [制作ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [再現ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
+[返信のプロンプト一覧](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [返信をたどる](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=nested&sort=saves) · [制作ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [再現ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
 
 ## 小紅書でプロンプトを探す
 
