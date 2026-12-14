@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f0">
+<title>Make a gallery · Astra Studies</title>
+<meta name="description" content="Select interactive experiments and community projects. Share a curated gallery and generate a GitHub README.">
+<meta property="og:title" content="Your own gallery · Astra Studies">
+<meta property="og:description" content="Browse a collection of GPT-6.3 Astra projects, then publish a collection of your own.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/share.jpg">
+<style>
+:root{--page:#f7f6f0;--paper:#fffefa;--ink:#112f2a;--muted:#4a645e;--warm:#a13d17;--line:#cfd8ce;--serif:Georgia,"Songti SC",serif;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,a{color:inherit;font:inherit;touch-action:manipulation}
+button{padding:0;color:inherit;background:none;border:0}
+a,button,select{cursor:pointer}a{text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #c45e22;outline-offset:3px}
+main,header,footer{width:min(92%,1224px);margin:auto}
+header,footer,.spread,.group,.actions,.move,.tags,.edit-title,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{height:74px;border-bottom:1px solid var(--line);font-size:14px}
+.brand{font:normal 26px/1 var(--serif);letter-spacing:-1px}
+header .group{gap:24px}
+#lang{padding:6px 15px;border:1px solid #a9b7af;border-radius:24px}
+h1,h2,h3,p{margin:0}
+h1,.edit-title input{min-width:0;max-width:100%;font:normal clamp(42px,4.4vw,68px)/1.1 var(--serif);letter-spacing:-.047em;text-wrap:balance;overflow-wrap:anywhere}
+h2{font:normal clamp(28px,3.1vw,38px)/1.2 var(--serif);letter-spacing:-.03em}
+:lang(zh-CN) :is(h1,h2,.edit-title input){letter-spacing:.005em;font-weight:600;line-height:1.23}
+#intro{padding:37px 0 23px}
+.kicker,.tags{font:600 12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--warm);text-transform:uppercase}
+.kicker{margin:0 0 12px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.actions{justify-content:flex-start;gap:9px;flex:none;max-width:100%}
+.primary,.secondary,.plain,.action{display:inline-flex;align-items:center;justify-content:center;line-height:1.2;font-size:14px;font-weight:550;border-radius:9px;border:1px solid transparent;padding:12px 17px;min-height:44px}
+.primary{background:var(--ink);color:var(--paper)}
+.primary:not(:disabled):hover{background:#285f52;text-decoration:none}
+.secondary{background:var(--paper);border-color:#b2bfb6}
+.secondary:not(:disabled):hover,#lang:hover{border-color:var(--ink);text-decoration:none}
+.plain,.action{color:var(--warm);padding-inline:4px}
+.action{min-height:32px;padding-block:4px}
+.plain:hover,.action:hover{text-decoration:underline;text-underline-offset:4px}
+.edit-title{min-width:0;flex:1;max-width:740px;position:relative;border-bottom:1px dashed #849b8f}
+.edit-title input::placeholder{color:#37564c;opacity:.88}.edit-title input{border:0;background:none;min-width:0;width:100%;padding:2px 42px 5px 0;max-width:100%;font-size:clamp(32px,3.7vw,48px)}
+.edit-title svg{position:absolute;right:5px;top:50%;transform:translateY(-50%);pointer-events:none}
+#lead,.muted,.helper{color:var(--muted);text-wrap:pretty}
+#lead{margin-top:13px;font-size:15px}
+#lead a{color:var(--warm)}
+#wall,#choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px 18px}
+#wall{margin-bottom:24px}
+.piece{min-width:0;position:relative}
+.cover{aspect-ratio:8/5;background:#10342e;display:block;overflow:hidden;border-radius:11px;position:relative}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .rank,.cover .open{position:absolute;border-radius:30px;color:white;background:#082824dd;display:grid;place-items:center;min-width:30px;height:29px;top:11px;left:11px;font:500 13px ui-monospace,monospace;border:1px solid #fffc}
+.cover .open{top:auto;left:auto;bottom:10px;right:10px;width:31px;height:31px;background:#fffbed;color:var(--ink);font-size:17px}
+.piece h3{font-weight:620;font-size:18px;letter-spacing:-.02em;line-height:1.35;margin-top:10px;overflow-wrap:anywhere}
+.piece p,.piece small{font-size:14px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.piece p{margin:7px 0}
+.move{gap:5px;margin-top:10px;flex-wrap:nowrap}
+.move button{border-radius:7px;min-width:38px;height:36px;border:1px solid #bdc9bd;background:#fffefa;font-size:19px}
+.move button:last-child{margin-left:auto;color:var(--warm)}
+.move button:not(:disabled):hover{border-color:var(--ink)}
+#editor{margin:26px 0 55px;border-top:1px solid var(--line);padding-top:23px}
+#toolbar{margin:19px 0 20px;gap:12px}
+.control{width:min(42%,360px);min-width:200px;background:var(--paper);border:1px solid #b3c1b7;border-radius:10px;min-height:44px;padding:9px 15px}
+#filters{display:flex;gap:4px;flex-wrap:wrap}
+#filters button{padding:9px 14px;min-height:41px;border:1px solid transparent;font-size:14px;font-weight:560;border-radius:30px}
+#filters button[aria-pressed=true]{color:white;background:var(--ink)}
+#choices{grid-template-columns:repeat(6,minmax(0,1fr));gap:19px 16px}
+.candidate{position:relative;text-align:left;min-width:0;align-self:start}
+.candidate .cover{border-radius:8px}
+.candidate strong,.candidate small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.candidate strong{margin-top:6px;font-size:15px;font-weight:580}
+.candidate small{font-size:12px;color:var(--muted)}
+.candidate .open{font-size:21px;box-shadow:0 1px 6px #0003;width:29px;height:29px;bottom:auto;top:7px;right:7px}
+.candidate[aria-pressed=true] .cover{outline:3px solid #13715c;outline-offset:2px}
+.candidate[aria-pressed=true] .open{background:#0a6956;color:white;font-size:17px}
+.candidate:hover:not(:disabled) strong{color:var(--warm)}
+#tray{display:flex;align-items:center;justify-content:space-between;padding:17px 19px;gap:14px;background:#e9eee6;border-radius:10px}
+#tray .group{gap:12px}
+#empty,#none{padding:22px;font-size:16px;color:var(--muted);grid-column:1/-1;text-align:center;border:1px dashed #aec0b0;border-radius:12px}
+#publishing{padding:24px 0 36px;border-top:1px solid var(--line)}
+#publishing p{max-width:760px;margin-top:9px;font-size:15px}
+#publishing .actions{width:100%;margin:16px 0 13px}
+#steps{padding-left:22px;font-size:14px;max-width:740px}
+#steps li{padding-left:5px;margin-bottom:8px}
+#steps a,.helper a{color:var(--warm);text-decoration:underline;text-underline-offset:3px}
+#status{position:fixed;z-index:10;bottom:23px;left:50%;transform:translateX(-50%);padding:11px 20px;background:#0a302a;color:white;box-shadow:0 3px 18px #0002;max-width:92vw;width:max-content;font-size:14px;border-radius:10px;pointer-events:none}
+#status:empty{display:none}
+#manual{display:block;margin:9px 0 12px;width:100%;font:13px/1.5 ui-monospace,monospace;padding:14px;background:white;color:var(--ink);border-radius:8px}
+footer{font-size:13px;color:var(--muted);padding:24px 0 40px;gap:8px;border-top:1px solid var(--line)}
+footer a{font-weight:600;color:var(--warm)}
+[hidden]{display:none!important}
+@media(max-width:940px){.heading{flex-wrap:wrap;gap:12px}.edit-title{flex-basis:100%;max-width:100%}#choices{grid-template-columns:repeat(4,minmax(0,1fr))}#intro{padding:26px 0 20px}}
+@media(max-width:740px){
+ header{height:60px}.brand{font-size:22px}header .group{gap:13px}
+ #wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 13px}
+ #choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 13px}
+ #lead,.muted{font-size:14px}
+ .piece h3{font-size:16px}.piece p,.piece small{font-size:13px}
+ .spread{gap:9px}.primary,.secondary,.plain{font-size:14px;padding:9px 12px}
+ #tray{padding:12px;flex-wrap:wrap;gap:6px}#tray .group{gap:6px}
+ #toolbar{gap:8px}.control{width:100%}
+ #filters{justify-content:space-between;width:100%}
+ .candidate .open{min-width:25px;height:25px;width:25px;top:5px;right:5px}
+ .move{margin-top:6px}
+ .cover .rank{height:24px;min-width:24px;top:7px;left:7px}
+ .cover .open{min-width:26px;height:26px}
+}
+@media(max-width:490px){
+ #choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lang{padding:4px 11px}#repo{font-size:13px}.actions{gap:8px}
+ #filters button{font-size:13px;padding:8px 9px}
+ .move button{min-width:35px}
+ .piece p{font-size:13px}
+ #tray .group{gap:10px}
+ h1{font-size:36px}
+ #lead{margin-top:11px}
+}
+@media(max-width:365px){.brand{font-size:20px}header .group{gap:10px}.primary,.secondary,.plain{font-size:13px;padding:8px 10px}#lang{font-size:13px}#filters button{padding:7px 6px}.move button{min-width:32px}.piece h3{font-size:15px}}
+</style>
+<header>
+ <a id="home" class="brand" href="index.html">Astra Studies</a>
+ <div class="group"><a id="repo" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a><button id="lang"></button></div>
+</header>
+<main>
+ <section id="intro">
+  <p class="kicker" id="label"></p>
+  <div class="heading">
+   <label id="titleInput" class="edit-title"><input maxlength="52" id="title" autocomplete="off" spellcheck="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 16 13-13 4 4L8 20l-5 1Z M14 6l4 4"/></svg></label>
+   <h1 id="name"></h1>
+   <div class="actions"><button class="secondary" id="mode"></button><button class="primary" id="share"></button>
+    <a class="plain" id="goPublish" href="#publish"></a></div>
+  </div>
+  <p id="lead"></p>
+ </section>
+ <section id="wall" aria-labelledby="label"></section>
+ <section id="tray">
+  <div class="group"><strong id="count" aria-live="polite"></strong><small id="hint" class="muted"></small></div>
+  <div class="group"><button class="action" id="example"></button><button class="action" id="clear"></button></div>
+ </section>
+ <section id="editor">
+  <div class="spread"><h2 id="chooseTitle"></h2><span id="total" class="muted"></span></div>
+  <div class="spread" id="toolbar"><input id="query" type="search" class="control"><div id="filters" role="group"></div></div>
+  <div id="choices"></div>
+ </section>
+ <section id="publishing">
+  <h2 id="repoTitle"></h2>
+  <p id="about" class="muted"></p>
+  <div class="actions"><button id="copy" class="primary"></button><button id="download" class="secondary"></button><a id="fork" class="plain" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/fork" target="_blank" rel="noreferrer"></a></div>
+  <textarea id="manual" hidden readonly rows="5" aria-label="Markdown"></textarea>
+  <ol class="muted" id="steps"></ol>
+  <p class="helper" id="privacy"></p>
+ </section>
+</main>
+<footer><span id="credit"></span><a id="footerLink"></a></footer>
+<div id="status" role="status"></div>
+<script>
+'use strict'
+const items=[{"id":"scroll","name":["Jade Passage","青绿行舟","翡翠の舟"],"by":"Astra Studies","type":"o","page":"play/scroll.html","hook":["Follow the red sail through layers of mist.","拖动群山，跟着朱帆穿过晨雾。"]},{"id":"phase","name":["Phase Garden","相位花园","位相の庭"],"by":"Astra Studies","type":"o","page":"play/phase.html","hook":["Listen for the moment 18 pendulums meet.","听十八枚摆锤在第六十秒重逢。"]},{"id":"drift","name":["Ghost Current","潜流","見えない潮流"],"by":"Astra Studies","type":"o","page":"play/drift.html","hook":["Find the manta ray before the water stops.","水流停下前，你能看见蝠鲼吗？"]},{"id":"echo","name":["Echo Height","听见弹跳","音で測る高さ"],"by":"Astra Studies","type":"o","page":"play/echo.html","hook":["Guess a ball’s height from its sound alone.","闭上眼，只凭落地声猜反弹高度。"]},{"id":"pool","name":["Lightwell","一池碎光","光の水庭"],"by":"Astra Studies","type":"o","page":"play/pool.html","hook":["Drop a ripple over a mosaic floor.","在马赛克池底投下一圈光纹。"]},{"id":"sand","name":["Starfall","星砂漏","星の砂時計"],"by":"Astra Studies","type":"o","page":"play/sand.html","hook":["Track one grain through two inversions.","翻转两次，追踪同一粒星砂。"]},{"id":"line","name":["Chalk","一线之差","ラインの判定"],"by":"Astra Studies","type":"o","page":"play/line.html","hook":["Call the shot. Then change the frame rate.","先判压线与否，再换帧率看回放。"]},{"id":"candy","name":["The Candy Box","糖果盲盒","キャンディの箱"],"by":"Astra Studies","type":"o","page":"play/candy.html","hook":["Find the one unlucky hand in 17 billion.","176 亿多种拿法，找出唯一会输的一把。"]},{"id":"compare","name":["Blind A/B","互动盲测","ブラインド比較"],"by":"Astra Studies","type":"o","page":"compare.html","hook":["Spot the missing rule in three pairs.","对照三组画面，找出缺失的规则。"]},{"id":"p-remix","name":["Motion Remix","动态海报","動くポスター"],"by":"@redkendl","type":"x","page":"index.html","hash":"#case-remix","hook":["Step from frame 609 to 610. A new drawing function takes over the entire poster.","从第 609 帧走到 610 帧，看整张海报如何交给下一段绘图程序。"]},{"id":"p-station","name":["Kōenji Station","高圆寺站","高円寺駅"],"by":"@norio","type":"x","page":"index.html","hash":"#case-station","hook":["Walk down the platform, then press T. Compare the same view a century apart.","沿站台向前走，按 T 切换年代。在同一机位找出百年间的变化。"]},{"id":"p-guitar","name":["Little Wing","现场吉他课","ギターの演奏分析"],"by":"@gakonst","type":"x","page":"index.html","hash":"#case-guitar","hook":["Slow the lesson down. Does the first change of fingering land on the same beat as the tab?","把教学片段放慢。第一次换指和六线谱标注落在同一拍吗？"]},{"id":"p-forest","name":["Cloud Forest","云雾林展箱","雲霧林の展示室"],"by":"@RobinDenmark","type":"x","page":"index.html","hash":"#case-forest","hook":["Start at the glass, then zoom into a leaf. The maker’s brief includes checks for both distances.","先隔着玻璃看全景，再放大到叶片。作者给远近两个尺度都写了验收条件。"]},{"id":"p-afterrain","name":["After the Rain","雨后归途","雨上がりの帰り道"],"by":"@Guxingbaby","type":"x","page":"index.html","hash":"#case-afterrain","hook":["Choose 开始漫步 to enter the film’s landscape. Use Space to cruise or walk the path with WASD.","看完 18 秒短片，点“开始漫步”走进田埂。空格巡航，WASD 自己走。"]},{"id":"p-lastdrop","name":["Last Drop","最后一滴","最後の一滴"],"by":"@Vexo200","type":"x","page":"index.html","hash":"#case-lastdrop","hook":["Run the game. Can you fill up at the lake twice? Compare the scene with the long brief and the author’s note about later edits.","点 Run game，试试在湖面完成两次取水。再看长提示词和作者补充的后期修整。"]},{"id":"p-pcatlas","name":["PC Atlas","拆开电脑","PC の内部"],"by":"@Mmdrezafl","type":"x","page":"index.html","hash":"#case-pcatlas","hook":["Select Graphics card, then Explode. Find the power cable before pressing Assemble.","点 Graphics card 再点 Explode。找到显卡供电线，按 Assemble 装回去。"]},{"id":"p-sonomika","name":["SonomikaAble","音轨变画面","音と映像の同期"],"by":"@Voltaine1","type":"x","page":"index.html","hash":"#case-sonomika","hook":["Start with the Interlock patch. The local setup calls for Windows, Python and Ableton Live with a remote script.","从 Interlock 示例看起。连接音轨需要 Windows、Python、Ableton Live 和配套脚本。"]},{"id":"p-shibuya","name":["Shibuya at Night","雨夜涩谷","雨の渋谷"],"by":"@SuguruKun_ai","type":"x","page":"index.html","hash":"#case-shibuya","hook":["Compare the driving instructions with the wet street. Watch the reflections as a car passes.","对照驾驶指令看雨后街景，盯住车辆经过时路面上的倒影。"]},{"id":"p-kun","name":["From Fin to Wing","鲲化为鹏","鯤から鵬へ"],"by":"@lanshu","type":"x","page":"index.html","hash":"#case-kun","hook":["Find the last frame that looks like a fish. The creator published the brief in a later post.","找到最后一帧还能看出鱼的画面。原作者在后续帖子里放出了指令。"]},{"id":"p-pool","name":["Afterlight","光影泳池","光のプール"],"by":"@Dimillian","type":"x","page":"index.html","hash":"#case-pool","hook":["Step away from the opening view. Which bands of light stick to the tiles as you move?","离开开场的机位，看哪些亮纹仍然贴在瓷砖上。"]},{"id":"p-boat","name":["Storm Run","风暴渔船","嵐の漁船"],"by":"@prasenx","type":"x","page":"index.html","hash":"#case-boat","hook":["Use a second camera to tell a pitching deck from a moving horizon. Check the same swell twice.","换个机位再看同一道浪，分清是甲板倾斜还是地平线在动。"]},{"id":"p-garden","name":["Peach Blossom","桃花源记","桃源郷"],"by":"@dotey","type":"x","page":"index.html","hash":"#case-garden","hook":["The prompt was reconstructed after the film. Compare each camera move with the published scene.","这份参考指令由作者在成片后反推。可以沿片中的镜头运动逐段对照。"]},{"id":"p-metro","name":["Paris Métro","巴黎地铁","パリの地下鉄"],"by":"@Dimillian","type":"x","page":"index.html","hash":"#case-metro","hook":["Try driver and passenger views. Compare the order of the station announcement and the doors opening.","分别从司机和乘客视角进站，检查报站和开门的先后次序。"]},{"id":"p-glass","name":["Liquid Glass","玻璃界面","ガラスの画面"],"by":"@jaimintf","type":"x","page":"index.html","hash":"#case-glass","hook":["The same onboarding task went to several models. Check legibility on both bright and dark backgrounds.","同一份引导页任务交给多个模型。分别看亮处和暗处的文字是否清晰。"]},{"id":"p-car","name":["Linea GT","环道竞速","サーキット走行"],"by":"@skirano","type":"x","page":"index.html","hash":"#case-car","hook":["A reader asked for the first request. The driver’s brief and the later track list are in separate replies.","读者追问后，作者在下一层给出赛车指令。另一条回复列出了后续赛道。"]},{"id":"p-temple","name":["Sagrada Família","圣家堂年表","聖堂の建設史"],"by":"@krishnerkar","type":"x","page":"index.html","hash":"#case-temple","hook":["Choose one year and compare the towers in the build with the historical sources kept in its repository.","任选一年，数一数当时的塔楼，再去项目仓库找对应的历史材料。"]},{"id":"p-cloud","name":["Cloud Lab","云层实验室","雲の実験室"],"by":"@OdinLovis","type":"x","page":"index.html","hash":"#case-cloud","hook":["Hold the sun still. Vary the cloud density, then change only the light scattering and compare.","锁定太阳位置。先调云层密度，再单独调整光的散射，对照轮廓变化。"]},{"id":"p-keyboard","name":["Keyboard Skies","键盘上的逃亡","鍵盤を駆ける"],"by":"@kevin_t_ngo","type":"x","page":"index.html","hash":"#case-keyboard","hook":["The maker separates time to first play from the time spent finishing both the game and its trailer.","首个能玩的版本和游戏加预告片的成品分别花了多久？作者在回复里拆开了时间。"]},{"id":"p-goal","name":["Goal Replay","进球复盘","ゴールの分析"],"by":"@TheMoustafa_","type":"x","page":"index.html","hash":"#case-goal","hook":["Pause on a pass. When the camera pans, do the arrows stay on the right players?","在传球前暂停。画面横移后，战术箭头还能跟住对应的球员吗？"]},{"id":"p-mountains","name":["Watershed","山河航拍","山河の空撮"],"by":"@LexnLin","type":"x","page":"index.html","hash":"#case-mountains","hook":["Follow a ridge through a transition. Use the public Python and GLSL source to locate the cut.","顺着山脊追一次转场，到公开的 Python 和 GLSL 代码里找对应镜头。"]},{"id":"p-tree","name":["TreeGen Studio","程序化造树","樹木の生成"],"by":"@SamGCoder","type":"x","page":"index.html","hash":"#case-tree","hook":["Vary one growth setting at a time. Check which branches keep their shape as the crown fills out.","一次只调一项生长参数。树冠变密时，观察哪些枝条还保留原来的形状。"]},{"id":"p-towers","name":["Aftershock","建筑坍塌模拟","建物の崩壊"],"by":"@mattshumer_","type":"x","page":"index.html","hash":"#case-towers","hook":["Compare two runs on the same map. Watch where movement begins and which parts remain connected.","在同一张地图观察两次变化，看哪里最先移动，哪些结构一直连在一起。"]},{"id":"p-music","name":["Music in Motion","从作曲到剪辑","作曲から編集へ"],"by":"@bravebass","type":"x","page":"index.html","hash":"#case-music","hook":["Listen for the first beat of the interlude. Find the cut nearest that beat and compare the timing.","先只听声音，记下间奏的第一拍。再打开画面，看最近的一刀剪在哪里。"]},{"id":"p-bath","name":["Sutro Baths","苏特罗浴场","スートロ浴場"],"by":"@sharifshameem","type":"x","page":"index.html","hash":"#case-bath","hook":["The first request reconstructed a lost bathhouse. The next pushed for realism. Compare the roof structure in both.","先复原消失的浴场，再提高真实感。对照两轮结果，看屋架结构有没有跟着改变。"]},{"id":"p-printer","name":["Print Lab","打印机拆解","プリンターの分解"],"by":"@cellinlab","type":"x","page":"index.html","hash":"#case-printer","hook":["Move the housing away from the frame. Follow the path of one component in the exploded view.","移开外壳，在爆炸视图中沿一个零件的移动路径找到它原来的位置。"]},{"id":"p-sundrive","name":["Sunflower Drive","向日葵公路","ひまわりの道"],"by":"@looper_in_time","type":"x","page":"index.html","hash":"#case-sundrive","hook":["The author explains the English request in Persian. Compare the road and field with that description.","作者用波斯语转述了英文要求。把道路和田野的画面与这段描述对照。"]},{"id":"p-hand","name":["Pen in Motion","遮挡书写实验","筆跡の推測"],"by":"@skalskip92","type":"x","page":"index.html","hash":"#case-hand","hook":["Watch the demonstration for frames that reveal a line of ink. Judge stroke order separately from final shape.","先找演示里有没有露出墨迹的帧。笔顺和最后的形状要分开看。"]},{"id":"p-echoes","name":["Vespers","沉水圣堂","水没した聖堂"],"by":"@TokenGremlin","type":"x","page":"index.html","hash":"#case-echoes","hook":["The reply asks for procedural architecture. Walk from the flooded court to the stonework and look for repeated details.","作者在回复里要求用程序生成建筑。从积水庭院走近石柱，检查纹理重复的位置。"]},{"id":"p-bounce","name":["Light from Below","画外反弹光","画面外の反射光"],"by":"@Dimillian","type":"x","page":"index.html","hash":"#case-bounce","hook":["Keep the floor out of frame. Change its color and check only the light returned to a wall. The prompt link opens this test.","把地板移出镜头，改地板颜色，只观察墙面反光。下方链接直达这条测试要求。"]},{"id":"p-street","name":["A Street in C++","街景十九镜","街の十九カット"],"by":"@studio_yebisu","type":"x","page":"index.html","hash":"#case-street","hook":["Pick a building edge and follow its shadow between cuts. The maker explains the custom renderer in a follow-up.","在切镜间跟住一条建筑边缘的阴影。作者在后续帖子里讲了自写渲染器的过程。"]},{"id":"p-trail","name":["Last Trace","消失的赛道","消えるコース"],"by":"@Avenoxai","type":"x","page":"index.html","hash":"#case-trail","hook":["The route skated on lap one determines what remains for lap two. Compare the request with the released code.","第一圈滑过的路线决定第二圈还剩下什么。可以把作者的原始要求与公开工程对照。"]},{"id":"p-glasshouse","name":["Crystal Palace","伦敦水晶宫","水晶宮"],"by":"@Dimillian","type":"x","page":"index.html","hash":"#case-glasshouse","hook":["Compare a span of roof with period drawings. The author splits scene assembly and frame rendering into separate estimates.","选一处拱顶和同期图纸核对跨度。作者把搭景和逐帧渲染的耗时拆开了。"]},{"id":"p-nightshift","name":["Database City","数据库夜班","データベースの街"],"by":"@samokhvalov","type":"x","page":"index.html","hash":"#case-nightshift","hook":["Follow one request through the city. See which scene element changes as a queue starts forming.","沿一条请求在城市里的路径往前看。排队刚开始时，哪个场景元素先变？"]},{"id":"p-chip","name":["Circuit Layers","电路板分层","基板のレイヤー"],"by":"@meishengsimon","type":"x","page":"index.html","hash":"#case-chip","hook":["The two replies specify deliverable files. Separate the digital design checks from any claims about fabricated hardware.","把两条回复要求的文件列出来。设计检查结果和实物测试记录要分开看。"]},{"id":"p-storm","name":["Canoe at Sea","雷暴独木舟","嵐のカヌー"],"by":"@jxnlco","type":"x","page":"index.html","hash":"#case-storm","hook":["The prompt specifies a non-interactive scene. Compare the change of sound above and below the surface.","作者明确要求自动播放。对照落水前后，听听水面上下的声音怎样变化。"]},{"id":"p-lantern","name":["Island of Lights","夜色中国","夜景の島"],"by":"AI says","type":"r","page":"index.html","hash":"#case-lantern","hook":["The only reply is an image. Zoom in to see the different light and reflection requirements for each landmark.","唯一一条回复是一张长图。放大后可以看到每处地标各自的灯光和倒影要求。"]},{"id":"p-campus","name":["PlayUBC","温哥华校园","夜のキャンパス"],"by":"sishenx","type":"r","page":"index.html","hash":"#case-campus","hook":["The post names the map sources and the multiplayer tools. We verified the tour bus and guest option on the opening screen.","正文给出地图来源和联机方案。我们在项目起始页确认了校园巴士和访客入口。"]},{"id":"p-sectors","name":["Circle to Strip","把圆拼成长条","円を並べ替える"],"by":"草莓派","type":"r","page":"index.html","hash":"#case-sectors","hook":["Compare the arc labels at 0:24 and 0:34. Check the post for the original classroom instructions.","对照 0:24 和 0:34 的弧线标注，看扇形怎样从 8 份变成 64 份。正文有课件指令。"]},{"id":"p-orbit","name":["Edge-on Saturn","侧看土星","横から見る土星"],"by":"PhyX AI","type":"r","page":"index.html","hash":"#case-orbit","hook":["Slide 7 pairs a nearly edge-on view with the short setup prompt. Look for the shadow on the planet.","第 7 张图把侧视效果和简版指令放在一起。光环薄成一条线时，球面上的阴影在哪？"]},{"id":"p-letter","name":["A Letter Online","小信封上网","ネットを渡る手紙"],"by":"双双的养育探索","type":"r","page":"index.html","hash":"#case-letter","hook":["Watch 0:12 to 0:23 with sound off. Can a child follow the envelope from the browser to an address card?","静音看 0:12 到 0:23。孩子能跟着信封从浏览器走到地址卡吗？"]},{"id":"p-sweet","name":["Lucky Pair","糖果题的两解","キャンディの問題"],"by":"无问硅基行","type":"r","page":"index.html","hash":"#case-sweet","hook":["Try the puzzle with and without a shape clue. Our interactive version shows a losing hand whenever one exists.","摸得出形状和完全盲取，答案差几颗？点本站实验，亲手试一把。"]},{"id":"p-cat","name":["A Cat on Stage","家猫发布会","猫の発表会"],"by":"礼核桃","type":"r","page":"index.html","hash":"#case-cat","hook":["The maker posted nine images in the comments. Match each scene of the 55-second plan to the right picture.","作者在评论里放了九张图。按 55 秒分镜表，逐段找到对应的图片。"]},{"id":"p-patio","name":["Lakeside Pavilion","湖心亭运镜","湖畔の東屋"],"by":"zzz01","type":"r","page":"index.html","hash":"#case-patio","hook":["Compare the VELA description and its compiled SVG to locate the camera path around the pavilion.","对照 VELA 描述和编译出的 SVG，找到绕亭一周的镜头路径。"]},{"id":"p-pantheon","name":["Pantheon","万神庙剖面","パンテオンの断面"],"by":"AI.Simplify","type":"r","page":"index.html","hash":"#case-pantheon","hook":["One post shows 58 seconds of construction, the other a 45-second tour. Compare both with the seven requested shots.","一篇用 58 秒展示建模过程，另一篇用 45 秒漫游。对照正文要求的七个镜头。"]},{"id":"p-ski","name":["Paper Mountains","纸上雪场","紙のスキー場"],"by":"小萨摩耶","type":"r","page":"index.html","hash":"#case-ski","hook":["The paper trees fold up as you pass. A follow-up clarifies that Astra was used only at the end of a five-day project.","经过时树从纸面上立起来。作者在追问下说明，五天的项目里 6.3 只参与收尾。"]},{"id":"p-studio","name":["CoverLab","科学封面实验","科学の表紙"],"by":"川柏同学","type":"r","page":"index.html","hash":"#case-studio","hook":["The maker distinguishes studies from originals. Open the project notes to see the pieces left out of the gallery.","作者把临摹练习和原创分开统计。项目文档里还能找到没进入画廊的尝试。"]},{"id":"p-notes","name":["16 Miniatures","十六个原帖","十六の出典"],"by":"十月妈妈会发光","type":"r","page":"index.html","hash":"#case-notes","hook":["Sixteen clips come with on-screen credits. Use the chapter times to reach each post and the prompt replies we located.","按成片中的时间点查十六段作品。每一段都能找到 X 原帖，部分还附上作者的后续回复。"]}]
+// Only known gallery keys become links or image paths. Titles are plain text.
+;(()=>{
+ const $=id=>document.getElementById(id)
+ const url=new URL(location.href)
+ const online='https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'
+ const repo='https://github.com/qiushi-dev/awesome-gpt-6.3-astra'
+ const lookup=new Map(items.map(x=>[x.id,x]))
+ const example=['scroll','phase','drift','candy']
+ const maximum=12
+ let zh=url.searchParams.has('lang')?url.searchParams.get('lang')==='zh':navigator.language.startsWith('zh')
+ let editing=true,chosen=[],topic='*',name='',toast,notice=''
+ const L=(a,b)=>zh?b:a,put=(id,en,cn)=>$(id).textContent=L(en,cn)
+ const lang=()=>L('en','zh')
+ const title=()=>name||L('My Astra gallery','我的 Astra 作品集')
+ const itemName=x=>x.name[Number(zh)]
+ const target=x=>x.page+'?lang='+lang()+(x.hash||'')
+ const image=(x,label=false)=>x.type==='o'?'assets/gallery/'+x.id+(label?'-'+lang():'')+'.jpg':'assets/guide/'+x.id.slice(2)+'-'+lang()+'.svg'
+ const node=(tag,css='',text='')=>{const e=document.createElement(tag);e.className=css;e.textContent=text;return e}
+ const link=(label,href,css='')=>Object.assign(node('a',css,label),{href})
+ const clean=t=>Array.from(String(t||'').replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()).slice(0,52).join('')
+ const norm=s=>s.normalize('NFKC').toLowerCase().trim()
+ const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll('@','&#64;')
+ const announce=s=>{clearTimeout(toast);$('status').textContent=s;toast=setTimeout(()=>$('status').textContent='',2400)}
+ function read(){
+  const [mode,query]=location.hash.slice(1,1200).split('?')
+  const params=new URLSearchParams(query||'')
+  const keys=params.has('p')?params.get('p').split('.').filter(Boolean):example
+  chosen=[...new Set(keys.filter(id=>lookup.has(id)))].slice(0,maximum)
+  editing=mode==='edit'||!chosen.length
+  name=clean(params.get('t'))
+  notice=chosen.length!==keys.length?L('Only known covers are shown.','只保留了能在本站找到的封面。'):''
+ }
+ function hash(edit=editing){
+  const p=new URLSearchParams({p:chosen.join('.')})
+  if(name)p.set('t',name)
+  return '#'+(edit?'edit':'gallery')+'?'+p
+ }
+ function shared(){
+  return online+'collection.html?lang='+lang()+hash(false)
+ }
+ function sync(){
+  const link=new URL(location.href)
+  link.search='?lang='+lang()
+  link.hash=hash()
+  try{history.replaceState(null,'',link)}catch{}
+  $('manual').hidden=true
+  document.title=title()+' · Astra Studies'
+ }
+ function cover(c,eager=false){
+  const img=document.createElement('img')
+  img.loading=eager?'eager':'lazy';img.decoding='async';img.src=image(c);img.alt=''
+  return img
+ }
+ function focusItem(id,key){
+  const el=Array.from($('wall').children).find(el=>el.dataset.id===id)
+  const control=el?.querySelector('[data-shift="'+key+'"]:not(:disabled)')||el?.querySelector('button:not(:disabled)')||$('query')
+  control.focus({preventScroll:true})
+ }
+ function change(id){
+  if(chosen.includes(id))chosen=chosen.filter(n=>n!==id)
+  else if(chosen.length<maximum)chosen.push(id)
+  else return announce(L('Remove a cover to add another.','先移除一张，再加新封面。'))
+  refresh()
+ }
+ function move(id,k){
+  const prev=chosen.indexOf(id),next=prev+k
+  if(prev<0||next<0||next>=chosen.length)return
+  chosen.splice(prev,1);chosen.splice(next,0,id)
+  refresh()
+  focusItem(id,k)
+ }
+ function refresh(){
+  sync()
+  const wall=$('wall')
+  wall.replaceChildren()
+  if(!chosen.length){
+   const empty=node('p','',L('Choose a cover below to begin.','从下面选一张封面，开始做自己的精选。'))
+   empty.id='empty';wall.append(empty)
+  }
+  chosen.forEach((id,i)=>{
+   const c=lookup.get(id),piece=node('article','piece')
+   piece.dataset.id=id
+   const a=link('',target(c),'cover'),h=node('h3')
+   a.setAttribute('aria-label',itemName(c))
+   a.append(cover(c,true),node('span','rank',String(i+1).padStart(2,'0')),node('span','open',c.type==='o'?'▶':'↗'))
+   h.append(link(itemName(c),target(c)))
+   piece.append(a,h,node('small','',c.by))
+   if(editing){
+    const row=node('div','move')
+    for(const [key,label,word] of [[-1,'←',L('Move earlier','前移')],[1,'→',L('Move later','后移')],[0,'×',L('Remove','移除')]]){
+     const b=node('button','',label)
+     b.dataset.shift=key
+     b.title=word;b.setAttribute('aria-label',word+' · '+itemName(c))
+     b.disabled=(i+key<0||i+key>=chosen.length)
+     b.onclick=()=>{
+      if(key)move(id,key)
+      else{change(id);focusItem(chosen[Math.min(i,chosen.length-1)],0)}
+     }
+     row.append(b)
+    }
+    piece.append(row)
+   }else piece.append(node('p','',L(...c.hook)))
+   wall.append(piece)
+  })
+  $('count').textContent=chosen.length+' / '+maximum
+  $('mode').disabled=editing&&!chosen.length
+  for(const id of ['copy','download','share','clear'])$(id).disabled=!chosen.length
+  for(const b of $('choices').children){
+   if(!b.dataset.id)continue
+   const picked=chosen.includes(b.dataset.id)
+   b.setAttribute('aria-pressed',String(picked))
+   b.disabled=!picked&&chosen.length>=maximum
+   b.querySelector('.open').textContent=picked?'✓':'+'
+  }
+ }
+ function list(){
+  const needle=norm($('query').value)
+  const shown=items.filter(c=>(topic==='*'||c.type===topic)&&norm([...c.name,c.by,...c.hook].join(' ')).includes(needle))
+  for(const button of $('filters').children)button.setAttribute('aria-pressed',String(button.value===topic))
+  $('total').textContent=shown.length+L(' covers',' 张封面')
+  $('choices').replaceChildren(...shown.map(c=>{
+   const b=node('button','candidate'),a=node('span','cover')
+   b.dataset.id=c.id
+   b.setAttribute('aria-label',itemName(c)+' · '+c.by)
+   const picked=chosen.includes(c.id)
+   b.disabled=!picked&&chosen.length>=maximum
+   b.setAttribute('aria-pressed',String(picked))
+   a.append(cover(c),node('span','open',picked?'✓':'+'))
+   b.append(a,node('strong','',itemName(c)),node('small','',c.by))
+   b.onclick=()=>change(c.id)
+   return b
+  }))
+  if(!shown.length){
+   const empty=node('p','',L('No matches. Try another title or author.','没找到匹配项，换个标题或作者试试。'))
+   empty.id='none';$('choices').append(empty)
+  }
+ }
+ function screen(){
+  document.documentElement.lang=L('en','zh-CN')
+  $('home').href='index.html?lang='+lang()
+  put('lang','中文','English');$('lang').lang=L('zh-CN','en')
+  put('label',editing?'Curate a collection':'Selected works · Astra Studies',editing?'自选作品集':'精选作品 · Astra Studies')
+  $('name').textContent=title()
+  $('title').value=name
+  $('title').placeholder=L('My Astra gallery','我的 Astra 作品集')
+  $('title').setAttribute('aria-label',L('Gallery title','作品集标题'))
+  $('name').hidden=editing
+  for(const id of ['titleInput','tray','editor'])$(id).hidden=!editing
+  put('mode',editing?'Preview':'Remix',editing?'预览':'改成我的')
+  put('share','Copy link','复制分享链接')
+  put('goPublish','Export ↓','导出 ↓')
+  const more=link(L('Search all posts ↗','全站搜索 ↗'),'index.html?lang='+lang()+'#find')
+  $('lead').replaceChildren(notice+' '+(editing?
+   L('Choose up to 12 covers. Use the arrows to set the order. ','最多选 12 张封面，用箭头调整顺序。'):
+   L('Open a cover to play or inspect the source. ','点开封面，试玩或查看出处。')),more)
+  put('hint','Selected · changes stay in the link','已选 · 修改保存在链接里')
+  put('example','Use example','用示例')
+  put('clear','Clear','清空')
+  put('chooseTitle','Pick your covers','选取封面')
+  $('query').placeholder=L('Search by project or creator','搜索作品或作者')
+  $('query').setAttribute('aria-label',$('query').placeholder)
+  $('filters').setAttribute('aria-label',L('Source','来源'))
+  $('filters').replaceChildren(...[['*','All','全部'],['o','Originals','本站原创'],['x','X','X'],['r','RedNote','小红书']].map(([type,en,cn])=>{
+   const b=node('button','',L(en,cn));b.value=type
+   b.onclick=()=>{topic=type;list()};return b
+  }))
+  put('repoTitle','Publish on GitHub','放进你的 GitHub')
+  put('about','The generated Markdown includes your covers, credits and links. You can use it in a fork or in your own repository.','生成的 Markdown 自带封面、作者和链接。可以保存在本仓库的 Fork 里，也可以用在你已有的项目。')
+  put('copy','Copy Markdown','复制 Markdown')
+  put('download','Save MY-GALLERY.md','下载 MY-GALLERY.md')
+  put('fork','Fork on GitHub ↗','前往 GitHub Fork ↗')
+  $('steps').replaceChildren(...[
+   L('Copy the Markdown or download MY-GALLERY.md.','复制 Markdown，或下载 MY-GALLERY.md。'),
+   L('Create a fork. Open your copy and choose Add file → Create new file. Name it MY-GALLERY.md and paste the text.','在 GitHub 创建 Fork。到自己的仓库里点 Add file → Create new file，新建 MY-GALLERY.md，粘贴内容。'),
+   L('Use Preview to check the covers, then commit the new file. Your existing README stays intact.','在 Preview 里检查封面，再提交新文件。原来的 README 会保留。')
+  ].map(s=>node('li','',s)))
+  put('privacy','A shared link contains the title and public cover IDs. Leave private details out of the title.','分享链接含标题和公开的封面编号。请勿在标题里写隐私信息。')
+  put('credit','Guide illustrations by Astra Studies. Linked works belong to their creators.','导览插图由本站绘制。外链作品归各自创作者所有。')
+  $('footerLink').href=repo
+  put('footerLink','☆ Star Astra Studies on GitHub','☆ 在 GitHub 收藏 Astra Studies')
+  if(editing)list()
+  refresh()
+ }
+ function markdown(){
+  const rows=[]
+  const short=s=>safe(s).replaceAll('[','&#91;').replaceAll(']','&#93;')
+  rows.push('<h1 align="center">'+safe(title())+'</h1>')
+  rows.push('<p align="center"><a href="'+safe(shared())+'">'+L('Open the gallery','打开作品集')+'</a> · <a href="'+repo+'">Astra Studies</a></p>')
+  const selected=chosen.map(k=>lookup.get(k))
+  for(let start=0;start<selected.length;start+=4){
+   const group=selected.slice(start,start+4)
+   const links=group.map(c=>{
+    const img='https://raw.githubusercontent.com/qiushi-dev/awesome-gpt-6.3-astra/main/'+image(c,true)
+    const alt=safe(itemName(c)+' · '+c.by)
+    return '<a href="'+online+target(c)+'"><picture><source media="(max-width: 740px)" srcset="'+img+'" width="48%"><img src="'+img+'" width="24%" alt="'+alt+'"></picture></a>'
+   })
+   rows.push('<p align="center">\n'+links.join(' ')+'\n</p>')
+  }
+  rows.push(selected.map(c=>'- ['+short(itemName(c))+']('+online+target(c)+') · '+short(c.by)).join('\n'))
+  rows.push(L('Guide illustrations by Astra Studies. Linked works belong to their respective creators.','导览插图由 Astra Studies 绘制。外链作品归各自创作者所有。'))
+  return rows.join('\n\n')+'\n'
+ }
+ async function copy(s,ok){
+  try{await navigator.clipboard.writeText(s);announce(ok)}
+  catch{
+   $('manual').value=s;$('manual').hidden=false;$('manual').focus();$('manual').select()
+   announce(L('Text selected. Copy it now.','已选中文字，可直接复制。'))
+  }
+ }
+ $('goPublish').onclick=e=>{e.preventDefault();$('publishing').scrollIntoView({block:'start'});$('copy').focus({preventScroll:true})}
+ $('lang').onclick=()=>{zh=!zh;screen()}
+ $('title').oninput=()=>{name=clean($('title').value);sync()}
+ $('query').oninput=list
+ $('mode').onclick=()=>{editing=!editing;screen();window.scrollTo(0,0)}
+ $('example').onclick=()=>{chosen=[...example];refresh()}
+ $('clear').onclick=()=>{chosen=[];refresh()}
+ $('share').onclick=()=>copy(shared(),L('Gallery link copied','已复制作品集链接'))
+ $('copy').onclick=()=>copy(markdown(),L('Markdown copied','已复制 Markdown'))
+ $('download').onclick=()=>{
+  const file=new Blob([markdown()],{type:'text/markdown;charset=utf-8'})
+  const a=link('',URL.createObjectURL(file))
+  a.download='MY-GALLERY.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ window.onhashchange=()=>{read();screen()}
+ read();screen()
+})()
+
+</script>
+</html>

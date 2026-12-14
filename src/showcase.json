@@ -1,0 +1,5 @@
+[
+ {"id":"reel","number":"15 s","page":"index.html","hash":"#film","name":["Watch the film","15 秒看作品","15秒の映像"],"line":["From a red sail to a hidden manta ray.","从朱帆到蝠鲼，四个实验连着看。","赤い帆からマンタまで、四つの実験。"]},
+ {"id":"frames","number":"737 f","page":"paths.html","hash":"#remix","name":["Frame map","逐帧拆解","フレーム解析"],"line":["Match 737 frames to the drawing code.","把 737 帧海报对回绘图源码。","737 フレームとコードの対応を見る。"]},
+ {"id":"curate","number":"+","page":"collection.html","hash":"#edit","name":["Make a gallery","做一页精选","作品集を作る"],"line":["Pick covers, share a link or export a README.","挑选作品，分享链接或导出 README。","作品を選び、リンクや README で共有。"]}
+]

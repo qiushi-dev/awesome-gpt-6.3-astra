@@ -684,12 +684,12 @@
       "comments": null,
       "kind": "guide",
       "topic": [
-        "Ten credits from a 20-work Web3D reel",
-        "20 段 Web3D 合集里的十处原帖"
+        "Eleven credits from a 20-work Web3D reel",
+        "20 段 Web3D 合集里的十一处出处"
       ],
       "description": [
-        "This collection spans several tools and models. We matched ten credited clips with posts on X. Check the canoe’s lighting notes at 0:18 and the procedural crowd source at 2:42. At 0:45 the Storm Run creator also credits Opus for orchestration.",
-        "合集中有多种工具和模型。我们按画面署名和作品内容对上了十条 X 帖子。0:18 可读独木舟场景的布光过程，2:42 可看程序化人群源码。0:45 的 Storm Run 作者也注明 Opus 参与了任务调度。"
+        "We matched ten clips and the toolkit at 3:47 to posts on X. Try the canoe lighting notes at 0:18 and the crowd source at 2:42. The Storm Run creator also credits Opus for orchestration.",
+        "按画面署名和内容对上了 10 段作品和 3:47 的一份工具清单。0:18 可读独木舟场景的布光过程，2:42 可看程序化人群源码。0:45 的 Storm Run 作者注明 Opus 参与了任务调度。"
       ],
       "duration": 261,
       "refs": [
@@ -805,6 +805,15 @@
           "label": [
             "Meridian Drive · Kitano",
             "Meridian Drive · 北野行车"
+          ]
+        },
+        {
+          "seconds": 227,
+          "id": "2132148668354441530",
+          "type": "source",
+          "label": [
+            "Tool list · twenty repositories",
+            "工具清单 · 20 个代码仓库"
           ]
         }
       ],
@@ -1692,6 +1701,7 @@
     },
     {
       "id": "6b1cd04e000000002501f8d7",
+      "study": "candy",
       "title": "6.3astra弱爆了！实测没吹的那么强附提示词",
       "author": "无问硅基行",
       "read": "2026-12-14T08:22:54Z",

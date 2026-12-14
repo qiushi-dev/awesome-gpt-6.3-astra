@@ -88,3 +88,17 @@ After publishing, `node scripts/verify-readme.cjs` opens the public GitHub repos
 ## Contribute
 
 Submit an original scene, an input or control that materially changes the result, an offline path, and one observable check that can fail. Include any assets you have permission to distribute, their credits, an editable brief, and limitations. For a community link, supply the public creator post and date, and distinguish personal observations from creator claims. Never submit credentials, unlicensed media or private conversations.
+
+### The Candy Box
+
+[Choose by shape](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/candy.html?lang=en&r=9&s=11) and take one more star. Every 9 + 12 split succeeds. In a [blind draw of 28](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/candy.html?lang=en&n=28), the single losing hand contains all 24 rounds and all four melon stars. The [puzzle source](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en&note=6b1cd04e000000002501f8d7) inspired the problem. The artwork and proof here are independent.
+
+The link stores either the two counts or the total. A hand picked directly in the tray also stores its 41-bit selection in base 36. The CSV gives the losing hand count and the number of distinct shape and flavour combinations. The [counter](../src/candy.js) enumerates 201,600 combinations. The [independent check](../scripts/test-candy.cjs) uses integer inclusion-exclusion to verify every row.
+
+### Film and gallery maker
+
+The [15-second film](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#film) renders four of our studies directly at 30 frames per second. The clock, camera positions and original synthesized music are in [the film script](../scripts/reel.cjs). The soundtrack is separate from the controls in the interactive studies.
+
+After building the site, use Chromium and Playwright with Node to run `node scripts/study-posters.cjs`, `node scripts/cover.cjs` and `node scripts/showcase.cjs`. With FFmpeg installed, `node scripts/reel.cjs` and `node scripts/reel.cjs --zh` generate the two masters under `.cache/reel/`. Set `CHROME_BIN` or `FFMPEG_BIN` for nonstandard executable paths. The player uses 960 × 640 H.264 copies with AAC audio, loaded on demand.
+
+[Make a collection](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/collection.html?lang=en#edit) with up to twelve covers. Order and title live in the URL fragment. The share button uses the public gallery, including when the editor runs offline. A saved MY-GALLERY.md references the public cover files. It needs network access for those images. Put it in your own repository or [fork this one](https://github.com/qiushi-dev/awesome-gpt-6.3-astra/fork) and create a new file. Keep your personal page outside the generated READMEs so future builds leave it alone.

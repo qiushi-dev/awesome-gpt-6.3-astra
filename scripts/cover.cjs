@@ -13,6 +13,9 @@ const cards=require('./gallery.cjs')
    await page.setContent('<meta charset=utf-8><style>*{box-sizing:border-box}body{padding:0;margin:0;background:#081d21;color:#fffaf0;font-family:Helvetica Neue,Arial,sans-serif;overflow:hidden}</style>'+body)
    await page.evaluate(()=>document.fonts.ready)
   }
+  const target=process.argv.find(x=>x.startsWith('--only='))?.slice(7)
+  if(target&&!cards.some(c=>c.id===target))throw new Error('Unknown study '+target)
+  if(!target){
   await paint(`<style>
   body{background:linear-gradient(90deg,#072421 0%,#072421 29%,#072421ec 35%,#07242166 50%,transparent 65%),url("${src('scroll-0')}") right 48%/72% auto no-repeat}
   main{position:absolute;top:143px;left:108px}h1{font:normal 177px/1 Georgia,serif;letter-spacing:-9px;margin:32px 0}
@@ -28,9 +31,11 @@ const cards=require('./gallery.cjs')
   await page.setViewportSize({width:960,height:344})
   await jpg('cover-mobile',92)
   if(process.argv.includes('--banner-only'))return
+  }
   await page.setViewportSize({width:960,height:550})
   fs.mkdirSync('assets/gallery',{recursive:true})
   for(const c of cards){
+   if(target&&c.id!==target)continue
    // The two halves of the blind-test tile are independent stills of our landscape.
    const compare=c.id==='compare'
    const image=src(compare?'scroll-1':c.id+'-0')
@@ -41,6 +46,7 @@ const cards=require('./gallery.cjs')
    .art{background:center ${c.id==='drift'?'43%':'center'}/${fit} no-repeat url("${image}")}
    .echo{mask-image:linear-gradient(0deg,transparent 12%,black 24%,black 75%,transparent 87%)}
    .sand{mask-image:linear-gradient(90deg,transparent 6%,black 22%,black 78%,transparent 94%);background-size:auto 98%}
+   .candy{background-position:center 26%;background-size:auto 125%}
    .clip{clip-path:polygon(57% 0,100% 0,100% 100%,43% 100%);background:center/cover url("${src('scroll-2')}")}
    .shade{background:linear-gradient(0deg,rgba(1,13,20,.85),rgba(1,13,20,.38) 24%,transparent 48%)}
    h1{position:absolute;margin:0;bottom:43px;left:47px;font-size:56px;font-weight:600;line-height:1.15;letter-spacing:-1.7px}

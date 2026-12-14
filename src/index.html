@@ -5,7 +5,18 @@
 <meta name="theme-color" content="#faf9f4">
 <title>Astra Studies · Interactive gallery, X and RedNote</title>
 <meta name="description" content="Find playable GPT-6.3 Astra projects, creator prompts, checked source links and original experiments from Astra Studies.">
-<meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/cover.jpg">
+<meta property="og:title" content="Astra Studies · GPT-6.3 Astra">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Play eight original experiments. Find creator prompts, demos and source code across thousands of X and RedNote posts.">
+<meta property="og:url" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/">
+<meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Astra Studies · a little red sail between misty jade mountains">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Astra Studies · GPT-6.3 Astra">
+<meta name="twitter:description" content="Play, inspect and remix. Eight original experiments plus a searchable guide to creator prompts, demos and code.">
+<meta name="twitter:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/share.jpg">
 <style>
 :root{--paper:#faf9f4;--ink:#132e29;--secondary:#53645e;--line:#d3d9d0;--action:#a13d17;--serif:Georgia,'Songti SC',STSong,serif}
 *{box-sizing:border-box}
@@ -175,6 +186,25 @@ dialog .row:first-child{margin-bottom:12px}
 @media(max-width:365px){#links{column-gap:10px}#filters button{font-size:11.5px}.project .row{column-gap:6px}.project .action:nth-child(2):lang(en){display:none}.project .case-more:lang(en){display:none}}
 @media(prefers-reduced-motion:reduce){.illustration{transition:none}.illustration:hover{transform:none}}
 /*FIND_STYLE*/
+.workshop{min-width:0;display:block}
+.workshop .tool-art{position:relative;display:block;overflow:hidden;border-radius:11px;aspect-ratio:96/55;background:#0b2926}
+.tool-art img{width:100%;height:100%;object-fit:cover;display:block}
+.workshop h3{font-size:19px;font-weight:620;letter-spacing:-.025em;margin:12px 0 3px;line-height:1.47}
+.workshop p{font-size:14px;line-height:1.5;text-wrap:pretty;color:var(--secondary)}
+.workshop:hover .play{color:white;background:#a13d17}
+.workshop .play{font-size:19px}
+.workshop:hover h3{color:var(--action)}
+#trailer{width:min(910px,95vw);max-width:95vw;background:#081f20;color:#fff9e9;padding:0}
+#trailer::backdrop{background:#001716c7}
+#trailer .row{gap:12px;align-items:center;padding:12px 20px;font-size:15px}
+#trailer .row a{color:#fed39e}
+#trailer .row a:hover{text-decoration:underline}
+#filmContent{display:block;width:100%;max-height:68svh;aspect-ratio:3/2;background:#000}
+#closeFilm{background:none;font-size:26px;color:inherit;min-width:36px;min-height:36px;padding:0}
+#filmActions{justify-content:space-between;flex-wrap:wrap}
+@media(max-width:700px){.workshop h3{font-size:17px;margin:9px 0 4px}.workshop .tool-art{border-radius:8px}.workshop .play{font-size:14px}#trailer .row{font-size:13px;padding:9px 12px;gap:9px}}
+@media(max-width:355px){.workshop h3{font-size:16px}}
+
 </style>
 <header>
  <a class="brand" href="./">Astra Studies</a>
@@ -227,9 +257,15 @@ dialog .row:first-child{margin-bottom:12px}
   <div class="row case-bottom"><button id="caseCopy"></button><div><button id="casePrev">←</button><span id="casePosition"></span><button id="caseNext">→</button></div></div>
  </div>
 </dialog>
+<dialog id="trailer" aria-labelledby="filmLabel">
+ <div><div class="row"><strong id="filmLabel"></strong><button id="closeFilm" autofocus>×</button></div>
+  <video controls preload="none" playsinline id="filmContent" poster="assets/gallery/reel.jpg"></video>
+  <div class="row" id="filmActions"><a id="filmStart"></a><a id="filmCode"></a><a id="filmFork"></a></div>
+ </div>
+</dialog>
 <!--FIND_DIALOG-->
 <script>
-const studies=/*CATALOG*/,{picks,totals}=/*FEATURED*/
+const studies=/*CATALOG*/,tools=/*SHOWCASE*/,{picks,totals}=/*FEATURED*/
 const $=s=>document.querySelector(s),dialog=$('dialog'),gh=$('#gh').href
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
 const L=(a,b)=>zh?b:a,put=(s,...t)=>$(s).textContent=L(...t)
@@ -258,6 +294,7 @@ function paint(){
  put('#original','Originals','原创实验')
  const count=studies.filter(c=>c.id!=='compare').length
  put('#offline',count+' studies · 1 blind test',count+' 个实验 · 1 组盲测')
+ put('#gh','☆ Star on GitHub','☆ GitHub 收藏')
  $('#rail').replaceChildren()
  for(const c of studies){
   const card=el('article','card'),title=L(...c.name),play=url(c.page)
@@ -270,6 +307,14 @@ function paint(){
   titleNode.append(anchor(title,play));row.append(titleNode,details)
   card.append(tile,row,el('p','',L(...c.line)));$('#rail').append(card)
  }
+ for(const item of tools){
+  const a=anchor('',url(item.page,item.hash),'workshop'),tile=el('span','tool-art'),img=el('img')
+  img.src='assets/gallery/'+item.id+'.jpg';img.alt=''
+  a.dataset.tool=item.id
+  tile.append(img,el('span','num',item.number),el('span','play','↗'))
+  a.append(tile,el('h3','',L(...item.name)),el('p','',L(...item.line)))
+  $('#rail').append(a)
+ }
  paintDirectory()
  fill('#saves','Most bookmarked →','高收藏 →',url('radar.html','&pick=saves&sort=saves'))
  fill('#direct','Demos in posts →','原帖体验链接 →',url('radar.html','&pick=all&only=direct'))
@@ -277,7 +322,29 @@ function paint(){
  put('#about','Independent collection · Built with Codex · Download any original to play offline.','独立社区项目 · 使用 Codex 制作 · 原创实验与盲测均可下载离线体验。')
  fill('#sources','Sources and method ↗','来源与方法 ↗',gh+'/blob/main/notes/index.md')
 }
+const film=$('#trailer'),movie=$('#filmContent')
+$('#closeFilm').onclick=()=>film.close()
+film.onclick=e=>{if(e.target===film)film.close()}
+film.onclose=()=>{
+ movie.pause()
+ if(location.hash==='#film'){
+  const u=new URL(location.href);u.hash='gallery';history.replaceState({},'',u)
+ }
+}
 function details(){
+ if(location.hash==='#film'){
+  panel.close();dialog.close();finder.close()
+  put('#filmLabel','Astra Studies · 15 s','Astra Studies · 15 秒短片')
+  $('#closeFilm').setAttribute('aria-label',L('Close','关闭'))
+  fill('#filmStart','Play Jade Passage','试玩青绿行舟',url('play/scroll.html'))
+  fill('#filmCode','How it was made','短片生成代码',gh+'/blob/main/scripts/reel.cjs')
+  fill('#filmFork','Make a gallery →','做一页精选 →',url('collection.html','#edit'))
+  movie.src='assets/reel-'+L('en','zh')+'.mp4'
+  if(!film.open)film.showModal()
+  movie.play().catch(()=>{})
+  return
+ }
+ if(film.open)film.close()
  if(location.hash==='#find'){
   panel.close();dialog.close()
   openFinder();return

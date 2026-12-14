@@ -33,7 +33,7 @@ A shared handle indicates an account, which can represent a team. A second creat
 
 [Demo in post](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=direct&sort=at) covers a reviewed subset of URLs in public post text returned by FxEmbed. [The link log](../data/direct.tsv) records the post ID, link type, URL, time of the text reading, optional HTML retrieval time and editorial category. Both times are UTC. A later metric update can leave the earlier text reading unchanged. We did not copy the source posts or their media into the collection.
 
-The demo pass accepted public HTTPS responses with a 200 status, HTML content, a page title and a script tag, without following redirects. A fragment such as `#metro` is kept for the reader but is not sent to the server. Page identity was reviewed against the post. Code URLs use the separate repository check. The HTML pass does not prove authorship, access without login, functional controls or agreement with a particular code revision. It does not execute third-party scripts. Building the site uses the recorded observations and does not revisit these domains.
+The demo pass checked public HTTPS responses for a 200 status, HTML content and a page title without following redirects. We looked for scripts within the first 512 KiB. A very large HTML file or a comparison index can link to the player separately. A fragment such as `#metro` is kept for the reader but is not sent to the server. Page identity was reviewed against the post. Code URLs use the separate repository check. The HTML pass does not prove authorship, access without login, functional controls or agreement with a particular code revision. It does not execute third-party scripts. Building the site uses the recorded observations and does not revisit these domains.
 
 ## Rechecking posts near the thresholds
 
@@ -197,3 +197,8 @@ M 表示通过 FxEmbed 接口读取的公开统计，时间为取数时刻，可
 [需要上下文的帖子](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=context)可能只写了模型简称，或者把型号写在引用帖、系列首帖或长文后半段。展开后可检查归属依据。仅二手报道注明型号时会单独标出，不能当作作者自述。计数来源和型号依据各自记录。
 
 [十一道动效练习](practice.zh-CN.md)是本项目编写的独立命题。下方的社区作品按 MotionVideo 的主题标签匹配，并未使用这些练习题面。
+
+
+### Multiple links in a single reply
+
+A [second link](../data/reply-links.tsv) keeps the original reply ID and its own HTML check time. The studio and the repository in [the Mira reply](https://x.com/daradoescode/status/2132328229247828010) count as one reply. The [City Evolution template](https://www.jaymehoffman.com/prompts/city-evolution/) is the creator’s adaptation for other cities and time periods. Its [linked reply](https://x.com/jaymehoffman/status/2132308359076294897) describes how the Austin film was made.

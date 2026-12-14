@@ -1,8 +1,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm')
-const files=['rednote.html','radar.html','paths.html','checks.html','index.html','compare.html','play/echo.html','play/pool.html','play/sand.html','play/line.html',...JSON.parse(fs.readFileSync('src/studies.json','utf8')).map(m=>'play/'+m.id+'.html')]
+const files=['collection.html','rednote.html','radar.html','paths.html','checks.html','index.html','compare.html','play/echo.html','play/pool.html','play/sand.html','play/line.html','play/candy.html',...JSON.parse(fs.readFileSync('src/studies.json','utf8')).map(m=>'play/'+m.id+'.html')]
 for (const f of files){
  const html=fs.readFileSync(f,'utf8')
- assert(!/\/\*(REDNOTE|REDLINKS|CONFIG|CATALOG|CUTS|MOTION|FEATURED|DIRECTORY|SHORTLIST|THREADS|STUDY|PLAYER|ACOUSTICS|FACTORIES|OPTICS|TILES|GRAINS|BRASS|PARTICLES|VARIATIONS|PATHS|RELATED|LINEART|LINEPHYS|CHECKBOOK|WORKSHEETS)\*\//.test(html))
+ assert(!/\/\*(REDNOTE|REDLINKS|CONFIG|CATALOG|CUTS|MOTION|FEATURED|SHOWCASE|CURATE|DISPLAY_ITEMS|DIRECTORY|SHORTLIST|THREADS|STUDY|PLAYER|ACOUSTICS|FACTORIES|OPTICS|TILES|GRAINS|BRASS|PARTICLES|VARIATIONS|PATHS|RELATED|LINEART|LINEPHYS|CANDY_MATH|CANDY_ART|CANDY_APP|CHECKBOOK|WORKSHEETS)\*\//.test(html))
  for(const s of html.matchAll(/<script>([\s\S]+?)<\/script>/g))new vm.Script(s[1],{filename:f})
  if(f.startsWith('play/')){
    assert(!/<(script|link|iframe|img|video|audio)\s+[^>]*(src|href)=/i.test(html))
@@ -22,9 +22,13 @@ require('./test-pool.cjs')
 assert(fs.statSync('assets/pool-0.jpg').size>5000)
 require('./test-sand.cjs')
 assert(fs.statSync('assets/sand-0.jpg').size>5000)
+require('./test-candy.cjs')
+assert(fs.statSync('assets/candy-0.jpg').size>5000)
 require('./test-line.cjs')
 assert(fs.statSync('assets/line-0.jpg').size>5000)
 const gallery=require('./gallery.cjs')
+const tools=require('../src/showcase.json')
+const covers=[...gallery,...tools]
 assert.deepEqual(gallery.map(c=>c.page).sort(),files.filter(name=>name==='compare.html'||name.startsWith('play/')).sort())
 const {locales,readme}=require('./readme.cjs')
 const spotlight=require('./spotlight.cjs')
@@ -53,16 +57,17 @@ for(const [i,entry]of locales.entries()){
  assert.deepEqual(panels.map(p=>p[2].match(/id="user-content-astra-(\w+)"/)[1]).sort(),['en','ja','zh'])
  const md=panels[0][2]
  const tiles=[...md.matchAll(/<a href="([^"]+)"><picture><source media="\(max-width: 740px\)" srcset="([^"]+)" width="48%"><img src="([^"]+)" width="24%" alt="([^"]+)"><\/picture><\/a>/g)]
- assert.equal(tiles.length,gallery.length+featured.cards.length)
+ assert.equal(tiles.length,covers.length+featured.cards.length)
  for(const [,,mobile,desktop] of tiles)assert.equal(mobile,desktop)
  const pics=tiles.filter(t=>t[2].startsWith('assets/gallery/'))
- assert.equal(pics.length,gallery.length)
- for(const [n,c]of gallery.entries()){
+ assert.equal(pics.length,covers.length)
+ for(const [n,c]of covers.entries()){
   const [,link,,file,description]=pics[n],asset=file.split('/').pop()
-  assert.equal(link,'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'+c.page+'?lang='+(i===1?'zh':'en'))
+  assert.equal(link,'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'+c.page+'?lang='+(i===1?'zh':'en')+(c.hash||''))
   assert.equal(asset,c.id+'-'+lang+'.jpg')
   assert(description.includes(c.name[i]))
   for(const a of [asset,c.id+'.jpg'])assert(fs.statSync('assets/gallery/'+a).size>7000)
+  if(c.hash){assert(fs.existsSync(c.page));continue}
   assert(fs.existsSync(c.source))
   for(const pair of [c.tag,c.prompt,c.check])assert(pair[0]&&pair[1])
  }

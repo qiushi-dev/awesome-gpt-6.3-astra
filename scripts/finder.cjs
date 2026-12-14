@@ -20,14 +20,14 @@ function postEntry(p) {
  const replies=[p.authorReply,...(p.additionalReplies||[])].filter(Boolean)
  const prompt=replies.find(a=>a.kind==='prompt')
  const source=p.revision?.url || p.code
- const brief=pick?.prompt || prompt?.url || p.promptLink
+ const brief=p.template || pick?.prompt || prompt?.url || p.promptLink
  return {
   id:p.id,by:p.by,type:'x',topic:p.topic,at:p.at,
   title:p.title,tags:p.tags,
   saves:p.saves,likes:p.likes,replies:p.replies,hot:p.hits.length||undefined,
   discussion:p.kind==='discussion'||undefined,
   demo:p.demo,group:p.demoSet?.items,source,pinned:!!p.revision||undefined,
-  brief,kind:brief&&(pick?.brief || (prompt?'reply':p.projectPrompt?'authorFile':'file')),
+  brief,kind:brief&&(p.template?'template':pick?.brief || (prompt?'reply':p.projectPrompt?'authorFile':'file')),
   replyIds:replies.length?replies.map(a=>a.url.split('/').at(-1)):undefined,
   order:pick?.order,art:pick?.slug,story:storyByPost.get(p.id),
   terms:text([pick?.name,pick?.hook,p.note,...replies.map(r=>r.note),

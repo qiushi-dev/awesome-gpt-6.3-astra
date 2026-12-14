@@ -27,7 +27,7 @@ const cards=entries.map(item=>{
   const n=redOnly.get(note)
   assert(n,slug)
   const project=n.project||{},x=n.x&&byPost.get(n.x)
-  const isBrief=['body','body-reply','reply-text','reply-image','on-screen','followup'].includes(n.kind)
+  const isBrief=['body','body-reply','reply-text','reply-image','on-screen','followup','card'].includes(n.kind)
   return {slug,name,hook,note,by:n.author,likes:n.likes,saves:n.saves,replies:n.comments,read:n.read||notes.sampled.end,
    text:n.description,where:n.where,raw:n.title,brief:isBrief?'rednote':undefined,
    url:'https://www.xiaohongshu.com/search_result?keyword='+encodeURIComponent(n.title),

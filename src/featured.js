@@ -85,6 +85,7 @@ function showCards(){
  put('#totalPicks',visible.length+' picks',visible.length+' 个作品')
 }
 function paintDirectory(){
+ if(!$('#caseCover').getAttribute('src'))$('#caseCover').src=guideImage(picks[0])
  put('#picks','Community picks','社区精选')
  put('#illusCredit','Covers illustrated by Astra Studies. Open a card for the original work and materials.','导览插画由本站绘制。点开卡片，查看原作与复现材料。')
  $('#filters').setAttribute('aria-label',L('Find community projects','筛选社区作品'))

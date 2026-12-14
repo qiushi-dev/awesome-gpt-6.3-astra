@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf7ee">
+<title>The Candy Box · Astra Studies</title>
+<style>
+:root{color-scheme:light;--paper:#fbf7ee;--ink:#182f35;--soft:#526663;--jade:#05665b;--red:#972b46;--line:#d8d1be;--card:#fffdf7;--serif:Georgia,"Songti SC",STSong,serif;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-padding:14px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,a,input{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+a{text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button{background:none;padding:0;border:none}
+button:disabled{cursor:default;opacity:.47}
+:focus-visible{outline:3px solid #bf6821;outline-offset:3px}
+h1,h2,p,h3{margin:0}
+header,main,footer{width:min(92%,1310px);margin:auto}
+header,footer,.row,nav,.mode,.rail,.amount,.box-controls,.math-title,.headline,.key,.choice{display:flex;gap:14px;align-items:center}
+header,footer,.row,.amount,.box-controls,.math-title,.headline{justify-content:space-between}
+header,footer{height:74px;border-bottom:1px solid var(--line);font-size:14px}
+#home{font:normal 26px/1 var(--serif);letter-spacing:-.04em}
+nav{gap:23px;font-weight:500}
+#lang{border:1px solid #aea99a;border-radius:20px;padding:5px 14px}
+#lang:hover,.small:hover,.choice button:hover{background:white;border-color:var(--ink)}
+#copy{color:var(--jade);font-weight:620}
+.kicker{font:600 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--red)}
+.headline{padding:27px 0 23px;align-items:flex-end;gap:35px}
+h1,h2{font:normal clamp(47px,5vw,76px)/1.03 var(--serif);letter-spacing:-.055em}
+h2{font-size:clamp(32px,3vw,48px);letter-spacing:-.037em;text-wrap:balance}
+h1{margin-top:4px}
+:lang(zh-CN) h1,:lang(zh-CN) h2{font-weight:600;letter-spacing:.01em;line-height:1.15}
+:lang(zh-CN) h1{font-size:clamp(41px,4.2vw,62px)}
+#question{color:var(--soft);font-size:clamp(16px,1.42vw,21px);text-wrap:pretty;max-width:49%;padding-bottom:4px}
+.game,.explain{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(375px,1fr);gap:clamp(32px,5.3vw,87px);align-items:start}
+.board{position:relative;border-radius:4.5% / 6%;box-shadow:0 3px 1px #65391f,0 8px 12px -4px #42142145,0 23px 34px -20px #4c241b5e;overflow:hidden}
+canvas{width:100%;display:block}
+#candies{aspect-ratio:60/43;background:#133339}
+.spot{position:absolute;border-radius:50%;transform:translate(-50%,-50%);outline-offset:-2px}
+.spot:focus-visible{outline:3px solid white}
+@media(hover:hover){.spot:hover{box-shadow:inset 0 0 0 2px #fff6cebd}}
+.box-controls{margin:19px 0 10px;gap:9px}
+.small,.choice button{border:1px solid #b8b19e;border-radius:26px;min-height:40px;padding:7px 16px;line-height:1.25;font-size:14px;font-weight:520}
+#sampleType{font-size:15px;font-weight:640}
+#sampleCount{font-size:12px;color:var(--soft);white-space:nowrap}
+.sample{display:flex;align-items:baseline;column-gap:9px;flex-wrap:wrap}
+.box-controls .row{gap:7px}
+#hint,.faint,.note,.equation,#split{font-size:14px;color:var(--soft);line-height:1.6;text-wrap:pretty}
+#hint{margin-top:8px;min-height:1.6em}
+.mode{border:1px solid #c8c5b3;border-radius:12px;padding:4px;background:#f1eee2;gap:1px}
+.mode button{width:50%;font-weight:600;font-size:15px;height:43px;border-radius:9px}
+.mode button[aria-pressed=true]{background:var(--ink);color:#fffbeb;box-shadow:0 2px 7px #29353128}
+#modeHelp{margin:12px 0 0;font-size:15px;color:var(--soft);min-height:3.1em}
+.amount{font-size:15px;font-weight:550}
+.total{margin:19px 0 14px;display:flex;align-items:center;gap:22px;border-top:1px solid var(--line);padding-top:18px}
+.big{font:normal 60px/.9 var(--serif);letter-spacing:-.06em;display:flex;align-items:baseline;gap:6px}
+.big small{font:500 14px/1 var(--mono);letter-spacing:0;color:var(--soft)}
+.result{padding:7px 14px;border-radius:26px;font-size:14px;font-weight:650;line-height:1.25;color:var(--red);background:#f8e0de}
+.guarantee{color:var(--jade);background:#dceee2}
+#verdict{font-size:15px;min-height:3.1em;text-wrap:pretty}
+#dials{margin:12px 0 17px}
+.control+.control{margin-top:8px}
+.amount output{font:600 16px/1.35 var(--mono)}
+.amount output span{color:var(--soft);font-size:13px;font-weight:400}
+.rail{gap:13px;margin-top:4px}
+.rail button{height:38px;width:38px;border:1px solid #b1b7aa;border-radius:50%;font:500 21px/1 sans-serif;flex:none}
+.rail button:not(:disabled):hover{background:#e3eae1}
+input[type=range]{margin:0;min-width:0;flex:1;accent-color:var(--jade);height:30px}
+#nextPlan{border:1px solid transparent;border-radius:10px;min-height:50px;padding:10px 14px;color:white;font-weight:650;background:var(--jade);width:100%}
+#nextPlan:hover{background:#084e47}
+#again:disabled{display:none}
+.secondary{justify-content:center;gap:24px;flex-wrap:wrap;font-size:14px;margin-top:12px}
+.secondary a,.secondary button,#origin,.text-link{text-decoration:underline;text-underline-offset:4px;color:var(--jade);min-height:36px;display:flex;align-items:center}
+.legend{margin-top:16px;padding-top:2px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:center}
+th,td{padding:6px 2px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}th{font-weight:600}
+td{font:600 15px/1.55 var(--mono)}
+td small{font-size:12px;font-weight:400;color:var(--soft)}
+.fruit:before{display:inline-block;content:'';width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--fruit)}
+[data-f="0"]{--fruit:#ce1943}
+[data-f="1"]{--fruit:#ee8c28}
+[data-f="2"]{--fruit:#14957b}
+#measure{margin-top:23px;padding-top:18px;border-top:1px solid var(--line)}
+#measure strong{font-family:var(--mono);font-size:17px;font-weight:600;display:block;margin-bottom:4px}
+#measure .note{font-size:13px}
+.proof{border-top:1px solid var(--line);margin:48px 0 50px;padding-top:35px}
+.proof h2{margin:9px 0 18px}
+#map{aspect-ratio:4/3;max-width:642px;touch-action:none;cursor:crosshair;margin:auto}
+#map:focus-visible{outline-offset:0}
+#split{margin:8px 0}
+.choice{gap:7px;flex-wrap:wrap;margin:15px 0 24px}
+.choice button{font-size:15px;font-weight:600;color:var(--jade);padding:8px 16px}
+.choice button[aria-pressed=true]{color:white;background:var(--jade);border-color:transparent}
+.math-title{gap:4px;flex-wrap:wrap}
+.math-title .key{font-size:14px;gap:18px}
+.key span:before{content:'';display:inline-block;margin-right:5px;width:10px;height:10px;border-radius:2px;background:#e4b09c}
+.key span+span:before{background:#188674}
+#bounds{margin:14px 0 18px}
+#bounds button{display:grid;grid-template-columns:1fr auto;gap:10px;padding:11px 0;border-top:1px solid var(--line);width:100%;text-align:left;font-size:14px}
+#bounds strong{color:var(--red);white-space:nowrap}
+#bounds button:hover span{text-decoration:underline}
+#detail,.why{font-size:15px;color:var(--soft)}
+#blindBound{border-top:1px solid var(--line);padding-top:13px}
+#dataset{margin-top:20px}
+footer{border-top:1px solid var(--line);border-bottom:none;height:auto;padding:20px 0 40px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:1000px){
+ .game,.explain{grid-template-columns:minmax(0,1.25fr) minmax(326px,1fr);gap:28px}
+ .small{padding:7px 12px}.sample{display:block}.big{font-size:53px}
+ #sampleCount{display:block}
+ .headline{gap:20px}
+ #question{max-width:52%}
+}
+@media(max-width:790px){
+ header{height:62px}
+ #home{font-size:23px}.headline{display:block;padding:21px 0 16px}
+ h1,:lang(zh-CN) h1{font-size:clamp(36px,7vw,48px)}
+ #question{max-width:none;font-size:16px;margin-top:10px}
+ .game,.explain{display:flex;flex-direction:column;gap:18px}
+ .art,.play,.proof>div,.explainer,.plot{width:100%;min-width:0}
+ .game{position:relative}.art{display:contents}
+ .top{order:1;width:100%}.art .legend{width:100%}.play{order:2}.legend{order:3;margin-top:0}
+ .kicker{font-size:11px}
+ .box-controls{margin:12px 0 3px}.sample{display:flex}
+ #modeHelp,#verdict{min-height:0;font-size:14px}
+ .total{margin:12px 0 8px;padding-top:11px}
+ .big{font-size:44px}
+ .proof{margin-top:24px;padding-top:21px}
+ .proof h2{font-size:31px}
+ .explain{gap:9px}
+ .mode button{height:37px;font-size:14px}
+ .secondary{margin-top:6px}
+ .legend th,.legend td{font-size:14px}
+ #hint,.note,.why,#split,#detail{font-size:13px}
+ #measure{margin-top:9px;padding-top:11px}
+}
+@media(max-width:530px){
+ nav{gap:12px;font-size:13px}#lang{padding:5px 10px}
+ #home{font-size:21px}
+ .box-controls .small,.choice button{font-size:13px;padding:7px 12px}
+ .box-controls{gap:4px}
+ #sampleType{font-size:14px}.sample{display:block}
+ #sampleCount{font-size:11px}
+ .game{gap:12px}
+ #question{font-size:15px}
+ .result{font-size:13px}
+ #save{display:none}
+ #saveFoot{display:flex}
+ .headline{padding-top:16px}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:600px){
+ .game{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+ .art{display:block}
+}
+@media(max-width:370px){nav{gap:10px}#home{font-size:19px}#copy{font-size:12px}.box-controls .small{padding:6px 8px}#sampleType{font-size:13px}.fruit:before{margin-right:3px}.legend th{font-size:12px}.legend{width:100%}.sample{min-width:0}#sampleCount{white-space:normal}#measure strong{font-size:15px}.choice button{padding:6px 9px}}
+</style>
+<header><a href="../index.html" id="home">Astra Studies</a>
+<nav><button id="copy"></button><a id="save" download href="candy.html"></a><button id="lang"></button></nav></header>
+<main>
+ <div class="headline">
+  <div><div class="kicker" id="tag"></div><h1 id="title"></h1></div>
+  <p id="question"></p>
+ </div>
+ <section class="game" id="game">
+  <div class="art">
+   <div class="top">
+    <div class="board"><canvas id="candies" aria-hidden="true"></canvas><div id="slots" role="group"></div></div>
+    <div class="box-controls">
+     <div class="sample"><span id="sampleType"></span><span id="sampleCount"></span></div>
+     <div class="row"><button class="small" id="again"></button><button class="small" id="all"></button></div>
+    </div>
+    <p id="hint"></p>
+   </div>
+   <div class="legend">
+    <div class="faint" id="legendLabel"></div>
+    <table aria-labelledby="legendLabel">
+     <thead><tr><th id="headShape"></th><th class="fruit" data-f="0"></th><th class="fruit" data-f="1"></th><th class="fruit" data-f="2"></th></tr></thead>
+     <tbody id="inventory"></tbody>
+    </table>
+   </div>
+  </div>
+  <div class="play">
+   <div class="mode" role="group"><button id="shape"></button><button id="blind"></button></div>
+   <p id="modeHelp"></p>
+   <div class="summary" aria-live="polite" aria-atomic="true"><div class="total"><div class="big"><span id="taken"></span><small>/ 41</small></div><span class="result" id="result"></span></div><p id="verdict"></p></div>
+   <div id="dials">
+    <div class="control" data-k="r"><div class="amount"><label for="r"></label><output for="r"></output></div>
+     <div class="rail"><button data-add="-1">−</button><input id="r" type="range" min="0" max="24"><button data-add="1">+</button></div></div>
+    <div class="control" data-k="s"><div class="amount"><label for="s"></label><output for="s"></output></div>
+     <div class="rail"><button data-add="-1">−</button><input id="s" type="range" min="0" max="17"><button data-add="1">+</button></div></div>
+    <div class="control" data-k="n"><div class="amount"><label for="n"></label><output for="n"></output></div>
+     <div class="rail"><button data-add="-1">−</button><input id="n" type="range" min="0" max="41"><button data-add="1">+</button></div></div>
+   </div>
+   <button id="nextPlan"></button>
+   <div class="row secondary"><button id="reset"></button><a id="proofLink" href="#proof"></a></div>
+   <div id="measure"><strong id="fraction"></strong><div class="note" id="fractionNote"></div></div>
+  </div>
+ </section>
+ <section id="proof" class="proof">
+  <div class="math-title">
+   <div class="kicker" id="mapLabel"></div>
+   <div class="key"><span id="riskKey"></span><span id="safeKey"></span></div>
+  </div>
+  <div class="explain">
+   <div class="plot">
+    <h2 id="mapTitle"></h2>
+    <canvas id="map" width="1040" height="780" tabindex="0" role="img" aria-describedby="split"></canvas>
+    <p id="split"></p>
+    <div id="detail"></div>
+   </div>
+   <div class="explainer">
+    <h2 id="ruleTitle"></h2>
+    <p class="why" id="frontier"></p>
+    <div class="choice" id="choices"></div>
+    <p class="why" id="reason"></p>
+    <div id="bounds"></div>
+    <p class="why" id="blindBound"></p>
+    <div class="row" id="dataset"><a class="text-link" href="#game" id="back"></a><button id="csv" class="text-link"></button></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><span id="note"></span><a id="origin" class="text-link" href="../rednote.html"></a><a download class="text-link" id="saveFoot" href="candy.html"></a></footer>
+<script>
+'use strict'
+// Three flavours in each of two shapes. A plan fixes the number of each shape.
+// Counts are exact integers: even all subsets of the box fit in 2^41.
+const candyMath=(()=>{
+ const stock=[7,9,8,7,6,4],rounds=24,stars=17,total=rounds+stars
+ const choose=Array.from({length:total+1},(_,n)=>[1,...Array(n).fill(0)])
+ for(let n=1;n<=total;n++)
+  for(let j=1;j<=n;j++)choose[n][j]=choose[n-1][j-1]+(choose[n-1][j]||0)
+ const safe=v=>(v[0]>0&&v[4]>0)||(v[1]>0&&v[3]>0)
+ const count=v=>v.reduce((a,b)=>a+b,0)
+ const weights=v=>v.reduce((p,n,i)=>p*choose[stock[i]][n],1)
+ // A losing sample must omit at least one member of each of the two pairs.
+ // Each choice excludes two bins. Filling the other four yields the boundary.
+ const zones=[[0,1],[0,3],[4,1],[4,3]].map(missing=>{
+  const v=stock.map((n,i)=>missing.includes(i)?0:n)
+  return {v,r:count(v.slice(0,3)),s:count(v.slice(3)),n:count(v)}
+ })
+ function options(quantities){
+  const groups=Array.from({length:count(quantities)+1},()=>[])
+  for(let i=0;i<=quantities[0];i++)
+   for(let j=0;j<=quantities[1];j++)
+    for(let k=0;k<=quantities[2];k++)groups[i+j+k].push([i,j,k])
+  return groups
+ }
+ const front=options(stock.slice(0,3)),back=options(stock.slice(3))
+ const summary=()=>({ways:0,miss:0,variants:0,losers:0})
+ const byTotal=Array.from({length:total+1},summary)
+ const byShape=front.map(a=>back.map(b=>{
+  const state=summary()
+  for(const v of a)for(const w of b){
+   const group=[...v,...w],weight=weights(group)
+   state.variants++
+   state.ways+=weight
+   if(!safe(group)){state.miss+=weight;state.losers++}
+  }
+  return state
+ }))
+ for(let r=0;r<=rounds;r++)for(let s=0;s<=stars;s++){
+  const o=byShape[r][s]
+  for(const key of Object.keys(o))byTotal[r+s][key]+=o[key]
+ }
+ function read(r,s){
+  const state=Number.isInteger(r)&&(s===undefined?byTotal[r]:Number.isInteger(s)&&byShape[r]?.[s])
+  if(!state)throw new RangeError('Invalid draw')
+  return state
+ }
+ const frontier=[]
+ byShape.forEach((row,r)=>row.forEach(({miss},s)=>{
+  if(!miss&&(!r||read(r-1,s).miss)&&(!s||read(r,s-1).miss))frontier.push([r,s])
+ }))
+ const minimum=Math.min(...frontier.map(count))
+ const blind=byTotal.findIndex(a=>!a.miss)
+ // Show one counterexample if there is any. Otherwise show a legal draw with
+ // a pair. Vectors are enumerated in a stable order, independent of rendering.
+ let cached
+ function example(r,s,index=0){
+  const state=read(r,s)
+  if(cached?.state!==state){
+   const keep=[]
+   const first=s===undefined?Math.max(0,r-stars):r,last=s===undefined?Math.min(rounds,r):r
+   for(let i=last;i>=first;i--){
+    for(const v of front[i])for(const w of back[s===undefined?r-i:s]){
+     const sample=[...v,...w]
+     if(!state.miss||!safe(sample))keep.push(sample)
+    }
+   }
+   // First show a low-multiplicity pair or an extreme counterexample.
+   if(!state.miss)keep.sort((a,b)=>pairs(a)-pairs(b))
+   cached={state,keep}
+  }
+  const size=cached.keep.length
+  const current=Number.isSafeInteger(index)&&index>=0?index%size:0
+  const v=cached.keep[current]
+  return {v:[...v],size,current,pair:v[0]&&v[4]?[0,4]:v[1]&&v[3]?[1,3]:null}
+ }
+ function pairs(v){return Math.min(v[0],v[4])+Math.min(v[1],v[3])}
+ return {stock,rounds,stars,total,safe,count,choose,weights,zones,read,frontier,minimum,blind,example,pairs}
+})()
+if(typeof module!=='undefined')module.exports=candyMath
+
+// A tiny height-field renderer. One glossy mould for each shape and flavour,
+// lit by a long window, a warm edge light and a cool fill. No external texture.
+function candyTray(canvas){
+ const ctx=canvas.getContext('2d',{alpha:false})
+ const W=canvas.width=1440,H=canvas.height=1032
+ const pi=Math.PI,turn=2*pi
+ let seed=3819
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ const layer=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
+ const plate=layer(W,H),bg=plate.getContext('2d')
+ const gradient=(c,x,y,u,v,stops)=>{
+  const g=c.createLinearGradient(x,y,u,v)
+  for(let i=0;i<stops.length;i++)g.addColorStop(i/(stops.length-1),stops[i])
+  return g
+ }
+ const gold=gradient(bg,0,0,W*.45,H,['#8d4c20','#ffda90','#f8c77c','#81441a','#ffd998','#aa622e','#fce2b3'])
+ const rect=(c,margin,rad,fill)=>{
+  c.fillStyle=fill;c.beginPath();c.roundRect(margin,margin,W-margin*2,H-margin*2,rad);c.fill()
+ }
+ const circle=(c,x,y,r,fill)=>{
+  c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,turn);c.fill()
+ }
+ const shine=(c,x,y,r,s=1)=>{
+  c.save();c.translate(x,y);c.scale(s,1)
+  c.beginPath()
+  for(let i=0;i<4;i++){
+   c.rotate(pi/2);c.moveTo(0,-r);c.quadraticCurveTo(0,0,r,0);c.lineTo(0,0)
+  }
+  c.fillStyle='#fff7da';c.fill();c.restore()
+ }
+ function flavourMark(c,f){
+  const mark=[
+   'M0 -16 C-14 -24 -27 -14 -23 3 C-20 19 -12 26 -6 24 Q0 21 6 24 C14 27 23 13 24 0 Q24 -23 0 -16 M1 -15 Q3 -25 0 -31 M3 -23 Q9 -36 22 -32 Q19 -21 3 -23',
+   'M-2 -19 C-20 -28 -31 -6 -20 10 C-13 20 -6 21 0 27 C7 20 20 19 24 4 C29 -12 15 -25 -2 -19 M-2 -19 Q13 -8 5 10 M-1 -20 Q-7 -34 -21 -32 Q-18 -21 -1 -20 M0 -19 Q5 -28 15 -29',
+   'M-27 -10 A27 27 0 0 0 27 -10 Z M-21 -10 A21 21 0 0 0 21 -10 M-12 -3 l1 2 M0 3 v3 M12 -3 l-1 2'
+  ][f]
+  const path=new Path2D(mark)
+  c.save()
+  c.translate(120,120);c.scale(1.63,1.63)
+  if(f===2){c.rotate(-.25);c.translate(0,-4)}
+  c.lineCap='round';c.lineJoin='round';c.lineWidth=3.2
+  c.translate(-.5,-1.2);c.strokeStyle='rgba(73,12,12,.52)';c.stroke(path)
+  c.translate(1,2);c.strokeStyle='rgba(255,255,218,.6)';c.stroke(path)
+  c.translate(-.5,-1);c.strokeStyle='rgba(255,239,179,.75)';c.stroke(path)
+  c.restore()
+ }
+ function sweet(star,f){
+  const size=240,surface=layer(size,size),c=surface.getContext('2d')
+  const image=c.createImageData(size,size),out=image.data
+  const mask=new Float32Array(size*size),height=new Float32Array(mask.length)
+  const palette=[
+   [[91,0,23],[224,26,54],[255,122,85]],
+   [[142,37,8],[249,136,39],[255,226,121]],
+   [[0,49,56],[1,157,120],[155,244,134]]
+  ][f]
+  for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+   const k=j*size+i,x=(i-119.5)/113,y=(j-119.5)/113
+   const a=5*(Math.atan2(y,x)+pi/2)
+   const r=Math.sqrt(x*x+y*y)
+   const edge=star?.777+.183*Math.cos(a)+.039*Math.cos(2*a):.97
+   const u=r/edge
+   mask[k]=u
+   if(u>=1)continue
+   // A soft bevel, recessed rim, and small casting ripples.
+   height[k]=Math.sqrt(1-u**4)*(.52-.053*r*r)
+     -.017*Math.exp(-((u-.73)**2)/.00074)+.002*Math.sin(y*18+x*8)+.0018*Math.sin(x*21-y*26)
+  }
+  for(let k=0;k<mask.length;k++){
+   const u=mask[k]
+   if(u>=1)continue
+   const x=(k%size-119.5)/113,y=(Math.floor(k/size)-119.5)/113
+   const dx=(height[k-1]-height[k+1])*56.5,dy=(height[k-size]-height[k+size])*56.5
+   const nz=1/Math.sqrt(1+dx*dx+dy*dy),nx=dx*nz,ny=dy*nz
+   const light=Math.max(0,.63*nz-.38*nx-.678*ny)
+   const spec=Math.max(0,.862*nz-.32*nx-.392*ny)
+   const fill=Math.max(0,.707*nz+.66*nx+.255*ny)
+   const rim=Math.exp(-((u-.94)**2)/.0009)
+   const glow=Math.max(0,(x+y)*.67+.02)*(1-u**8)*u**1.6
+   const noise=(rand()+rand()-1)*7
+   const v=.29+.50*light+.29*(1-u)+.17*(x+y)+.17*Math.sin(3*x-4*y)
+   const shine=172*spec**68+42*spec**18+110*fill**60+58*rim+80*(1-nz)**5
+   const gold=1.62*glow+.28*rim+.10*Math.sin(y*8)*light
+   for(let ch=0;ch<3;ch++){
+    let b=palette[0][ch]+(palette[1][ch]-palette[0][ch])*Math.min(1,v)
+    b+=(palette[2][ch]-palette[1][ch])*Math.max(0,gold)
+    out[4*k+ch]=b+noise+shine*(ch===2?.9:1)
+   }
+   out[4*k+3]=Math.min(255,Math.max(0,(1-u)*10000))
+  }
+  c.putImageData(image,0,0)
+  for(let i=0;i<850;i++){
+   const x=rand()*228+6,y=rand()*228+6
+   if(mask[(y|0)*size+(x|0)]>.94)continue
+   c.globalAlpha=.07+rand()**4*.54
+   const r=(.35+rand()**4*1.5)
+   circle(c,x,y,r,'#fff6bb')
+   if(r>1.3)circle(c,x+.6,y+.8,.7,'#90312a')
+  }
+  c.globalAlpha=1
+  flavourMark(c,f)
+  return surface
+ }
+ const moulds=Array.from({length:6},(_,k)=>sweet(k>2,k%3))
+ // Alternate colours so a monochrome fruit stamp can serve as a second cue.
+ const packing=[
+  [0,1,2,1,0,2,1,2],
+  [2,1,0,2,1,0,2,1],
+  [1,0,2,0,1,2,0,1],
+  [4,3,5,3,4,5,4,3,5],
+  [3,4,3,5,3,4,3,4]
+ ]
+ const seen=Array(6).fill(0),slots=[]
+ packing.forEach((row,j)=>row.forEach((bin,i)=>{
+  const r=j<3?78:72,step=j<3?158:144
+  const x=W/2+(i-(row.length-1)*.5)*step
+  const y=[151,323,495,716,881][j]
+  const angle=(rand()-.5)*(j<3?.58:.39)
+  slots.push({x,y,bin,index:seen[bin]++,angle,r})
+ }))
+ if(seen.some((n,j)=>n!==candyMath.stock[j]))throw new Error('Candy tray inventory mismatch')
+ // Lay out permanently indented cups in a velvet lining.
+ function buildPlate(){
+  bg.fillStyle='#0b1b21';bg.fillRect(0,0,W,H)
+  rect(bg,0,62,gold)
+  rect(bg,9,56,'#623515')
+  rect(bg,12,55,gradient(bg,0,0,0,H,['#40232a','#b38556','#9c5f32','#995a24','#fdd499']))
+  const textile=bg.createRadialGradient(440,230,40,620,340,1020)
+  textile.addColorStop(0,'#1b5050');textile.addColorStop(.6,'#143337');textile.addColorStop(1,'#06161e')
+  rect(bg,26,43,textile)
+  bg.save();bg.globalAlpha=.09
+  for(let i=0;i<90000;i++)bg.fillRect(33+rand()*(W-66),33+rand()*(H-66),1.4,2.6)
+  bg.restore()
+  bg.lineWidth=1.8;bg.strokeStyle='#f8ce895f'
+  bg.beginPath();bg.roundRect(43,43,W-86,H-86,33);bg.stroke()
+  for(const a of [0,1])for(const b of [0,1]){
+   bg.save()
+   bg.translate(a?W:0,b?H:0);bg.scale(a?-1:1,b?-1:1)
+   bg.strokeStyle='#eac284ab';bg.lineWidth=2.3
+   bg.stroke(new Path2D('M52 167V86Q52 52 86 52H167 M52 128 Q109 120 80 80 Q120 109 128 52 M53 74Q83 84 74 53'))
+   shine(bg,67,67,9)
+   bg.restore()
+  }
+  for(const {x,y,r} of slots){
+   const a=r-5
+   const grad=gradient(bg,x-a/2,y-a,x+a,y+a,['#06151a','#06181b','#35555a','#68827d','#0a282c'])
+   circle(bg,x,y,a,grad)
+   const cup=bg.createRadialGradient(x,y+20,20,x,y,a)
+   cup.addColorStop(0,'#192d32');cup.addColorStop(.81,'#050e14');cup.addColorStop(1,'#030d12')
+   circle(bg,x,y,a-3,cup)
+   bg.strokeStyle='#a39e704a';bg.lineWidth=1
+   bg.beginPath();bg.arc(x,y,a+3,0,turn);bg.stroke()
+   // Pleats of the small paper liners sit behind the sweets.
+   for(let i=0;i<44;i++){
+    const angle=turn*i/44
+    bg.beginPath();bg.moveTo(x+Math.cos(angle)*(a-16),y+Math.sin(angle)*(a-16))
+    bg.lineTo(x+Math.cos(angle)*(a-3),y+Math.sin(angle)*(a-3))
+    bg.strokeStyle=i%2?'#e9b47832':'#0000007d';bg.lineWidth=i%2?2.9:3.5;bg.stroke()
+   }
+  }
+  bg.save();bg.translate(W/2,606)
+  for(const flip of [1,-1]){
+   bg.save();bg.scale(flip,1);bg.lineWidth=2;bg.strokeStyle='#eac281a6'
+   bg.stroke(new Path2D('M-620 0 H-57 C-20 0 -44 22 -59 11 C-70 3 -42 -16 -7 0 M-27 1 C-60 -20 -81 -8 -79 2 Q-75 14 -66 9 M-38 -2 Q-12 -7 -8 -21'))
+   shine(bg,-630,0,10);bg.restore()
+  }
+  shine(bg,0,0,22,.8);bg.restore()
+ }
+ buildPlate()
+ function place(target,slot,bright,ring){
+  const {x,y,r,bin,angle}=slot
+  target.save();target.translate(x,y);target.rotate(angle)
+  if(ring){
+   target.beginPath();target.arc(0,0,r+.5,0,turn);target.strokeStyle='#fff6c0';target.lineWidth=4.5;target.stroke()
+   target.shadowColor='#ffd06c';target.shadowBlur=13
+  }else{
+   target.shadowColor='rgba(0,0,0,.75)';target.shadowBlur=5+bright*5;target.shadowOffsetY=3+bright*6
+  }
+  const w=(r-2)*(.79+bright*.21)*(bin>2?1.09:1)
+  target.globalAlpha=.24+.76*bright
+  target.drawImage(moulds[bin],-w,-w-3*bright,2*w,2*w)
+  target.restore()
+  if(ring)shine(target,x+r*.72,y-r*.72,15,.85)
+ }
+ let previous=null,raf=0
+ function render(v,pair,mask,animate){
+  const on=slots.map((s,i)=>Number(mask?mask[i]:s.index<v[s.bin]))
+  const rings=(pair||[]).map(bin=>slots.findIndex((slot,i)=>slot.bin===bin&&on[i]))
+  const start=performance.now(),from=previous||on
+  const tick=time=>{
+   ctx.drawImage(plate,0,0)
+   const t=animate?Math.min(1,Math.max(0,(time-start)/240)):1
+   const ease=1-(1-t)**3
+   previous=on.map((to,i)=>from[i]+(to-from[i])*ease)
+   slots.forEach((s,i)=>place(ctx,s,previous[i],rings.includes(i)))
+   if(t<1)raf=requestAnimationFrame(tick)
+  }
+  cancelAnimationFrame(raf)
+  tick(start)
+ }
+ return {render,slots}
+}
+
+// The guarantee belongs to a drawing rule. The example is just one hand.
+;(()=>{
+ const $=id=>document.getElementById(id)
+ const cm=candyMath,tray=candyTray($('candies')),slots=tray.slots
+ const source=new URL(location.href),q=source.searchParams
+ let zh=q.get('lang')==='zh'||(!q.has('lang')&&navigator.language.startsWith('zh'))
+ const t=(en,cn)=>zh?cn:en
+ const text=(id,en,cn)=>$(id).textContent=t(en,cn)
+ const number=v=>v.toLocaleString('en-US')
+ const pressed=(el,value)=>el.setAttribute('aria-pressed',String(value))
+ const clamp=(v,max)=>Math.max(0,Math.min(v,max))
+ const readIndex=(key,max,fallback)=>/^\d{1,12}$/.test(q.get(key))?clamp(Number(q.get(key)),max):fallback
+ const validPick=/^[0-9a-z]{1,9}$/.test(q.get('pick')||'')?parseInt(q.get('pick'),36):-1
+ const first=()=>({r:9,s:11,n:28})
+ const plan={r:readIndex('r',24,9),s:readIndex('s',17,11),n:readIndex('n',41,28)}
+ let blind=q.has('n'),index=readIndex('i',201600,0),manual=validPick>=0&&validPick<2**41?
+    slots.map((_,i)=>Math.floor(validPick/2**i)%2===1):null
+ let shown=[],next,resetCopy,hand,totals
+ const labels=()=>t(['Apple','Peach','Melon'],['苹果','桃子','西瓜'])
+ const shapes=()=>t(['Rounds','Stars','All shapes'],['圆形','星形','任意形状'])
+ const formatSplit=(r,s)=>t(r+' round'+(r===1?'':'s')+' + '+s+' star'+(s===1?'':'s'),r+' 颗圆形 + '+s+' 颗星形')
+ const flavours=bin=>t(labels()[bin%3]+' '+(bin<3?'round':'star'),shapes()[bin<3?0:1]+labels()[bin%3]+'糖')
+ const cells=cm.stock.map(()=>document.createElement('td'))
+ const roving=i=>buttons.forEach((b,j)=>b.tabIndex=+(i===j)-1)
+ const buttons=slots.map(({x,y,r,bin},i)=>{
+  const b=document.createElement('button')
+  b.className='spot'
+  Object.assign(b.style,{left:x/14.4+'%',top:y/10.32+'%',width:2*r/14.4+'%',height:2*r/10.32+'%'})
+  b.addEventListener('focus',()=>roving(i))
+  b.onclick=()=>{
+   manual=shown.slice()
+   manual[i]=!manual[i]
+   index=0
+   render()
+  }
+  b.onkeydown=e=>{
+   const direction={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+   if(!direction)return
+   e.preventDefault()
+   const [dx,dy]=direction
+   let best=Infinity,to=i
+   slots.forEach((slot,j)=>{
+    const u=slot.x-x,v=slot.y-y
+    const dot=u*dx+v*dy,distance=u*u+v*v
+    if(dot>0&&dot*dot>=distance*.5&&distance<best){best=distance;to=j}
+   })
+   buttons[to].focus({preventScroll:true})
+  }
+  $('slots').appendChild(b)
+  return b
+ })
+ roving(0)
+ const bounds=cm.zones.map(({r,s})=>{
+  const b=document.createElement('button')
+  b.append(document.createElement('span'),document.createElement('strong'))
+  b.onclick=()=>go({r,s},true)
+  $('bounds').append(b)
+  return b
+ })
+ const choices=[...cm.frontier.map(([r,s])=>({r,s})),{n:cm.blind}].map(item=>{
+  const b=document.createElement('button')
+  b.onclick=()=>go(item,true)
+  $('choices').append(b)
+  return {item,b}
+ })
+ const shapeRows=[0,1].map(i=>{
+  const row=document.createElement('tr'),name=document.createElement('th')
+  name.scope='row'
+  row.append(name,...cells.slice(i*3,i*3+3))
+  $('inventory').append(row)
+  return name
+ })
+ const controls=Array.from(document.querySelectorAll('.control')).map(c=>{
+  const key=c.dataset.k,input=$(key),out=c.querySelector('output'),max=Number(input.max)
+  const edits=Array.from(c.querySelectorAll('button'))
+  const change=v=>{plan[key]=clamp(v,max);reset()}
+  input.oninput=()=>change(input.valueAsNumber)
+  edits.forEach(b=>b.onclick=()=>change(plan[key]+Number(b.dataset.add)))
+  return {c,key,input,out,max,edits}
+ })
+ function language(){
+  document.documentElement.lang=t('en','zh-CN')
+  text('title','The Candy Box','糖果盲盒')
+  document.title=$('title').textContent+' · Astra Studies'
+  text('tag','Combinatorics · 41 sweets','组合数学 · 41 颗糖')
+  text('question','You need one apple and one peach, in different shapes. How many sweets must you take to be certain?','要凑齐一颗苹果糖和一颗桃子糖，而且形状不同。最少要拿几颗，才能保证凑成一对？')
+  text('lang','简体中文','English')
+  $('lang').lang=t('zh-CN','en')
+  $('home').href='../index.html?lang='+t('en','zh')
+  $('origin').href='../rednote.html?lang='+t('en','zh')+'&note=6b1cd04e000000002501f8d7'
+  text('origin','Read the original puzzle ↗','查看原题出处 ↗')
+  text('note','An independent study inspired by a puzzle shared by 无问硅基行 on RedNote.','题目线索来自小红书作者无问硅基行。本页独立绘制、编程与验算。')
+  for(const id of ['save','saveFoot']){
+   text(id,'Save HTML','下载网页')
+   $(id).href=location.href.split(/[?#]/)[0]
+   $(id).download='candy.html'
+  }
+  text('legendLabel','In your hand / in the box','手上有几颗 / 整盒有几颗')
+  text('headShape','Shape','形状')
+  document.querySelectorAll('th.fruit').forEach((el,i)=>el.textContent=labels()[i])
+  shapeRows.forEach((el,i)=>el.textContent=shapes()[i])
+  $('slots').setAttribute('aria-label',t('Your hand. Move with arrow keys, toggle with Space.','手中的糖。用方向键移动，按空格选取或放回。'))
+  buttons.forEach((b,i)=>{
+   const {bin,index}=slots[i]
+   const label=flavours(bin)+' · '+(index+1)+' / '+cm.stock[bin]
+   b.setAttribute('aria-label',label)
+   b.title=label
+  })
+  document.querySelector('.mode').setAttribute('aria-label',t('Drawing rule','抽取规则'))
+  text('shape','Choose by shape','能摸出形状')
+  text('blind','Draw blind','完全盲取')
+  text('again','Next hand','换一把')
+  text('all','Take all','看整盒')
+  controls.forEach(({c,edits},i)=>{
+   c.querySelector('label').textContent=shapes()[i]
+   edits.forEach((b,j)=>b.setAttribute('aria-label',t((j?'Add':'Remove')+' one · '+shapes()[i],(j?'多拿':'少拿')+'一颗'+shapes()[i]+'的糖')))
+  })
+  text('reset','Reset','重置')
+  text('proofLink','See the proof ↓','看推导 ↓')
+  text('mapLabel','All 450 splits','全部 450 种取法')
+  text('riskKey','Can fail','可能失败')
+  text('safeKey','Always works','一定成功')
+  text('mapTitle','Where does luck end?','从哪一格开始稳拿？')
+  text('ruleTitle','Four ways to miss','为什么凑不成一对？')
+  text('frontier','The three circled splits work even in the worst case. Take one fewer of either shape and each can fail. The cheapest is 9 + 12, just 21 sweets.','圈出的三种搭配在最坏情况下也能成功。每种搭配里，任意一种形状少拿一颗都可能失败。其中最省的是 9 圆加 12 星，共 21 颗。')
+  text('reason','The pair can be a round apple with a peach star or a round peach with an apple star. Block both routes by leaving out one kind from each pair. Take everything else and you get these four hands. Try one.','圆苹果配星桃，或者圆桃配星苹果。要让两种搭配都失败，就得从每一对里各缺一种。把剩下的糖全部拿走，就得到下面四把。点一把看看。')
+  const omit=t(['No apple or peach rounds','No apples of either shape','No peaches of either shape','No apple or peach stars'],
+               ['圆形里没有苹果和桃子','两种形状都没有苹果','两种形状都没有桃子','星形里没有苹果和桃子'])
+  bounds.forEach((b,i)=>{
+   const {r,s,n}=cm.zones[i]
+   b.firstChild.textContent=omit[i]
+   b.lastChild.textContent=r+' + '+s+' = '+n+' ↗'
+  })
+  choices.forEach(({item,b})=>b.textContent=item.n?t('Blind · 29','盲取 29 颗'):item.r+' + '+item.s)
+  text('blindBound','Any losing split fits inside one of these four limits. The largest losing hand has all 24 rounds and the 4 melon stars. Draw 29 blindly and you must have a pair.','每个失败的取法都在这四种上限以内。最满的一把有 24 颗圆形和 4 颗星形西瓜糖。完全盲取时，第 29 颗才能保证成功。')
+  text('back','↑ Back to the box','↑ 回到糖盒')
+  text('csv','Save counts · CSV','导出计数 · CSV')
+  $('map').setAttribute('aria-label',t('Horizontal axis rounds, vertical axis stars. Choose a split by tapping or using the arrow keys.','横轴为圆形数，纵轴为星形数。点选格子或用方向键选择。'))
+ }
+ function reset(){manual=null;index=0;render()}
+ function go(target,scroll=false){
+  Object.assign(plan,target)
+  blind=target.n!==undefined
+  reset()
+  if(scroll)$('game').scrollIntoView({block:'start'})
+ }
+ function state(){
+  const params=new URLSearchParams({lang:t('en','zh')})
+  for(const k of blind?['n']:['r','s'])params.set(k,plan[k])
+  if(manual)params.set('pick',manual.reduce((sum,on,i)=>sum+Number(on)*2**i,0).toString(36))
+  else if(index)params.set('i',index)
+  return '?'+params.toString()
+ }
+ $('lang').onclick=()=>{zh=!zh;language();render(false)}
+ $('reset').onclick=()=>{Object.assign(plan,first());reset()}
+ $('shape').onclick=()=>{if(blind){blind=false;reset()}}
+ $('blind').onclick=()=>{if(!blind){blind=true;reset()}}
+ $('nextPlan').onclick=()=>go(next)
+ $('again').onclick=()=>{index=manual?0:index+1;manual=null;render()}
+ $('all').onclick=()=>go(blind?{n:41}:{r:24,s:17})
+ function copyName(){text('copy','Copy this hand','复制这把')}
+ $('copy').onclick=async()=>{
+  const url='https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/candy.html'+state()
+  try{
+   await navigator.clipboard.writeText(url)
+   text('copy','Copied','已复制')
+   clearTimeout(resetCopy)
+   resetCopy=setTimeout(copyName,1800)
+  }catch{
+   window.prompt(t('Copy the link to this hand','复制这把糖的链接'),url)
+  }
+ }
+ function suggest(won){
+  const {r,s,n}=plan
+  if(blind){
+   const target=won?cm.blind-1:cm.blind
+   next={n:target}
+   text('nextPlan',won?'See how 28 can fail':'Try 29 to be certain',won?'退回 28 颗，看哪一把会失败':'试试 29 颗，保证成功')
+   return
+  }
+  const dist=pair=>Math.abs(pair.r-r)+Math.abs(pair.s-s)
+  const candidates=won?cm.zones.map(z=>({r:Math.min(z.r,r),s:Math.min(z.s,s)})):
+   cm.frontier.map(([a,b])=>({r:Math.max(r,a),s:Math.max(s,b)}))
+  next=candidates.sort((a,b)=>dist(a)-dist(b))[0]
+  const change=(x,i)=>t(x+' '+(i?'star':'round')+(x===1?'':'s'),x+' 颗'+shapes()[i])
+  const how=[Math.abs(next.r-r),Math.abs(next.s-s)].map((x,i)=>x?change(x,i):'').filter(Boolean).join(t(' and ','和'))
+  text('nextPlan',won?'Remove '+how+' to see a miss':'Add '+how+' to be certain',
+      won?'少拿 '+how+'，看反例':'再拿 '+how+'，保证成功')
+ }
+ function render(animate=true){
+  let v,pair
+  if(manual){
+   v=Array(6).fill(0)
+   slots.forEach(({bin},i)=>{if(manual[i])v[bin]++})
+   if(blind)plan.n=cm.count(v)
+   else{plan.r=cm.count(v.slice(0,3));plan.s=cm.count(v.slice(3))}
+   pair=v[0]&&v[4]?[0,4]:v[1]&&v[3]?[1,3]:null
+  }
+  const {r,s,n}=plan,args=blind?[n,undefined]:[r,s]
+  totals=cm.read(...args)
+  const won=totals.miss===0
+  hand=cm.example(...args,index)
+  index=hand.current
+  if(!manual){v=hand.v;pair=hand.pair}
+  shown=manual||slots.map(slot=>slot.index<v[slot.bin])
+  tray.render(v,pair,shown,animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  buttons.forEach((b,i)=>pressed(b,shown[i]))
+  cells.forEach((cell,i)=>{
+   const small=document.createElement('small')
+   small.textContent=' / '+cm.stock[i]
+   cell.replaceChildren(String(v[i]),small)
+  })
+  copyName()
+  pressed($('blind'),blind);pressed($('shape'),!blind)
+  if(blind)text('modeHelp','You can only pick a total. Every shape and flavour is hidden until you open your hand.','你只能决定总数。松开手之前，形状和口味都不知道。')
+  else text('modeHelp','Feel for rounds and stars. You can choose how many of each to take. Flavours stay hidden.','摸得出圆形和星形，可以分别决定拿几颗。口味要拿出来才知道。')
+  $('taken').textContent=blind?n:r+s
+  $('result').classList.toggle('guarantee',won)
+  if(won)text('result','Guaranteed','一定成功')
+  else text('result','Can still fail','仍可能失败')
+  if(pair){
+   const withPair=pair.map(flavours).join(t(' + ','配'))
+   text('verdict',withPair+'. '+(won?'Every possible hand works.':'This hand works, but another can miss.'),
+      withPair+'。'+(won?'怎么拿都至少有一对。':'这把凑齐了，换一把却可能失败。'))
+  }else if(!v[0]&&!v[3]&&!v[1]&&!v[4])text('verdict','No apples or peaches in this hand.','这把里既没有苹果糖，也没有桃子糖。')
+  else if(!v[0]&&!v[3])text('verdict','Not one apple in this hand. You still need an apple to make a pair.','这把没有苹果糖，换成哪种形状的桃子糖都配不上。')
+  else if(!v[1]&&!v[4])text('verdict','Not one peach in this hand. You still need a peach to make a pair.','这把没有桃子糖，圆形和星形的苹果糖都缺个搭档。')
+  else if(!v[0]&&!v[1])text('verdict','The apples and peaches are all stars. You need different shapes.','这把的苹果糖和桃子糖都是星形，凑不出两种形状。')
+  else text('verdict','The apples and peaches are all round. You need different shapes.','这把的苹果糖和桃子糖都是圆形，凑不出两种形状。')
+  if(manual)text('sampleType','Your hand','你选的一把')
+  else if(won)text('sampleType','A match','成功的一把')
+  else text('sampleType','A miss','一把反例')
+  $('sampleCount').textContent=manual?formatSplit(cm.count(v.slice(0,3)),cm.count(v.slice(3))):(index+1)+' / '+number(hand.size)
+  $('again').disabled=!manual&&hand.size===1
+  if(manual)text('again',won?'See a hand':'See a miss',won?'看示例':'看反例')
+  else text('again','Next hand','换一把')
+  text('hint','Bright sweets are in your hand. Tap any sweet to take it or put it back. A gold ring marks a pair.','亮起的是手中的糖。点一颗就能拿起或放回，金圈标出一对。')
+  controls.forEach(({c,key,input,out,max,edits})=>{
+   c.hidden=(key==='n')!==blind
+   input.value=plan[key]
+   const small=document.createElement('span')
+   small.textContent=' / '+max
+   out.replaceChildren(String(plan[key]),small)
+   edits[0].disabled=plan[key]===0
+   edits[1].disabled=plan[key]===max
+  })
+  suggest(won)
+  const {ways,miss,losers,variants}=totals
+  $('fraction').textContent=number(miss)+' / '+number(ways)
+  text('fractionNote','Losing hands / all hands, counting each sweet separately. The examples group hands with the same flavour and shape counts.','失败的拿法 / 全部拿法。每颗糖单独计数。上面的示例会把形状和口味数量相同的拿法合在一起。')
+  choices.forEach(({item,b})=>pressed(b,blind?item.n===n:item.r===r&&item.s===s))
+  drawMap()
+  const intro=blind?t('The outline follows every split that adds up to '+n+'. ','描边处是总数为 '+n+' 的所有搭配。'):formatSplit(r,s)+t('. ','。')
+  $('split').textContent=intro+t('Tap a square or use the arrow keys to try another split.','点格子或用方向键试试其他搭配。')
+  text('detail','Of '+number(variants)+' distinct combinations here, '+number(losers)+' can miss. Picking one of seven round apples counts seven ways. Picking all seven counts once. There are 201,600 combinations across the map.',
+       '这里有 '+number(variants)+' 种数量组合，其中 '+number(losers)+' 种会失败。7 颗圆苹果里挑 1 颗有 7 种拿法，全拿却只有 1 种。整张图共检查了 201,600 种数量组合。')
+  try{history.replaceState(null,'',state()+location.hash)}catch{}
+ }
+ const map=$('map'),ctx=map.getContext('2d'),step=37.5,left=90,baseline=700
+ function drawMap(){
+  const small=innerWidth<=480
+  ctx.clearRect(0,0,1040,780)
+  ctx.lineJoin='round';ctx.textAlign='center';ctx.textBaseline='middle'
+  const label=(str,x,y,size=24)=>{
+   ctx.font='500 '+size+'px -apple-system, sans-serif'
+   ctx.fillStyle='#27453e';ctx.fillText(str,x,y)
+  }
+  const {r:rr,s:ss,n}=plan
+  for(let s=0;s<=17;s++){
+   for(let r=0;r<=24;r++){
+    const x=left+r*step,y=baseline-s*step,win=!cm.read(r,s).miss
+    const focus=blind?r+s===n:r===rr&&s===ss
+    ctx.fillStyle=win?'#188674':'#e4b09c'
+    ctx.beginPath();ctx.roundRect(x-16.8,y-16.8,33.6,33.6,5);ctx.fill()
+    if(focus){
+     ctx.strokeStyle='#102831';ctx.lineWidth=5;ctx.stroke()
+     ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle=win?'white':'#542032';ctx.fill()
+    }
+    if(cm.frontier.some(([a,b])=>a===r&&b===s)){
+     ctx.strokeStyle='#fff6cc';ctx.lineWidth=3.5
+     ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.stroke()
+    }
+    if(r===0&&((small?s%4===0&&s<16:s%2===0)||s===17))label(s,x-50,y,small?36:26)
+    if(s===0&&r%(small?4:2)===0)label(r,x,y+45,small?36:26)
+   }
+  }
+  label(shapes()[1]+' ↑',left,21,small?36:26)
+  label(shapes()[0]+' →',923,21,small?36:26)
+ }
+ let hold=null
+ function point(e){
+  const box=map.getBoundingClientRect()
+  const r=clamp(Math.round(((e.clientX-box.left)*1040/box.width-left)/step),24)
+  const s=clamp(Math.round((baseline-(e.clientY-box.top)*780/box.height)/step),17)
+  if(blind||plan.r!==r||plan.s!==s||manual)go({r,s})
+ }
+ map.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  map.setPointerCapture(e.pointerId);hold=e.pointerId;point(e)
+ }
+ map.onpointermove=e=>{if(hold===e.pointerId)point(e)}
+ map.onlostpointercapture=()=>hold=null
+ map.onkeydown=e=>{
+  const dir={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]
+  if(!dir)return
+  e.preventDefault()
+  const r=blind?slots.filter((slot,i)=>shown[i]&&slot.bin<3).length:plan.r
+  const s=blind?plan.n-r:plan.s
+  go({r:clamp(r+dir[0],24),s:clamp(s+dir[1],17)})
+ }
+ $('csv').onclick=()=>{
+  const rows=['rule,rounds,stars,total,hands,misses,combinations,losing_combinations,guaranteed,example_round_apple,example_round_peach,example_round_melon,example_star_apple,example_star_peach,example_star_melon']
+  const add=(r,s)=>{
+   const {ways,miss,variants,losers}=cm.read(r,s)
+   const example=miss?cm.example(r,s).v:Array(6).fill('')
+   const keys=s===undefined?['blind','','',r]:['by_shape',r,s,r+s]
+   rows.push([...keys,ways,miss,variants,losers,miss===0,...example].join(','))
+  }
+  for(let r=0;r<=24;r++)for(let s=0;s<=17;s++)add(r,s)
+  for(let n=0;n<=41;n++)add(n)
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([rows.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}))
+  link.download='candy-box-counts.csv'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+ }
+ matchMedia('(max-width:480px)').addEventListener('change',drawMap)
+ language()
+ render(false)
+})()
+
+</script>
+</html>

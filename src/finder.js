@@ -16,6 +16,7 @@ const topicWords={
  agents:['Agents','智能体'],more:['Other','其他'],official:['Reference','参考']
 }
 const briefLabels={
+ template:['Adapted template','作者改写模板'],
  reply:['Prompt reply','提示词回复'],authorFile:['Creator’s brief','作者指令'],file:['Prompt file','提示词文件'],
  reverse:['Inferred brief','反推指令'],summary:['Brief summary','指令转述'],followup:['Later prompt','后续指令'],
  note:['Find the brief','提示词位置'],study:['Rebuild','复现提示词']

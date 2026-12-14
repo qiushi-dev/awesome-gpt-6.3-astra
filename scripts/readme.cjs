@@ -1,6 +1,7 @@
 // Keep the repository landing page and old direct links to each translation in sync.
 const fs=require('node:fs')
 const gallery=require('./gallery.cjs')
+const tools=require('../src/showcase.json')
 const featured=require('./features.cjs')
 const spotlight=require('./spotlight.cjs')
 const locales=[
@@ -33,6 +34,7 @@ function panel(lang,open){
  items.splice(1,0,link(url('index.html','#discover'),'<strong>'+['Picks','精选','注目'][i]+'</strong>'))
  const nav=items.join(id==='en'?'&thinsp;·&thinsp;':' · ')
  const tiles=gallery.map(c=>tile(url(c.page),'assets/gallery/'+c.id+'-'+id+'.jpg',c.name[i]+' · '+c.line[i]))
+ const workshop=tools.map(c=>tile(url(c.page,c.hash),'assets/gallery/'+c.id+'-'+id+'.jpg',c.name[i]+' · '+c.line[i]))
  const community=feature=>tile(url('index.html','#case-'+feature.slug),featured.src(feature,id),feature.name[i]+' · '+(feature.post?'@':'')+feature.by)
  const {count}=featured
  const counts=[
@@ -53,7 +55,13 @@ function panel(lang,open){
   center(languages),
   center(nav),
   center('<strong>'+['Play the originals','原创试玩','オリジナル作品'][i]+'</strong> · '+['Single-file demos and a blind test','单文件离线实验与互动盲测','オフライン実験とブラインド比較'][i]),
-  grid(tiles),
+  grid(tiles.slice(0,-1)),
+  grid([tiles.at(-1),...workshop]),
+  center(row([
+   link(url('collection.html','#edit'),'<strong>'+['Make a gallery','自选作品集','作品集を作る'][i]+'</strong>'),
+   link('https://github.com/qiushi-dev/awesome-gpt-6.3-astra/fork',['Fork on GitHub','Fork 仓库','フォーク'][i]),
+   link(url('index.html','#film'),['Watch 15s','短片 15 秒','映像 15 秒'][i])
+  ])),
   '## '+['Community picks','社区精选','コミュニティ作品'][i]+' · '+link(url('index.html','#find'),['Search all','全站搜索','横断検索'][i]),
   stats+'\n\n'+subtitle,
   grid(chosen.map(community)),

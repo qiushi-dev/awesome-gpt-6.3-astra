@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f0">
+<title>Make a gallery · Astra Studies</title>
+<meta name="description" content="Select interactive experiments and community projects. Share a curated gallery and generate a GitHub README.">
+<meta property="og:title" content="Your own gallery · Astra Studies">
+<meta property="og:description" content="Browse a collection of GPT-6.3 Astra projects, then publish a collection of your own.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/share.jpg">
+<style>
+:root{--page:#f7f6f0;--paper:#fffefa;--ink:#112f2a;--muted:#4a645e;--warm:#a13d17;--line:#cfd8ce;--serif:Georgia,"Songti SC",serif;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,a{color:inherit;font:inherit;touch-action:manipulation}
+button{padding:0;color:inherit;background:none;border:0}
+a,button,select{cursor:pointer}a{text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #c45e22;outline-offset:3px}
+main,header,footer{width:min(92%,1224px);margin:auto}
+header,footer,.spread,.group,.actions,.move,.tags,.edit-title,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{height:74px;border-bottom:1px solid var(--line);font-size:14px}
+.brand{font:normal 26px/1 var(--serif);letter-spacing:-1px}
+header .group{gap:24px}
+#lang{padding:6px 15px;border:1px solid #a9b7af;border-radius:24px}
+h1,h2,h3,p{margin:0}
+h1,.edit-title input{min-width:0;max-width:100%;font:normal clamp(42px,4.4vw,68px)/1.1 var(--serif);letter-spacing:-.047em;text-wrap:balance;overflow-wrap:anywhere}
+h2{font:normal clamp(28px,3.1vw,38px)/1.2 var(--serif);letter-spacing:-.03em}
+:lang(zh-CN) :is(h1,h2,.edit-title input){letter-spacing:.005em;font-weight:600;line-height:1.23}
+#intro{padding:37px 0 23px}
+.kicker,.tags{font:600 12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--warm);text-transform:uppercase}
+.kicker{margin:0 0 12px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.actions{justify-content:flex-start;gap:9px;flex:none;max-width:100%}
+.primary,.secondary,.plain,.action{display:inline-flex;align-items:center;justify-content:center;line-height:1.2;font-size:14px;font-weight:550;border-radius:9px;border:1px solid transparent;padding:12px 17px;min-height:44px}
+.primary{background:var(--ink);color:var(--paper)}
+.primary:not(:disabled):hover{background:#285f52;text-decoration:none}
+.secondary{background:var(--paper);border-color:#b2bfb6}
+.secondary:not(:disabled):hover,#lang:hover{border-color:var(--ink);text-decoration:none}
+.plain,.action{color:var(--warm);padding-inline:4px}
+.action{min-height:32px;padding-block:4px}
+.plain:hover,.action:hover{text-decoration:underline;text-underline-offset:4px}
+.edit-title{min-width:0;flex:1;max-width:740px;position:relative;border-bottom:1px dashed #849b8f}
+.edit-title input::placeholder{color:#37564c;opacity:.88}.edit-title input{border:0;background:none;min-width:0;width:100%;padding:2px 42px 5px 0;max-width:100%;font-size:clamp(32px,3.7vw,48px)}
+.edit-title svg{position:absolute;right:5px;top:50%;transform:translateY(-50%);pointer-events:none}
+#lead,.muted,.helper{color:var(--muted);text-wrap:pretty}
+#lead{margin-top:13px;font-size:15px}
+#lead a{color:var(--warm)}
+#wall,#choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px 18px}
+#wall{margin-bottom:24px}
+.piece{min-width:0;position:relative}
+.cover{aspect-ratio:8/5;background:#10342e;display:block;overflow:hidden;border-radius:11px;position:relative}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .rank,.cover .open{position:absolute;border-radius:30px;color:white;background:#082824dd;display:grid;place-items:center;min-width:30px;height:29px;top:11px;left:11px;font:500 13px ui-monospace,monospace;border:1px solid #fffc}
+.cover .open{top:auto;left:auto;bottom:10px;right:10px;width:31px;height:31px;background:#fffbed;color:var(--ink);font-size:17px}
+.piece h3{font-weight:620;font-size:18px;letter-spacing:-.02em;line-height:1.35;margin-top:10px;overflow-wrap:anywhere}
+.piece p,.piece small{font-size:14px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.piece p{margin:7px 0}
+.move{gap:5px;margin-top:10px;flex-wrap:nowrap}
+.move button{border-radius:7px;min-width:38px;height:36px;border:1px solid #bdc9bd;background:#fffefa;font-size:19px}
+.move button:last-child{margin-left:auto;color:var(--warm)}
+.move button:not(:disabled):hover{border-color:var(--ink)}
+#editor{margin:26px 0 55px;border-top:1px solid var(--line);padding-top:23px}
+#toolbar{margin:19px 0 20px;gap:12px}
+.control{width:min(42%,360px);min-width:200px;background:var(--paper);border:1px solid #b3c1b7;border-radius:10px;min-height:44px;padding:9px 15px}
+#filters{display:flex;gap:4px;flex-wrap:wrap}
+#filters button{padding:9px 14px;min-height:41px;border:1px solid transparent;font-size:14px;font-weight:560;border-radius:30px}
+#filters button[aria-pressed=true]{color:white;background:var(--ink)}
+#choices{grid-template-columns:repeat(6,minmax(0,1fr));gap:19px 16px}
+.candidate{position:relative;text-align:left;min-width:0;align-self:start}
+.candidate .cover{border-radius:8px}
+.candidate strong,.candidate small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.candidate strong{margin-top:6px;font-size:15px;font-weight:580}
+.candidate small{font-size:12px;color:var(--muted)}
+.candidate .open{font-size:21px;box-shadow:0 1px 6px #0003;width:29px;height:29px;bottom:auto;top:7px;right:7px}
+.candidate[aria-pressed=true] .cover{outline:3px solid #13715c;outline-offset:2px}
+.candidate[aria-pressed=true] .open{background:#0a6956;color:white;font-size:17px}
+.candidate:hover:not(:disabled) strong{color:var(--warm)}
+#tray{display:flex;align-items:center;justify-content:space-between;padding:17px 19px;gap:14px;background:#e9eee6;border-radius:10px}
+#tray .group{gap:12px}
+#empty,#none{padding:22px;font-size:16px;color:var(--muted);grid-column:1/-1;text-align:center;border:1px dashed #aec0b0;border-radius:12px}
+#publishing{padding:24px 0 36px;border-top:1px solid var(--line)}
+#publishing p{max-width:760px;margin-top:9px;font-size:15px}
+#publishing .actions{width:100%;margin:16px 0 13px}
+#steps{padding-left:22px;font-size:14px;max-width:740px}
+#steps li{padding-left:5px;margin-bottom:8px}
+#steps a,.helper a{color:var(--warm);text-decoration:underline;text-underline-offset:3px}
+#status{position:fixed;z-index:10;bottom:23px;left:50%;transform:translateX(-50%);padding:11px 20px;background:#0a302a;color:white;box-shadow:0 3px 18px #0002;max-width:92vw;width:max-content;font-size:14px;border-radius:10px;pointer-events:none}
+#status:empty{display:none}
+#manual{display:block;margin:9px 0 12px;width:100%;font:13px/1.5 ui-monospace,monospace;padding:14px;background:white;color:var(--ink);border-radius:8px}
+footer{font-size:13px;color:var(--muted);padding:24px 0 40px;gap:8px;border-top:1px solid var(--line)}
+footer a{font-weight:600;color:var(--warm)}
+[hidden]{display:none!important}
+@media(max-width:940px){.heading{flex-wrap:wrap;gap:12px}.edit-title{flex-basis:100%;max-width:100%}#choices{grid-template-columns:repeat(4,minmax(0,1fr))}#intro{padding:26px 0 20px}}
+@media(max-width:740px){
+ header{height:60px}.brand{font-size:22px}header .group{gap:13px}
+ #wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 13px}
+ #choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 13px}
+ #lead,.muted{font-size:14px}
+ .piece h3{font-size:16px}.piece p,.piece small{font-size:13px}
+ .spread{gap:9px}.primary,.secondary,.plain{font-size:14px;padding:9px 12px}
+ #tray{padding:12px;flex-wrap:wrap;gap:6px}#tray .group{gap:6px}
+ #toolbar{gap:8px}.control{width:100%}
+ #filters{justify-content:space-between;width:100%}
+ .candidate .open{min-width:25px;height:25px;width:25px;top:5px;right:5px}
+ .move{margin-top:6px}
+ .cover .rank{height:24px;min-width:24px;top:7px;left:7px}
+ .cover .open{min-width:26px;height:26px}
+}
+@media(max-width:490px){
+ #choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lang{padding:4px 11px}#repo{font-size:13px}.actions{gap:8px}
+ #filters button{font-size:13px;padding:8px 9px}
+ .move button{min-width:35px}
+ .piece p{font-size:13px}
+ #tray .group{gap:10px}
+ h1{font-size:36px}
+ #lead{margin-top:11px}
+}
+@media(max-width:365px){.brand{font-size:20px}header .group{gap:10px}.primary,.secondary,.plain{font-size:13px;padding:8px 10px}#lang{font-size:13px}#filters button{padding:7px 6px}.move button{min-width:32px}.piece h3{font-size:15px}}
+</style>
+<header>
+ <a id="home" class="brand" href="index.html">Astra Studies</a>
+ <div class="group"><a id="repo" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a><button id="lang"></button></div>
+</header>
+<main>
+ <section id="intro">
+  <p class="kicker" id="label"></p>
+  <div class="heading">
+   <label id="titleInput" class="edit-title"><input maxlength="52" id="title" autocomplete="off" spellcheck="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 16 13-13 4 4L8 20l-5 1Z M14 6l4 4"/></svg></label>
+   <h1 id="name"></h1>
+   <div class="actions"><button class="secondary" id="mode"></button><button class="primary" id="share"></button>
+    <a class="plain" id="goPublish" href="#publish"></a></div>
+  </div>
+  <p id="lead"></p>
+ </section>
+ <section id="wall" aria-labelledby="label"></section>
+ <section id="tray">
+  <div class="group"><strong id="count" aria-live="polite"></strong><small id="hint" class="muted"></small></div>
+  <div class="group"><button class="action" id="example"></button><button class="action" id="clear"></button></div>
+ </section>
+ <section id="editor">
+  <div class="spread"><h2 id="chooseTitle"></h2><span id="total" class="muted"></span></div>
+  <div class="spread" id="toolbar"><input id="query" type="search" class="control"><div id="filters" role="group"></div></div>
+  <div id="choices"></div>
+ </section>
+ <section id="publishing">
+  <h2 id="repoTitle"></h2>
+  <p id="about" class="muted"></p>
+  <div class="actions"><button id="copy" class="primary"></button><button id="download" class="secondary"></button><a id="fork" class="plain" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/fork" target="_blank" rel="noreferrer"></a></div>
+  <textarea id="manual" hidden readonly rows="5" aria-label="Markdown"></textarea>
+  <ol class="muted" id="steps"></ol>
+  <p class="helper" id="privacy"></p>
+ </section>
+</main>
+<footer><span id="credit"></span><a id="footerLink"></a></footer>
+<div id="status" role="status"></div>
+<script>
+'use strict'
+const items=/*DISPLAY_ITEMS*/
+/*CURATE*/
+</script>
+</html>

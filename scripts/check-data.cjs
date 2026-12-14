@@ -318,3 +318,14 @@ for(const r of db.rows){
 }
 assert.equal(traces.size,0)
 console.log(replyRows.length,'creator replies matched to',byWork.size,'works')
+
+const extraLinks=sourceFile('reply-links.tsv').slice(1)
+assert.equal(db.rows.flatMap(r=>r.also||[]).length,extraLinks.length)
+for(const [id,reply,kind,url,html] of extraLinks){
+ const post=byId.get(id)
+ const record=byWork.get(id).find(a=>a.url.endsWith('/'+reply))
+ assert(record&&record.kind!==kind&&Date.parse(record.replyRead)<=Date.parse(html))
+ assert(['template','demo'].includes(kind)&&(!new URL(url).search))
+ assert.equal(post[kind],url)
+ assert.deepEqual(post.also.find(a=>a.kind===kind),{reply,kind,html})
+}

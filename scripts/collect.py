@@ -211,6 +211,20 @@ for key,links in threads.items():
     links.sort(key=lambda a:(reply_kinds.index(a['kind']),a['url']))
     items[key]['authorReply']=links[0]
     if len(links)>1:items[key]['additionalReplies']=links[1:]
+# An author may publish a demo alongside code, or a template behind a link.
+# Preserve the single reply ID and a separate HTML check for each extra link.
+with (DATA/'reply-links.tsv').open() as fh:
+    for entry in csv.DictReader(fh,delimiter='\t'):
+        key,reply,kind,target=entry['post'],entry['reply'],entry['kind'],entry['url']
+        row=items[key]
+        msg=next(r for r in threads[key] if r['url'].endswith('/'+reply))
+        assert kind in ('demo','template') and msg['kind']!=kind
+        assert kind!='template' or msg['kind']=='prompt'
+        assert msg['replyRead']<=entry['html']
+        assert kind not in row and not any(link['kind']==kind for link in row.get('also',[]))
+        safe_link(row,target,kind)
+        assert row.get(kind)==target
+        row.setdefault('also',[]).append(dict(reply=reply,kind=kind,html=entry['html']))
 if (DATA/'metrics.tsv').exists():
     with (DATA/'metrics.tsv').open() as f:
         for rec in csv.DictReader(f,delimiter='\t'):

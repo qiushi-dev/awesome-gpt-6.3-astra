@@ -1,7 +1,7 @@
 // Optional post-deployment test. Exercise GitHub's own Markdown renderer and fragment handling.
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
-const gallery=require('./gallery.cjs')
+const gallery=[...require('./gallery.cjs'),...require('../src/showcase.json')]
 const guide=require('./features.cjs')
 const repo='https://github.com/qiushi-dev/awesome-gpt-6.3-astra'
 ;(async()=>{

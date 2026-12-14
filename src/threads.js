@@ -105,6 +105,11 @@ function replyTimeline(r){
    li.append(target)
    if(a.htmlAt)evidence.append(T(' · HTML received ',' · 取得 HTML ')+a.htmlAt)
   }
+  for(const extra of r.also||[]){
+   if(!a.url.endsWith('/'+extra.reply))continue
+   li.append(link(extra.kind==='demo'?T('Open demo','在线体验'):T('Adapted prompt template','作者改写的通用模板'),r[extra.kind]))
+   evidence.append(T(' · Additional HTML checked ',' · 补充网页核对于 ')+extra.html)
+  }
   sources.append(evidence);list.append(li)
  }
  group.append(list,sources)

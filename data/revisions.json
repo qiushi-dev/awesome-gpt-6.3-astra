@@ -79,6 +79,11 @@
     "readme": true,
     "sha": "6eb7f162b07e2647c493a3ca088fc6cf41d9a555"
   },
+  "https://github.com/Leonxlnx/Strada": {
+    "checked": "2026-12-14T15:03:06Z",
+    "readme": true,
+    "sha": "2b7710444ad44028f7c896d8e9ce86f0b7cb0c6a"
+  },
   "https://github.com/Leonxlnx/cinetic-films": {
     "checked": "2026-12-13T19:50:54Z",
     "readme": false,
@@ -149,6 +154,11 @@
     "readme": true,
     "sha": "098cb61d423f445f92eb80ba372864996890b622"
   },
+  "https://github.com/Sonomika/SonomikaAble": {
+    "checked": "2026-12-14T15:03:10Z",
+    "readme": true,
+    "sha": "155470075fa11611144e63ca91d74f44b188b760"
+  },
   "https://github.com/StarKnightt/jeep-pass": {
     "checked": "2026-12-13T22:04:11Z",
     "readme": true,
@@ -158,6 +168,11 @@
     "checked": "2026-12-13T19:50:06Z",
     "readme": true,
     "sha": "162601ab8455cb142fb33d2ae0601d6d311b0e8f"
+  },
+  "https://github.com/SunkenInTime/mira": {
+    "checked": "2026-12-14T15:03:14Z",
+    "readme": true,
+    "sha": "776445df355753c0ee4266b9b30e107bad67d04c"
   },
   "https://github.com/Toltecs101/frostline": {
     "checked": "2026-12-14T00:59:23Z",
@@ -478,6 +493,11 @@
     "checked": "2026-12-13T22:03:55Z",
     "readme": false,
     "sha": "b8deec2973cef173898fa7a70c870fe4a95ca5f7"
+  },
+  "https://github.com/shim0114/eclipse-tokyo": {
+    "checked": "2026-12-14T15:03:18Z",
+    "readme": true,
+    "sha": "39e926830a2b1ced36a06976716d63fe4dfbe8de"
   },
   "https://github.com/shinshin86/aituber-onair/tree/main/packages/core/examples/react-live2d-app": {
     "checked": "2026-12-13T19:51:15Z",
