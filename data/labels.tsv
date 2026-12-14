@@ -94,7 +94,6 @@
 2131613273611247986	case	Realism prompt comparison	真实感提示词对照
 2132004146098385295	case	Rhythm chart versus player input	音游谱面和实际操作对比
 2131811265928729007	case	Drawing and error correction	绘图与改错
-2131703415290188218	case	Six-hour trailer recreation	六小时预告制作
 2131811320097853617	case	City animation from a Midjourney image	让 Midjourney 城市画面动起来
 2131491186712187057	discussion	Video editor reaction	剪辑师视角的评论
 2131810298994819306	case	Three-hour persistent run	三小时持续运行
@@ -119,7 +118,6 @@
 2131475901363671415	case	Fable and Astra game comparison	Fable 与 Astra 游戏对照
 2131548849185640843	discussion	Persistent reasoning example	持续推理演示
 2131510726233935972	case	Video workflow with Seedance 2.5	结合 Seedance 2.5 的视频流程
-2131906012286189604	case	Electronic music recreation	电子音乐重建
 2131932917278654816	case	Room reconstruction from a LiDAR scan	从激光扫描重建房间
 2132079057747550396	case	31-second game build claim	作者自述 31 秒生成游戏
 2132070446199943244	case	Japanese audio remix	日语音频混剪
@@ -351,7 +349,6 @@
 2132115499186327580	case	Storm Run · project files and prompt	Storm Run 项目文件与提示词
 2132089370416992640	discussion	An Amalfi cliff villa modeled in CAD	用 CAD 搭建阿马尔菲悬崖别墅
 2132078156685464015	case	Afterlight · a new abandoned pool to explore	Afterlight 新增废弃泳池区域
-2132052432305959099	case	Free Bird · a guitar solo in a physical simulation	用物理模拟展示吉他独奏指法
 2132046030833353100	discussion	Revisiting a simulated guitar performance	转述一段模拟吉他演奏
 2132004772001845320	case	Physics sandbox benchmark comparison	物理沙盒题的跨模型对比
 2132000064843514346	discussion	From house plans to a walkable 3D interior	从平面图到可漫游室内空间
@@ -907,7 +904,6 @@
 2131767701857243574	case	Emberfall · a side-scrolling dungeon game	Emberfall · 横版地下城游戏
 2131922729628799118	case	Three vehicle models compared in exploded view	三款模型生成的汽车爆炸图对比
 2131970307892416823	case	An interactive Three.js whale mascot shared by a viewer	读者分享的三维鲸鱼形象
-2132048370227368439	case	A physical simulation of a guitar performance	用物理模拟重现吉他演奏
 2131676048496701600	case	A developer portfolio built around a rabbit motif	以兔子为主题的开发者作品集
 2131920505813029177	case	A mobile redesign for a Kyoto exhibition	京都生成式 AI 展览的移动端改版
 2132096841617412399	case	A story in chapters on a rotating planet	在旋转星球上逐章探索的互动故事

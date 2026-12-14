@@ -1,0 +1,153 @@
+{
+  "2132414200668721378": {
+    "by": "dao_npc",
+    "read": "2026-12-14T11:14:56Z",
+    "opened": "2026-12-14",
+    "items": [
+      {
+        "name": [
+          "Lumi’s Tidepost",
+          "露米送信"
+        ],
+        "hint": [
+          "Use the spring by the flower shop to reach the rooftops.",
+          "在花店附近找弹簧，帮送信的小猫跳上屋顶。"
+        ],
+        "url": "https://xgc.ai/play/astra-cat/",
+        "html": "2026-12-14T11:15:09Z"
+      },
+      {
+        "name": [
+          "Tumble Works",
+          "积木工坊"
+        ],
+        "hint": [
+          "Tap a block. Which pieces of the same color fall with it?",
+          "点一块积木，看哪些同色方块会一起落下。"
+        ],
+        "url": "https://xgc.ai/play/astra-tower/",
+        "html": "2026-12-14T11:15:11Z"
+      },
+      {
+        "name": [
+          "Line 03",
+          "三号线"
+        ],
+        "hint": [
+          "Hold Power to leave the pier. Try stopping on the green mark.",
+          "按住动力键从码头出发，试着停在绿色标记处。"
+        ],
+        "url": "https://xgc.ai/play/astra-metro/",
+        "html": "2026-12-14T11:15:13Z"
+      },
+      {
+        "name": [
+          "Blue Hour Express",
+          "蓝调列车"
+        ],
+        "hint": [
+          "Switch from the train window to sea level. Try the rain preset.",
+          "从车窗切换到海面视角，再试试黄昏雨景。"
+        ],
+        "url": "https://xgc.ai/play/astra-sea/",
+        "html": "2026-12-14T11:15:15Z"
+      },
+      {
+        "name": [
+          "Courtyard Chaos",
+          "庭院追逐"
+        ],
+        "hint": [
+          "Guide the duck with a drag and find the golden pear.",
+          "拖动小鸭，在庭院里找金色的梨。"
+        ],
+        "url": "https://xgc.ai/play/astra-duck/",
+        "html": "2026-12-14T11:15:17Z"
+      },
+      {
+        "name": [
+          "Lantern Lane",
+          "灯笼巷"
+        ],
+        "hint": [
+          "Swipe to walk, then tap a sparkle to find a sound.",
+          "滑动前进，轻点闪光处收集声音。"
+        ],
+        "url": "https://xgc.ai/play/astra-walk/",
+        "html": "2026-12-14T11:15:19Z"
+      },
+      {
+        "name": [
+          "Pulse Islands",
+          "节拍群岛"
+        ],
+        "hint": [
+          "Drive through the gold rings to add instruments.",
+          "开车穿过金色圆环，逐层加入乐器。"
+        ],
+        "url": "https://xgc.ai/play/astra-pulse/",
+        "html": "2026-12-14T11:15:21Z"
+      },
+      {
+        "name": [
+          "The Winter Pavilion",
+          "冬日温室"
+        ],
+        "hint": [
+          "Choose Walk inside and approach the first flower.",
+          "进入玻璃温室，靠近第一朵花。"
+        ],
+        "url": "https://xgc.ai/play/astra-glass/",
+        "html": "2026-12-14T11:15:23Z"
+      },
+      {
+        "name": [
+          "Sunken Gold",
+          "海底寻金"
+        ],
+        "hint": [
+          "Tap a pearl, then surface to bank the find.",
+          "点选珍珠，带着收获浮出海面。"
+        ],
+        "url": "https://xgc.ai/play/astra-dive/",
+        "html": "2026-12-14T11:15:25Z"
+      },
+      {
+        "name": [
+          "Cape Circuit",
+          "海角环道"
+        ],
+        "hint": [
+          "Set a time on Palm Bay and compare the four splits.",
+          "在棕榈湾跑一圈，比较四段用时。"
+        ],
+        "url": "https://xgc.ai/play/astra-race/",
+        "html": "2026-12-14T11:15:28Z"
+      },
+      {
+        "name": [
+          "Mist & Pine",
+          "雾与松"
+        ],
+        "hint": [
+          "Try two brush widths on the same ink landscape.",
+          "在同一幅水墨山水上试两种笔触。"
+        ],
+        "url": "https://xgc.ai/play/astra-ink/",
+        "html": "2026-12-14T11:15:30Z"
+      },
+      {
+        "name": [
+          "Orbit Score",
+          "轨道乐谱"
+        ],
+        "hint": [
+          "Select Gravity and draw a slope for the notes to bounce on.",
+          "切到 Gravity 模式，画一段斜坡，让音符在上面弹跳。"
+        ],
+        "url": "https://xgc.ai/play/astra-music/",
+        "html": "2026-12-14T11:15:32Z"
+      }
+    ]
+  }
+}

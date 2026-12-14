@@ -2,7 +2,7 @@
 
 [简体中文](picks.zh-CN.md) · [Full index](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en) · [Sources and limits](index.md)
 
-Snapshot 2026-12-14 10:50 UTC
+Snapshot 2026-12-14 11:13 UTC
 
 ## Six things to try
 
@@ -46,9 +46,9 @@ Guitar fingerings can be ambiguous. Start with a simpler sound. Raise the detect
 
 ## What the filters catch
 
-This snapshot has 4,594 unique post IDs. 738 exceed 300 likes, 453 exceed 300 bookmarks and 131 exceed 100 replies. After overlap, 763 match at least one condition. Bookmarks are available for 4,592 posts.
+This snapshot has 4,736 unique post IDs. 755 exceed 300 likes, 460 exceed 300 bookmarks and 132 exceed 100 replies. After overlap, 780 match at least one condition. Bookmarks are available for 4,736 posts.
 
-Among the qualifying posts, 546 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json). This is an ID comparison. Several posts can describe the same project.
+Among the qualifying posts, 563 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json). This is an ID comparison. Several posts can describe the same project.
 
 Counts are observations from different times. The details link shows field sources in the current index. A demo or code link may be unverified.
 
@@ -176,14 +176,14 @@ Counts are observations from different times. The details link shows field sourc
 | Post | Likes | Saves | Replies | Links |
 |---|---:|---:|---:|---|
 | [A teacher’s take on @dotey’s Peach Blossom Spring](https://x.com/shupeng/status/2132424041235464692) | 1 | 0 | 2 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132424041235464692) · [Demo](https://jimliu.github.io/taohuayuan/) |
+| [Twelve XGC browser experiments in one post](https://x.com/dao_npc/status/2132414200668721378) | 0 | 0 | 0 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132414200668721378) · [Demo](https://xgc.ai/play/astra-cat/) |
 | [Sunfall · an early playable build of the city district](https://x.com/maoyang01233685/status/2132402696837894531) | 0 | 0 | 2 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132402696837894531) · [Demo](https://sunfall-07.franktamarind4.chatgpt.site) |
+| [Rexblade · a playable dinosaur encounter](https://x.com/gadi_neelesh/status/2132376770200645834) | 17 | 6 | 1 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132376770200645834) · [Demo](https://rexblade-prism-duel.neelesh-gadi-3551.chatgpt.site/) |
+| [Gems Cave · a run through 18 rooms](https://x.com/DonPudgy/status/2132360189563027528) | 37 | 0 | 22 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132360189563027528) · [Demo](https://gems-cave-shooter.flourishingseal128.chatgpt.site/) |
 | [Veloce IV · a single lap from sixth place in an Alpine storm](https://x.com/Jackson77li/status/2132322185171886496) | 12 | 1 | 19 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132322185171886496) · [Demo](https://veloce-iv.chuanhongli800.chatgpt.site) |
 | [Guitar Lessons · a Mac app with shareable lesson files](https://x.com/eranshir/status/2132305675355373992) | 161 | 266 | 15 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132305675355373992) · [Demo](https://guitar-lessons.studio/) · [Code](https://github.com/eranshir/GuitarLessons) |
 | [The Iris Well · an observatory in five-dimensional geometry](https://x.com/SIGKITTEN/status/2132277176489980166) | 63 | 27 | 9 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132277176489980166) · [Demo](https://iris-well.sigkitten.chatgpt.site/) |
 | [Meridian · an orbital habitat to explore](https://x.com/nicdunz/status/2132276205303050267) | 46 | 21 | 6 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132276205303050267) · [Demo](https://meridian-haven-ridge.nicdunz.chatgpt.site/) |
 | [The Iris Well · from a reference post to a first build](https://x.com/SIGKITTEN/status/2132275425057321137) | 110 | 51 | 13 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132275425057321137) · [Demo](https://iris-well.sigkitten.chatgpt.site/) |
-| [Autumn Forest · a miniature train, paper boats and floating lanterns](https://x.com/cgnot996/status/2132267575501611180) | 9 | 3 | 2 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132267575501611180) · [Demo](https://post.tiezhu.dev/autumn/) |
-| [Godspeed · a rhythm game on a running course](https://x.com/AIandDesign/status/2132262707709751618) | 93 | 27 | 19 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132262707709751618) · [Demo](https://www.spawn.co/@aianddesign/godspeed) |
-| [Rubcraft · from a flight through a voxel landscape to a playable world](https://x.com/theLazyLuigi/status/2132220618103992455) | 52 | 34 | 4 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132220618103992455) · [Prompt file](https://github.com/LazyLuigi/Rubcraft/blob/6eb7f162b07e2647c493a3ca088fc6cf41d9a555/PROMPT.md) · [Demo](https://lazyluigi.github.io/Rubcraft/) · [Code](https://github.com/LazyLuigi/Rubcraft) |
 
 [Browse related posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&only=demo&sort=at&lang=en)

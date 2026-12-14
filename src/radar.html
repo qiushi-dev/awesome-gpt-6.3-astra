@@ -151,6 +151,13 @@ form{margin:16px 0 12px}
  #memory{flex-basis:100%}.summary{gap:6px}
  .reply-note{font-size:13px}.thread{padding-bottom:9px}
 }
+.bundle{grid-column:1/-1}
+.collection-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:9px;margin:14px 0}
+.inside .collection-links a{display:flex;gap:6px;flex-direction:column;align-items:start;background:#fffef8;border:1px solid #c8d7ca;border-radius:7px;padding:15px;text-decoration:none}
+.inside .collection-links a:hover{border-color:var(--leaf)}
+.collection-links strong{color:var(--leaf);font-size:15px}
+.collection-links span{font:400 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.bundle p:last-child{color:var(--muted);font-size:12px}
 </style>
 <header><a id="home" class="brand" href="index.html">Astra Studies</a><nav><a id="gallery"></a><a id="github" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a><button class="pill" id="lang"></button></nav></header>
 <main>
@@ -339,6 +346,18 @@ function readings(r,facts){
 }
 function expand(r){
   let inside=cell('div','inside'),notes=cell('div'),facts=cell('div')
+  if(r.demoSet){
+    const collection=cell('div','bundle'),list=cell('div','collection-links')
+    const n=r.demoSet.items.length
+    collection.append(cell('p','kicker',T(n+' projects from one post','这条帖子里的 '+n+' 个作品')))
+    for(const item of r.demoSet.items){
+      const entry=link('',item.url)
+      entry.replaceChildren(cell('strong','',T(...item.name)+' ↗'),cell('span','',T(...item.hint)))
+      list.append(entry)
+    }
+    collection.append(list,cell('p','',T('Interfaces opened on '+r.demoSet.opened+'. All counts refer to the post.','页面检查日期 '+r.demoSet.opened+'。互动数只对应这条合集帖。')))
+    inside.append(collection)
+  }
   notes.append(cell('p','kicker',T('How to read it','观察角度')),cell('p','',readingHint(r)))
   if(['phase','scroll','drift','echo','pool'].includes(r.lens))notes.append(link(T('Try a related original','体验相关原创实验'),'play/'+r.lens+'.html?lang='+T('en','zh')))
   if(r.direct){
@@ -384,8 +403,11 @@ function expand(r){
     notes.append(p)
   }
   if(r.origin)notes.append(cell('p','',T('Index lead · ','发现来源 · ')+r.origin))
-  if(r.eval)notes.append(cell('p'))
-  if(r.eval)notes.append(link('EvalCases','https://github.com/evalcases/awesome-gpt-6-3-astra-cases/blob/main/'+r.eval))
+  if(r.eval&&!r.reading?.source.endsWith('/'+r.eval)){
+    const ref=cell('p')
+    ref.append(link('EvalCases','https://github.com/evalcases/awesome-gpt-6-3-astra-cases/blob/main/'+r.eval))
+    notes.append(ref)
+  }
   facts.append(cell('p','kicker',T('Metric sources','指标来源')))
   for(let k of ['likes','saves','replies','views','reposts']){
     let from=r.via[k],sample=r.samples[from],nm=k==='reposts'?T('Reposts','转帖'):T(...fields[k])
@@ -440,7 +462,15 @@ function render(){
     const reply=shortcut(r)
     if(reply)links.append(link(T(...replyTypes[reply.kind]),reply.url))
     if(routes[r.id])links.append(link(T('Story','创作手记'),storyLink(r)))
-    if(r.demo)links.append(link(T('Demo','体验'),r.demo))
+    if(r.demoSet){
+      const n=r.demoSet.items.length
+      const choose=cell('button','choose-demo more-replies',T('Choose from '+n+' demos',n+' 个作品任选'))
+      choose.onclick=()=>{
+        if(toggle.getAttribute('aria-expanded')==='false')toggle.click()
+        entry.querySelector('.collection-links a').focus()
+      }
+      links.append(choose)
+    }else if(r.demo)links.append(link(T('Demo','体验'),r.demo))
     if(r.code)links.append(link(T('Code','源码'),r.code))
     if(r.revision)links.append(link(T('Pinned ','固定版 ')+r.revision.sha.slice(0,7),r.revision.url))
     if(r.promptLink)links.append(link(r.projectPrompt?T('Creator’s brief','作者提示词文件'):T('Prompt file','提示词文件'),r.promptLink))
@@ -498,7 +528,7 @@ function update(n=1){
     }
   }
   const terms=$('#q').value.toLowerCase().trim().split(/\s+/).filter(Boolean),topic=$('#topic').value,k=$('#sort').value
-  const scope=rows.filter(r=>groups[selected](r)&&($('#language').value==='all'||bucket(r)===$('#language').value)&&(topic==='all'||topic===r.topic||(topic.startsWith('motion-')&&r.motion?.includes(topic.slice(7))))&&terms.every(term=>[xurl(r),'@'+r.by,r.code||'',r.demo||'',r.revision?.sha||'',...repliesFor(r).flatMap(a=>a.note),...(r.title||[]),...motionTags(r),...(r.motion||[]),...(r.tags||[]),...(r.note||[])].join(' ').toLowerCase().includes(term)))
+  const scope=rows.filter(r=>groups[selected](r)&&($('#language').value==='all'||bucket(r)===$('#language').value)&&(topic==='all'||topic===r.topic||(topic.startsWith('motion-')&&r.motion?.includes(topic.slice(7))))&&terms.every(term=>[xurl(r),'@'+r.by,r.code||'',r.demo||'',...(r.demoSet?.items||[]).flatMap(i=>[...i.name,...i.hint,i.url]),r.revision?.sha||'',...repliesFor(r).flatMap(a=>a.note),...(r.title||[]),...motionTags(r),...(r.motion||[]),...(r.tags||[]),...(r.note||[])].join(' ').toLowerCase().includes(term)))
   showScopes(scope)
   found=feature?scope.filter(features[feature]):scope
   found.sort((a,b)=>k==='at'?b.at.localeCompare(a.at):(b[k]??-1)-(a[k]??-1)||b.at.localeCompare(a.at))

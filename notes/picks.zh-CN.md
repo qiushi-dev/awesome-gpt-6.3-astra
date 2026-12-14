@@ -2,7 +2,7 @@
 
 [English](picks.md) · [完整索引](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh) · [来源与局限](index.md)
 
-本版快照 2026-12-14 10:50 UTC
+本版快照 2026-12-14 11:13 UTC
 
 ## 先试这六个问题
 
@@ -46,9 +46,9 @@
 
 ## 这些筛选条件能找到什么
 
-本版共收录 4,594 个去重帖子 ID。点赞超过 300 的有 738 条，收藏超过 300 的有 453 条，回复超过 100 的有 131 条。去重后共 763 条达标。能取得收藏数的共 4,592 条。
+本版共收录 4,736 个去重帖子 ID。点赞超过 300 的有 755 条，收藏超过 300 的有 460 条，回复超过 100 的有 132 条。去重后共 780 条达标。能取得收藏数的共 4,736 条。
 
-达标帖子中，有 546 个 ID 没出现在[对照作品文件](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json)中。这里只比对帖子 ID，同一项目可能对应多条帖子。
+达标帖子中，有 563 个 ID 没出现在[对照作品文件](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json)中。这里只比对帖子 ID，同一项目可能对应多条帖子。
 
 各项计数的取样时间可能不同。点「详情」可在索引中展开数据来源。外部体验或代码链接未逐一实测。
 
@@ -176,14 +176,14 @@
 | 原帖 | 点赞 | 收藏 | 回复 | 入口 |
 |---|---:|---:|---:|---|
 | [从《桃花源记》漫游看互动课件](https://x.com/shupeng/status/2132424041235464692) | 1 | 0 | 2 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132424041235464692) · [体验](https://jimliu.github.io/taohuayuan/) |
+| [一条帖子里的 12 个 XGC 网页实验](https://x.com/dao_npc/status/2132414200668721378) | 0 | 0 | 0 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132414200668721378) · [体验](https://xgc.ai/play/astra-cat/) |
 | [《蚀日余烬》晴昼街区试玩版](https://x.com/maoyang01233685/status/2132402696837894531) | 0 | 0 | 2 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132402696837894531) · [体验](https://sunfall-07.franktamarind4.chatgpt.site) |
+| [Rexblade · 恐龙遭遇试玩](https://x.com/gadi_neelesh/status/2132376770200645834) | 17 | 6 | 1 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132376770200645834) · [体验](https://rexblade-prism-duel.neelesh-gadi-3551.chatgpt.site/) |
+| [Gems Cave · 一次穿过 18 间房](https://x.com/DonPudgy/status/2132360189563027528) | 37 | 0 | 22 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132360189563027528) · [体验](https://gems-cave-shooter.flourishingseal128.chatgpt.site/) |
 | [Veloce IV · 阿尔卑斯雨战第六位发车](https://x.com/Jackson77li/status/2132322185171886496) | 12 | 1 | 19 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132322185171886496) · [体验](https://veloce-iv.chuanhongli800.chatgpt.site) |
 | [Guitar Lessons · 能分享课程文件的 Mac 应用](https://x.com/eranshir/status/2132305675355373992) | 161 | 266 | 15 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132305675355373992) · [体验](https://guitar-lessons.studio/) · [源码](https://github.com/eranshir/GuitarLessons) |
 | [The Iris Well · 五维几何空间里的观测台](https://x.com/SIGKITTEN/status/2132277176489980166) | 63 | 27 | 9 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132277176489980166) · [体验](https://iris-well.sigkitten.chatgpt.site/) |
 | [Meridian · 探索轨道栖息地](https://x.com/nicdunz/status/2132276205303050267) | 46 | 21 | 6 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132276205303050267) · [体验](https://meridian-haven-ridge.nicdunz.chatgpt.site/) |
 | [The Iris Well · 从参考帖到第一版](https://x.com/SIGKITTEN/status/2132275425057321137) | 110 | 51 | 13 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132275425057321137) · [体验](https://iris-well.sigkitten.chatgpt.site/) |
-| [秋日森林 · 小火车、纸船与沿溪漂流的水灯](https://x.com/cgnot996/status/2132267575501611180) | 9 | 3 | 2 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132267575501611180) · [体验](https://post.tiezhu.dev/autumn/) |
-| [Godspeed · 跑道上的节奏游戏](https://x.com/AIandDesign/status/2132262707709751618) | 93 | 27 | 19 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132262707709751618) · [体验](https://www.spawn.co/@aianddesign/godspeed) |
-| [Rubcraft · 从体素航拍到可操作的世界](https://x.com/theLazyLuigi/status/2132220618103992455) | 52 | 34 | 4 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132220618103992455) · [提示词文件](https://github.com/LazyLuigi/Rubcraft/blob/6eb7f162b07e2647c493a3ca088fc6cf41d9a555/PROMPT.md) · [体验](https://lazyluigi.github.io/Rubcraft/) · [源码](https://github.com/LazyLuigi/Rubcraft) |
 
 [继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&only=demo&sort=at&lang=zh)

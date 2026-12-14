@@ -72,7 +72,8 @@ $('#save-list').onclick=()=>{
  for(const id of pinned){
   const r=available.get(id)
   lines.push('## '+md(title(r)),'','[@'+md(r.by)+']('+xurl(r)+') · '+r.at,'')
-  for(const k of ['demo','code'])if(r[k])lines.push('- ['+(k==='demo'?T('Demo','体验'):T('Code','代码'))+']('+r[k]+')')
+  if(r.demoSet)for(const it of r.demoSet.items)lines.push('- ['+md(T(...it.name))+']('+it.url+') · '+md(T(...it.hint)))
+  for(const k of ['demo','code'])if(r[k]&&!(k==='demo'&&r.demoSet))lines.push('- ['+(k==='demo'?T('Demo','体验'):T('Code','代码'))+']('+r[k]+')')
   if(routes[r.id])lines.push('- ['+T('Project story','创作手记')+'](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'+storyLink(r)+')')
   for(const [field,d] of Object.entries(r.direct||{})){
    lines.push('- '+(field==='demo'?T('Demo link','体验链接'):T('Code link','源码链接'))+T(' in post via FxEmbed','取自 FxEmbed 返回的帖子正文')+' · '+d.read)

@@ -60,6 +60,9 @@ def post_id(url):
 def get(url):
     author,key=post_id(url)
     if not key or key in bad:return None
+    # /i/status/ is an authorless X permalink. Only attach its observations
+    # to a post already identified from a named link with this exact ID.
+    if author.lower()=='i':return items.get(key)
     when=dt.datetime.fromtimestamp(((int(key)>>22)+1288834974657)/1000,dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     if when<board['release']['at'] or author.lower() in {'openai','chatgpt','openaidevs','openainewsroom'}:return None
     return items.setdefault(key,dict(id=key,by=author,at=when,topic='more',samples={}))
@@ -103,22 +106,6 @@ for entry in shelf:
         safe_link(row,entry['url'],'code' if 'github.com/' in entry['url'] else 'demo')
     for extra in entry.get('extra_links',[]):
         if 'https://github.com/' in extra:safe_link(row,extra.split(' ')[-1],'code')
-for path in eval_docs():
-    body=path.read_text()
-    m=re.search(r'https://x\.com/\w+/status/\d+',body)
-    if not m:continue
-    row=get(m.group())
-    if not row:continue
-    m=re.search(r'\| Original post \| (.+?) \(as of (\d{4}-\d\d-\d\d)\)',body)
-    if not m:continue
-    def num(k):
-        n=re.search(r'([\d.,]+)([kKmM]?) '+k,m[1])
-        if n:return round(float(n[1].replace(',',''))*dict(k=1000,m=1000000).get(n[2].lower(),1))
-    row['samples']['E']=measure(m[2],*[num(s) for s in ['likes','replies','bookmarks','views','reposts']])
-    row['eval']=str(path.relative_to(cache/'eval'))
-    if not row.get('title'):
-        name=path.stem.replace('-',' ').capitalize()
-        row['title']=[name,name]
 # Day-level observations and public counters are both retained. A subsequent
 # refresh can advance any metric independently. Keep missing measurements null.
 if (DATA/'leads.tsv').exists():
@@ -157,6 +144,24 @@ with (DATA/'observations.tsv').open() as f:
         for key in ('demo','code'):
             if o[key]:
                 row.pop(key,None);safe_link(row,o[key],key)
+# Run after the independent bylines above so generic status links can
+# contribute counts without creating a fictitious @i or guessing from prose.
+for path in eval_docs():
+    body=path.read_text()
+    m=re.search(r'https://x\.com/\w+/status/\d+',body)
+    if not m:continue
+    row=get(m.group())
+    if not row:continue
+    m=re.search(r'\| Original post \| (.+?) \(as of (\d{4}-\d\d-\d\d)\)',body)
+    if not m:continue
+    def num(k):
+        n=re.search(r'([\d.,]+)([kKmM]?) '+k,m[1])
+        if n:return round(float(n[1].replace(',',''))*dict(k=1000,m=1000000).get(n[2].lower(),1))
+    row['samples']['E']=measure(m[2],*[num(s) for s in ['likes','replies','bookmarks','views','reposts']])
+    row['eval']=str(path.relative_to(cache/'eval'))
+    if not row.get('title'):
+        name=path.stem.replace('-',' ').capitalize()
+        row['title']=[name,name]
 with (DATA/'labels.tsv').open() as f:
     for key,kind,en,zh in csv.reader(f,delimiter='\t'):
         if key in items and not items[key].get('note'):
@@ -241,6 +246,20 @@ with (DATA/'direct.tsv').open() as file:
             assert kind=='demo'
             record['html']=entry['html']
         row.setdefault('direct',{})[kind]=record
+# A single X post can link a whole series. Keep a single status ID and
+# one set of counters. Retain the first URL for existing JSON consumers.
+for key,group in json.loads((DATA/'demo-sets.json').read_text()).items():
+    row=items[key]
+    assert row['by']==group['by'] and row['at']<=group['read']
+    urls=set()
+    for project in group['items']:
+        target={}
+        safe_link(target,project['url'],'demo')
+        assert target.get('demo') and target['demo'] not in urls
+        assert group['read']<=project['html']
+        urls.add(target['demo'])
+    assert len(urls)>1 and 'demo' not in row
+    row.update(demo=group['items'][0]['url'],demoSet=group)
 # Reviewed GitHub Pages matches. Never infer code links solely from a project name.
 with (DATA/'pages-sources.tsv').open() as fh:
     for rec in csv.DictReader(fh,delimiter='\t'):

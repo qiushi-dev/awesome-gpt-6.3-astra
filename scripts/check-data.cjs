@@ -3,6 +3,7 @@ const db=require('../data/posts.json')
 const seen=new Set()
 for(const r of db.rows){
   assert(/^\d{17,20}$/.test(r.id)&&/^\w{1,15}$/.test(r.by)&&!seen.has(r.id))
+  assert.notEqual(r.by.toLowerCase(),'i',r.id)
   seen.add(r.id)
   assert(Date.parse(r.at)<=Date.parse(db.snapshot),r.id)
   assert.deepEqual(r.hits,['likes','saves','replies'].filter(k=>r[k]>(k==='replies'?100:300)))
@@ -149,6 +150,23 @@ for(const r of db.rows){
 const directRows=sourceFile('direct.tsv').slice(1)
 const directKeys=new Set()
 const byId=new Map(db.rows.map(r=>[r.id,r]))
+const demoSets=require('../data/demo-sets.json')
+assert.deepEqual(Object.keys(demoSets).sort(),db.rows.filter(r=>r.demoSet).map(r=>r.id).sort())
+for(const [id,bundle] of Object.entries(demoSets)){
+ const r=byId.get(id)
+ assert.deepEqual(r.demoSet,bundle)
+ assert.equal(r.by,bundle.by)
+ assert.equal(r.demo,bundle.items[0].url)
+ assert(Date.parse(r.at)<=Date.parse(bundle.read)&&bundle.items.length>=2)
+ assert.equal(new Set(bundle.items.map(item=>item.url)).size,bundle.items.length)
+ for(const item of bundle.items){
+  const u=new URL(item.url)
+  assert(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.port)
+  assert(Date.parse(item.html)>=Date.parse(bundle.read))
+  assert(Date.parse(bundle.opened)>=Date.parse(item.html.slice(0,10)))
+  for(const a of [item.name,item.hint])assert(a.length===2&&a.every(t=>typeof t==='string'&&t.trim()))
+ }
+}
 for(const [id,kind,url,read,html,topic] of directRows){
  const record=byId.get(id),key=id+'-'+kind
  assert(!directKeys.has(key)&&['demo','code'].includes(kind))

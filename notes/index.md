@@ -8,6 +8,10 @@ This is a **discovery sample** of public posts attributed to GPT-6.3 Astra. The 
 
 ## Inclusion and interpretation
 
+A link like `x.com/i/status/…` identifies a post but gives no author. We link its numbers to a named post only when the IDs match. Otherwise the post stays out until a byline can be checked independently.
+
+When a post includes [several demos](../data/demo-sets.json), the index counts the post once. Search for any project in the set. Expand the result or export your reading list to get all the links. The date records when we opened the interfaces. The notes suggest an action to try in each project.
+
 - The default view takes the union of **likes > 300**, **bookmarks > 300**, or **replies > 100**. Filters overlap. A missing count is unknown. It cannot qualify a post or disqualify another measured field.
 - **Last 24h** is relative to the collection timestamp in UTC, with no minimum engagement. Other lower-volume leads remain available under **All posts**. X IDs are kept as strings. Posting times are derived from the timestamp portion of the ID. The post date shown in results is UTC.
 - The public source pool starts at the [release post](https://x.com/OpenAI/status/2131466959531442389). The collector excludes entries flagged as pre-release, pending review, unavailable or unverified, and excludes first-party launch accounts. A creator's model attribution, elapsed time and cost are self-reports.

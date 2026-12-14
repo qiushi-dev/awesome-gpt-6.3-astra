@@ -378,6 +378,164 @@
       ]
     },
     {
+      "id": "6b1e0ed9000000001100d59c",
+      "title": "GPT-6.3有多强？我拿小学课本试了试",
+      "author": "草莓派",
+      "read": "2026-12-14T11:08:36Z",
+      "likes": 3,
+      "saves": null,
+      "comments": null,
+      "kind": "body",
+      "topic": [
+        "Three lessons under 100 KB",
+        "一个离线网页里的三节课"
+      ],
+      "description": [
+        "One slider rotates a mountain. Another interleaves circular sectors. A third moves Beijing into night. The maker reports an 83 KB offline file and says it took several revisions to keep the sectors from obscuring one another.",
+        "先转山岭，再拼扇形，最后让北京从白昼进入夜晚。作者称单文件约 83 KB，调过几轮才让扇形先分成两行，拼合时互不遮挡。我们核对了录屏里的三节课。"
+      ],
+      "where": [
+        "The full reproduction request follows the first four paragraphs. Around 0:24 the circle has eight sectors. Near 0:34 it has 64. Compare the arc labels at both stops.",
+        "在正文后半段找分科的复现提示词。0:24 左右看八份扇形，0:34 左右看 64 份，比较两处弧线的标注。"
+      ],
+      "exercise": [
+        "Turn a disk of radius 4 into 8, 16 or 64 sectors. Move the same pieces into two rows and interleave them. Keep a running count and compare the true arc length with the straight edge approximation.",
+        "把半径为 4 的圆切成 8、16 或 64 份，同一批扇形先排两行，再交错拼合。始终显示块数，比较真实弧长与用直线近似的长度。"
+      ]
+    },
+    {
+      "id": "6b1ed706000000000a03d711",
+      "title": "GPT-6.3的8个用法，附提示词",
+      "author": "PhyX AI",
+      "read": "2026-12-14T11:01:45Z",
+      "likes": 10,
+      "saves": 13,
+      "comments": 1,
+      "kind": "card",
+      "topic": [
+        "Saturn’s rings, almost edge-on",
+        "从侧面看土星环"
+      ],
+      "description": [
+        "Of the eight suggestions the creator identifies the Saturn page as the one they made. The seventh picture pairs an oblique view with a nearly edge-on view and gives a starter prompt. The post mentions an additional pass to finish the code.",
+        "八个用法里，作者明确说实际做了土星网页和动画。第七张图把斜视和接近侧视的效果放在一起，附了起步提示词。正文还交代了代码中断后需要续写。"
+      ],
+      "where": [
+        "Open image 7 of 16. Compare the line of the rings with the shadow on the planet. The card condenses the longer instructions about light and interaction.",
+        "打开第 7 张，共 16 张。比较光环的细线与行星表面的阴影。卡片是简版指令，作者还指定过光影和操作方式。"
+      ],
+      "exercise": [
+        "Invent a ringed planet and let me tilt the view. Keep a circular guide outside the planet. Measure its projected height at 0°, 30° and 90° with an orthographic camera. Draw the near part in front of the planet.",
+        "想象一颗带环行星，拖动改变视角。在行星外画一条圆形参考线。正交投影下，分别测量 0°、30°、90° 时投影的高度，让近侧的环遮挡星体。"
+      ]
+    },
+    {
+      "id": "6b1f460f000000000901cc9f",
+      "title": "我用Astra6.3给孩子做了个网络原理动画片",
+      "author": "双双的养育探索",
+      "read": "2026-12-14T11:07:59Z",
+      "likes": 6,
+      "saves": 2,
+      "comments": null,
+      "kind": "work",
+      "topic": [
+        "A five-minute journey inside a web request",
+        "用五分钟讲清点开网页后发生了什么"
+      ],
+      "description": [
+        "The video follows a small yellow envelope. Around 0:23 a card introduces three address fields. The creator reports a 20-minute build. The exact request is absent from the caption.",
+        "5 分 23 秒的动画跟随一个黄色信封。约 0:23 出现一张地址卡，把本机地址、网关、域名服务器并排放给学生看。作者说用时 20 分钟，正文未给原始指令。"
+      ],
+      "where": [
+        "Watch the visual handoff from the browser at 0:12 to the address card at 0:23. The captions and narration explain the same step.",
+        "看 0:12 的浏览器怎样接到 0:23 的地址卡。可以先静音看字幕，再听旁白。"
+      ]
+    },
+    {
+      "id": "6b1fc4c2000000001b02af6e",
+      "title": "Astra 6.3帮我一句话生成的课件",
+      "author": "Emily与英文教学",
+      "read": "2026-12-14T11:09:48Z",
+      "likes": null,
+      "saves": null,
+      "comments": null,
+      "kind": "work",
+      "topic": [
+        "Build a farm, then present it in English",
+        "先搭一座农场，再用英文介绍"
+      ],
+      "description": [
+        "The recording shows an editor and a presentation mode. Around 0:23 the cow can be moved and resized. At 0:30 the same animal is highlighted with a sentence, audio control and a star counter. No full prompt is visible in the caption.",
+        "录屏展示了编辑和讲述两种状态。0:23 左右可以选中奶牛调位置和大小，0:30 同一只奶牛被聚光灯照亮，下面有例句、示范音频和星星计数。正文没有完整提示词。"
+      ],
+      "where": [
+        "Compare the animal’s position in the editor and during the presentation. The author shows the lesson in use rather than sharing a file.",
+        "对照同一只动物在编辑和讲述时的位置。笔记提供课堂录屏，未见公开文件。"
+      ],
+      "exercise": [
+        "Give a child four movable instruments and let them arrange a tiny orchestra. Switch to a recital view, play the sounds one at a time and highlight the matching instrument. Keep every position fixed across modes.",
+        "给孩子四件能移动的乐器，排一个小乐团。切换到演出模式后逐个播放声音，照亮对应的乐器，检查位置是否都和编辑时一致。"
+      ]
+    },
+    {
+      "id": "6b1cdd7c000000000401c38d",
+      "title": "6.3 Astra发布，手搓时代该被终结了",
+      "author": "一月天",
+      "read": "2026-12-14T11:04:01Z",
+      "likes": 87,
+      "saves": 116,
+      "comments": 2,
+      "kind": "card",
+      "topic": [
+        "A checklist for a reproducible modeling exercise",
+        "把数模练习里的假设和数据分开"
+      ],
+      "description": [
+        "A set of ten cards proposes a sequence for mathematical modeling. The fourth asks for a map of dependencies. The sixth separates supplied data, outside data and assumptions. These are instructions for practice.",
+        "这套十张图给出了数模练习的流程。第四张要求画子问题的依赖关系，第六张把题给数据、外部数据和假设分开。笔记提供练习模板。"
+      ],
+      "where": [
+        "Read cards 4 and 6 together. Check whether the variables that drive the conclusion have traceable sources and whether a change of assumption alters the result.",
+        "把第四张和第六张放在一起看，核对影响结论的变量有没有来源，改变假设后结论是否跟着变。"
+      ]
+    },
+    {
+      "id": "6b1d92f7000000002601334e",
+      "title": "历史老师实测｜AI做课堂导入",
+      "author": "Iris",
+      "read": "2026-12-14T11:11:17Z",
+      "likes": 3,
+      "saves": null,
+      "comments": null,
+      "kind": "work",
+      "topic": [
+        "A 24-second opening for a history lesson",
+        "一段 24 秒历史课导入的分镜"
+      ],
+      "description": [
+        "The teacher describes placing a question before a lesson. The post shows a storyboard with several camera angles and calls the street scene a reconstruction. The teacher notes that a turn still breaks continuity.",
+        "老师想用 24 秒街巷镜头引出一个问题，展示了多角度拼接的分镜，指出人物转身还不连贯。作者把街景标为情境演绎，图中是制作记录，不能当历史影像引用。"
+      ]
+    },
+    {
+      "id": "6b1fa758000000001003f24d",
+      "title": "等等，你是说6.3astra用一分钟生成此游戏吗",
+      "author": "Evaxx",
+      "read": "2026-12-14T10:59:07Z",
+      "likes": 6,
+      "saves": 3,
+      "comments": null,
+      "kind": "work",
+      "topic": [
+        "An office game with a picture as input",
+        "一张参考图起步的办公室小游戏"
+      ],
+      "description": [
+        "The title rounds the time down to a minute. The caption specifies about 90 seconds and mentions a supplied character reference. It is a useful example of the difference between a short request and a text-only input.",
+        "标题写一分钟，正文写约一分半钟，还提到给过一张角色参考图。复现时要把这张图算进输入。"
+      ]
+    },
+    {
       "id": "6b1eb903000000001300acc7",
       "title": "GPT-6.3Astra：这才配叫空间相册",
       "author": "大斯R1",
