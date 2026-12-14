@@ -25,7 +25,8 @@ const repo='https://github.com/qiushi-dev/awesome-gpt-6.3-astra'
     assert(await page.evaluate(old=>old===document,initial))
     const layout=await panel.evaluate(async section=>{
      const cover=section.querySelector('img[alt^="Astra Studies"]')
-     const feature=section.querySelector('a[href$="#remix"] img')
+     // Both a workshop tile and the full-width frame map link to #remix.
+     const feature=section.querySelector('a[href$="#remix"] img[width="100%"]')
      const tiles=[...section.querySelectorAll('picture img[width="24%"]')]
      for(const img of [cover,feature,...tiles])img.loading='eager'
      await Promise.all([cover,feature,...tiles].map(i=>i.decode()))

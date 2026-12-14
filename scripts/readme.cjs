@@ -54,7 +54,8 @@ function panel(lang,open){
   center('<br>'+link(url(),'<picture><source media="(max-width: 560px)" srcset="assets/cover-mobile.jpg"><img src="assets/cover.jpg" width="100%" alt="Astra Studies · GPT-6.3 Astra · '+alt+'"></picture>'),'user-content-astra-'+id),
   center(languages),
   center(nav),
-  center('<strong>'+['Play the originals','原创试玩','オリジナル作品'][i]+'</strong> · '+['Single-file demos and a blind test','单文件离线实验与互动盲测','オフライン実験とブラインド比較'][i]),
+  center('<strong>'+['Play the originals','原创试玩','オリジナル作品'][i]+'</strong> · '+
+   link('https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip',['Download offline ZIP ↓','下载离线包 ↓','オフライン版 ZIP ↓'][i])),
   grid(tiles.slice(0,-1)),
   grid([tiles.at(-1),...workshop]),
   center(row([

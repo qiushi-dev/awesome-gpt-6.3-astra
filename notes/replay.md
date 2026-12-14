@@ -102,3 +102,9 @@ The [15-second film](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.ht
 After building the site, use Chromium and Playwright with Node to run `node scripts/study-posters.cjs`, `node scripts/cover.cjs` and `node scripts/showcase.cjs`. With FFmpeg installed, `node scripts/reel.cjs` and `node scripts/reel.cjs --zh` generate the two masters under `.cache/reel/`. Set `CHROME_BIN` or `FFMPEG_BIN` for nonstandard executable paths. The player uses 960 × 640 H.264 copies with AAC audio, loaded on demand.
 
 [Make a collection](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/collection.html?lang=en#edit) with up to twelve covers. Order and title live in the URL fragment. The share button uses the public gallery, including when the editor runs offline. A saved MY-GALLERY.md references the public cover files. It needs network access for those images. Put it in your own repository or [fork this one](https://github.com/qiushi-dev/awesome-gpt-6.3-astra/fork) and create a new file. Keep your personal page outside the generated READMEs so future builds leave it alone.
+
+### Offline pack
+
+[Download the ZIP](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip), extract it, then open `Astra-Studies/index.html`. The pack contains all eight experiments, the blind test, their covers, an English and Chinese prompt book, and the license. The collection browser, videos and third-party work are available on the main site. The ZIP excludes them to keep the download small. Links to the original posts and the public replay URLs require internet access.
+
+`npm run build` assembles the archive with a fixed file order and timestamps. `npm test` compares the archive to the source files. Run `node scripts/verify-offline.cjs` with Python 3, Playwright and Chromium to check extraction, prompts, navigation and offline use. Set `BASE_URL` to the published Pages root to verify the downloaded archive first.

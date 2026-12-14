@@ -594,8 +594,8 @@ function candyTray(canvas){
   text('question','You need one apple and one peach, in different shapes. How many sweets must you take to be certain?','要凑齐一颗苹果糖和一颗桃子糖，而且形状不同。最少要拿几颗，才能保证凑成一对？')
   text('lang','简体中文','English')
   $('lang').lang=t('zh-CN','en')
-  $('home').href='../index.html?lang='+t('en','zh')
-  $('origin').href='../rednote.html?lang='+t('en','zh')+'&note=6b1cd04e000000002501f8d7'
+  $('home').href=(location.pathname.includes('/play/')?'../':'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/')+'index.html?lang='+t('en','zh')
+  $('origin').href=(location.protocol==='file:'?'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/':'../')+'rednote.html?lang='+t('en','zh')+'&note=6b1cd04e000000002501f8d7'
   text('origin','Read the original puzzle ↗','查看原题出处 ↗')
   text('note','An independent study inspired by a puzzle shared by 无问硅基行 on RedNote.','题目线索来自小红书作者无问硅基行。本页独立绘制、编程与验算。')
   for(const id of ['save','saveFoot']){

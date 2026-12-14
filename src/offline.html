@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f3">
+<title>Astra Studies · Offline</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(1220px,92%);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#faf9f3;color:#102e29}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+button{border:1px solid #b4c1b7;background:transparent;border-radius:24px;padding:6px 15px}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button:hover{background:#e5ebdf}
+:focus-visible{outline:3px solid #a04a1c;outline-offset:4px}
+header,footer,.top{display:flex;gap:10px;justify-content:space-between;align-items:center}
+header{padding:20px 0;border-bottom:1px solid #cdd6cb;font-size:14px}
+.brand,h1,h2{font:normal 26px/1.08 Georgia,"Songti SC",serif;letter-spacing:-.04em;margin:0}
+.top{padding:36px 0 26px;gap:14px;flex-wrap:wrap;align-items:baseline}
+h1{font-size:clamp(32px,5vw,62px)}
+h2{font-size:30px}
+:lang(zh-CN) h1,:lang(zh-CN) h2{font-weight:600;letter-spacing:0}
+#info{color:#48605c;font-size:15px}
+#experiments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;margin-bottom:32px}
+article{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+article a{display:block;width:100%;font-size:18px;font-weight:620}
+img{display:block;width:100%;aspect-ratio:96/55;border-radius:10px;margin-bottom:10px}
+p{padding:0;margin:4px 0 11px;line-height:1.5;font-size:14px;color:#405953}
+article button{margin-top:auto;font-size:13px}
+#compare{background:#113832;color:#faf8ed;border-radius:15px;display:flex;align-items:center;gap:28px;padding:18px 32px 18px 18px}
+#compare img{margin-bottom:0;width:210px}
+#compare p{color:#d7e4de;margin:9px 0 0}
+#compare a{text-decoration:underline;text-underline-offset:4px}
+#compare button{margin-left:auto;color:#f6f7e1;font-size:14px;white-space:nowrap}
+#compare button:hover{background:#1b5148}
+#compare a:first-child{flex:none}
+footer{border-top:1px solid #cdd6cb;padding:22px 0 38px;margin-top:30px;font-size:14px;flex-wrap:wrap;color:#48605c}
+dialog{max-width:min(94vw,580px);max-height:85vh;padding:25px;border-radius:16px;background:#fffef7;color:inherit;border:none}
+dialog::backdrop{background:rgba(3,22,19,.73)}
+dialog h2{margin-bottom:10px}dialog p{font-size:16px;white-space:pre-wrap}dialog button{margin-top:13px}
+@media(max-width:930px){#experiments{grid-template-columns:repeat(2,minmax(0,1fr))}#compare img{width:145px}#compare{gap:17px;padding:16px}}
+@media(max-width:620px){header{padding:14px 0}.brand{font-size:22px}.top{padding:22px 0;gap:6px}#experiments{gap:21px 13px}article a{font-size:16px}article button{padding:5px 12px}#compare{padding:18px;flex-wrap:wrap}#compare img{width:100%}#compare a:first-child{width:100%}#compare button{margin:0}h2{font-size:25px}footer{gap:15px}#info{font-size:14px}}
+</style>
+<header><span class="brand">Astra Studies</span><button id="lang">中文</button></header>
+<main>
+<div class="top"><h1 id="title"></h1><span id="info"></span></div>
+<section id="experiments"></section>
+<section id="compare"></section>
+</main>
+<footer><a id="read" href="briefs.en.md"></a><a id="online" href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/"></a><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a></footer>
+<dialog aria-labelledby="name"><h2 id="name"></h2><p id="brief"></p><strong id="check"></strong><p id="test"></p><button id="close"></button></dialog>
+<script>
+'use strict'
+const studies=/*OFFLINE_INDEX*/
+const $=id=>document.getElementById(id)
+const dialog=document.querySelector('dialog')
+let zh=(new URL(location.href).searchParams.get('lang')||navigator.language).startsWith('zh')
+const tr=(a,b)=>zh?b:a
+function el(tag,content){
+ const e=document.createElement(tag)
+ if(content)e.textContent=content
+ return e
+}
+function show(c){
+ $('name').textContent=tr(...c.name)
+ $('brief').textContent=tr(...c.prompt)
+ $('check').textContent=tr('Try this','这样验证')
+ $('test').textContent=tr(...c.check)
+ $('close').textContent=tr('Close','关闭')
+ dialog.showModal()
+}
+function render(){
+ document.documentElement.lang=tr('en','zh-CN')
+ $('title').textContent=tr('The offline collection','离线作品集')
+ $('lang').textContent=tr('中文','English')
+ $('info').textContent=tr('Eight experiments and one blind test. No connection needed.','八个实验，一组盲测，断网也能玩。')
+ $('read').textContent=tr('All rebuild prompts ↓','所有复现提示词 ↓')
+ $('read').href=tr('briefs.en.md','briefs.zh-CN.md')
+ $('online').textContent=tr('Full gallery online ↗','在线版画廊 ↗')
+ $('online').href='https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang='+tr('en','zh')
+ $('experiments').replaceChildren()
+ $('compare').replaceChildren()
+ for(const c of studies){
+  const compare=c.id==='compare'
+  const a=el('a'),img=el('img'),p=el('p',tr(...c.line)),b=el('button',tr('Brief + check','提示词与验证'))
+  b.onclick=()=>show(c)
+  a.href=c.page+'?lang='+tr('en','zh')
+  img.src='assets/gallery/'+c.id+'.jpg';img.alt=''
+  a.append(img)
+  if(compare){
+   a.setAttribute('aria-label',tr(...c.name))
+   const h=el('h2'),name=el('a',tr(...c.name)+' →'),div=el('div')
+   name.href=a.href;h.append(name);div.append(h,p)
+   $('compare').append(a,div,b)
+  }else{
+   const card=el('article')
+   a.append(c.number+' · '+tr(...c.name))
+   card.append(a,p,b)
+   $('experiments').append(card)
+  }
+ }
+}
+$('close').onclick=()=>dialog.close()
+$('lang').onclick=()=>{
+ zh=!zh
+ try{history.replaceState(null,'','?lang='+tr('en','zh'))}catch{}
+ render()
+}
+render()
+</script>
+</html>

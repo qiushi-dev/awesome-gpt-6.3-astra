@@ -9,3 +9,7 @@
 /notes/picks*.md linguist-generated=true
 /notes/repositories.md linguist-generated=true
 /notes/practice*.md linguist-generated=true
+/collection.html linguist-generated=true
+/assets/catalogue.js linguist-generated=true
+/downloads/*.zip binary
+/assets/reel-*.mp4 binary

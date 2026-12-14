@@ -83,3 +83,7 @@ for(const [i,entry]of locales.entries()){
  }
 }
 console.log('All three READMEs switch languages in place and match the gallery and play routes')
+
+const pack=require('./offline.cjs')
+assert(fs.readFileSync(pack.target).equals(pack.archive(pack.files())),'Rebuild the offline ZIP with npm run build')
+console.log('Offline pack matches every standalone experiment and the blind comparison')

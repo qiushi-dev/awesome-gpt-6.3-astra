@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <strong>原创试玩</strong> · 单文件离线实验与互动盲测
+  <strong>原创试玩</strong> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip">下载离线包 ↓</a>
 </p>
 
 <p align="center">
@@ -124,7 +124,7 @@ npm test
 </p>
 
 <p align="center">
-  <strong>Play the originals</strong> · Single-file demos and a blind test
+  <strong>Play the originals</strong> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip">Download offline ZIP ↓</a>
 </p>
 
 <p align="center">
@@ -232,7 +232,7 @@ An independent collection built with Codex. Reconstruction prompts describe the 
 </p>
 
 <p align="center">
-  <strong>オリジナル作品</strong> · オフライン実験とブラインド比較
+  <strong>オリジナル作品</strong> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip">オフライン版 ZIP ↓</a>
 </p>
 
 <p align="center">

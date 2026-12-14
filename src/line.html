@@ -143,7 +143,7 @@ function text(){
  document.title=T('Chalk · In or out?','一线之差 · 压线了吗？')+' · Astra Studies'
  put('#lang','中文','English');put('#code','Trajectory code ↗','轨迹源码 ↗')
  $('#home').href=base+'index.html?lang='+T('en','zh')
- $('#source').href=base+'radar.html?pick=all&q=2131508106660303136&lang='+T('en','zh')
+ $('#source').href=(location.protocol==='file:'?'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/':base)+'radar.html?pick=all&q=2131508106660303136&lang='+T('en','zh')
  $('#offline').href=location.href.split('?')[0]
  put('#number','07 / CHALK     ·     BALL '+challenge+' / '+trials.length,'07 / 一线之差　·　第 '+challenge+' 球 / 共 '+trials.length+' 球')
  put('h1','In or out?','压线了吗？')

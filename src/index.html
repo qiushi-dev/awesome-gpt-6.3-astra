@@ -185,6 +185,9 @@ dialog .row:first-child{margin-bottom:12px}
 }
 @media(max-width:365px){#links{column-gap:10px}#filters button{font-size:11.5px}.project .row{column-gap:6px}.project .action:nth-child(2):lang(en){display:none}.project .case-more:lang(en){display:none}}
 @media(prefers-reduced-motion:reduce){.illustration{transition:none}.illustration:hover{transform:none}}
+#offline{font:550 14px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--action);letter-spacing:0;text-transform:none}
+#offline:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:440px){#offline{font-size:12px}}
 /*FIND_STYLE*/
 .workshop{min-width:0;display:block}
 .workshop .tool-art{position:relative;display:block;overflow:hidden;border-radius:11px;aspect-ratio:96/55;background:#0b2926}
@@ -224,7 +227,7 @@ dialog .row:first-child{margin-bottom:12px}
   </div>
  </section>
  <section id="gallery">
-  <div class="section-head"><h2 id="original"></h2><span class="status" id="offline"></span></div>
+  <div class="section-head"><h2 id="original"></h2><a class="status" id="offline" download href="downloads/astra-offline.zip"></a></div>
   <div id="rail"></div>
  </section>
  <section class="projects" id="discover">
@@ -293,7 +296,8 @@ function paint(){
  fill('#replies','Prompts in replies ↗','评论区提示词 ↗',replyLink())
  put('#original','Originals','原创实验')
  const count=studies.filter(c=>c.id!=='compare').length
- put('#offline',count+' studies · 1 blind test',count+' 个实验 · 1 组盲测')
+ put('#offline',count+' studies · Offline ZIP ↓',count+' 个实验 · 离线包 ↓')
+ $('#offline').title=L('Download all studies and the blind test','下载全部实验与盲测')
  put('#gh','☆ Star on GitHub','☆ GitHub 收藏')
  $('#rail').replaceChildren()
  for(const c of studies){

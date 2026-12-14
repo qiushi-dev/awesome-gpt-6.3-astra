@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node scripts/build.cjs",
     "test": "node scripts/check.cjs",
-    "verify": "node scripts/verify.cjs && node scripts/verify-index.cjs && node scripts/verify-pairs.cjs && node scripts/verify-echo.cjs && node scripts/verify-pool.cjs && node scripts/verify-sand.cjs && node scripts/verify-paths.cjs && node scripts/verify-motion.cjs && node scripts/verify-line.cjs && node scripts/verify-candy.cjs && node scripts/verify-checks.cjs && node scripts/verify-gallery.cjs && node scripts/verify-collection.cjs && node scripts/verify-finder.cjs && node scripts/verify-replies.cjs && node scripts/verify-rednote.cjs",
+    "verify": "node scripts/verify.cjs && node scripts/verify-index.cjs && node scripts/verify-pairs.cjs && node scripts/verify-echo.cjs && node scripts/verify-pool.cjs && node scripts/verify-sand.cjs && node scripts/verify-paths.cjs && node scripts/verify-motion.cjs && node scripts/verify-line.cjs && node scripts/verify-candy.cjs && node scripts/verify-checks.cjs && node scripts/verify-gallery.cjs && node scripts/verify-collection.cjs && node scripts/verify-offline.cjs && node scripts/verify-finder.cjs && node scripts/verify-replies.cjs && node scripts/verify-rednote.cjs",
     "serve": "python3 -m http.server 8080 --bind 127.0.0.1"
   }
 }

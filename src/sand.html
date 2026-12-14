@@ -104,7 +104,7 @@ function labels(){
  document.documentElement.lang=T('en','zh-CN')
  document.title=T('Starfall','星砂漏')+' · Astra Studies'
  $('#home').href=base+'index.html?lang='+T('en','zh')
- $('#related').href=base+'radar.html?pick=all&only=prompt&topic=motion-particles&sort=saves&lang='+T('en','zh')
+ $('#related').href=(location.protocol==='file:'?'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/':base)+'radar.html?pick=all&only=prompt&topic=motion-particles&sort=saves&lang='+T('en','zh')
  $('#offline').href=location.href.split('?')[0]
  put('#lang','中文','English');put('#code','Physics code ↗','物理源码 ↗')
  put('#tag','Granular motion','颗粒运动');put('h1','Starfall','星砂漏')
