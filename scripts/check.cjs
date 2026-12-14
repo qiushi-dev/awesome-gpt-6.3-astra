@@ -2,7 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('nod
 const files=['rednote.html','radar.html','paths.html','checks.html','index.html','compare.html','play/echo.html','play/pool.html','play/sand.html','play/line.html',...JSON.parse(fs.readFileSync('src/studies.json','utf8')).map(m=>'play/'+m.id+'.html')]
 for (const f of files){
  const html=fs.readFileSync(f,'utf8')
- assert(!/\/\*(REDNOTE|REDLINKS|CONFIG|CATALOG|CUTS|MOTION|FEATURED|SHORTLIST|THREADS|STUDY|PLAYER|ACOUSTICS|FACTORIES|OPTICS|TILES|GRAINS|BRASS|PARTICLES|VARIATIONS|PATHS|RELATED|LINEART|LINEPHYS|CHECKBOOK|WORKSHEETS)\*\//.test(html))
+ assert(!/\/\*(REDNOTE|REDLINKS|CONFIG|CATALOG|CUTS|MOTION|FEATURED|DIRECTORY|SHORTLIST|THREADS|STUDY|PLAYER|ACOUSTICS|FACTORIES|OPTICS|TILES|GRAINS|BRASS|PARTICLES|VARIATIONS|PATHS|RELATED|LINEART|LINEPHYS|CHECKBOOK|WORKSHEETS)\*\//.test(html))
  for(const s of html.matchAll(/<script>([\s\S]+?)<\/script>/g))new vm.Script(s[1],{filename:f})
  if(f.startsWith('play/')){
    assert(!/<(script|link|iframe|img|video|audio)\s+[^>]*(src|href)=/i.test(html))
@@ -28,6 +28,7 @@ const gallery=require('./gallery.cjs')
 assert.deepEqual(gallery.map(c=>c.page).sort(),files.filter(name=>name==='compare.html'||name.startsWith('play/')).sort())
 const {locales,readme}=require('./readme.cjs')
 const spotlight=require('./spotlight.cjs')
+const featured=require('./features.cjs')
 for(const asset of ['cover.jpg','cover-mobile.jpg','openai-blossom-white.svg','openai-blossom-black.svg']){
  assert(fs.statSync('assets/'+asset).size>2000)
 }
@@ -50,16 +51,29 @@ for(const [i,entry]of locales.entries()){
  }
  assert.deepEqual(panels.map(p=>p[2].match(/id="user-content-astra-(\w+)"/)[1]).sort(),['en','ja','zh'])
  const md=panels[0][2]
- const pics=[...md.matchAll(/<a href="([^"]+)"><img src="assets\/gallery\/([^"]+)" width="49%" alt="([^"]+)">/g)]
+ const tiles=[...md.matchAll(/<a href="([^"]+)"><picture><source media="\(max-width: 740px\)" srcset="([^"]+)" width="48%"><img src="([^"]+)" width="24%" alt="([^"]+)"><\/picture><\/a>/g)]
+ assert.equal(tiles.length,gallery.length+featured.cards.length)
+ for(const [,,mobile,desktop] of tiles)assert.equal(mobile,desktop)
+ const pics=tiles.filter(t=>t[2].startsWith('assets/gallery/'))
  assert.equal(pics.length,gallery.length)
  for(const [n,c]of gallery.entries()){
-  const [,link,asset,description]=pics[n]
+  const [,link,,file,description]=pics[n],asset=file.split('/').pop()
   assert.equal(link,'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'+c.page+'?lang='+(i===1?'zh':'en'))
   assert.equal(asset,c.id+'-'+lang+'.jpg')
   assert(description.includes(c.name[i]))
   for(const a of [asset,c.id+'.jpg'])assert(fs.statSync('assets/gallery/'+a).size>7000)
   assert(fs.existsSync(c.source))
   for(const pair of [c.tag,c.prompt,c.check])assert(pair[0]&&pair[1])
+ }
+ const guide=tiles.filter(t=>t[2].startsWith('assets/guide/'))
+ for(const c of featured.cards){
+  const file=featured.src(c,lang)
+  const tile=guide.find(t=>t[2]===file)
+  assert(tile&&tile[4].includes(c.name[i]),file)
+  assert.equal(tile[1],'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang='+(i===1?'zh':'en')+'#case-'+c.slug)
+  const art=fs.readFileSync(file,'utf8')
+  assert.equal(art,featured.draw(c,i))
+  assert(!/NaN|Infinity|<(?:script|image|foreignObject|iframe)\b|\shref=/i.test(art))
  }
 }
 console.log('All three READMEs switch languages in place and match the gallery and play routes')

@@ -517,6 +517,54 @@
       ]
     },
     {
+      "id": "6b1f40d10000000001031400",
+      "title": "我用6.3Astra大人把UBC做成了可玩的游戏",
+      "author": "sishenx",
+      "read": "2026-12-14T10:14:22Z",
+      "likes": 58,
+      "saves": 11,
+      "comments": 6,
+      "kind": "work",
+      "topic": [
+        "Take the bus to PlayUBC",
+        "从巴士站走进 UBC"
+      ],
+      "description": [
+        "The creator reports about ten hours of work on a multiplayer campus, combining road and terrain data with Blender buildings in Three.js. We saw the campus tour bus and the guest option on the project page.",
+        "作者自述花了约十小时，把路网、地形数据和部分 Blender 建筑放进 Three.js 多人校园。我们在项目页看到了校园巴士、站台和访客入口。"
+      ],
+      "project": {
+        "site": "https://playubc.com/",
+        "checked": "2026-12-14"
+      },
+      "where": [
+        "The project link is at the bottom of the post. Wait for the campus data before choosing a start option. We checked the start screen without joining a multiplayer session.",
+        "项目地址在正文末尾。地图数据加载完成后会出现进入选项。本次核到了起始画面，没有加入联机房间。"
+      ]
+    },
+    {
+      "id": "6b1b9549000000002903e263",
+      "title": "6.3astra一天搓出一个纸做的北大湖滑雪场！",
+      "author": "小萨摩耶",
+      "read": "2026-12-14T10:14:41Z",
+      "likes": 57,
+      "saves": 31,
+      "comments": 8,
+      "kind": "reply-method",
+      "topic": [
+        "How long did the paper ski resort take?",
+        "纸上雪场到底做了几天"
+      ],
+      "description": [
+        "Folded trees pop up as you move. The title says one day. The final paragraph and an author reply give five days, with Astra used at the end. The maker also corrects the claim about Blender in another reply.",
+        "滑过纸面时树木逐一立起来。标题写一天，正文末尾和作者回复都改为五天，6.3 用在收尾阶段。作者还在另一条回复里更正了正文对 Blender 建模的说法。"
+      ],
+      "where": [
+        "Read the end of the post. Then expand the two questions about the release date and modeling. The author says the game has no public build.",
+        "先看到正文最后，再展开问模型发布日期和建模方式的两个分支。作者表示游戏暂时没有公开版本。"
+      ]
+    },
+    {
       "id": "6b1e9c77000000000901df26",
       "title": "6.3 Astra 干出来了个这",
       "author": "陆三金",

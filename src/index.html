@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f4">
 <title>Astra Studies · Interactive gallery, X and RedNote</title>
-<meta name="description" content="Play seven original experiments, try blind comparisons, and trace GPT-6.3 Astra projects to prompts and code shared by their creators.">
+<meta name="description" content="Find playable GPT-6.3 Astra projects, creator prompts, checked source links and original experiments from Astra Studies.">
 <meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/cover.jpg">
 <style>
 :root{--paper:#faf9f4;--ink:#132e29;--secondary:#53645e;--line:#d3d9d0;--action:#a13d17;--serif:Georgia,'Songti SC',STSong,serif}
@@ -59,12 +59,6 @@ h2{font:normal clamp(30px,3vw,42px)/1.1 var(--serif);letter-spacing:-.037em}
 .card p{color:var(--secondary);font-size:14px;line-height:1.5;text-wrap:pretty}
 .projects{border-top:1px solid var(--line);margin-top:46px}
 .projects .section-head{margin-top:34px}
-#links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.project{border:1px solid var(--line);padding:22px 24px;border-radius:13px;display:flex;flex-direction:column;gap:8px;background:#fffef980}
-.project h3{font-size:21px;letter-spacing:-.03em;text-wrap:balance}
-.project .status{color:#755537}
-.project p{font-size:15px;color:var(--secondary);margin-bottom:6px;max-width:39ch}
-.project .row{margin-top:auto;justify-content:flex-start;flex-wrap:wrap;gap:6px 18px}
 .end{margin:22px 0 46px;flex-wrap:wrap;justify-content:flex-start;gap:10px 28px}
 footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:13px;color:var(--secondary);flex-wrap:wrap}
 body:has(dialog[open]){overflow:hidden}
@@ -84,11 +78,9 @@ dialog .row:first-child{margin-bottom:12px}
 #credit{margin:16px 0 0;font-size:12px}
 @media(max-width:1070px){
  #rail{gap:27px 17px}.desc{gap:4px}.desc h3{font-size:17px}.desc button{font-size:12px}
- .project{padding:18px}
 }
 @media(max-width:940px){
  #rail{grid-template-columns:repeat(2,minmax(0,1fr))}.desc h3{font-size:20px}.desc button{font-size:14px}
- #links{grid-template-columns:1fr}.project p{max-width:none}.project{padding:20px}
  .brand{font-size:23px}nav,.tools{gap:15px;font-size:13px}
  .hero p{max-width:50%}.hero:after{background:linear-gradient(90deg,#092a26 0% 29%,#092a26cd 42%,#092a2622 74%)}
 }
@@ -114,7 +106,7 @@ dialog .row:first-child{margin-bottom:12px}
  .card{display:flex;flex-direction:column}.desc{display:contents}.card h3{margin:9px 0 4px}.card p{order:2}.card button{order:3;text-align:left;margin-top:auto;min-height:34px}
  .play{width:24px;height:24px;right:6px;bottom:6px;font-size:10px}.num{top:6px;left:6px;padding:2px 5px;font-size:10px;min-width:24px}
  .thumb{border-radius:8px}.section-head{gap:10px}h2{font-size:27px}.status{letter-spacing:0}.section-head .more{font-size:13px}
- .project h3{font-size:19px}footer{gap:8px}
+ footer{gap:8px}
 }
 @media(max-width:385px){
  .hero{padding:132px 15px 21px;min-height:310px}.hero .btn{padding:10px 9px;font-size:12px}
@@ -122,6 +114,66 @@ dialog .row:first-child{margin-bottom:12px}
  .section-head .status{font-size:10px;text-align:right}.desc h3{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.thumb img{transition:none}.card:hover .thumb img{transform:none}}
+#discover{scroll-margin-top:12px}
+#discover .section-head{margin-bottom:13px}
+.numbers,.caption,#filters,.case-bottom div,#caseActions{display:flex;align-items:center;flex-wrap:wrap}
+.numbers{gap:7px 22px;font-size:14px;color:var(--action);font-weight:560;padding-bottom:18px}
+.numbers a:hover,.case-more:hover{text-decoration:underline}
+#filters{gap:6px;padding:7px 0;border-block:1px solid var(--line)}
+#filters button{padding:8px 12px;border-radius:7px;font-size:14px}
+#filters button[aria-pressed=true]{background:var(--ink);color:white}
+.tally{font-variant-numeric:tabular-nums;margin-left:6px;opacity:.8;font-size:12px}
+.caption{font-size:13px;color:var(--secondary);margin:15px 0;gap:6px 20px;justify-content:space-between}
+#links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 18px}
+.project{min-width:0;display:flex;flex-direction:column}
+.illustration,.illustration img{display:block;width:100%;height:auto;border-radius:11px;aspect-ratio:8/5}
+.illustration{background:#dce9e1;transition:transform .2s;position:relative}
+.illustration:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0a2c2418}
+.project p{font-size:14px;line-height:1.55;color:#3c544b;margin:10px 0 8px;text-wrap:pretty}
+.project .row{margin-top:auto;justify-content:flex-start;flex-wrap:wrap;gap:1px 14px;font-size:13px}
+.project .row a{padding:4px 0;font-size:13px}
+.case-more{color:var(--secondary)}
+#caseDialog{width:min(540px,94vw);max-width:94vw;overscroll-behavior:contain}
+#caseDialog .inner{padding:12px 24px 14px}
+#caseDialog .row:first-child{margin:0 0 7px}
+#caseAuthor{color:var(--secondary);font-size:14px;font-weight:550;overflow-wrap:anywhere}
+#caseClose{font-size:25px;width:36px;height:36px}
+.case-art{position:relative;overflow:hidden;border-radius:11px;background:var(--ink);aspect-ratio:2.65}
+.case-art img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block;transform:scale(1.08)}
+#caseLabel{background:#0a221ac9;color:white;position:absolute;bottom:0;right:0;font-size:11px;letter-spacing:.01em;border-radius:7px 0 0;padding:4px 9px}
+#caseDialog h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:16px 0 4px}
+#caseActions{gap:7px;margin:15px 0}
+.case-btn{color:var(--ink);font-size:14px;font-weight:550;padding:8px 12px;border-radius:8px;border:1px solid #bccbc0}
+.case-btn:first-child{background:var(--ink);color:white;border-color:var(--ink)}
+.case-btn:hover{background:#ab481d;color:white;border-color:#ab481d}
+#caseInfo{border-top:1px solid var(--line);padding-top:12px;overflow-wrap:anywhere}
+#caseInfo p{font-size:14px;margin:4px 0 10px}
+#caseInfo h3{font-size:14px}
+#caseMetrics{font-size:12px;font-variant-numeric:tabular-nums;color:var(--secondary)}
+.case-bottom{padding-top:9px;border-top:1px solid var(--line)}
+.case-bottom div{gap:9px;font-size:13px;color:var(--secondary)}
+.case-bottom button{padding:5px 8px;font-size:18px}
+#caseCopy{color:var(--action);font-size:14px;padding:7px 0;font-weight:600}
+@media(max-width:990px){#links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){
+ #links{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 13px}
+ #filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #filters button{border:1px solid var(--line);padding:9px 2px;font-size:13px}
+ .numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:13px;column-gap:8px}
+ .caption{font-size:12px}.project p{font-size:13px;line-height:1.5}.project .row{gap:2px 10px}
+ .project .action:nth-child(2)~.case-more{display:none}
+ #caseDialog .inner{padding:9px 16px}.case-btn{font-size:13px;padding:8px 11px}
+}
+@media(max-width:450px){
+ .project p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .project .row a{font-size:12px}
+ #totalPicks{position:absolute;width:1px;height:1px;overflow:hidden}
+ .numbers{font-size:12px}.tally{font-size:11px;margin-left:4px}
+ #discover .section-head{flex-wrap:wrap}
+ #caseHook{font-size:14px}
+}
+@media(max-width:365px){#links{column-gap:10px}#filters button{font-size:11.5px}.project .row{column-gap:6px}.project .action:nth-child(2):lang(en){display:none}.project .case-more:lang(en){display:none}}
+@media(prefers-reduced-motion:reduce){.illustration{transition:none}.illustration:hover{transform:none}}
 </style>
 <header>
  <a class="brand" href="./">Astra Studies</a>
@@ -133,16 +185,19 @@ dialog .row:first-child{margin-bottom:12px}
   <div class="eyebrow"><img src="assets/openai-blossom-white.svg" alt="">GPT-6.3 Astra</div>
   <h1>Astra Studies</h1>
   <p id="intro"></p>
-  <div class="buttons"><a class="btn" id="explore" href="#gallery"></a><a class="btn ghost" id="replies"></a></div>
+  <div class="buttons"><a class="btn" id="explore" href="#gallery"></a><a class="btn ghost" id="showcase" href="#discover"></a></div>
  </section>
  <section id="gallery">
   <div class="section-head"><h2 id="original"></h2><span class="status" id="offline"></span></div>
   <div id="rail"></div>
  </section>
- <section class="projects">
+ <section class="projects" id="discover">
   <div class="section-head"><h2 id="picks"></h2><a class="more" id="more"></a></div>
+  <div class="numbers"><a id="countPlay"></a><a id="countCode"></a><a id="countPrompt"></a><a id="countRed"></a></div>
+  <div id="filters" role="group"></div>
+  <div class="caption"><span id="illusCredit"></span><span id="totalPicks" role="status"></span></div>
   <div id="links"></div>
-  <div class="end"><a class="more" id="saves"></a><a class="more" id="direct"></a><a class="more" id="allReplies"></a><a class="more" id="redReplies"></a></div>
+  <div class="end"><a class="more" id="saves"></a><a class="more" id="direct"></a><a class="more" id="replies"></a><a class="more" id="redReplies"></a></div>
  </section>
 </main>
 <footer><span id="about"></span><a id="sources"></a></footer>
@@ -154,8 +209,20 @@ dialog .row:first-child{margin-bottom:12px}
  <p id="prompt"></p><h3 id="test"></h3><p id="check"></p><div id="frames"></div>
  <p id="credit"></p>
 </div></dialog>
+<dialog id="caseDialog" aria-labelledby="caseName">
+ <div class="inner">
+  <div class="row"><span id="caseAuthor"></span><button id="caseClose" autofocus>×</button></div>
+  <div class="case-art"><img id="caseCover" alt=""><span id="caseLabel"></span></div>
+  <h2 id="caseName"></h2>
+  <p id="caseHook"></p>
+  <div id="caseActions"></div>
+  <div id="caseInfo"></div>
+  <p id="caseMetrics"></p>
+  <div class="row case-bottom"><button id="caseCopy"></button><div><button id="casePrev">←</button><span id="casePosition"></span><button id="caseNext">→</button></div></div>
+ </div>
+</dialog>
 <script>
-const studies=/*CATALOG*/,picks=/*FEATURED*/
+const studies=/*CATALOG*/,{picks,totals}=/*FEATURED*/
 const $=s=>document.querySelector(s),dialog=$('dialog'),gh=$('#gh').href
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
 const L=(a,b)=>zh?b:a,put=(s,...t)=>$(s).textContent=L(...t)
@@ -164,6 +231,7 @@ const el=(tag,cls='',text='')=>{const node=document.createElement(tag);node.clas
 const anchor=(text,href,cls='')=>Object.assign(el('a',cls,text),{href})
 const fill=(s,en,cn,href)=>{put(s,en,cn);$(s).href=href}
 const replyLink=()=>url('radar.html','&pick=all&only=reply&sort=saves')
+/*DIRECTORY*/
 function paint(){
  document.documentElement.lang=L('en','zh-CN')
  document.title=L('Astra Studies · Play and rebuild','Astra Studies · 互动作品与复现')
@@ -174,10 +242,11 @@ function paint(){
  fill('#rednote','RedNote','小红书',url('rednote.html'))
  fill('#stories','Stories','创作手记',url('paths.html'))
  fill('#notebook','Notebook','复现实验簿',url('checks.html'))
- put('#intro','Play seven original studies. Find prompts and code shared by creators on X and RedNote.','试玩七个原创实验，从 X 和小红书的作品找到作者公开的提示词和源码。')
- put('#explore','Gallery ↓','浏览作品 ↓')
+ put('#intro','Play an original experiment or follow a community project back to its prompt and code.','先试玩一个原创实验，或从社区作品找到作者公开的提示词和源码。')
+ put('#explore','Play originals ↓','原创试玩 ↓')
+ put('#showcase',totals.selected+' picks ↓',totals.selected+' 个精选案例 ↓')
  fill('#replies','Prompts in replies ↗','评论区提示词 ↗',replyLink())
- put('#original','The gallery','互动作品')
+ put('#original','Original experiments','原创实验')
  put('#offline','7 studies + a blind test','7 个实验 + 1 组盲测')
  $('#rail').replaceChildren()
  for(const c of studies){
@@ -191,28 +260,17 @@ function paint(){
   titleNode.append(anchor(title,play));row.append(titleNode,details)
   card.append(tile,row,el('p','',L(...c.line)));$('#rail').append(card)
  }
- put('#picks','From the creators','作者公开的材料')
- fill('#more','X index →','X 作品库 →',url('radar.html'))
- $('#links').replaceChildren()
- for(const p of picks){
-  const box=el('article','project'),row=el('div','row'),code=p.reply.kind==='source'
-  row.append(anchor(L('Original ↗','看原帖 ↗'),p.url,'action'),anchor(code?L('Code reply ↗','源码回复 ↗'):L('Prompt ↗','提示词回复 ↗'),p.reply.url,'action'))
-  if(p.demo)row.append(anchor(L('Demo ↗','在线体验 ↗'),p.demo,'action'))
-  if(code)row.append(anchor(L('GitHub ↗','固定版源码 ↗'),p.source,'action'))
-  const heading=el('h3'),name=L(...p.title).split(' · ')[0]
-  heading.append(anchor(name+' ↗',p.story?url('paths.html','#'+p.story):p.url))
-  if(p.story==='remix')row.prepend(anchor(L('Frame map →','逐帧看源码 →'),url('paths.html','#remix'),'action'))
-  box.append(el('span','status','@'+p.by),heading,el('p','',L(...p.reply.note)),row)
-  $('#links').append(box)
- }
+ paintDirectory()
  fill('#saves','Most bookmarked →','高收藏 →',url('radar.html','&pick=saves&sort=saves'))
  fill('#direct','Demos in posts →','原帖体验链接 →',url('radar.html','&pick=all&only=direct'))
- fill('#allReplies','X prompt replies →','X 评论区提示词 →',replyLink())
  fill('#redReplies','RedNote creator replies →','小红书作者回复 →',url('rednote.html','&filter=reply'))
  put('#about','Independent collection · Built with Codex · Seven offline studies and a blind test.','独立社区项目 · 使用 Codex 制作 · 原创实验与盲测均可下载离线体验。')
  fill('#sources','Sources and method ↗','来源与方法 ↗',gh+'/blob/main/notes/index.md')
 }
 function details(){
+ const current=currentCase()
+ if(current){dialog.close();showCase(current);return}
+ panel.close()
  const c=studies.find(x=>x.id===location.hash.slice(1))
  if(!c){dialog.close();return}
  $('#close').setAttribute('aria-label',L('Close','关闭'))

@@ -2,6 +2,7 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const gallery=require('./gallery.cjs')
+const guide=require('./features.cjs')
 const repo='https://github.com/qiushi-dev/awesome-gpt-6.3-astra'
 ;(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined})
@@ -23,7 +24,10 @@ const repo='https://github.com/qiushi-dev/awesome-gpt-6.3-astra'
     assert.equal(page.context().pages().length,1)
     assert(await page.evaluate(old=>old===document,initial))
     const layout=await panel.evaluate(async section=>{
-     const [cover,feature,...tiles]=section.querySelectorAll('img')
+     const cover=section.querySelector('img[alt^="Astra Studies"]')
+     const feature=section.querySelector('a[href$="#remix"] img')
+     const tiles=[...section.querySelectorAll('picture img[width="24%"]')]
+     for(const img of [cover,feature,...tiles])img.loading='eager'
      await Promise.all([cover,feature,...tiles].map(i=>i.decode()))
      const rows=[section.querySelector('summary'),...Array.from(section.querySelectorAll('p')).slice(1,3)]
      return {
@@ -32,10 +36,15 @@ const repo='https://github.com/qiushi-dev/awesome-gpt-6.3-astra'
       width:cover.naturalWidth,
       motion:feature.closest('a').hash==='#remix'&&feature.clientWidth===cover.clientWidth&&feature.naturalWidth===1040,
       tiles:tiles.length,
-      lines:new Set(tiles.map(n=>n.offsetTop)).size
+      lines:new Set(tiles.map(n=>n.offsetTop)).size,
+      columns:tiles.filter(n=>n.offsetTop===tiles[0].offsetTop).length,
+      cases:tiles.filter(n=>n.closest('a').hash.startsWith('#case-')).length
      }
     })
-    assert.deepEqual(layout,{overflow:false,navFits:true,width:width<=560?960:1920,motion:true,tiles:gallery.length,lines:4})
+    const columns=width<=740?2:4
+    const lines=[gallery.length,guide.cards.filter(c=>c.post).length,guide.cards.filter(c=>c.note).length]
+     .reduce((n,count)=>n+Math.ceil(count/columns),0)
+    assert.deepEqual(layout,{overflow:false,navFits:true,width:width<=560?960:1920,motion:true,tiles:gallery.length+guide.cards.length,lines,columns,cases:guide.cards.length})
    }
    console.log(width,'GitHub README · English → 简体中文 → 日本語 → English in the same document')
   }
