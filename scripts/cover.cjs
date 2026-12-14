@@ -1,4 +1,4 @@
-// Render the same set of linked plates for each README, using only frames from the studies.
+// The banner and gallery use frames from the studies. The model credit uses OpenAI's unmodified SVG.
 const fs=require('node:fs'),{chromium}=require('playwright')
 const {resolve}=require('node:path'),{pathToFileURL}=require('node:url')
 const cards=require('./gallery.cjs')
@@ -15,11 +15,19 @@ const cards=require('./gallery.cjs')
   }
   await paint(`<style>
   body{background:linear-gradient(90deg,#072421 0%,#072421 29%,#072421ec 35%,#07242166 50%,transparent 65%),url("${src('scroll-0')}") right 48%/72% auto no-repeat}
-  main{position:absolute;top:105px;left:108px}h1{font:normal 179px/1 Georgia,serif;letter-spacing:-10px;margin:40px 0}
-  small{font:500 29px/1.2 Menlo,monospace;letter-spacing:6px;color:#f5edcf}
-  svg{width:47px;height:47px;margin-right:24px;vertical-align:middle}
-  </style><main><small><svg viewBox="0 0 50 50" fill="none" stroke="#ff8658" stroke-width="2">${Array.from({length:12},(_,j)=>'<ellipse cx="25" cy="14" rx="3.3" ry="11.5" transform="rotate('+j*30+' 25 25)"/>').join('')}</svg>GPT-6.3 ASTRA</small><h1>Astra Studies</h1></main>`)
+  main{position:absolute;top:143px;left:108px}h1{font:normal 177px/1 Georgia,serif;letter-spacing:-9px;margin:32px 0}
+  small{display:flex;align-items:center;font:500 44px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:-1px;color:white}
+  small img{width:118px;height:118px;margin:-29px 0 -29px -29px}
+  @media(max-width:960px){
+   main{top:89px;left:48px}h1{font-size:96px;letter-spacing:-5px;margin:24px 0}
+   small{font-size:36px;letter-spacing:-.7px}small img{width:96px;height:96px;margin:-24px 0 -24px -24px}
+  }
+  </style><main><small><img src="${pathToFileURL(resolve('assets/openai-blossom-white.svg')).href}" alt="">GPT-6.3 Astra</small><h1>Astra Studies</h1></main>`)
+  await page.locator('small img').evaluate(img=>img.decode())
   await jpg('cover',92)
+  await page.setViewportSize({width:960,height:344})
+  await jpg('cover-mobile',92)
+  if(process.argv.includes('--banner-only'))return
   await page.setViewportSize({width:960,height:550})
   fs.mkdirSync('assets/gallery',{recursive:true})
   for(const c of cards){

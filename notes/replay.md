@@ -55,7 +55,13 @@ The ball follows two ballistic arcs with a prescribed rebound. The painted court
 
 Run `npm run build && npm test` with Node 20+. No network or dependencies are needed for this step. For optional desktop and mobile-size regression checks, install Playwright in your development environment and run `npx playwright install chromium` then `npm run verify`. Alternatively set `CHROME_BIN` to a Chromium executable. `BASE_URL` can target a deployed gallery with a trailing slash. Tests instrument only the local clipboard method. They check pause, timestamp reload, permalink state, two frame sizes, and the zero-contrast and 60 s control pairs. Pixel hashes are compared within a browser session. Antialiasing and layout vary across devices.
 
-To render the gallery artwork after rebuilding, run `node scripts/posters.cjs` and then `node scripts/cover.cjs` with Playwright available. All visual assets in the gallery are rendered locally from the included source.
+To render the gallery artwork after rebuilding, run `node scripts/posters.cjs` and then `node scripts/cover.cjs` with Playwright available. Use `node scripts/cover.cjs --banner-only` to render just the desktop and mobile headers. All scenes come from the included studies. The two unmodified Blossom SVGs in the model credit belong to OpenAI and come from its [logo package](https://openai.com/brand/). The project license does not cover those marks.
+
+### README languages
+
+Edit the translated sections in `src/readme/*.md.in`, the study labels in `src/gallery.json` and the navigation in `scripts/readme.cjs`. Run `npm run build` to regenerate all three entry files. Each opens its own language first. Local fragment links target the banner inside a group of native HTML disclosure panels. Browsers that support named groups close the previous language automatically. The summaries remain usable if a Markdown viewer disables fragment navigation.
+
+After publishing, `node scripts/verify-readme.cjs` opens the public GitHub repository in a clean browser context and checks all three languages at desktop and phone widths. This optional live test requires network access.
 
 ## 中文说明
 

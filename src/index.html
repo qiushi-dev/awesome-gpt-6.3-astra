@@ -18,7 +18,6 @@ header,main,footer{width:min(92%,1376px);margin:auto}
 header,footer,nav,.brand,.tools,.section-head,.buttons,.row,.desc,.end{display:flex;align-items:center;justify-content:space-between;gap:18px}
 header{height:78px}
 .brand{font:26px/1 var(--serif);letter-spacing:-1.1px;gap:10px}
-.brand svg{width:31px;fill:none;stroke:#cb4d24;stroke-width:1.7}
 nav,.tools{font-size:14px;font-weight:540;gap:clamp(15px,2.3vw,38px)}
 .tools{gap:21px}
 #lang{padding:6px 14px;border:1px solid #b6c3b9;border-radius:20px}
@@ -26,9 +25,9 @@ nav,.tools{font-size:14px;font-weight:540;gap:clamp(15px,2.3vw,38px)}
 .hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
 .hero:before{background:url(assets/scroll-0.jpg) center 48%/cover;left:29%}
 .hero:after{background:linear-gradient(90deg,#092a26 0% 29%,#092a26c7 40%,#092a2629 62%,transparent 74%)}
-.eyebrow,.num,.status{font:12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1.6px;text-transform:uppercase}
-.eyebrow{color:#f6d6a4;display:flex;align-items:center;gap:10px}
-.eyebrow:before{content:"";background:#fd7645;border-radius:50%;width:8px;height:8px}
+.num,.status{font:12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1.6px;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;color:#fff;font-size:clamp(16px,1.35vw,21px);line-height:1.45;font-weight:550;letter-spacing:-.025em}
+.eyebrow img{width:2.85em;height:2.85em;margin:-.7em 0 -.7em -.7em}
 h1,h2,h3,p{margin:0}
 h1{font:normal clamp(52px,6.8vw,101px)/1.08 var(--serif);letter-spacing:-.058em;margin:11px 0}
 .hero p{font-size:clamp(15px,1.2vw,18px);line-height:1.55;max-width:min(420px,42%);color:#e1eee8;text-wrap:balance}
@@ -103,12 +102,12 @@ dialog .row:first-child{margin-bottom:12px}
  .section-head{margin:30px 0 16px}.status{font-size:10px}.projects{margin-top:34px}
 }
 @media(max-width:570px){
- nav{gap:8px 16px;font-size:13px;justify-content:space-between}header{padding:14px 0}.brand{font-size:22px}.brand svg{width:25px}
+ nav{gap:8px 16px;font-size:13px;justify-content:space-between}header{padding:14px 0}.brand{font-size:22px}
  .hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:346px;padding:150px 21px 24px;border-radius:12px}
  .hero:before{inset:0 0 25%;background-position:50% 48%}
- .hero:after{background:linear-gradient(0deg,#092a26 0% 26%,#092a26ed 35%,#092a2677 55%,transparent 71%)}
+ .hero:after{background:linear-gradient(0deg,#092a26 0% 26%,#092a26f2 35%,#092a26b8 56%,transparent 75%)}
  h1{font-size:clamp(38px,11vw,54px);margin:7px 0 8px}
- .hero p{max-width:100%;font-size:14px}.hero .eyebrow{font-size:10px;letter-spacing:1.2px}
+ .hero p{max-width:100%;font-size:14px}.hero .eyebrow{font-size:15px}
  .hero .buttons{margin-top:16px;gap:8px}.btn,.hero .ghost{font-size:13px;gap:6px;min-height:42px}
  #rail{gap:22px 13px}.card p{font-size:13px}.desc{align-items:flex-start;margin:8px 0 2px;flex-direction:column;gap:1px}
  .desc h3{font-size:17px}.desc button{font-size:13px;min-height:29px;margin-bottom:-5px}
@@ -120,18 +119,18 @@ dialog .row:first-child{margin-bottom:12px}
 @media(max-width:385px){
  .hero{padding:132px 15px 21px;min-height:310px}.hero .btn{padding:10px 9px;font-size:12px}
  .tools{gap:10px}#gh{font-size:12px}nav{font-size:12px;gap:6px}.brand{font-size:20px}
- .section-head .status{font-size:10px;max-width:124px;text-align:right}.desc h3{font-size:16px}
+ .section-head .status{font-size:10px;text-align:right}.desc h3{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.thumb img{transition:none}.card:hover .thumb img{transform:none}}
 </style>
 <header>
- <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="bloom"></g></svg>Astra Studies</a>
+ <a class="brand" href="./">Astra Studies</a>
  <nav><a id="collection" href="#gallery"></a><a id="radar"></a><a id="stories"></a><a id="notebook"></a></nav>
  <div class="tools"><a id="gh" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a><button id="lang"></button></div>
 </header>
 <main>
  <section class="hero">
-  <div class="eyebrow">GPT-6.3 Astra</div>
+  <div class="eyebrow"><img src="assets/openai-blossom-white.svg" alt="">GPT-6.3 Astra</div>
   <h1>Astra Studies</h1>
   <p id="intro"></p>
   <div class="buttons"><a class="btn" id="explore" href="#gallery"></a><a class="btn ghost" id="replies"></a></div>
@@ -164,11 +163,11 @@ const url=(page,args='')=>page+'?lang='+L('en','zh')+args
 const el=(tag,cls='',text='')=>{const node=document.createElement(tag);node.className=cls;node.textContent=text;return node}
 const anchor=(text,href,cls='')=>Object.assign(el('a',cls,text),{href})
 const fill=(s,en,cn,href)=>{put(s,en,cn);$(s).href=href}
-for(let j=0;j<12;j++)$('#bloom').innerHTML+='<ellipse cx="16" cy="8.9" rx="2.1" ry="7.2" transform="rotate('+j*30+' 16 16)"/>'
 const replyLink=()=>url('radar.html','&pick=all&only=reply&sort=saves')
 function paint(){
  document.documentElement.lang=L('en','zh-CN')
  document.title=L('Astra Studies · Play and rebuild','Astra Studies · 互动作品与复现')
+ $('.brand').href=url('./')
  put('#lang','中文','English')
  put('#collection','Gallery','互动作品')
  fill('#radar','X index','X 作品库',url('radar.html'))

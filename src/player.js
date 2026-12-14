@@ -21,7 +21,7 @@ function localize(){
   document.documentElement.lang=zh?'zh-CN':'en';
   document.title=tr(cfg.name)+' · Astra Studies';
   $('h1').textContent=tr(cfg.name);
-  $('#tag').textContent='ASTRA  /  '+cfg.number;
+  $('#tag').textContent='GPT-6.3 Astra  /  '+cfg.number;
   $('#lang').textContent=zh?'EN':'中文';
   $('#back').href=(/\/play\//.test(location.pathname)?'../index.html':'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/')+'?lang='+(zh?'zh':'en');
   $('#hint').textContent=tr(cfg.hint);
