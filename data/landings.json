@@ -19,6 +19,11 @@
     "sha": "63ed102fb823a01f712d5d0069528e47859a1a22",
     "url": "https://lazyluigi.github.io/BaroviAstra/"
   },
+  "https://github.com/NikolayS/PGSimCity-NightShift": {
+    "checked": "2026-12-14T02:57:29Z",
+    "sha": "79bf2bf8b3776ee1aa4f16c7609c7ec60957886b",
+    "url": "https://nikolays.github.io/PGSimCity-NightShift/"
+  },
   "https://github.com/RezAIT00/breakwater": {
     "checked": "2026-12-13T19:52:34Z",
     "sha": "e89cabff1812e26a336b5bda34f5c30df4817ef5",
@@ -39,6 +44,11 @@
     "sha": "162601ab8455cb142fb33d2ae0601d6d311b0e8f",
     "url": "https://starknightt.github.io/storm-run/"
   },
+  "https://github.com/banipest/deepseek-chan-3d": {
+    "checked": "2026-12-14T02:57:30Z",
+    "sha": "37f99bf16377a1a25cc6bcf35662be366e030a56",
+    "url": "https://banipest.github.io/deepseek-chan-3d/"
+  },
   "https://github.com/enjalot/latent-space": {
     "checked": "2026-12-13T22:04:58Z",
     "sha": "6927b4c2150ae363f8a56a27525eddf0a5025bb4",
@@ -48,6 +58,16 @@
     "checked": "2026-12-13T22:05:02Z",
     "sha": "c85cfe5145ab62a205a818aa0b727e08ff464b61",
     "url": "https://gokayfem.github.io/aerie-flight/"
+  },
+  "https://github.com/iammary52/kta6": {
+    "checked": "2026-12-14T02:57:32Z",
+    "sha": "101c6ef07d3bbe59e8a281c5a83b1627b507565d",
+    "url": "https://iammary52.github.io/kta6/"
+  },
+  "https://github.com/k2s1/paper-snow": {
+    "checked": "2026-12-14T02:57:34Z",
+    "sha": "d7037cbb4679104efe3ab4c144c7663591fcf85d",
+    "url": "https://k2s1.github.io/paper-snow/"
   },
   "https://github.com/kaomei/explainer-video": {
     "checked": "2026-12-13T19:52:51Z",
@@ -63,6 +83,16 @@
     "checked": "2026-12-13T22:05:08Z",
     "sha": "86126381b53a03ec54f4270d79b3c3a9a493be31",
     "url": "https://kevintngo.github.io/stay-tuned/"
+  },
+  "https://github.com/kumata4-del/hana-no-jin": {
+    "checked": "2026-12-14T02:57:35Z",
+    "sha": "6647e1f727a8013691c000883686dbb97544f0dd",
+    "url": "https://kumata4-del.github.io/hana-no-jin/"
+  },
+  "https://github.com/kumi0708/nightshift-touge": {
+    "checked": "2026-12-14T02:57:36Z",
+    "sha": "7bf996d62b4039da57dded7ae895d7c8f0fa291b",
+    "url": "https://kumi0708.github.io/nightshift-touge/"
   },
   "https://github.com/nayuengin/astra63-showcase": {
     "checked": "2026-12-13T22:05:11Z",
@@ -94,10 +124,20 @@
     "sha": "9b1edf03512e3e421511258640414a11cf3c6251",
     "url": "https://selenaking2025.github.io/living-frame/"
   },
+  "https://github.com/skynet2000/polar-shift": {
+    "checked": "2026-12-14T02:57:38Z",
+    "sha": "0c5fb1cd56386c62465b0e53ad9327f09e4ae19a",
+    "url": "https://skynet2000.github.io/polar-shift/"
+  },
   "https://github.com/skynet2000/shuiyue-garden": {
     "checked": "2026-12-13T22:05:20Z",
     "sha": "c9312bc791205d0fca666723c9e81f63c268601d",
     "url": "https://skynet2000.github.io/shuiyue-garden/"
+  },
+  "https://github.com/wy51ai/w-grid-rush": {
+    "checked": "2026-12-14T02:57:40Z",
+    "sha": "7e74acd6e46a0cfd5fb245a4f9c2446f08e63d34",
+    "url": "https://wy51ai.github.io/w-grid-rush/"
   },
   "https://github.com/yuanyang749/yuanmingyuan": {
     "checked": "2026-12-13T19:53:15Z",

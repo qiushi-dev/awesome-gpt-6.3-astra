@@ -49,6 +49,11 @@
     "readme": true,
     "sha": "2b0935d510871a1e6a7c583abaa8ac1980855881"
   },
+  "https://github.com/NikolayS/PGSimCity-NightShift": {
+    "checked": "2026-12-14T02:56:19Z",
+    "readme": true,
+    "sha": "79bf2bf8b3776ee1aa4f16c7609c7ec60957886b"
+  },
   "https://github.com/RezAIT00/agent-demos/tree/main/prompts/blockworld-hdr": {
     "checked": "2026-12-13T19:50:33Z",
     "readme": true,
@@ -84,6 +89,11 @@
     "readme": true,
     "sha": "c4a89c08a8805cad56feca5d6c3a622b771e0375"
   },
+  "https://github.com/SashaSaw/qwen-atlas": {
+    "checked": "2026-12-14T02:56:02Z",
+    "readme": true,
+    "sha": "098cb61d423f445f92eb80ba372864996890b622"
+  },
   "https://github.com/StarKnightt/jeep-pass": {
     "checked": "2026-12-13T22:04:11Z",
     "readme": true,
@@ -108,6 +118,16 @@
     "checked": "2026-12-13T19:52:05Z",
     "readme": true,
     "sha": "ba74c27a9f810be89b6e576c4869003dee997712"
+  },
+  "https://github.com/alexgetmancom/vesper-arm64": {
+    "checked": "2026-12-14T02:57:15Z",
+    "readme": true,
+    "sha": "29e3abe70d5daa39678fd143a2dcc0335fafbb1b"
+  },
+  "https://github.com/banipest/deepseek-chan-3d": {
+    "checked": "2026-12-14T02:56:06Z",
+    "readme": true,
+    "sha": "37f99bf16377a1a25cc6bcf35662be366e030a56"
   },
   "https://github.com/bjarneo/omarchy-narnia-theme": {
     "checked": "2026-12-14T00:59:13Z",
@@ -159,10 +179,20 @@
     "readme": true,
     "sha": "c85cfe5145ab62a205a818aa0b727e08ff464b61"
   },
+  "https://github.com/gokayfem/glsl-studies": {
+    "checked": "2026-12-14T02:57:11Z",
+    "readme": true,
+    "sha": "1dd7db63d48a661fd8d94471dfb5574ec6803c52"
+  },
   "https://github.com/gokayfem/reverse-engineering-life": {
     "checked": "2026-12-13T19:51:00Z",
     "readme": true,
     "sha": "11aadd1982617e59f93e03a1594b317704a86a08"
+  },
+  "https://github.com/iammary52/kta6": {
+    "checked": "2026-12-14T02:56:27Z",
+    "readme": true,
+    "sha": "101c6ef07d3bbe59e8a281c5a83b1627b507565d"
   },
   "https://github.com/ishuagrawal/procedural-anime-duel": {
     "checked": "2026-12-13T19:51:46Z",
@@ -178,6 +208,11 @@
     "checked": "2026-12-13T19:51:31Z",
     "readme": true,
     "sha": "bcab24559ca7120584e48e5c4f01fec470224e26"
+  },
+  "https://github.com/k2s1/paper-snow": {
+    "checked": "2026-12-14T02:56:15Z",
+    "readme": true,
+    "sha": "d7037cbb4679104efe3ab4c144c7663591fcf85d"
   },
   "https://github.com/kaomei/explainer-video": {
     "checked": "2026-12-13T19:50:46Z",
@@ -199,6 +234,16 @@
     "readme": true,
     "sha": "86126381b53a03ec54f4270d79b3c3a9a493be31"
   },
+  "https://github.com/kumata4-del/hana-no-jin": {
+    "checked": "2026-12-14T02:56:32Z",
+    "readme": true,
+    "sha": "6647e1f727a8013691c000883686dbb97544f0dd"
+  },
+  "https://github.com/kumi0708/nightshift-touge": {
+    "checked": "2026-12-14T02:56:36Z",
+    "readme": true,
+    "sha": "7bf996d62b4039da57dded7ae895d7c8f0fa291b"
+  },
   "https://github.com/lovisdotio/cloud-lab": {
     "checked": "2026-12-13T19:49:58Z",
     "readme": true,
@@ -208,6 +253,16 @@
     "checked": "2026-12-13T19:51:19Z",
     "readme": true,
     "sha": "8ee6b49928f3c18644769baf811fe322a639dc34"
+  },
+  "https://github.com/michaelpersonal/stillwater": {
+    "checked": "2026-12-14T02:57:26Z",
+    "readme": true,
+    "sha": "2e1aa2661c9f55d0e19eb97d89eb17e3af9c55fc"
+  },
+  "https://github.com/millZach/skybreak": {
+    "checked": "2026-12-14T02:56:11Z",
+    "readme": false,
+    "sha": "74802a413039d9435febd24295245cc8122f2539"
   },
   "https://github.com/mweinbach/meridian": {
     "checked": "2026-12-13T19:51:35Z",
@@ -299,10 +354,20 @@
     "readme": true,
     "sha": "4dfd3b8fcaf3f720bbb35977aed04275d1d13d13"
   },
+  "https://github.com/skynet2000/polar-shift": {
+    "checked": "2026-12-14T02:56:23Z",
+    "readme": true,
+    "sha": "0c5fb1cd56386c62465b0e53ad9327f09e4ae19a"
+  },
   "https://github.com/skynet2000/shuiyue-garden": {
     "checked": "2026-12-13T22:04:26Z",
     "readme": true,
     "sha": "c9312bc791205d0fca666723c9e81f63c268601d"
+  },
+  "https://github.com/wy51ai/w-grid-rush": {
+    "checked": "2026-12-14T02:57:19Z",
+    "readme": true,
+    "sha": "7e74acd6e46a0cfd5fb245a4f9c2446f08e63d34"
   },
   "https://github.com/yonidavidson/astro-tree-rs": {
     "checked": "2026-12-14T00:59:30Z",

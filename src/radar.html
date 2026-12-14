@@ -122,6 +122,7 @@ const bucket=r=>!r.lang||['und','zxx','qme'].includes(r.lang)?'unknown':r.lang.s
 const topics={games:['Games','游戏'],av:['Audio & video','音视频'], '3d':['3D & physics','三维与物理'],ui:['Web & UI','前端设计'],visuals:['Visual art','视觉艺术'],education:['Learning','教育'],engineering:['Engineering','工程'],agents:['Agents','智能体'],compare:['Comparisons','对比'],dataviz:['Data visualization','数据可视化'],official:['Launch coverage','发布相关'],more:['Other','其他']}
 const fields={likes:['Likes','点赞'],saves:['Bookmarks','收藏'],replies:['Replies','回复'],views:['Views','浏览'],at:['Newest','最新发布']}
 const groups={hot:r=>r.hits.length>0,likes:r=>r.likes>300,saves:r=>r.saves>300,replies:r=>r.replies>100,new:r=>{let age=Date.parse(db.snapshot)-Date.parse(r.at);return age>=0&&age<=86400000},all:()=>true}
+const worksheets=/*WORKSHEETS*/
 const routes=/*RELATED*/
 const storyLink=r=>'paths.html?lang='+T('en','zh')+'#'+routes[r.id]
 const features={direct:r=>!!r.direct?.demo,context:r=>r.context,prompt:r=>r.promptLink,crossed:r=>r.crossed,paired:r=>r.baseline,pinned:r=>!!r.revision,documented:r=>r.htmlAt,triple:r=>r.hits.length===3,shelf:r=>pinned.has(r.id),overlooked:r=>r.saves>300&&r.likes!=null&&r.likes<=300,notes:r=>r.note,demo:r=>r.demo,code:r=>r.code,brief:r=>r.briefSignal,quiet:r=>!r.hits.length,discussion:r=>r.kind==='discussion'}
@@ -200,7 +201,9 @@ function labels(){
   set('.notice','Bookmarks available for '+known+' posts. A dash means unknown. Counts overlap. New = published within 24 hours of this snapshot.', '有收藏数据的帖子占 '+known+'。破折号表示暂缺，各组有重叠。「近 24 小时」以收录快照为准。')
   const path=cell('a','stories',T('Follow a project from post to prompt →','从作品追到提示词，读创作手记 →'))
   path.href='paths.html?lang='+T('en','zh')
-  $('.notice').append(' ',path)
+  const notebook=cell('a','stories',T('Replay notebook →','复现实验簿 →'))
+  notebook.href='checks.html?lang='+T('en','zh')
+  $('.notice').append(' ',path,' ',notebook)
   $('#q').placeholder=T('Search or paste an X link','搜索作者、标题、工具或粘贴 X 链接');$('#q').setAttribute('aria-label',$('#q').placeholder)
   options($('#language'),langs,$('#language').value||qs.get('language')||'all')
   $('#language').setAttribute('aria-label',T('Post language','帖子语言'))
@@ -344,6 +347,7 @@ function render(){
     const name=cell('div','name');name.append(link(title(r),xurl(r)))
     const links=cell('div','links')
     if(r.id==='2131508106660303136')links.append(link(T('Try a line call','试判网球落点'),'play/line.html?lang='+T('en','zh')))
+    if(worksheets[r.id])links.append(link(T('Try the check','做复现实验'),'checks.html?lang='+T('en','zh')+'#'+worksheets[r.id]))
     if(routes[r.id])links.append(link(T('Story','创作手记'),storyLink(r)))
     if(r.demo)links.append(link(T('Demo','体验'),r.demo))
     if(r.code)links.append(link(T('Code','源码'),r.code))

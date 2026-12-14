@@ -54,7 +54,9 @@ Make a call at 24 fps. Open the [same bounce at 240 fps](https://qiushi-dev.gith
 
 ## From a popular post to a testable experiment
 
-[**Seventeen project stories**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) follow 37 posts. Start with [a guitar lesson and the prompt in its replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#guitar), [three versions of the same city](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#city) or [two cycling games with different rules](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#wind). Select a title to visit X or a count to see its source.
+[**Try the replay notebook**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en). Each of 12 projects comes with a question. Does [a cloud keep its shape when you move the light](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en#clouds)? Does [the first snowball stay put when you walk away](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en#snow)? Open a demo and record what happens. If you run the linked revision locally, compare the two results. Export your notes as Markdown.
+
+[**Nineteen project stories**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) follow 41 posts. Start with [a guitar lesson and the prompt in its replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#guitar), [three versions of the same city](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#city) or [two cycling games with different rules](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#wind). Select a title to visit X or a count to see its source.
 
 [Browse demo links from public post text](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=direct&sort=at). The newest appear first. Each entry has a dated HTML check. The link can still require sign-in or have broken controls.
 

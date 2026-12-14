@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node scripts/build.cjs",
     "test": "node scripts/check.cjs",
-    "verify": "node scripts/verify.cjs && node scripts/verify-index.cjs && node scripts/verify-pairs.cjs && node scripts/verify-echo.cjs && node scripts/verify-pool.cjs && node scripts/verify-sand.cjs && node scripts/verify-paths.cjs && node scripts/verify-line.cjs",
+    "verify": "node scripts/verify.cjs && node scripts/verify-index.cjs && node scripts/verify-pairs.cjs && node scripts/verify-echo.cjs && node scripts/verify-pool.cjs && node scripts/verify-sand.cjs && node scripts/verify-paths.cjs && node scripts/verify-line.cjs && node scripts/verify-checks.cjs",
     "serve": "python3 -m http.server 8080 --bind 127.0.0.1"
   }
 }

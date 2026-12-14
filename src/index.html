@@ -62,7 +62,7 @@ footer{padding:26px 0 44px;justify-content:space-between;border-top:1px solid va
 <div><div class="row"><h2 id="remix"></h2><button class="pill" id="copy"></button></div><p id="prompt"></p><a class="textlink" id="source"></a></div>
 <div><h2 id="test"></h2><p id="check"></p><div id="frames"></div><p><a id="challenge" class="textlink"></a></p></div>
 </section>
-<footer><span id="credit"></span><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a></footer>
+<footer><span id="credit"></span><a id="notebook" class="textlink"></a><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a></footer>
 </main>
 <script>
 const studies=/*CATALOG*/;
@@ -89,6 +89,7 @@ function show(i){
   text('#remix','Rebuild prompt','复现提示词');text('#copy','Copy','复制');
   text('#source','Inspect the source ↗','查看源码 ↗');$('#source').href=gh+'/blob/main/src/'+id+'.js';
   text('#test','Try this check','验证一下');text('#check',...cfg.check);text('#prompt',...cfg.prompt);
+  text('#notebook','Replay notebook ↗','复现实验簿 ↗');$('#notebook').href='checks.html?lang='+L('en','zh')
   text('#credit','Independent project · Made with Codex · Briefs for reconstruction, not generation logs.','独立项目 · 使用 Codex 制作 · 提示词用于重建，不代表原始对话。');
   $('#rail').replaceChildren();$('#frames').replaceChildren();
   studies.forEach((s,k)=>{

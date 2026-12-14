@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replay notebook · Astra Studies</title>
+<meta name="description" content="Try 12 short checks on community projects. Compare a live demo with a fixed source revision. Write down what happened in your own browser.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#152c26;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--green:#1c5144;--ink:#152c26;--paper:#f8f7f1;--brick:#aa421c;--muted:#53645d;--rule:#cfd7cc}
+header,main,footer{width:min(92%,1240px);margin:auto}header,nav,.brand,.row,footer,.meta,.tools,.paging,aside a{display:flex;gap:14px;align-items:center}
+header,.row,footer,.tools,.paging{justify-content:space-between}
+header{height:74px;border-bottom:1px solid var(--rule)}nav{font-size:14px;gap:21px}
+a,button,select,textarea{font:inherit;color:inherit}
+a,button,select{text-decoration:none;cursor:pointer}
+a:hover,button:hover{color:var(--brick)}a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d86636;outline-offset:3px}
+button,select,.pill{background:transparent;border:1px solid #afbbb1;border-radius:26px;padding:9px 16px;min-height:44px;font-size:14px}
+button:disabled{opacity:.56;color:inherit;cursor:default}
+select{background:#fffefb;border-radius:9px;padding:7px 12px}
+.brand{font:26px/1 Georgia,serif;letter-spacing:-.04em;gap:8px}
+.brand i{font:33px Georgia;color:#b4421a}
+main{display:grid;grid-template-columns:258px minmax(0,1fr);gap:clamp(36px,6vw,98px);padding:35px 0 32px}
+h1,h2,p,ul{margin:0}
+h1,h2{font:normal 31px/1.14 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(36px,3.85vw,60px);margin:12px 0 17px;text-wrap:balance}
+:lang(zh) h1,:lang(zh) h2{font:600 25px/1.34 "Songti SC",serif;letter-spacing:0}
+:lang(zh) h1{font-size:clamp(31px,3.2vw,50px)}
+.mono,.num,.date{font:12px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+.mono{text-transform:uppercase;color:var(--brick);font-weight:600;letter-spacing:.08em}
+aside h2{font-size:27px}.total{font-size:13px;color:var(--muted);margin:12px 0 8px}
+.track{height:5px;border-radius:4px;background:#e0e5db;overflow:hidden}
+#bar{height:100%;background:var(--green)}
+ul{padding:0;margin-top:19px;list-style:none}
+aside a{font-size:15px;gap:12px;min-height:42px;padding:9px 12px;border-radius:7px;line-height:1.25}
+aside a:hover{background:#e2e9df}
+aside .num{opacity:.75}aside a[aria-current=page]{background:var(--green);color:white}
+aside .dot{flex-shrink:0;margin-left:auto;width:10px;height:10px;border:1px solid #8daa9f;border-radius:50%}
+.dot[data-state="recorded"]{background:#4c9370;border-color:transparent}
+.dot[data-state="both"]{background:#cc6a2b;border-color:transparent}
+aside a[aria-current=page] .dot[data-state]{box-shadow:0 0 0 2px #eeeecf}
+#jump{display:none}
+.meta{gap:8px 17px;flex-wrap:wrap;font-size:14px}
+.meta a,.under{text-decoration:underline;text-underline-offset:4px}
+.meta a{color:var(--muted)}.meta a:hover{color:var(--brick)}
+#steps{font-size:18px;line-height:1.54;max-width:74ch;text-wrap:pretty}
+.goal{border-left:3px solid var(--green);padding:0 0 0 16px;margin:17px 0 25px}
+.goal .mono{color:var(--green);margin-bottom:3px}.goal p{color:var(--muted)}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{background:#e6eee6;padding:19px 22px;border-radius:12px;display:flex;flex-direction:column;min-width:0}
+.panel+div{background:#efece1}
+.panel a.title{color:var(--green);font-size:19px;font-weight:650;line-height:1.35}
+.panel a.title:hover{color:var(--brick)}
+.panel .date{color:var(--muted);font-size:12px;margin:6px 0 17px;overflow-wrap:anywhere;line-height:1.55}
+.panel label{font-size:13px;margin-top:auto;margin-bottom:5px}
+.panel select{width:100%;font-size:15px;border-color:#b4c7bb}
+.panel .stamp{font-size:12px;color:var(--muted);margin-top:5px}
+.stamp:empty{display:none}
+#distinction,#alert,#storage{color:var(--muted);font-size:13px}
+#distinction{margin:12px 0 18px}
+#alert{color:var(--brick);font-weight:550;margin-bottom:10px}
+#alert:empty{display:none}
+.field{font-size:14px;gap:15px;margin-bottom:7px}
+textarea{display:block;background:#fffefb;font-size:15px;padding:10px 14px;width:100%;min-height:68px;border-radius:9px;border:1px solid #becbbe;resize:vertical}
+.tools{margin-top:12px;flex-wrap:wrap}.tools>span{display:flex;gap:8px;flex-wrap:wrap}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:disabled{background:#e0e8e0;color:#43554d;border-color:#ccd6c9;opacity:1}.primary:enabled:hover{background:#276655;color:white}
+#storage{margin-top:10px;max-width:88ch}
+#restore{border:0;color:var(--brick);padding:0 5px;text-decoration:underline}
+#feedback{font-size:13px;color:var(--green)}
+.paging{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);font-size:14px;flex-wrap:wrap}
+footer{font-size:14px;padding:23px 0 36px;color:var(--muted);border-top:1px solid var(--rule);flex-wrap:wrap}
+#download{white-space:nowrap}
+@media(max-width:1010px){
+ main{grid-template-columns:205px minmax(0,1fr);gap:34px}
+ aside h2{font-size:22px}aside a{padding:10px 8px;font-size:14px;gap:8px}
+ .panel{padding:16px}.panel a.title{font-size:17px}
+ #steps{font-size:16px}.meta{font-size:13px}
+}
+@media(max-width:790px){
+ header,footer,main{max-width:615px}main{display:block;padding:18px 0 26px}
+ header{height:62px;gap:8px}nav{gap:12px;font-size:13px}.brand{font-size:21px;gap:5px}.brand i{font-size:24px}#stories,#menu{display:none}
+ #jump{display:block;width:100%;margin:13px 0 22px;font-size:16px}
+ .total{margin:0}.progress{display:flex;align-items:center;justify-content:space-between;gap:4px}
+ .track{margin-top:9px}aside h2,:lang(zh) aside h2{font-size:21px}
+ .meta{font-size:13px;gap:5px 11px}.mono{font-size:11px}
+ h1,:lang(zh) h1{font-size:31px;margin:12px 0 10px}
+ #steps,.goal p{font-size:15px}.goal{margin:14px 0 18px;padding-left:11px}
+ .compare{gap:10px}.panel{padding:13px}.panel .date{font-size:11px;letter-spacing:0;margin:7px 0 11px}
+ .panel a.title{font-size:16px}.panel select{padding:6px;font-size:14px}
+ .tools, .tools>span{gap:7px}button,.pill{font-size:13px;padding:9px 13px}
+ .field{font-size:13px}.paging{margin-top:19px}
+}
+@media(max-width:420px){
+ .panel{padding:11px}.panel .stamp{font-size:11px}.panel a.title{font-size:15px}.panel .date{font-size:10px}
+ #index{font-size:12px}button{padding:8px 10px}#feedback{font-size:12px}.meta .mono{width:100%}
+}
+@media(max-width:352px){
+ .compare{grid-template-columns:1fr}.panel .date{margin:5px 0 7px}.brand{font-size:18px}.meta .mono{font-size:10px}
+}
+</style>
+<header><a id="home" class="brand"><i>✳</i>Astra Studies</a><nav><a id="stories"></a><a id="index"></a><button id="lang"></button></nav></header>
+<main>
+<aside>
+<div class="progress"><h2></h2><div class="total"></div></div>
+<div class="track"><div id="bar"></div></div>
+<select id="jump"></select><ul id="menu"></ul>
+</aside>
+<article>
+<div class="meta"><span class="mono" id="eyebrow"></span><a id="post" target="_blank" rel="noopener noreferrer"></a><a id="facts"></a></div>
+<h1 aria-live="polite"></h1>
+<p id="steps"></p>
+<div class="goal"><div id="watch" class="mono"></div><p id="expected"></p></div>
+<div class="compare">
+<div class="panel">
+<a id="live" class="title" target="_blank" rel="noopener noreferrer"></a>
+<div id="domain" class="date"></div>
+<label for="web" id="liveLabel"></label><select id="web"></select><div class="stamp" id="webTime"></div>
+</div>
+<div class="panel">
+<a id="fixed" class="title" target="_blank" rel="noopener noreferrer"></a>
+<div class="date"><a id="readme" class="under" target="_blank" rel="noopener noreferrer"></a></div>
+<label id="localLabel" for="local"></label><select id="local"></select><div class="stamp" id="localTime"></div>
+</div>
+</div>
+<p id="distinction"></p><p id="alert" role="status"></p>
+<div class="row field"><label for="memo" id="noteLabel"></label><span id="feedback" role="status"></span></div>
+<textarea id="memo" rows="2" maxlength="500" autocomplete="off" spellcheck="false"></textarea>
+<div class="tools">
+<span><button id="download" class="primary"></button><button id="copy"></button></span>
+<span><button id="clear"></button><button id="restore" hidden></button></span>
+</div>
+<p id="storage"></p>
+<div class="paging"><a id="back" class="pill"></a><span class="num" id="position"></span><a id="next" class="pill"></a></div>
+</article>
+</main>
+<footer><a class="under" id="list" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/notes/repositories.md"></a><a id="source" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/checks.json"></a></footer>
+<script>
+const {cards,snapshot}={"cards":[{"slug":"clouds","id":"2131825651758125216","repo":"lovisdotio/cloud-lab","name":["Cloud Lab","云层实验室"],"title":["Separate shape from illumination","分开观察云的形状与光照"],"steps":["Hold the seed, camera and time fixed while changing the light. Compare the illuminated silhouette with a slice through the density field. Did the cloud shape change?","固定种子、视角和时刻，只改光照。对照亮边和密度切片，判断是云形发生变化，还是阴影改变了视觉印象。"],"goal":["The density slice keeps its shape as the illuminated edges change.","亮边发生变化，密度切片的形状保持不变。"],"x":"https://x.com/OdinLovis/status/2131825651758125216","by":"OdinLovis","demo":"https://cloud-lab-lovis.vercel.app","sha":"f248776f42401642afb877dee238faee870b957b","version":"https://github.com/lovisdotio/cloud-lab/tree/f248776f42401642afb877dee238faee870b957b","readme":"https://github.com/lovisdotio/cloud-lab/blob/f248776f42401642afb877dee238faee870b957b/README.md"},{"slug":"token","id":"2131923400427753764","repo":"SashaSaw/qwen-atlas","name":["Neural Atlas","神经网络图谱"],"title":["Follow a token into a layer","跟着词元走进解码层"],"steps":["Choose one recorded token. Point to a decoder layer or hold it on a touch screen. Zoom into that layer, then zoom back out. Watch the layer number and the highlighted path.","选一个录制好的词元，指向解码层，触屏上可以长按。放大进入该层，再缩小退出，留意层号和高亮路径。"],"goal":["The expanded layer matches the number you chose. The same token is selected on return.","展开的层号与所选层一致，退出后仍选中同一个词元。"],"x":"https://x.com/SashaSawX/status/2131923400427753764","by":"SashaSawX","demo":"https://sashasaw.github.io/qwen-atlas/","sha":"098cb61d423f445f92eb80ba372864996890b622","version":"https://github.com/SashaSaw/qwen-atlas/tree/098cb61d423f445f92eb80ba372864996890b622","readme":"https://github.com/SashaSaw/qwen-atlas/blob/098cb61d423f445f92eb80ba372864996890b622/README.md"},{"slug":"moth","id":"2131488846974210187","repo":"nayuengin/nano-banana-parallax-demo-astra","name":["Mosslight","萤光森林"],"title":["A story without the parallax","没有视差，还能跟上故事吗？"],"steps":["Follow the glowing moth once with motion on, then open the story again with reduced motion enabled. Do you still know where to tap to advance?","跟随发光的飞蛾走一遍故事，再打开系统的减少动态效果选项，重新进入。镜头移动减少后，能看出下一步该点哪里吗？"],"goal":["A visible cue still identifies where to continue with motion reduced.","减少动态效果后，仍能凭画面提示找到继续前进的位置。"],"x":"https://x.com/nayuengin/status/2131488846974210187","by":"nayuengin","demo":"https://nayuengin.github.io/nano-banana-parallax-demo-astra/","sha":"d026000c4e82f0978bdc796de5eb04a451eb1b35","version":"https://github.com/nayuengin/nano-banana-parallax-demo-astra/tree/d026000c4e82f0978bdc796de5eb04a451eb1b35","readme":"https://github.com/nayuengin/nano-banana-parallax-demo-astra/blob/d026000c4e82f0978bdc796de5eb04a451eb1b35/README.md"},{"slug":"reflections","id":"2131837319884013804","repo":"norio/tokyo-platform","name":["Kōenji","高圆寺站"],"title":["A reflection that gives away the camera","水面会泄露镜头的位置吗？"],"steps":["Switch to 2126 with T. Use F to compare reflections as a bright object slips out of frame. Does the water lose the reflection in only one mode?","按 T 进入 2126 年，用 F 切换反射方式。移动视角让一处亮物滑出屏幕，观察哪种模式下倒影先消失。"],"goal":["The two modes differ when the bright object leaves the frame.","亮物移出画面后，两种模式下的倒影出现差异。"],"x":"https://x.com/norio/status/2131837319884013804","by":"norio","demo":"https://norio.github.io/tokyo-platform/","sha":"7108fac20b84eff79ce883fa3d9161f4b738f5e5","version":"https://github.com/norio/tokyo-platform/tree/7108fac20b84eff79ce883fa3d9161f4b738f5e5","readme":"https://github.com/norio/tokyo-platform/blob/7108fac20b84eff79ce883fa3d9161f4b738f5e5/README.md"},{"slug":"snow","id":"2131773419624796487","repo":"k2s1/paper-snow","name":["Paper Snow","纸雪"],"title":["Where did the snowball go?","雪球留在原处了吗？"],"steps":["Roll one snowball into the ring. Walk away, turn around, then bring a second ball back. Use the red button or the space bar to interact.","把第一个雪球滚进圆圈。走远、转身，再把第二个雪球带回去。可以按红色按钮或空格操作。"],"goal":["The first ball is still in the ring and the second stacks on it.","第一个雪球还在圈里，第二个可以叠到它上面。"],"x":"https://x.com/k2sbhai/status/2131773419624796487","by":"k2sbhai","demo":"https://k2s1.github.io/paper-snow/","sha":"d7037cbb4679104efe3ab4c144c7663591fcf85d","version":"https://github.com/k2s1/paper-snow/tree/d7037cbb4679104efe3ab4c144c7663591fcf85d","readme":"https://github.com/k2s1/paper-snow/blob/d7037cbb4679104efe3ab4c144c7663591fcf85d/README.md"},{"slug":"waves","id":"2131815679796052441","repo":"StarKnightt/storm-run","name":["Storm Run","风暴渔船"],"title":["A second camera on the same wave","同一片海，两种镜头"],"steps":["Keep the steering still. Switch between the wheel and the chase camera with C. Track the lighthouse and the horizon through several waves. Which movements belong to the camera?","保持航向不变，用 C 切换驾驶位和跟随镜头。连续观察几个浪头里灯塔与地平线的相对位置，分辨哪些运动来自镜头。"],"goal":["The wave continues through the cut. Only the viewing angle changes abruptly.","波浪的运动在切镜前后连续，只有观察角度发生突变。"],"x":"https://x.com/prasenx/status/2131815679796052441","by":"prasenx","demo":"https://starknightt.github.io/storm-run","sha":"162601ab8455cb142fb33d2ae0601d6d311b0e8f","version":"https://github.com/StarKnightt/storm-run/tree/162601ab8455cb142fb33d2ae0601d6d311b0e8f","readme":"https://github.com/StarKnightt/storm-run/blob/162601ab8455cb142fb33d2ae0601d6d311b0e8f/README.md"},{"slug":"narration","id":"2131909617349480880","repo":"JimLiu/taohuayuan","name":["Peach Blossom Spring","桃花源记"],"title":["One sentence across two visual styles","换画风时，旁白能接上吗？"],"steps":["Start the narration. Mid-sentence, switch between two visual styles. Listen for a repeated or missing phrase and check the caption against the audio.","开启朗读，在一句话的中间切换两种画风。听有没有漏字或重复，再比较字幕和声音是否仍然同步。"],"goal":["The voice continues without repeating words and the caption stays in step.","朗读没有跳字或重复，字幕仍和声音同步。"],"x":"https://x.com/dotey/status/2131909617349480880","by":"dotey","demo":"https://jimliu.github.io/taohuayuan/","sha":"0b37c5fa3cb97775948970a3a89b3dd708b39c0b","version":"https://github.com/JimLiu/taohuayuan/tree/0b37c5fa3cb97775948970a3a89b3dd708b39c0b","readme":"https://github.com/JimLiu/taohuayuan/blob/0b37c5fa3cb97775948970a3a89b3dd708b39c0b/README.md"},{"slug":"race","id":"2132000989678825722","repo":"wy51ai/w-grid-rush","name":["Grid Rush","赛道冲刺"],"title":["Freeze a race mid-corner","在弯道中暂停比赛"],"steps":["In automatic playback, pause during a turn with Space, change camera with C and resume. Use a track marking to follow the car across the cut.","在自动播放模式下，车进入弯道时按空格暂停，按 C 切镜，再继续。选一个赛道标记，对照切镜前后的车身位置。"],"goal":["The car does not advance during the pause. It resumes at the same track marking.","暂停时车辆没有前进，继续后仍从同一个赛道标记起步。"],"x":"https://x.com/akokoi1/status/2132000989678825722","by":"akokoi1","demo":"https://wy51ai.github.io/w-grid-rush/","sha":"7e74acd6e46a0cfd5fb245a4f9c2446f08e63d34","version":"https://github.com/wy51ai/w-grid-rush/tree/7e74acd6e46a0cfd5fb245a4f9c2446f08e63d34","readme":"https://github.com/wy51ai/w-grid-rush/blob/7e74acd6e46a0cfd5fb245a4f9c2446f08e63d34/README.md"},{"slug":"garden","id":"2131724497103556907","repo":"skynet2000/shuiyue-garden","name":["Shuiyue Garden","水月间"],"title":["Take over a garden tour","中途接手一次自动游园"],"steps":["Start the automatic tour and drag the scene halfway through a camera move. Check for a jump in viewpoint and whether the tour gives control back immediately.","开启自动游园，在镜头移动到一半时拖动画面。检查视角是否跳变，以及能否立刻接管镜头。"],"goal":["The view follows the drag without snapping back to the tour route.","视角跟随拖动，没有突然跳回原来的游览路线。"],"x":"https://x.com/skynet_tiantian/status/2131724497103556907","by":"skynet_tiantian","demo":"https://skynet2000.github.io/shuiyue-garden/","sha":"c9312bc791205d0fca666723c9e81f63c268601d","version":"https://github.com/skynet2000/shuiyue-garden/tree/c9312bc791205d0fca666723c9e81f63c268601d","readme":"https://github.com/skynet2000/shuiyue-garden/blob/c9312bc791205d0fca666723c9e81f63c268601d/README.md"},{"slug":"city","id":"2132127555016880192","repo":"NikolayS/PGSimCity-NightShift","name":["PGSimCity","数据库夜班"],"title":["One request, two views","两个视图，同一张工单"],"steps":["Open PG19 Study, choose a request and note its number. Press H to enter the Patch Graveyard and return to the mission. Compare the active request and its progress.","在 PG19 Study 里选一张工单，记下编号。按 H 进入 Patch Graveyard，再回到任务。比较当前工单和处理进度。"],"goal":["The same request is active and completed steps remain marked.","回来时仍是同一张工单，已完成的步骤没有丢失。"],"x":"https://x.com/samokhvalov/status/2132127555016880192","by":"samokhvalov","demo":"https://nikolays.github.io/PGSimCity-NightShift/","sha":"79bf2bf8b3776ee1aa4f16c7609c7ec60957886b","version":"https://github.com/NikolayS/PGSimCity-NightShift/tree/79bf2bf8b3776ee1aa4f16c7609c7ec60957886b","readme":"https://github.com/NikolayS/PGSimCity-NightShift/blob/79bf2bf8b3776ee1aa4f16c7609c7ec60957886b/README.md"},{"slug":"drift","id":"2131751455002689769","repo":"kumi0708/nightshift-touge","name":["Nightshift Drift","宵峠"],"title":["Restart the mountain run","重新发车，计分归零了吗？"],"steps":["Start a run and drift around the first bend. Use R or the retry button. Compare the current score and the car’s position before starting again.","出发后在第一个弯道漂移。按 R 或点重试按钮，重新出发前观察本局分数和车身位置。"],"goal":["The car returns to the start and the score for this run resets.","车辆回到起点，本局得分清零。"],"x":"https://x.com/kumi0708/status/2131751455002689769","by":"kumi0708","demo":"https://kumi0708.github.io/nightshift-touge/","sha":"7bf996d62b4039da57dded7ae895d7c8f0fa291b","version":"https://github.com/kumi0708/nightshift-touge/tree/7bf996d62b4039da57dded7ae895d7c8f0fa291b","readme":"https://github.com/kumi0708/nightshift-touge/blob/7bf996d62b4039da57dded7ae895d7c8f0fa291b/README.md"},{"slug":"mars","id":"2131727399922381299","repo":"DeaglePC/ares-mars-ride","name":["ARES","火星越野"],"title":["One track across four events","四项赛事共用一条赛道"],"steps":["Compare two rides through the first timing gate. Look for a recognizable landmark and check whether the split time is recorded at the same location.","选择两种赛事，分别骑过第一个计时门。找一处显眼的地标，核对计时触发位置是否一致。"],"goal":["Both rides register the split at the same landmark.","两次都在同一地标处触发计时。"],"x":"https://x.com/DeaglePc/status/2131727399922381299","by":"DeaglePc","demo":"https://deaglepc.github.io/ares-mars-ride/","sha":"d82e6404f8ff5760b1517ff7373cbbdfee312992","version":"https://github.com/DeaglePC/ares-mars-ride/tree/d82e6404f8ff5760b1517ff7373cbbdfee312992","readme":"https://github.com/DeaglePC/ares-mars-ride/blob/d82e6404f8ff5760b1517ff7373cbbdfee312992/README.md"}],"snapshot":"2026-12-14T03:01:12Z"}
+const $=s=>document.querySelector(s)
+const T=(en,cn)=>zh?cn:en
+const put=(id,a,b)=>$(id).textContent=T(a,b)
+const url=(path)=>path+'?lang='+T('en','zh')
+const pad=i=>('0'+i).slice(-2)
+const stamp=iso=>iso.slice(0,16).replace('T',' ')+' UTC'
+const outcomes={none:['Unrecorded','未记录'],yes:['As expected','符合预期'],no:['Different','有差异'],unknown:['Could not test','未能验证']}
+const types={web:['Live demo','在线体验'],local:['Local copy','本地运行']}
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
+let index=0,temporary=false,undo=null,copyTimer
+// Each version of a check owns its own record. Matching the source alone does
+// not prove that the hosted demonstration runs that revision.
+const key=c=>'astra-studies:checks:v1:'+c.slug+':'+c.sha+':'+c.demo
+const empty=()=>({web:'none',local:'none',webAt:'',localAt:'',memo:''})
+function load(c){
+ const data=empty()
+ try{
+  const v=JSON.parse(localStorage.getItem(key(c))||'null')
+  if(!v||typeof v!=='object')return data
+  if(typeof v.memo==='string')data.memo=v.memo.slice(0,500)
+  for(const k in types){
+   if(typeof v[k]==='string'&&Object.hasOwn(outcomes,v[k])&&typeof v[k+'At']==='string'&&Number.isFinite(Date.parse(v[k+'At']))){
+    data[k]=v[k];data[k+'At']=new Date(v[k+'At']).toISOString()
+   }
+  }
+ }catch{temporary=true}
+ return data
+}
+const records=cards.map(load)
+const recorded=r=>r.web!=='none'||r.local!=='none'||!!r.memo.trim()
+const both=r=>r.web!=='none'&&r.local!=='none'
+const current=()=>records[index]
+const toggle=(id,pair)=>put(id,...pair)
+function state(){
+ const rec=current(),n=records.filter(recorded).length
+ $('.total').textContent=T(n+' of '+cards.length+' recorded','已记录 '+n+' / '+cards.length)
+ $('#bar').style.width=n/cards.length*100+'%'
+ for(const [i,r] of records.entries()){
+  const dot=$('#menu').children[i].querySelector('.dot')
+  const prefix=both(r)?'● ':recorded(r)?'◐ ':''
+  if(recorded(r))dot.dataset.state=both(r)?'both':'recorded'
+  else delete dot.dataset.state
+  $('#jump').options[i].textContent=prefix+pad(i+1)+' / '+T(...cards[i].name)
+  dot.setAttribute('aria-label',both(r)?T('Both recorded','两项均有记录'):recorded(r)?T('Recorded','有记录'):T('Not yet recorded','未记录'))
+ }
+ for(const k in types){
+  const value=rec[k]
+  $('#'+k+'Time').textContent=value==='none'?'':stamp(rec[k+'At'])
+ }
+ const conflict=['yes','no'].includes(rec.web)&&['yes','no'].includes(rec.local)&&rec.web!==rec.local
+ $('#alert').textContent=conflict?T('Different outcomes. Compare the device, settings and version before attributing the difference.','两边结果不同。可以先核对设备、设置和实际版本，再分析原因。'):''
+ $('#download').disabled=!n
+ put('#download','Export notes ↓','导出记录 ↓')
+ $('#clear').disabled=!recorded(rec)
+ $('#restore').hidden=!undo
+ $('#feedback').textContent=recorded(rec)?temporary?T('Session only','仅本次可用'):T('Saved locally','已保存在本机'):''
+ put('#storage',temporary?'Storage unavailable. Export before closing this page.':'Saved only in this browser. Your download includes all recorded checks in this edition. The card link contains no notes. Do not enter secrets.',temporary?'无法使用浏览器存储。关闭页面前请导出。':'记录只存在当前浏览器。导出文件包含本版全部已记项目，分享卡片链接不会带上笔记。请勿填写敏感信息。')
+}
+function store(){
+ const rec=current()
+ try{
+  if(recorded(rec))localStorage.setItem(key(cards[index]),JSON.stringify(rec))
+  else localStorage.removeItem(key(cards[index]))
+ }catch{temporary=true}
+ state()
+}
+function inputs(){
+ for(const k in types)$('#'+k).value=current()[k]
+ $('#memo').value=current().memo
+ state()
+}
+function copyLabel(){put('#copy','Copy card link','复制卡片链接')}
+function view(){
+ index=Math.max(0,cards.findIndex(c=>c.slug===location.hash.slice(1)))
+ const c=cards[index],n=cards.length,number=pad(index+1)
+ document.documentElement.lang=T('en','zh-CN')
+ clearTimeout(copyTimer);copyLabel()
+ put('h2','Replay notebook','复现实验簿')
+ document.title=T(...c.name)+' · '+$('h2').textContent+' · Astra Studies'
+ put('#index','X Index ↗','X 作品库 ↗');put('#stories','Project stories','创作手记');put('#lang','中文','English')
+ $('#home').href=url('index.html');$('#index').href=url('radar.html');$('#stories').href=url('paths.html')
+ $('#jump').setAttribute('aria-label',$('h2').textContent)
+ $('#menu').replaceChildren();$('#jump').replaceChildren()
+ cards.forEach((item,i)=>{
+  const a=document.createElement('a'),li=document.createElement('li'),no=document.createElement('span'),dot=document.createElement('span')
+  a.href='#'+item.slug;no.className='num';no.textContent=pad(i+1)
+  if(i===index)a.setAttribute('aria-current','page')
+  dot.className='dot';dot.setAttribute('role','img')
+  a.append(no,T(...item.name),dot);li.append(a);$('#menu').append(li)
+  $('#jump').add(new Option(T(...item.name),item.slug))
+ })
+ $('#jump').value=c.slug
+ $('#eyebrow').textContent=number+' / '+T(...c.name)
+ $('#post').textContent='@'+c.by+' ↗';$('#post').href=c.x
+ $('#facts').href=url('radar.html')+'&pick=all&q='+c.id
+ put('#facts','Post details','帖子详情')
+ toggle('h1',c.title);toggle('#steps',c.steps);toggle('#expected',c.goal)
+ put('#watch','Look for','观察目标')
+ put('#live','Open demo ↗','打开体验页 ↗');$('#live').href=c.demo;$('#domain').textContent=new URL(c.demo).hostname
+ put('#fixed','Open source ↗','查看源码 ↗');$('#fixed').href=c.version
+ $('#readme').href=c.readme;$('#readme').textContent='README · '+c.sha.slice(0,8)+' ↗'
+ put('#liveLabel','What happened online?','在线体验结果')
+ put('#localLabel','What happened locally?','本地运行结果')
+ for(const k in types){
+  const el=$('#'+k)
+  el.replaceChildren()
+  for(const [value,pair]of Object.entries(outcomes))el.add(new Option(T(...pair),value))
+ }
+ put('#distinction','You can try either side. The live site may use different code. Only record a local result after running the linked revision yourself.','两边都可以单独试。体验页的代码可能与固定版本不同。亲自运行对应版本后再填本地结果。')
+ put('#noteLabel','Observation · optional','观察笔记 · 可选')
+ $('#memo').placeholder=T('Device, settings, or the first difference you noticed…','设备、设置，或第一次看到差异的位置……')
+ put('#clear','Clear this card','清空本卡');put('#restore','Undo','撤销')
+ put('#back','← Previous','← 上一张');put('#next','Next →','下一张 →')
+ $('#position').textContent=number+' / '+n
+ $('#back').href='#'+cards[(index+n-1)%n].slug;$('#next').href='#'+cards[(index+1)%n].slug
+ put('#list','All repository snapshots ↗','全部固定版本 ↗');put('#source','Bilingual check descriptions ↗','中英双语题面 ↗')
+ inputs()
+}
+for(const k in types)$('#'+k).onchange=e=>{
+ const rec=current();undo=null
+ rec[k]=e.target.value;rec[k+'At']=rec[k]==='none'?'':new Date().toISOString()
+ store()
+}
+$('#memo').oninput=e=>{undo=null;current().memo=e.target.value.slice(0,500);store()}
+$('#clear').onclick=()=>{undo=current();records[index]=empty();inputs();store()}
+$('#restore').onclick=()=>{if(undo){records[index]=undo;undo=null;inputs();store()}}
+$('#jump').onchange=e=>{location.hash=e.target.value}
+window.onhashchange=()=>{undo=null;view();window.scrollTo(0,0)}
+$('#lang').onclick=()=>{
+ zh=!zh
+ const u=new URL(location.href);u.searchParams.set('lang',T('en','zh'))
+ try{history.replaceState({},'',u)}catch{}
+ view()
+}
+$('#copy').onclick=async()=>{
+ const u=new URL(location.protocol==='file:'?'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html':location.href)
+ u.search='?lang='+T('en','zh');u.hash=cards[index].slug
+ try{
+  await navigator.clipboard.writeText(u.href)
+  put('#copy','Copied','已复制');clearTimeout(copyTimer);copyTimer=setTimeout(copyLabel,1600)
+ }catch{window.prompt(T('Copy link','复制链接'),u.href)}
+}
+$('#download').onclick=()=>{
+ const lines=['# Astra Studies · '+$('h2').textContent,'',T('Index snapshot','索引快照')+' '+snapshot,'',T('Personal observations. The deployed revision of each live site is unknown.','个人观察。各体验页的实际部署版本未知。'),'']
+ for(const [i,r]of records.entries()){
+  if(!recorded(r))continue
+  const c=cards[i]
+  lines.push('## '+T(...c.name)+' · '+T(...c.title),'',T(...c.steps),'',T(...c.goal),'',
+   '[X]('+c.x+') · ['+T('Live','体验')+']('+c.demo+') · ['+c.repo+' @ '+c.sha.slice(0,8)+']('+c.version+')','')
+  for(const k in types){
+   lines.push('- '+T(...types[k])+' · '+T(...outcomes[r[k]])+(r[k+'At']?' · '+r[k+'At']:''))
+  }
+  // Render user notes as a literal indented block, including embedded Markdown.
+  if(r.memo.trim())lines.push('',...r.memo.split(/\r?\n/).map(s=>'    '+s))
+  lines.push('')
+ }
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}))
+ a.download='astra-checks-'+records.filter(recorded).length+'.md'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+view()
+</script>
+</html>

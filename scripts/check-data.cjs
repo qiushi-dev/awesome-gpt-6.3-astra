@@ -196,3 +196,30 @@ for(const [id,by,topic,kind,source,at,en,zh] of readingLog){
  assert.deepEqual(r.title,[en,zh])
 }
 assert.equal(readingLog.length,db.rows.filter(r=>r.reading).length)
+
+const assignments=require('../src/checks.json')
+const notebook=fs.readFileSync('checks.html','utf8')
+const book=JSON.parse(notebook.match(/const \{cards,snapshot\}=(.+)/)[1])
+assert.equal(book.snapshot,db.snapshot)
+assert.equal(book.cards.length,assignments.length)
+const idsInBook=new Set(),routesInBook=new Set()
+for(const [n,c] of book.cards.entries()){
+ const r=byId.get(c.id)
+ const {x,by,demo,sha,version,readme,...spec}=c
+ assert.deepEqual(spec,assignments[n])
+ for(const value of [spec.name,spec.title,spec.steps,spec.goal]){
+  assert.equal(value.length,2)
+  assert(value.every(x=>typeof x==='string'&&x.trim().length>0))
+ }
+ assert(/^[a-z-]+$/.test(c.slug)&&!idsInBook.has(c.id)&&!routesInBook.has(c.slug))
+ idsInBook.add(c.id);routesInBook.add(c.slug)
+ assert.equal(r.code,'https://github.com/'+spec.repo)
+ assert(r.demo&&r.revision?.readme)
+ assert.equal(x,'https://x.com/'+r.by+'/status/'+r.id)
+ assert.equal(by,r.by);assert.equal(demo,r.demo)
+ assert.equal(sha,r.revision.sha);assert.equal(version,r.revision.url)
+ assert.equal(readme,version.replace('/tree/','/blob/')+'/README.md')
+ for(const lang of ['en','zh'])assert(directory.includes('checks.html?lang='+lang+'#'+c.slug+')'))
+}
+assert(!/\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(/.test(notebook))
+console.log(assignments.length,'bilingual checks tied to demos, README files and specific commits')

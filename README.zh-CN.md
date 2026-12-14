@@ -54,7 +54,9 @@
 
 ## 从一个热门帖子找到值得复现的实验
 
-[**17 组创作手记**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh)把 37 条帖子按时间串起来。可以从[吉他教学成片追到作者回复里的提示词](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#guitar)，[对照未来都市的三次剪辑](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#city)，或[试玩两位作者做的骑行游戏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#wind)。点标题看 X 原帖，点数字核对采样时间与来源。
+[**翻开复现实验簿**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh)，12 个作品各有一道动手题。[只改光照，云的形状会变吗？](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh#clouds)[走远再回来，第一个雪球还在原处吗？](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh#snow) 打开体验页就能试。如果也在本地跑了指定版本，可以把两次结果并排记录，导出 Markdown 笔记。
+
+[**19 组创作手记**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh)把 41 条帖子按时间串起来。可以从[吉他教学成片追到作者回复里的提示词](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#guitar)，[对照未来都市的三次剪辑](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#city)，或[试玩两位作者做的骑行游戏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#wind)。点标题看 X 原帖，点数字核对采样时间与来源。
 
 [直接看帖文里附的体验链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=direct&sort=at)，按发布时间从新到旧排列。每条都记录了取到 HTML 的时间。个别站点可能需要登录，交互尚未逐项实测。
 

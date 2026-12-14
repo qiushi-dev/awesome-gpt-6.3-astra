@@ -20,7 +20,16 @@ const related=Object.fromEntries(stories.flatMap(s=>s.steps.map(([id])=>[id,s.id
 const posts=Object.fromEntries(index.rows.filter(r=>related[r.id]).map(({id,by,at,likes,saves,replies,demo})=>[id,{by,at,likes,saves,replies,demo}]))
 const embedded=data=>JSON.stringify(data).replaceAll('<','\\u003c')
 fs.writeFileSync('paths.html',read('paths.html').replace('/*PATHS*/',()=>embedded({stories,posts,snapshot:index.snapshot})))
-fs.writeFileSync('radar.html', read('radar.html').replace('/*RELATED*/',()=>embedded(related)).replace('/*VARIATIONS*/',()=>JSON.stringify(JSON.parse(read('variations.json'))).replaceAll('<','\\u003c')).replace('/*SHORTLIST*/',()=>read('shortlist.js')).replace('__DATA__',()=>JSON.stringify(index).replaceAll('<','\\u003c')))
+const cards=JSON.parse(read('checks.json')).map(item=>{
+  const r=index.rows.find(r=>r.id===item.id)
+  if(!r?.demo||!r.revision?.readme||r.code!=='https://github.com/'+item.repo)throw Error('Missing sources for '+item.slug)
+  const version=r.revision.url
+  return {...item,x:'https://x.com/'+r.by+'/status/'+r.id,by:r.by,demo:r.demo,sha:r.revision.sha,
+    version,readme:version.replace('/tree/','/blob/')+'/README.md'}
+})
+const worksheets=Object.fromEntries(cards.map(c=>[c.id,c.slug]))
+fs.writeFileSync('checks.html', read('checks.html').replace('/*CHECKBOOK*/',()=>embedded({cards,snapshot:index.snapshot})))
+fs.writeFileSync('radar.html', read('radar.html').replace('/*WORKSHEETS*/',()=>embedded(worksheets)).replace('/*RELATED*/',()=>embedded(related)).replace('/*VARIATIONS*/',()=>JSON.stringify(JSON.parse(read('variations.json'))).replaceAll('<','\\u003c')).replace('/*SHORTLIST*/',()=>read('shortlist.js')).replace('__DATA__',()=>JSON.stringify(index).replaceAll('<','\\u003c')))
 const factories = meta.map(c=>`(canvas,control)=>{
  const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true})
  ${read(c.id+'.js')}

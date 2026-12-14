@@ -47,6 +47,12 @@ We rerun a subset of posts near a cutoff, so the fraction of newly qualifying po
 
 [Editorial exclusions](../data/review.tsv) record links to tool repositories, launch pages and other destinations that could be mistaken for the project itself. A `post` decision suppresses the whole entry. A `demo` or `code` decision keeps the post but hides the ambiguous link.
 
+## Replay notebook
+
+[Choose a check](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en#token) and try the linked demo. **Look for** is a prediction you can challenge. Every card starts blank. If you also run the pinned revision, record that outcome separately. A difference can come from the build, the device or the settings. The actual revision deployed by the author may be unknown.
+
+The browser stores each card's results, timestamps and optional note under its card ID, demo URL and Git commit. Changing any of these starts a new record. **Export notes** downloads all recorded checks in the current edition as Markdown with the source post, demo and code links. Export before switching devices, clearing site data or leaving a page with storage disabled. Copying a card link shares only the public question and language. The notebook does not upload observations.
+
 ## Repository snapshots
 
 [Browse by code path](repositories.md) or examine [the pin records](../data/revisions.json). Each code path maps to the commit ID returned by Git at collection time. For a repository root we record its default branch tip. For a subdirectory we resolve its named branch and require a readable README in that directory. We group posts pointing to the exact same path. A repository can contain multiple independent examples. We did not execute external code or establish whether a particular post was made from that revision. Attribution and licensing still need to be checked in the project.
@@ -115,6 +121,10 @@ Pass `--source motionvideohq/awesome-gpt-6-3-astra-motion-design` to `scripts/le
 M 表示通过 FxEmbed 接口读取的公开统计，时间为取数时刻，可能有缓存。补录的来源仅用于发现公开帖 ID，逐条保留来源文件与版本。「高收藏低点赞」同时要求有实测点赞数、点赞不超过 300、收藏超过 300。语种筛选依据帖子自身的语言标签。
 
 「批量匹配 X 链接」在浏览器本地提取帖子 ID，与本版索引比对，提交匹配后清空输入框。只有已收录的 ID 能加入清单。清单保存在当前浏览器，禁用存储时请先导出再关页。「导出清单」生成全部所选条目的 Markdown 文件，「导出链接」只导出当前筛选的全部结果。分享页面网址不会携带个人清单。
+
+[复现实验簿](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh#token)里的「观察目标」是待验证的预期。每张卡的初始结果都留空。可以只试在线作品，也可以在本地运行指定版本，分别记录结果。遇到差异时先核对设备和设置，作者线上部署的实际版本也可能与这里固定的版本不同。
+
+浏览器按卡片标识、体验链接和 Git 提交保存结果、记录时间和备注。三者中任一项更新后，页面会启用新记录。「导出记录」会把本版所有已记录的卡片连同原帖、体验链接和源码地址存成 Markdown。更换设备、清除网站数据或在禁用存储的情况下关闭页面前，请先导出。实验簿不会上传个人记录，复制的卡片链接只包含公开题目编号和语言。
 
 [作品版本索引](repositories.md)按仓库路径合并帖子，同时保留子目录。固定版指向核对时的提交，未执行第三方代码，也无法证明作者发帖时使用的就是这一版本。「体验与固定版本」要求仓库说明中列出了对应的 GitHub Pages 地址，且该地址返回了包含脚本、画布或内嵌页面的 HTML。这个检查不涵盖实际交互、资源加载或部署版本。若帖子指向另外的试玩地址，会保留原地址，避免把预告片的检查结果标给游戏。检查时刻与热度的取样时刻分开记录。
 

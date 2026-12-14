@@ -972,3 +972,39 @@
 2131544013094457473	discussion	A Japanese breakdown of Riley Brown’s video test	日语解读 Riley Brown 的视频理解实验
 2131608640713101493	case	A second music video with a highlighted interlude	第二首歌和作者特别提到的间奏
 2131960036964565228	case	A Godot aquarium with a whale shark and a school of fish	用 Godot 制作鲸鲨与鱼群同游的水族馆
+2132156440534270400	discussion	A test of inferring pen strokes from visible movement	从手和笔的动作推测书写与绘图内容的实验
+2132153524020502844	case	Rebuilding a layered song from a single beep	从一声提示音尝试重建多声部歌曲
+2132100460861628887	case	An unofficial concept film for another model’s launch	为另一款模型制作的非官方概念发布片
+2132180111092769076	case	Fortsembly · an island game in assembly and C++	Fortsembly · 用汇编和 C++ 构建的海岛游戏
+2131923400427753764	case	Neural Atlas · following a token through Qwen4	Neural Atlas · 跟踪一个词元经过 Qwen4 的路径
+2132155118778757339	case	GLSL Studies · a gallery of procedural motion with shader source	GLSL Studies · 附着色器源码的程序化动效展
+2132241246118871444	case	Metro Mayhem · a multiplayer destruction sandbox	Metro Mayhem · 多人城市破坏沙盒
+2132220571727618099	case	Industrial Atlas · exploring AI ideas across 1,012 industries	Industrial Atlas · 逐行业浏览 1,012 种 AI 应用设想
+2132134233363873956	case	Parallax · rooftop parkour in Three.js	Parallax · 用 Three.js 实现屋顶跑酷
+2132173400059564392	case	Smoove Hollow · building a small-town life simulator overnight	Smoove Hollow · 隔夜制作的小镇生活模拟器
+2131938011114062304	case	Between Ticks · a short film in the browser	Between Ticks · 浏览器里的短片
+2132089244768464967	case	Around the World · dancers as an arrangement of five musical parts	Around the World · 用二十位舞者呈现五个声部
+2132166573490077993	case	Sound of Math · listening to mathematical patterns	Sound of Math · 听见数学规律
+2132064577164853659	case	A walk through Jongno, Seoul, rebuilt in C++ and Rust	用 C++ 和 Rust 重建首尔钟路街区
+2132262707709751618	case	Godspeed · a rhythm game on a running course	Godspeed · 跑道上的节奏游戏
+2132150576100278386	case	El Claustro · a virtual walk around Universidad del Rosario	El Claustro · 罗萨里奥大学回廊漫游
+2132096244470383083	case	Sekigahara · walking through a historical landscape	关原 · 在历史场景里步行探索
+2132277176489980166	case	The Iris Well · an observatory in five-dimensional geometry	The Iris Well · 五维几何空间里的观测台
+2131876476043874580	case	A collection yield calculator for a role-playing game	角色扮演游戏的采集收益计算器
+2132145376765321617	case	GPT Valley · shared farming in a browser	GPT Valley · 网页多人农场
+2132154342085939576	case	Vesper · an animated short programmed in ARM64 assembly	Vesper · 用 ARM64 汇编制作的动画短片
+2132000989678825722	case	Grid Rush · eight iterations of an open-source racer	Grid Rush · 迭代八轮的开源赛车游戏
+2132127555016880192	case	PGSimCity · learning a database upgrade on the night shift	PGSimCity · 在虚拟夜班里学习数据库升级
+2132100514242572469	case	Bend It · trace a curve to take a penalty kick	Bend It · 画弧线踢点球
+2132218523053350975	case	Atlas · moving from flight to a street-level walk	Atlas · 从空中飞行切换到街头漫步
+2132120491498635749	case	Power lines against the setting sun	夕阳下的输电塔与电线
+2132154586165326239	case	After Hours · a coded city at night	After Hours · 用代码搭建不夜城
+2132267575501611180	case	Autumn Forest · a miniature train, paper boats and floating lanterns	秋日森林 · 小火车、纸船与沿溪漂流的水灯
+2132214046002987034	case	Last Stand · surviving waves in a 3D arena	Last Stand · 三维场地中的多轮生存挑战
+2131879997174648862	case	Stillwater · the mathematics behind eight seconds at a lake	Stillwater · 湖畔八秒短片背后的几何计算
+2131936197815746962	case	A backing track becomes a browser player with chord changes	从伴奏分析和弦走向，做成带和弦谱的网页播放器
+2131903354020262241	case	Distributing a Blender render across virtual machines	跨虚拟机分配 Blender 渲染任务
+2132081812608626897	discussion	An informal comparison of one-pass results over time	同一模型在不同时间单轮生成的非正式对照
+2131668032367780304	case	Minsk in June 1941, reconstructed from archival photos	用档案照片复原 1941 年 6 月的明斯克
+2131954297009283314	case	A vector and print-resolution converter for monochrome comics	黑白漫画的图像矢量化与印刷分辨率转换工具
+2131949132201992693	case	A historical diorama started from three reference photographs	从三张历史照片开始搭建微缩场景
