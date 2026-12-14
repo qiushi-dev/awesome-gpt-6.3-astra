@@ -2,127 +2,246 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f7f1">
-<title>Astra Studies — Playable GPT-6.3 Astra experiments</title>
-<meta name="description" content="Seven original browser studies in landscape, sound, light, movement and perception. Download each as one offline HTML file, copy its brief and compare replays.">
+<meta name="theme-color" content="#faf9f4">
+<title>Astra Studies · Interactive gallery and X projects</title>
+<meta name="description" content="Play seven original experiments, try blind comparisons, and trace GPT-6.3 Astra projects to prompts and code shared by their creators.">
 <meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/cover.jpg">
 <style>
-*{box-sizing:border-box}body{background:#f8f7f1;color:#172722;margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--line:#d8dacf;--green:#204e42;--muted:#53645e}
-header,main,footer{width:min(92%,1390px);margin:auto}header,nav,.row,.actions,footer,.brand{display:flex;align-items:center;gap:18px}
-a{text-decoration:none;color:inherit}button{color:inherit;background:none;font:inherit;cursor:pointer;border:none;padding:0}a:hover,button:hover{color:#ba431e}
-header{justify-content:space-between;height:84px;border-bottom:1px solid var(--line)}.brand{font:26px/1 Georgia,serif;letter-spacing:-1px;gap:10px}
-.brand svg{width:34px;fill:none;stroke:#b54420;stroke-width:1.6}
-nav{font-size:14px;font-weight:500;gap:26px}.lang,button.pill{border-radius:99px;border:1px solid #b3bdb4;padding:6px 15px}
-.kicker{display:flex;justify-content:space-between;margin:32px 0 16px;align-items:center}
-code,.eyebrow,.kicker{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase}
-.hero{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(22px,4vw,74px);align-items:center}
-.poster{position:relative;display:block;overflow:hidden;border-radius:8px;aspect-ratio:16/10;background:#122b2c}
-.poster img{height:100%;width:100%;object-fit:cover;transition:transform .6s ease-out}.poster:hover img{transform:scale(1.025)}
-.jump{display:flex;align-items:center;justify-content:center;width:52px;height:52px;position:absolute;right:20px;bottom:20px;border-radius:50%;background:#ffffffe8;color:#182e26;font-size:26px}
-h1,h2,h3,p{margin:0}h1{font:normal clamp(52px,6vw,110px)/.99 Georgia,"Songti SC",serif;letter-spacing:-.055em;text-wrap:balance;margin:.22em 0 .25em}
-:lang(zh) h1{font-size:clamp(38px,5vw,80px);letter-spacing:.01em;font-weight:600}
-#tag{color:#b54420;font-weight:550}#lead{max-width:430px;color:var(--muted);font-size:clamp(16px,1.4vw,22px);line-height:1.5;text-wrap:pretty}
-.actions{margin:28px 0 14px;gap:10px;flex-wrap:wrap}.actions a{display:flex;justify-content:center;align-items:center;gap:13px;font-weight:550;border-radius:48px;padding:13px 22px;line-height:1.25}
-.primary{background:var(--green);color:white!important}.primary:hover{background:#317563}.secondary{border:1px solid var(--line)}
-#file{font-size:13px;color:#5e6962}
-#rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:13px;margin:34px 0 56px}
-#rail :is(button,a){position:relative;text-align:left;display:flex;align-items:center;gap:11px;padding:15px 0;border-top:2px solid var(--line)}
-#rail [aria-pressed=true]{border-color:var(--green)}#rail img{width:27%;aspect-ratio:1.65;object-fit:cover;border-radius:5px}
-#rail .name{text-wrap:balance;font-size:clamp(14px,1.2vw,22px);line-height:1.2;font-weight:540;cursor:pointer}#rail small{display:block;font-size:12px;margin-bottom:5px;color:#646b5f}
-section{border-top:1px solid var(--line);padding:34px 0 50px;display:grid;grid-template-columns:1fr 1fr;gap:6%}
-h2{font:normal clamp(28px,2.3vw,40px)/1.3 Georgia,"Songti SC",serif;letter-spacing:-.03em}
-.row{justify-content:space-between}section p{color:var(--muted);margin:16px 0 22px;max-width:65ch}
-#frames{display:flex;gap:12px}#frames a{flex:1;font-size:13px}#frames img{display:block;width:100%;border-radius:5px;margin-bottom:5px}
-section button,.textlink{font-size:14px;font-weight:600;color:var(--green)}.textlink{border-bottom:1px solid}
-footer{padding:26px 0 44px;justify-content:space-between;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-@media(max-width:980px){.hero{grid-template-columns:1.45fr 1fr}.actions a{font-size:14px;padding:12px 17px}.actions{margin-top:17px}#rail{margin-bottom:30px}}
-@media(max-width:760px){header{height:66px}nav{gap:13px;font-size:13px}.brand{font-size:20px;gap:6px}.brand svg{width:28px}.kicker{font-size:10px;margin:20px 0 11px}.hero,section{display:block}article{margin-top:19px}.jump{width:40px;height:40px;bottom:13px;right:13px}h1{font-size:43px;margin:8px 0 10px}#tag{font-size:11px}.actions{gap:12px}.actions a{flex:1}.lang{padding:5px 9px}#rail{gap:11px;margin-top:24px}#rail :is(button,a){display:block;padding:10px 0}#rail img{width:100%}#rail .name{font-size:14px;line-height:1.25;display:block;margin-top:3px}#rail small{display:none}section{padding:23px 0}section>div+div{margin-top:35px}footer{flex-wrap:wrap;gap:8px}#gh{display:none}}
-#rail a{border-top-color:#ae8f68}#rail a:hover{border-color:#ba431e}
-@media(max-width:1270px){#rail{grid-template-columns:repeat(12,minmax(0,1fr));gap:7px 12px}#rail button{grid-column:span 4}#rail a{grid-column:span 3}#rail :is(button,a){gap:8px}#rail small{font-size:10px}}
-@media(max-width:760px){#rail{grid-template-columns:repeat(6,1fr);column-gap:10px;row-gap:6px}#rail button{grid-column:span 2}#rail a{grid-column:span 3}#rail img{aspect-ratio:1.55}#rail a img{aspect-ratio:2.25}#rail :is(button,a){padding:7px 0}}
-@media(max-width:370px){.brand{font-size:17px}.brand svg{width:21px}nav{font-size:12px;gap:8px}}
-@media(max-width:380px){#rail .name{font-size:13px}}
+:root{--paper:#faf9f4;--ink:#132e29;--secondary:#53645e;--line:#d3d9d0;--action:#a13d17;--serif:Georgia,'Songti SC',STSong,serif}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a,button{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit;padding:0;border:0;background:none}
+a:hover,button:hover{color:var(--action)}
+:focus-visible{outline:3px solid #df5928;outline-offset:4px}
+header,main,footer{width:min(92%,1376px);margin:auto}
+header,footer,nav,.brand,.tools,.section-head,.buttons,.row,.desc,.end{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{height:78px}
+.brand{font:26px/1 var(--serif);letter-spacing:-1.1px;gap:10px}
+.brand svg{width:31px;fill:none;stroke:#cb4d24;stroke-width:1.7}
+nav,.tools{font-size:14px;font-weight:540;gap:clamp(15px,2.3vw,38px)}
+.tools{gap:21px}
+#lang{padding:6px 14px;border:1px solid #b6c3b9;border-radius:20px}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:#092a26;border-radius:16px;color:#fffbee;padding:clamp(38px,4vw,64px) 5%}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
+.hero:before{background:url(assets/scroll-0.jpg) center 48%/cover;left:29%}
+.hero:after{background:linear-gradient(90deg,#092a26 0% 29%,#092a26c7 40%,#092a2629 62%,transparent 74%)}
+.eyebrow,.num,.status{font:12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1.6px;text-transform:uppercase}
+.eyebrow{color:#f6d6a4;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";background:#fd7645;border-radius:50%;width:8px;height:8px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(52px,6.8vw,101px)/1.08 var(--serif);letter-spacing:-.058em;margin:11px 0}
+.hero p{font-size:clamp(15px,1.2vw,18px);line-height:1.55;max-width:min(420px,42%);color:#e1eee8;text-wrap:balance}
+.buttons{justify-content:flex-start;gap:12px;margin-top:28px}
+.btn{border-radius:9px;padding:12px 20px;font-size:14px;font-weight:600;line-height:1.5;background:var(--ink);color:white;display:inline-flex;align-items:center;justify-content:center;gap:13px}
+.btn:hover{background:#ce582c;color:white}
+.hero .btn{background:#fff9e9;color:#123630}
+.hero .btn:hover{background:#f8d9b2}
+.hero .ghost{border:1px solid #bcd9d492;color:#fffef1;background:#072a2580;padding:11px 19px}
+.hero .ghost:hover{background:#123e38}
+.section-head{margin:42px 0 21px;align-items:baseline}
+h2{font:normal clamp(30px,3vw,42px)/1.1 var(--serif);letter-spacing:-.037em}
+:lang(zh-CN) h2{font-weight:600;letter-spacing:.02em}
+.status{color:var(--secondary);letter-spacing:.55px;font-size:11px}
+.more,.action{color:var(--action);font-weight:560;font-size:14px}
+.more:hover,.action:hover{text-decoration:underline;text-underline-offset:4px}
+#rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:29px 21px}
+.card{min-width:0}
+.thumb{position:relative;display:block;overflow:hidden;border-radius:11px;background:#082627;aspect-ratio:96/55}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.play,.num{position:absolute;display:grid;place-items:center;color:#fff;font-size:11px;border-radius:32px;letter-spacing:.6px}
+.num{left:12px;top:12px;background:#081d21ae;min-width:31px;padding:4px 9px;border:1px solid #ffffff45}
+.play{bottom:12px;right:12px;background:#fffdf1;width:32px;height:32px;color:#102a28;font-size:13px;padding-left:2px}
+.card:hover .thumb img{transform:scale(1.045)}
+.card:hover .play{color:white;background:#c44720}
+.desc{margin:12px 0 3px;gap:10px;flex-wrap:wrap}
+.desc h3{font-size:19px;line-height:1.32;font-weight:620;letter-spacing:-.035em}
+.desc button{font-size:13px;color:var(--action);min-height:28px}
+.card p{color:var(--secondary);font-size:14px;line-height:1.5;text-wrap:pretty}
+.projects{border-top:1px solid var(--line);margin-top:46px}
+.projects .section-head{margin-top:34px}
+#links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.project{border:1px solid var(--line);padding:22px 24px;border-radius:13px;display:flex;flex-direction:column;gap:8px;background:#fffef980}
+.project h3{font-size:21px;letter-spacing:-.03em;text-wrap:balance}
+.project .status{color:#755537}
+.project p{font-size:15px;color:var(--secondary);margin-bottom:6px;max-width:39ch}
+.project .row{margin-top:auto;justify-content:flex-start;flex-wrap:wrap;gap:6px 18px}
+.end{margin:22px 0 46px;flex-wrap:wrap;justify-content:flex-start;gap:10px 28px}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:13px;color:var(--secondary);flex-wrap:wrap}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;padding:0;max-width:min(580px,93vw);width:100%;max-height:91dvh;border-radius:17px;background:var(--paper);color:inherit}
+dialog::backdrop{background:rgba(4,21,18,.62)}
+dialog .inner{padding:clamp(20px,4vw,32px)}
+#close{font-size:26px;line-height:32px;min-width:36px}
+dialog h2{margin:8px 0}
+dialog .buttons{margin:21px 0;flex-wrap:wrap}
+dialog h3{font-size:16px}
+dialog p{font-size:15px;color:#394f49;margin:6px 0 13px}
+dialog .row{gap:6px}
+dialog .row:first-child{margin-bottom:12px}
+#source,#file{font-size:14px}
+#frames{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;font-size:12px}
+#frames img{border-radius:7px;width:100%;display:block;margin:0 0 5px}
+#credit{margin:16px 0 0;font-size:12px}
+@media(max-width:1070px){
+ #rail{gap:27px 17px}.desc{gap:4px}.desc h3{font-size:17px}.desc button{font-size:12px}
+ .project{padding:18px}
+}
+@media(max-width:940px){
+ #rail{grid-template-columns:repeat(2,minmax(0,1fr))}.desc h3{font-size:20px}.desc button{font-size:14px}
+ #links{grid-template-columns:1fr}.project p{max-width:none}.project{padding:20px}
+ .brand{font-size:23px}nav,.tools{gap:15px;font-size:13px}
+ .hero p{max-width:50%}.hero:after{background:linear-gradient(90deg,#092a26 0% 29%,#092a26cd 42%,#092a2622 74%)}
+}
+@media(max-width:760px){
+ header{height:auto;flex-wrap:wrap;gap:12px;padding:17px 0}nav{order:3;width:100%;justify-content:flex-start;gap:19px}
+ .tools{gap:15px}#lang{padding:5px 12px}
+ .hero{padding:32px 6%}.hero:before{left:12%;background-position:60% center}
+ .hero:after{background:linear-gradient(90deg,#092a26 9%,#092a26c9 35%,#092a260c 90%)}
+ .hero p{max-width:58%}h1{font-size:51px}.buttons{margin-top:18px;gap:10px}
+ .btn,.hero .ghost{padding:10px 12px;font-size:13px;gap:8px}
+ .section-head{margin:30px 0 16px}.status{font-size:10px}.projects{margin-top:34px}
+}
+@media(max-width:570px){
+ nav{gap:8px 16px;font-size:13px;justify-content:space-between}header{padding:14px 0}.brand{font-size:22px}.brand svg{width:25px}
+ .hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:346px;padding:150px 21px 24px;border-radius:12px}
+ .hero:before{inset:0 0 25%;background-position:50% 48%}
+ .hero:after{background:linear-gradient(0deg,#092a26 0% 26%,#092a26ed 35%,#092a2677 55%,transparent 71%)}
+ h1{font-size:clamp(38px,11vw,54px);margin:7px 0 8px}
+ .hero p{max-width:100%;font-size:14px}.hero .eyebrow{font-size:10px;letter-spacing:1.2px}
+ .hero .buttons{margin-top:16px;gap:8px}.btn,.hero .ghost{font-size:13px;gap:6px;min-height:42px}
+ #rail{gap:22px 13px}.card p{font-size:13px}.desc{align-items:flex-start;margin:8px 0 2px;flex-direction:column;gap:1px}
+ .desc h3{font-size:17px}.desc button{font-size:13px;min-height:29px;margin-bottom:-5px}
+ .card{display:flex;flex-direction:column}.desc{display:contents}.card h3{margin:9px 0 4px}.card p{order:2}.card button{order:3;text-align:left;margin-top:auto;min-height:34px}
+ .play{width:24px;height:24px;right:6px;bottom:6px;font-size:10px}.num{top:6px;left:6px;padding:2px 5px;font-size:10px;min-width:24px}
+ .thumb{border-radius:8px}.section-head{gap:10px}h2{font-size:27px}.status{letter-spacing:0}.section-head .more{font-size:13px}
+ .project h3{font-size:19px}footer{gap:8px}
+}
+@media(max-width:385px){
+ .hero{padding:132px 15px 21px;min-height:310px}.hero .btn{padding:10px 9px;font-size:12px}
+ .tools{gap:10px}#gh{font-size:12px}nav{font-size:12px;gap:6px}.brand{font-size:20px}
+ .section-head .status{font-size:10px;max-width:124px;text-align:right}.desc h3{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.thumb img{transition:none}.card:hover .thumb img{transform:none}}
 </style>
 <header>
-<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="bloom"></g></svg>Astra Studies</a>
-<nav><a href="compare.html" id="ab">A/B</a><a href="radar.html" id="radar">X Index ↗</a><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra" id="gh">GitHub ↗</a><button class="lang"></button></nav>
+ <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="bloom"></g></svg>Astra Studies</a>
+ <nav><a id="collection" href="#gallery"></a><a id="radar"></a><a id="stories"></a><a id="notebook"></a></nav>
+ <div class="tools"><a id="gh" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a><button id="lang"></button></div>
 </header>
 <main>
-<div class="kicker"><span id="edition"></span><span id="count"></span></div>
-<div class="hero">
-<a class="poster"><img fetchpriority="high" alt=""><span class="jump">↗</span></a>
-<article aria-live="polite">
-<div class="eyebrow" id="tag"></div>
-<h1></h1><p id="lead"></p>
-<div class="actions"><a class="primary"></a><a class="secondary" download></a></div>
-<div id="file"></div>
-</article></div>
-<div id="rail"></div>
-<section>
-<div><div class="row"><h2 id="remix"></h2><button class="pill" id="copy"></button></div><p id="prompt"></p><a class="textlink" id="source"></a></div>
-<div><h2 id="test"></h2><p id="check"></p><div id="frames"></div><p><a id="challenge" class="textlink"></a></p></div>
-</section>
-<footer><span id="credit"></span><a id="notebook" class="textlink"></a><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a></footer>
+ <section class="hero">
+  <div class="eyebrow">GPT-6.3 Astra</div>
+  <h1>Astra Studies</h1>
+  <p id="intro"></p>
+  <div class="buttons"><a class="btn" id="explore" href="#gallery"></a><a class="btn ghost" id="replies"></a></div>
+ </section>
+ <section id="gallery">
+  <div class="section-head"><h2 id="original"></h2><span class="status" id="offline"></span></div>
+  <div id="rail"></div>
+ </section>
+ <section class="projects">
+  <div class="section-head"><h2 id="picks"></h2><a class="more" id="more"></a></div>
+  <div id="links"></div>
+  <div class="end"><a class="more" id="saves"></a><a class="more" id="direct"></a><a class="more" id="allReplies"></a></div>
+ </section>
 </main>
+<footer><span id="about"></span><a id="sources"></a></footer>
+<dialog aria-labelledby="name"><div class="inner">
+ <div class="row"><span id="tag" class="status"></span><button id="close">×</button></div>
+ <h2 id="name"></h2><p id="lead"></p>
+ <div class="buttons"><a class="primary btn"></a><a class="action" id="file" download></a><a class="action" id="source"></a></div>
+ <div class="row"><h3 id="remix"></h3><button class="action" id="copy"></button></div>
+ <p id="prompt"></p><h3 id="test"></h3><p id="check"></p><div id="frames"></div>
+ <p id="credit"></p>
+</div></dialog>
 <script>
-const studies=[{"id":"scroll","number":"01","name":["Jade Passage","青绿行舟"],"tag":["Generative landscape","生成山水"],"lead":["Sail past a thousand ink peaks. Pull the river sideways to find the next temple.","将长卷横着拉开，沿江寻找藏在群峰里的塔。"],"detail":["A floating strip of Chinese landscape painting. The boat, swallows, reflections and layers of mineral blue all follow one clock.","远山、近松各自移动。船帆、飞燕与倒影共用一个时钟，拖动时也不会脱节。"],"modes":[["Jade","石青"],["Ember","丹霞"],["Moon","月白"]],"hint":["Drag to travel","左右拖动画卷"],"axis":["River mile","江程"],"start":36,"duration":60,"prompt":["Build a living horizontal handscroll in a single offline HTML file. Paint distant peaks in washes of blue-green mineral pigment, jagged ink cliffs with pines and a hilltop pagoda, fine gold contours, a vermilion sail, birds and rippled reflections. Procedurally draw everything. Let the reader drag across depths, switch daylight, sunset and moonlight, and save the exact composition. Use seeded geometry and a clock you can scrub. No images, fonts or libraries from a network.","写一个离线单文件网页，让青绿山水长卷活起来。用石青石绿层染远峰，近处有墨色峭壁、松树、山巅楼塔和金色细线，江上有一叶朱帆、飞鸟和波光倒影。全用程序绘制。拖拽时远近景以不同速度展开，可切日景、晚霞和月夜，可保存当前构图。用固定种子和可拖动的时钟重放，不依赖网络素材、字体或库。"],"check":["Freeze at 12 s. Drag to a new bend. Near slopes should move farther than the horizon. Share that frame and reopen it at the same viewport.","暂停在第 12 秒。拖拽换一段江面，近坡应比天际线移动得远。复制这一帧的链接，在相同尺寸的窗口中重开。"]},{"id":"phase","number":"02","name":["Phase Garden","相位花园"],"tag":["Kinetic instrument","机械乐器"],"lead":["Eighteen pendulums. One minute before they meet again. Play the crossings as music.","十八枚摆锤，一分钟后再次相遇。每次经过中线都会拨响一个音。"],"detail":["Hear the same motion three ways. Rotate the instrument to see the wave from above, or stop time and inspect each thread.","从三个角度听见同一段运动。转动装置，观察在摆锤间传递的波，或停下来看看每根细线。"],"modes":[["Glass","玻璃"],["Bronze","铜铃"],["Ice","冰晶"]],"hint":["Drag to orbit · sound starts muted","拖动环绕观察 · 默认静音"],"axis":["View","视角"],"start":38,"duration":60,"prompt":["Make a one-file kinetic sound sculpture in a dark gallery. Suspend eighteen luminous glass pendulums on fine wires. Give each a different integer count of swings per minute so the entire wave realigns after a minute. Show their paths and the moment each crosses the center. Map crossings to a soft pentatonic instrument synthesized in the browser. Add orbit, mute, scrub, and three distinct material and timbre presets. Work offline. Derive every position from time, never accumulated frames.","做一个暗色展厅里的单文件动态声音装置。十八颗玻璃摆球由细线悬挂，每颗每分钟的整周期数依次加一，一分钟后重新对齐。显示运动轨迹与过中线的时刻，用浏览器合成的五声音阶轻响每一次过线。可环绕、静音、拖动时间，提供三组材质和音色。离线运行，摆球位置直接从时间算出。"],"check":["Try 0, 15, 30 and 60 s. The pendulums begin in phase, split into groups, then line up again. Scrubbing must never play a backlog of notes.","试试第 0、15、30、60 秒。摆锤会从整齐到分组，再回到起点。快进时不应补播跳过的音符。"]},{"id":"drift","number":"03","name":["Ghost Current","潜流"],"tag":["Motion perception","运动知觉"],"lead":["Find a creature in a sea of dots. Stop time and watch it vanish.","从流动的微粒里寻找生物。按下暂停，它就会消失在眼前。"],"detail":["Two equally dense currents move in different directions. Change the contrast in velocity, then trace the invisible boundary.","两股密度相同的粒子朝不同方向游动。调节相对速度，试试在什么条件下还能分辨轮廓。"],"modes":[["Manta","蝠鲼"],["Whale","鲸"],["Jelly","水母"]],"hint":["Press pause, then trace the shape","暂停后，点亮轮廓"],"axis":["Motion contrast","动速差"],"start":74,"duration":24,"prompt":["Design an original motion-perception exhibit. Hide an animated manta ray, whale or jellyfish in a nocturnal ocean of luminous point particles. Both sides of the silhouette must use the same color, size and density distribution. Only the direction of motion should give it away. Pausing must freeze the actual frame, not swap an image. Include a slider down to identical motion, a separate outline reveal and a shareable time and seed. Draw locally in one offline HTML file.","做一个原创运动知觉实验。夜海的发光微粒中藏着游动的蝠鲼、鲸或水母。轮廓内外的粒子必须同色、同大小分布、同密度，只用运动方向的差异透露形体。暂停必须定格真实画面，不能换图。滑杆最低档让内外运动完全一致，另设显形开关。可分享时间和种子，离线单文件绘制。"],"check":["Pause with Trace off. No tint should give away the shape. Toggle Trace to check your guess. Set motion contrast to zero and switch creatures. With Trace off the image should stay identical.","关闭显形后暂停，不应有颜色泄露轮廓。点显形核对猜测。把动速差调到零，关闭显形并切换生物，画面应完全相同。"]}];
-const $=s=>document.querySelector(s),url=new URL(location.href);
-let zh=(url.searchParams.get('lang')||navigator.language).startsWith('zh');
-const L=(a,b)=>zh?b:a, text=(s,a,b)=>$(s).textContent=L(a,b);
-let current=Math.max(0,studies.findIndex(c=>c.id===url.hash.slice(1)));
-const gh='https://github.com/qiushi-dev/awesome-gpt-6.3-astra';
-for(let j=0;j<12;j++)$('#bloom').innerHTML+='<ellipse cx="16" cy="8.9" rx="2.1" ry="7.2" transform="rotate('+j*30+' 16 16)"/>';
-function show(i){
-  current=i;const cfg=studies[i],id=cfg.id,base='play/'+id+'.html',play=base+'?lang='+L('en','zh');
-  document.documentElement.lang=L('en','zh-CN');
-  text('.lang','中文','English');
-  text('#edition','GPT-6.3 Astra / Playable studies','GPT-6.3 Astra / 原创互动实验');
-  $('#count').textContent=cfg.number+' / 07';
-  $('#ab').href='compare.html?lang='+L('en','zh');text('#radar','X Index ↗','X 作品库 ↗');$('#radar').href='radar.html?lang='+L('en','zh');
-  text('#challenge','Try a blind A/B test →','做一次盲测，找出不同 →')
-  $('#challenge').href='compare.html?scene='+id+'&lang='+L('en','zh');
-  text('#tag',...cfg.tag);text('h1',...cfg.name);text('#lead',...cfg.lead);
-  text('.primary','Play now ↗','立即体验 ↗');text('.secondary','HTML ↓','下载 HTML ↓');
-  text('#file','One file · Runs offline · No sign-in','单文件 · 支持离线 · 无需登录');
-  $('.primary').href=$('.poster').href=play;$('.secondary').href=base;
-  $('.poster img').src='assets/'+id+'-0.jpg';$('.poster img').alt=cfg.detail[+zh];
-  text('#remix','Rebuild prompt','复现提示词');text('#copy','Copy','复制');
-  text('#source','Inspect the source ↗','查看源码 ↗');$('#source').href=gh+'/blob/main/src/'+id+'.js';
-  text('#test','Try this check','验证一下');text('#check',...cfg.check);text('#prompt',...cfg.prompt);
-  text('#notebook','Replay notebook ↗','复现实验簿 ↗');$('#notebook').href='checks.html?lang='+L('en','zh')
-  text('#credit','Independent project · Made with Codex · Briefs for reconstruction, not generation logs.','独立项目 · 使用 Codex 制作 · 提示词用于重建，不代表原始对话。');
-  $('#rail').replaceChildren();$('#frames').replaceChildren();
-  studies.forEach((s,k)=>{
-    const b=document.createElement('button');
-    b.innerHTML='<img src="assets/'+s.id+'-0.jpg" alt=""><span class="name"><small>'+s.number+' / '+s.tag[+zh]+'</small>'+s.name[+zh]+'</span>';
-    b.setAttribute('aria-pressed',i===k);
-    b.onclick=()=>{location.hash=s.id;if(innerWidth<761)window.scrollTo(0,0)};
-    $('#rail').append(b);
-    const a=document.createElement('a');
-    a.href=play+'&seed=6301&v='+cfg.start+'&m='+k+'&t='+[[5.1,40,18],[3.35,7,14],[1,7,12]][i][k]+(i===2?'&trace=1':'');
-    a.innerHTML='<img alt="" src="assets/'+id+'-'+k+'.jpg">'+cfg.modes[k][+zh]+' ↗';
-    $('#frames').append(a)
-  })
-  const lab=document.createElement('a')
-  lab.href='play/echo.html?lang='+L('en','zh')
-  lab.innerHTML='<img src="assets/echo-0.jpg" alt=""><span class="name"><small>04 / '+L('Acoustics','声音实验')+'</small>'+L('Echo Height','听见弹跳')+'&nbsp;↗</span>'
-  const pool=document.createElement('a')
-  pool.href='play/pool.html?lang='+L('en','zh')
-  pool.innerHTML='<img src="assets/pool-0.jpg" alt=""><span class="name"><small>05 / '+L('Optics','光学实验')+'</small>'+L('Lightwell','一池碎光')+'&nbsp;↗</span>'
-  const sand=document.createElement('a')
-  sand.href='play/sand.html?lang='+L('en','zh')
-  sand.innerHTML='<img src="assets/sand-0.jpg" alt=""><span class="name"><small>06 / '+L('Granular flow','颗粒运动')+'</small>'+L('Starfall','星砂漏')+'&nbsp;↗</span>'
-  const line=document.createElement('a')
-  line.href='play/line.html?lang='+L('en','zh')
-  line.innerHTML='<img src="assets/line-0.jpg" alt=""><span class="name"><small>07 / '+L('Sampling','时间采样')+'</small>'+L('Chalk','一线之差')+'&nbsp;↗</span>'
-  $('#rail').append(lab,pool,sand,line)
+const studies=[{"id":"scroll","name":["Jade Passage","青绿行舟","翡翠の舟"],"line":["Follow the red sail through layers of mist.","拖动群山，跟着朱帆穿过晨雾。","霧の中で赤い帆を追う。"],"prompt":["Build a living horizontal handscroll in a single offline HTML file. Paint distant peaks in washes of blue-green mineral pigment, jagged ink cliffs with pines and a hilltop pagoda, fine gold contours, a vermilion sail, birds and rippled reflections. Procedurally draw everything. Let the reader drag across depths, switch daylight, sunset and moonlight, and save the exact composition. Use seeded geometry and a clock you can scrub. No images, fonts or libraries from a network.","写一个离线单文件网页，让青绿山水长卷活起来。用石青石绿层染远峰，近处有墨色峭壁、松树、山巅楼塔和金色细线，江上有一叶朱帆、飞鸟和波光倒影。全用程序绘制。拖拽时远近景以不同速度展开，可切日景、晚霞和月夜，可保存当前构图。用固定种子和可拖动的时钟重放，不依赖网络素材、字体或库。"],"check":["Freeze at 12 s. Drag to a new bend. Near slopes should move farther than the horizon. Share that frame and reopen it at the same viewport.","暂停在第 12 秒。拖拽换一段江面，近坡应比天际线移动得远。复制这一帧的链接，在相同尺寸的窗口中重开。"],"tag":["Generative landscape","生成山水"],"frames":[{"name":["Jade","石青"],"query":"&seed=6301&v=36&m=0&t=5.1"},{"name":["Ember","丹霞"],"query":"&seed=6301&v=36&m=1&t=40"},{"name":["Moon","月白"],"query":"&seed=6301&v=36&m=2&t=18"}],"page":"play/scroll.html","number":"01","source":"src/scroll.js"},{"id":"phase","name":["Phase Garden","相位花园","位相の庭"],"line":["Listen for the moment 18 pendulums meet.","听十八枚摆锤在第六十秒重逢。","18 個の振り子の音を聴く。"],"prompt":["Make a one-file kinetic sound sculpture in a dark gallery. Suspend eighteen luminous glass pendulums on fine wires. Give each a different integer count of swings per minute so the entire wave realigns after a minute. Show their paths and the moment each crosses the center. Map crossings to a soft pentatonic instrument synthesized in the browser. Add orbit, mute, scrub, and three distinct material and timbre presets. Work offline. Derive every position from time, never accumulated frames.","做一个暗色展厅里的单文件动态声音装置。十八颗玻璃摆球由细线悬挂，每颗每分钟的整周期数依次加一，一分钟后重新对齐。显示运动轨迹与过中线的时刻，用浏览器合成的五声音阶轻响每一次过线。可环绕、静音、拖动时间，提供三组材质和音色。离线运行，摆球位置直接从时间算出。"],"check":["Try 0, 15, 30 and 60 s. The pendulums begin in phase, split into groups, then line up again. Scrubbing must never play a backlog of notes.","试试第 0、15、30、60 秒。摆锤会从整齐到分组，再回到起点。快进时不应补播跳过的音符。"],"tag":["Kinetic instrument","机械乐器"],"frames":[{"name":["Glass","玻璃"],"query":"&seed=6301&v=38&m=0&t=3.35"},{"name":["Bronze","铜铃"],"query":"&seed=6301&v=38&m=1&t=7"},{"name":["Ice","冰晶"],"query":"&seed=6301&v=38&m=2&t=14"}],"page":"play/phase.html","number":"02","source":"src/phase.js"},{"id":"drift","name":["Ghost Current","潜流","見えない潮流"],"line":["Find the manta ray before the water stops.","水流停下前，你能看见蝠鲼吗？","動きだけでマンタを探す。"],"prompt":["Design an original motion-perception exhibit. Hide an animated manta ray, whale or jellyfish in a nocturnal ocean of luminous point particles. Both sides of the silhouette must use the same color, size and density distribution. Only the direction of motion should give it away. Pausing must freeze the actual frame, not swap an image. Include a slider down to identical motion, a separate outline reveal and a shareable time and seed. Draw locally in one offline HTML file.","做一个原创运动知觉实验。夜海的发光微粒中藏着游动的蝠鲼、鲸或水母。轮廓内外的粒子必须同色、同大小分布、同密度，只用运动方向的差异透露形体。暂停必须定格真实画面，不能换图。滑杆最低档让内外运动完全一致，另设显形开关。可分享时间和种子，离线单文件绘制。"],"check":["Pause with Trace off. No tint should give away the shape. Toggle Trace to check your guess. Set motion contrast to zero and switch creatures. With Trace off the image should stay identical.","关闭显形后暂停，不应有颜色泄露轮廓。点显形核对猜测。把动速差调到零，关闭显形并切换生物，画面应完全相同。"],"tag":["Motion perception","运动知觉"],"frames":[{"name":["Manta","蝠鲼"],"query":"&seed=6301&v=74&m=0&t=1&trace=1"},{"name":["Whale","鲸"],"query":"&seed=6301&v=74&m=1&t=7&trace=1"},{"name":["Jelly","水母"],"query":"&seed=6301&v=74&m=2&t=12&trace=1"}],"page":"play/drift.html","number":"03","source":"src/drift.js"},{"id":"echo","name":["Echo Height","听见弹跳","音で測る高さ"],"line":["Guess a ball’s height from its sound alone.","闭上眼，只凭落地声猜反弹高度。","音から跳ねた高さを測る。"],"tag":["Acoustics","声音实验"],"prompt":["Build an offline sound experiment. Synthesize the impacts of a bouncing ball, detect the impact times from the waveform alone, then reconstruct the height between bounces. Add adjustable sensitivity, a hidden reference curve, local WAV import and CSV export. Never upload a recording.","做一个离线声音实验。合成小球落地声，仅从波形识别碰撞时间，计算相邻两次碰撞间的反弹高度。提供灵敏度调节、可隐藏的参考曲线、本地 WAV 导入和 CSV 导出。录音只在浏览器中处理。"],"check":["Listen once with the reference hidden. Increase the threshold until an impact disappears, then reveal the reference. Which arc became unreliable?","隐藏真值听一遍。逐渐提高阈值，直到一次撞击消失。打开真值，看看哪一段高度估计出了偏差。"],"frames":[],"page":"play/echo.html","number":"04","source":"src/echo.js"},{"id":"pool","name":["Lightwell","一池碎光","光の水庭"],"line":["Drop a ripple over a mosaic floor.","在马赛克池底投下一圈光纹。","波紋と光の行方を追う。"],"tag":["Optics","光学实验"],"prompt":["Render a shallow mosaic pool in a single offline HTML page. Refract a uniform grid of rays through ripples and accumulate flux in the cells on the floor. Let a tap add a drop, allow the water depth to vary, and show a light-only view with the mean intensity.","用单文件 HTML 画一座马赛克浅池。对均匀入射光线计算水波折射，在池底网格累计光通量。点击投下一滴水，提供水深控制和只显示光照的视图，同时显示池底平均光强。"],"check":["Pause and hide the mosaic. Set depth to zero, then increase it. The bright lines should return while the mean stays close to 1.","暂停并隐藏马赛克。先把水深归零，再慢慢增加。光纹应再次聚集，平均光强保持在 1 附近。"],"frames":[],"page":"play/pool.html","number":"05","source":"src/pool.js"},{"id":"sand","name":["Starfall","星砂漏","星の砂時計"],"line":["Track one grain through two inversions.","翻转两次，追踪同一粒星砂。","一粒の砂を追い続ける。"],"tag":["Granular flow","颗粒运动"],"prompt":["Create an offline brass hourglass with 960 individually tracked grains. Advance the simulation in fixed steps. Make it possible to invert the glass mid-flow, select one grain, scrub back and choose a different inversion time. Include a running particle count and a replay URL.","制作一只离线黄铜沙漏，为 960 粒砂分别编号，按固定步长推进模拟。允许流动中翻转、点选一粒、倒回并选择新的翻转时刻。实时统计粒数，提供可回放的链接。"],"check":["Invert twice with sand still in the neck. Add the upper, lower and neck counts. Do they still total 960?","趁瓶颈里还有砂时翻转两次。把上腔、下腔和瓶颈的数字相加，总数是否仍为 960？"],"frames":[],"page":"play/sand.html","number":"06","source":"src/sand.js"},{"id":"line","name":["Chalk","一线之差","ラインの判定"],"line":["Call the shot. Then change the frame rate.","先判压线与否，再换帧率看回放。","判定後にフレームレートを変える。"],"tag":["Time sampling","时间采样"],"prompt":["Build a slow-motion line-call experiment on clay. Compute the true impact from a continuous trajectory and sample it at 24, 120 and 240 fps. Ask for a call before showing the answer. Include frame stepping, a millimetre adjustment and a replay link.","在红土球场做慢动作压线实验。用连续轨迹计算真实触地位置，分别以 24、120、240 帧每秒采样。先让玩家判球，再揭晓落点。支持逐帧、毫米级微调和分享回放。"],"check":["Compare the nearest frame at each rate without moving the landing point. The actual line call must stay fixed even when the visible gap changes.","固定落点，对比三种帧率下最接近触地的画面。可见间隙可能改变，真实判定应保持不变。"],"frames":[],"page":"play/line.html","number":"07","source":"src/line.js"},{"id":"compare","name":["Blind A/B","互动盲测","ブラインド比較"],"line":["Spot the missing rule in three pairs.","对照三组画面，找出缺失的规则。","三つのペアで違いを探す。"],"tag":["Three comparisons","三组对照"],"prompt":["Make a blind test from three pairs of animated scenes. Keep the seed, clock and viewport equal on both sides. Remove just one cue in each pair, randomize the sides locally and reveal the changed rule after the viewer chooses.","将三组动画做成盲测。两边使用相同的种子、时钟和视口，每组只去掉一个线索。左右顺序在本地随机打乱，等观众做出选择，再揭晓被移除的规则。"],"check":["Watch the near and far slopes as they move. On which side do they travel at the same speed? Decide before revealing the rule.","留意近坡和远山的移动。哪一边的速度相同？先做选择，再看答案。"],"frames":[],"page":"compare.html","number":"A/B","source":"src/compare.html"}],picks=[{"by":"redkendl","title":["Motion Remix · a sequence of animated prints","Motion Remix · 从动态文字到叠印海报"],"reply":{"kind":"source","url":"https://x.com/redkendl/status/2132097856182132875","threadRead":"2026-12-14T04:14:00Z","replyRead":"2026-12-14T04:18:42Z","note":["The editable project and its rendering notebook","可编辑的项目源码与渲染笔记本"]},"source":"https://github.com/MaksZeD/motion-remix/tree/dea6de98b55d43e8f8a7d1185218c09515a3d387","url":"https://x.com/redkendl/status/2131810927817466221"},{"by":"Dimillian","title":["Paris Métro · passenger and driver views","巴黎地铁 · 乘客和驾驶员双视角"],"reply":{"kind":"prompt","url":"https://x.com/Dimillian/status/2131480914714931497","threadRead":"2026-12-14T04:14:03Z","replyRead":"2026-12-13T19:27:24Z","note":["Rail network, passenger view and a live traffic constraint","地铁线网、乘客视角与实时交通约束"]},"url":"https://x.com/Dimillian/status/2131480908460957867"},{"by":"gakonst","title":["Concert footage → synchronized guitar lesson","演奏录像变成同步吉他课"],"reply":{"kind":"prompt","url":"https://x.com/gakonst/status/2131516434417398239","threadRead":"2026-12-14T04:14:09Z","replyRead":"2026-12-14T01:00:24Z","note":["Sync a live performance with a note-by-note guitar lesson","让现场演奏、逐音教学和指板标注同步"]},"url":"https://x.com/gakonst/status/2131513729556815971"}]
+const $=s=>document.querySelector(s),dialog=$('dialog'),gh=$('#gh').href
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
+const L=(a,b)=>zh?b:a,put=(s,...t)=>$(s).textContent=L(...t)
+const url=(page,args='')=>page+'?lang='+L('en','zh')+args
+const el=(tag,cls='',text='')=>{const node=document.createElement(tag);node.className=cls;node.textContent=text;return node}
+const anchor=(text,href,cls='')=>Object.assign(el('a',cls,text),{href})
+const fill=(s,en,cn,href)=>{put(s,en,cn);$(s).href=href}
+for(let j=0;j<12;j++)$('#bloom').innerHTML+='<ellipse cx="16" cy="8.9" rx="2.1" ry="7.2" transform="rotate('+j*30+' 16 16)"/>'
+const replyLink=()=>url('radar.html','&pick=all&only=reply&sort=saves')
+function paint(){
+ document.documentElement.lang=L('en','zh-CN')
+ document.title=L('Astra Studies · Play and rebuild','Astra Studies · 互动作品与复现')
+ put('#lang','中文','English')
+ put('#collection','Gallery','互动作品')
+ fill('#radar','X index','X 作品库',url('radar.html'))
+ fill('#stories','Stories','创作手记',url('paths.html'))
+ fill('#notebook','Notebook','复现实验簿',url('checks.html'))
+ put('#intro','Play seven original studies. Follow the work on X back to its prompts and code.','试玩七个原创实验，沿着 X 上的作品找到作者公开的提示词和源码。')
+ put('#explore','Gallery ↓','浏览作品 ↓')
+ fill('#replies','Prompts in replies ↗','评论区提示词 ↗',replyLink())
+ put('#original','The gallery','互动作品')
+ put('#offline','7 studies + a blind test','7 个实验 + 1 组盲测')
+ $('#rail').replaceChildren()
+ for(const c of studies){
+  const card=el('article','card'),title=L(...c.name),play=url(c.page)
+  const tile=anchor('',play,'thumb'),img=el('img'),go=L('Play ','体验')+title
+  tile.setAttribute('aria-label',go);img.alt='';img.src='assets/gallery/'+c.id+'.jpg'
+  tile.append(img,el('span','num',c.number),el('span','play','▶'))
+  const row=el('div','desc'),titleNode=el('h3'),details=el('button','',L('Brief + code','提示词与源码'))
+  details.onclick=()=>{location.hash=c.id}
+  details.setAttribute('aria-label',title+' · '+details.textContent);details.setAttribute('aria-haspopup','dialog')
+  titleNode.append(anchor(title,play));row.append(titleNode,details)
+  card.append(tile,row,el('p','',L(...c.line)));$('#rail').append(card)
+ }
+ put('#picks','From the creators','作者公开的材料')
+ fill('#more','X index →','全部作品 →',url('radar.html'))
+ $('#links').replaceChildren()
+ for(const p of picks){
+  const box=el('article','project'),row=el('div','row'),code=p.reply.kind==='source'
+  row.append(anchor(L('Original ↗','看原帖 ↗'),p.url,'action'),anchor(code?L('Code reply ↗','源码回复 ↗'):L('Prompt ↗','提示词回复 ↗'),p.reply.url,'action'))
+  if(code)row.append(anchor(L('GitHub ↗','固定版源码 ↗'),p.source,'action'))
+  box.append(el('span','status','@'+p.by),el('h3','',L(...p.title).split(' · ')[0]),el('p','',L(...p.reply.note)),row)
+  $('#links').append(box)
+ }
+ fill('#saves','Most bookmarked →','高收藏 →',url('radar.html','&pick=saves&sort=saves'))
+ fill('#direct','Demos in posts →','原帖体验链接 →',url('radar.html','&pick=all&only=direct'))
+ fill('#allReplies','All prompts in replies →','更多评论区提示词 →',replyLink())
+ put('#about','Independent collection · Built with Codex · Seven offline studies and a blind test.','独立社区项目 · 使用 Codex 制作 · 原创实验与盲测均可下载离线体验。')
+ fill('#sources','Sources and method ↗','来源与方法 ↗',gh+'/blob/main/notes/index.md')
 }
-$('.lang').onclick=()=>{zh=!zh;const u=new URL(location.href);u.searchParams.set('lang',L('en','zh'));history.replaceState({},'',u);show(current)};
+function details(){
+ const c=studies.find(x=>x.id===location.hash.slice(1))
+ if(!c){dialog.close();return}
+ $('#close').setAttribute('aria-label',L('Close','关闭'))
+ $('#tag').textContent=c.number+' / '+L(...c.tag)
+ put('#name',...c.name);put('#lead',...c.line);put('#remix','Rebuild prompt','复现提示词');put('#copy','Copy','复制')
+ put('#prompt',...c.prompt);put('#test','What to check','如何验证');put('#check',...c.check)
+ fill('.primary','Play ↗','立即体验 ↗',url(c.page));fill('#source','Source ↗','查看源码 ↗',gh+'/blob/main/'+c.source)
+ fill('#file','Offline HTML ↓','下载 HTML ↓',c.page)
+ put('#credit','Written for reconstruction. The original generation dialogue is separate.','这段提示词根据成品整理，供重新实现时参考。')
+ $('#frames').replaceChildren()
+ c.frames.forEach((f,i)=>{
+  const a=anchor(L(...f.name)+' ↗',url(c.page,f.query)),img=el('img')
+  img.src='assets/'+c.id+'-'+i+'.jpg';img.alt='';a.prepend(img);$('#frames').append(a)
+ })
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+}
+$('#lang').onclick=()=>{
+ zh=!zh
+ const u=new URL(location.href);u.searchParams.set('lang',L('en','zh'));history.replaceState({},'',u)
+ paint();details()
+}
 $('#copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText($('#prompt').textContent);text('#copy','Copied ✓','已复制 ✓')}
-  catch{const s=getSelection();s.selectAllChildren($('#prompt'));text('#copy','Selected','已选中')}
-};
-window.onhashchange=()=>show(Math.max(0,studies.findIndex(c=>c.id===location.hash.slice(1))));
-show(current)
+ try{await navigator.clipboard.writeText($('#prompt').textContent);put('#copy','Copied ✓','已复制 ✓')}
+ catch{getSelection().selectAllChildren($('#prompt'));put('#copy','Selected','已选中')}
+}
+$('#close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+dialog.onclose=()=>{
+ if(studies.some(c=>'#'+c.id===location.hash)){
+  const u=new URL(location.href);u.hash='gallery';history.replaceState({},'',u)
+ }
+}
+window.onhashchange=details
+paint();details()
 </script>
 </html>

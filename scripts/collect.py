@@ -161,6 +161,15 @@ with (DATA/'labels.tsv').open() as f:
     for key,kind,en,zh in csv.reader(f,delimiter='\t'):
         if key in items and not items[key].get('note'):
             items[key].update(title=[en,zh],kind=kind)
+# A reply link is attached to the original work. It never supplies that work's metrics.
+with (DATA/'replies.tsv').open() as f:
+    for e in csv.DictReader(f,delimiter='\t'):
+        row=items[e['post']]
+        assert row['by'].lower()==e['by'].lower() and 'authorReply' not in row
+        assert e['kind'] in ('source','prompt') and e['reply'].isdigit() and int(e['reply'])>int(row['id'])
+        row['topic']=e['topic']
+        row['authorReply']=dict(kind=e['kind'],url='https://x.com/'+row['by']+'/status/'+e['reply'],
+                                threadRead=e['threadRead'],replyRead=e['replyRead'],note=[e['en'],e['zh']])
 if (DATA/'metrics.tsv').exists():
     with (DATA/'metrics.tsv').open() as f:
         for rec in csv.DictReader(f,delimiter='\t'):

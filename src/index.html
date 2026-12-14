@@ -2,127 +2,246 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f7f1">
-<title>Astra Studies — Playable GPT-6.3 Astra experiments</title>
-<meta name="description" content="Seven original browser studies in landscape, sound, light, movement and perception. Download each as one offline HTML file, copy its brief and compare replays.">
+<meta name="theme-color" content="#faf9f4">
+<title>Astra Studies · Interactive gallery and X projects</title>
+<meta name="description" content="Play seven original experiments, try blind comparisons, and trace GPT-6.3 Astra projects to prompts and code shared by their creators.">
 <meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/cover.jpg">
 <style>
-*{box-sizing:border-box}body{background:#f8f7f1;color:#172722;margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--line:#d8dacf;--green:#204e42;--muted:#53645e}
-header,main,footer{width:min(92%,1390px);margin:auto}header,nav,.row,.actions,footer,.brand{display:flex;align-items:center;gap:18px}
-a{text-decoration:none;color:inherit}button{color:inherit;background:none;font:inherit;cursor:pointer;border:none;padding:0}a:hover,button:hover{color:#ba431e}
-header{justify-content:space-between;height:84px;border-bottom:1px solid var(--line)}.brand{font:26px/1 Georgia,serif;letter-spacing:-1px;gap:10px}
-.brand svg{width:34px;fill:none;stroke:#b54420;stroke-width:1.6}
-nav{font-size:14px;font-weight:500;gap:26px}.lang,button.pill{border-radius:99px;border:1px solid #b3bdb4;padding:6px 15px}
-.kicker{display:flex;justify-content:space-between;margin:32px 0 16px;align-items:center}
-code,.eyebrow,.kicker{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase}
-.hero{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(22px,4vw,74px);align-items:center}
-.poster{position:relative;display:block;overflow:hidden;border-radius:8px;aspect-ratio:16/10;background:#122b2c}
-.poster img{height:100%;width:100%;object-fit:cover;transition:transform .6s ease-out}.poster:hover img{transform:scale(1.025)}
-.jump{display:flex;align-items:center;justify-content:center;width:52px;height:52px;position:absolute;right:20px;bottom:20px;border-radius:50%;background:#ffffffe8;color:#182e26;font-size:26px}
-h1,h2,h3,p{margin:0}h1{font:normal clamp(52px,6vw,110px)/.99 Georgia,"Songti SC",serif;letter-spacing:-.055em;text-wrap:balance;margin:.22em 0 .25em}
-:lang(zh) h1{font-size:clamp(38px,5vw,80px);letter-spacing:.01em;font-weight:600}
-#tag{color:#b54420;font-weight:550}#lead{max-width:430px;color:var(--muted);font-size:clamp(16px,1.4vw,22px);line-height:1.5;text-wrap:pretty}
-.actions{margin:28px 0 14px;gap:10px;flex-wrap:wrap}.actions a{display:flex;justify-content:center;align-items:center;gap:13px;font-weight:550;border-radius:48px;padding:13px 22px;line-height:1.25}
-.primary{background:var(--green);color:white!important}.primary:hover{background:#317563}.secondary{border:1px solid var(--line)}
-#file{font-size:13px;color:#5e6962}
-#rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:13px;margin:34px 0 56px}
-#rail :is(button,a){position:relative;text-align:left;display:flex;align-items:center;gap:11px;padding:15px 0;border-top:2px solid var(--line)}
-#rail [aria-pressed=true]{border-color:var(--green)}#rail img{width:27%;aspect-ratio:1.65;object-fit:cover;border-radius:5px}
-#rail .name{text-wrap:balance;font-size:clamp(14px,1.2vw,22px);line-height:1.2;font-weight:540;cursor:pointer}#rail small{display:block;font-size:12px;margin-bottom:5px;color:#646b5f}
-section{border-top:1px solid var(--line);padding:34px 0 50px;display:grid;grid-template-columns:1fr 1fr;gap:6%}
-h2{font:normal clamp(28px,2.3vw,40px)/1.3 Georgia,"Songti SC",serif;letter-spacing:-.03em}
-.row{justify-content:space-between}section p{color:var(--muted);margin:16px 0 22px;max-width:65ch}
-#frames{display:flex;gap:12px}#frames a{flex:1;font-size:13px}#frames img{display:block;width:100%;border-radius:5px;margin-bottom:5px}
-section button,.textlink{font-size:14px;font-weight:600;color:var(--green)}.textlink{border-bottom:1px solid}
-footer{padding:26px 0 44px;justify-content:space-between;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-@media(max-width:980px){.hero{grid-template-columns:1.45fr 1fr}.actions a{font-size:14px;padding:12px 17px}.actions{margin-top:17px}#rail{margin-bottom:30px}}
-@media(max-width:760px){header{height:66px}nav{gap:13px;font-size:13px}.brand{font-size:20px;gap:6px}.brand svg{width:28px}.kicker{font-size:10px;margin:20px 0 11px}.hero,section{display:block}article{margin-top:19px}.jump{width:40px;height:40px;bottom:13px;right:13px}h1{font-size:43px;margin:8px 0 10px}#tag{font-size:11px}.actions{gap:12px}.actions a{flex:1}.lang{padding:5px 9px}#rail{gap:11px;margin-top:24px}#rail :is(button,a){display:block;padding:10px 0}#rail img{width:100%}#rail .name{font-size:14px;line-height:1.25;display:block;margin-top:3px}#rail small{display:none}section{padding:23px 0}section>div+div{margin-top:35px}footer{flex-wrap:wrap;gap:8px}#gh{display:none}}
-#rail a{border-top-color:#ae8f68}#rail a:hover{border-color:#ba431e}
-@media(max-width:1270px){#rail{grid-template-columns:repeat(12,minmax(0,1fr));gap:7px 12px}#rail button{grid-column:span 4}#rail a{grid-column:span 3}#rail :is(button,a){gap:8px}#rail small{font-size:10px}}
-@media(max-width:760px){#rail{grid-template-columns:repeat(6,1fr);column-gap:10px;row-gap:6px}#rail button{grid-column:span 2}#rail a{grid-column:span 3}#rail img{aspect-ratio:1.55}#rail a img{aspect-ratio:2.25}#rail :is(button,a){padding:7px 0}}
-@media(max-width:370px){.brand{font-size:17px}.brand svg{width:21px}nav{font-size:12px;gap:8px}}
-@media(max-width:380px){#rail .name{font-size:13px}}
+:root{--paper:#faf9f4;--ink:#132e29;--secondary:#53645e;--line:#d3d9d0;--action:#a13d17;--serif:Georgia,'Songti SC',STSong,serif}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a,button{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit;padding:0;border:0;background:none}
+a:hover,button:hover{color:var(--action)}
+:focus-visible{outline:3px solid #df5928;outline-offset:4px}
+header,main,footer{width:min(92%,1376px);margin:auto}
+header,footer,nav,.brand,.tools,.section-head,.buttons,.row,.desc,.end{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{height:78px}
+.brand{font:26px/1 var(--serif);letter-spacing:-1.1px;gap:10px}
+.brand svg{width:31px;fill:none;stroke:#cb4d24;stroke-width:1.7}
+nav,.tools{font-size:14px;font-weight:540;gap:clamp(15px,2.3vw,38px)}
+.tools{gap:21px}
+#lang{padding:6px 14px;border:1px solid #b6c3b9;border-radius:20px}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:#092a26;border-radius:16px;color:#fffbee;padding:clamp(38px,4vw,64px) 5%}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
+.hero:before{background:url(assets/scroll-0.jpg) center 48%/cover;left:29%}
+.hero:after{background:linear-gradient(90deg,#092a26 0% 29%,#092a26c7 40%,#092a2629 62%,transparent 74%)}
+.eyebrow,.num,.status{font:12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1.6px;text-transform:uppercase}
+.eyebrow{color:#f6d6a4;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";background:#fd7645;border-radius:50%;width:8px;height:8px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(52px,6.8vw,101px)/1.08 var(--serif);letter-spacing:-.058em;margin:11px 0}
+.hero p{font-size:clamp(15px,1.2vw,18px);line-height:1.55;max-width:min(420px,42%);color:#e1eee8;text-wrap:balance}
+.buttons{justify-content:flex-start;gap:12px;margin-top:28px}
+.btn{border-radius:9px;padding:12px 20px;font-size:14px;font-weight:600;line-height:1.5;background:var(--ink);color:white;display:inline-flex;align-items:center;justify-content:center;gap:13px}
+.btn:hover{background:#ce582c;color:white}
+.hero .btn{background:#fff9e9;color:#123630}
+.hero .btn:hover{background:#f8d9b2}
+.hero .ghost{border:1px solid #bcd9d492;color:#fffef1;background:#072a2580;padding:11px 19px}
+.hero .ghost:hover{background:#123e38}
+.section-head{margin:42px 0 21px;align-items:baseline}
+h2{font:normal clamp(30px,3vw,42px)/1.1 var(--serif);letter-spacing:-.037em}
+:lang(zh-CN) h2{font-weight:600;letter-spacing:.02em}
+.status{color:var(--secondary);letter-spacing:.55px;font-size:11px}
+.more,.action{color:var(--action);font-weight:560;font-size:14px}
+.more:hover,.action:hover{text-decoration:underline;text-underline-offset:4px}
+#rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:29px 21px}
+.card{min-width:0}
+.thumb{position:relative;display:block;overflow:hidden;border-radius:11px;background:#082627;aspect-ratio:96/55}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.play,.num{position:absolute;display:grid;place-items:center;color:#fff;font-size:11px;border-radius:32px;letter-spacing:.6px}
+.num{left:12px;top:12px;background:#081d21ae;min-width:31px;padding:4px 9px;border:1px solid #ffffff45}
+.play{bottom:12px;right:12px;background:#fffdf1;width:32px;height:32px;color:#102a28;font-size:13px;padding-left:2px}
+.card:hover .thumb img{transform:scale(1.045)}
+.card:hover .play{color:white;background:#c44720}
+.desc{margin:12px 0 3px;gap:10px;flex-wrap:wrap}
+.desc h3{font-size:19px;line-height:1.32;font-weight:620;letter-spacing:-.035em}
+.desc button{font-size:13px;color:var(--action);min-height:28px}
+.card p{color:var(--secondary);font-size:14px;line-height:1.5;text-wrap:pretty}
+.projects{border-top:1px solid var(--line);margin-top:46px}
+.projects .section-head{margin-top:34px}
+#links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.project{border:1px solid var(--line);padding:22px 24px;border-radius:13px;display:flex;flex-direction:column;gap:8px;background:#fffef980}
+.project h3{font-size:21px;letter-spacing:-.03em;text-wrap:balance}
+.project .status{color:#755537}
+.project p{font-size:15px;color:var(--secondary);margin-bottom:6px;max-width:39ch}
+.project .row{margin-top:auto;justify-content:flex-start;flex-wrap:wrap;gap:6px 18px}
+.end{margin:22px 0 46px;flex-wrap:wrap;justify-content:flex-start;gap:10px 28px}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:13px;color:var(--secondary);flex-wrap:wrap}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;padding:0;max-width:min(580px,93vw);width:100%;max-height:91dvh;border-radius:17px;background:var(--paper);color:inherit}
+dialog::backdrop{background:rgba(4,21,18,.62)}
+dialog .inner{padding:clamp(20px,4vw,32px)}
+#close{font-size:26px;line-height:32px;min-width:36px}
+dialog h2{margin:8px 0}
+dialog .buttons{margin:21px 0;flex-wrap:wrap}
+dialog h3{font-size:16px}
+dialog p{font-size:15px;color:#394f49;margin:6px 0 13px}
+dialog .row{gap:6px}
+dialog .row:first-child{margin-bottom:12px}
+#source,#file{font-size:14px}
+#frames{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;font-size:12px}
+#frames img{border-radius:7px;width:100%;display:block;margin:0 0 5px}
+#credit{margin:16px 0 0;font-size:12px}
+@media(max-width:1070px){
+ #rail{gap:27px 17px}.desc{gap:4px}.desc h3{font-size:17px}.desc button{font-size:12px}
+ .project{padding:18px}
+}
+@media(max-width:940px){
+ #rail{grid-template-columns:repeat(2,minmax(0,1fr))}.desc h3{font-size:20px}.desc button{font-size:14px}
+ #links{grid-template-columns:1fr}.project p{max-width:none}.project{padding:20px}
+ .brand{font-size:23px}nav,.tools{gap:15px;font-size:13px}
+ .hero p{max-width:50%}.hero:after{background:linear-gradient(90deg,#092a26 0% 29%,#092a26cd 42%,#092a2622 74%)}
+}
+@media(max-width:760px){
+ header{height:auto;flex-wrap:wrap;gap:12px;padding:17px 0}nav{order:3;width:100%;justify-content:flex-start;gap:19px}
+ .tools{gap:15px}#lang{padding:5px 12px}
+ .hero{padding:32px 6%}.hero:before{left:12%;background-position:60% center}
+ .hero:after{background:linear-gradient(90deg,#092a26 9%,#092a26c9 35%,#092a260c 90%)}
+ .hero p{max-width:58%}h1{font-size:51px}.buttons{margin-top:18px;gap:10px}
+ .btn,.hero .ghost{padding:10px 12px;font-size:13px;gap:8px}
+ .section-head{margin:30px 0 16px}.status{font-size:10px}.projects{margin-top:34px}
+}
+@media(max-width:570px){
+ nav{gap:8px 16px;font-size:13px;justify-content:space-between}header{padding:14px 0}.brand{font-size:22px}.brand svg{width:25px}
+ .hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:346px;padding:150px 21px 24px;border-radius:12px}
+ .hero:before{inset:0 0 25%;background-position:50% 48%}
+ .hero:after{background:linear-gradient(0deg,#092a26 0% 26%,#092a26ed 35%,#092a2677 55%,transparent 71%)}
+ h1{font-size:clamp(38px,11vw,54px);margin:7px 0 8px}
+ .hero p{max-width:100%;font-size:14px}.hero .eyebrow{font-size:10px;letter-spacing:1.2px}
+ .hero .buttons{margin-top:16px;gap:8px}.btn,.hero .ghost{font-size:13px;gap:6px;min-height:42px}
+ #rail{gap:22px 13px}.card p{font-size:13px}.desc{align-items:flex-start;margin:8px 0 2px;flex-direction:column;gap:1px}
+ .desc h3{font-size:17px}.desc button{font-size:13px;min-height:29px;margin-bottom:-5px}
+ .card{display:flex;flex-direction:column}.desc{display:contents}.card h3{margin:9px 0 4px}.card p{order:2}.card button{order:3;text-align:left;margin-top:auto;min-height:34px}
+ .play{width:24px;height:24px;right:6px;bottom:6px;font-size:10px}.num{top:6px;left:6px;padding:2px 5px;font-size:10px;min-width:24px}
+ .thumb{border-radius:8px}.section-head{gap:10px}h2{font-size:27px}.status{letter-spacing:0}.section-head .more{font-size:13px}
+ .project h3{font-size:19px}footer{gap:8px}
+}
+@media(max-width:385px){
+ .hero{padding:132px 15px 21px;min-height:310px}.hero .btn{padding:10px 9px;font-size:12px}
+ .tools{gap:10px}#gh{font-size:12px}nav{font-size:12px;gap:6px}.brand{font-size:20px}
+ .section-head .status{font-size:10px;max-width:124px;text-align:right}.desc h3{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.thumb img{transition:none}.card:hover .thumb img{transform:none}}
 </style>
 <header>
-<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="bloom"></g></svg>Astra Studies</a>
-<nav><a href="compare.html" id="ab">A/B</a><a href="radar.html" id="radar">X Index ↗</a><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra" id="gh">GitHub ↗</a><button class="lang"></button></nav>
+ <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="bloom"></g></svg>Astra Studies</a>
+ <nav><a id="collection" href="#gallery"></a><a id="radar"></a><a id="stories"></a><a id="notebook"></a></nav>
+ <div class="tools"><a id="gh" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a><button id="lang"></button></div>
 </header>
 <main>
-<div class="kicker"><span id="edition"></span><span id="count"></span></div>
-<div class="hero">
-<a class="poster"><img fetchpriority="high" alt=""><span class="jump">↗</span></a>
-<article aria-live="polite">
-<div class="eyebrow" id="tag"></div>
-<h1></h1><p id="lead"></p>
-<div class="actions"><a class="primary"></a><a class="secondary" download></a></div>
-<div id="file"></div>
-</article></div>
-<div id="rail"></div>
-<section>
-<div><div class="row"><h2 id="remix"></h2><button class="pill" id="copy"></button></div><p id="prompt"></p><a class="textlink" id="source"></a></div>
-<div><h2 id="test"></h2><p id="check"></p><div id="frames"></div><p><a id="challenge" class="textlink"></a></p></div>
-</section>
-<footer><span id="credit"></span><a id="notebook" class="textlink"></a><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a></footer>
+ <section class="hero">
+  <div class="eyebrow">GPT-6.3 Astra</div>
+  <h1>Astra Studies</h1>
+  <p id="intro"></p>
+  <div class="buttons"><a class="btn" id="explore" href="#gallery"></a><a class="btn ghost" id="replies"></a></div>
+ </section>
+ <section id="gallery">
+  <div class="section-head"><h2 id="original"></h2><span class="status" id="offline"></span></div>
+  <div id="rail"></div>
+ </section>
+ <section class="projects">
+  <div class="section-head"><h2 id="picks"></h2><a class="more" id="more"></a></div>
+  <div id="links"></div>
+  <div class="end"><a class="more" id="saves"></a><a class="more" id="direct"></a><a class="more" id="allReplies"></a></div>
+ </section>
 </main>
+<footer><span id="about"></span><a id="sources"></a></footer>
+<dialog aria-labelledby="name"><div class="inner">
+ <div class="row"><span id="tag" class="status"></span><button id="close">×</button></div>
+ <h2 id="name"></h2><p id="lead"></p>
+ <div class="buttons"><a class="primary btn"></a><a class="action" id="file" download></a><a class="action" id="source"></a></div>
+ <div class="row"><h3 id="remix"></h3><button class="action" id="copy"></button></div>
+ <p id="prompt"></p><h3 id="test"></h3><p id="check"></p><div id="frames"></div>
+ <p id="credit"></p>
+</div></dialog>
 <script>
-const studies=/*CATALOG*/;
-const $=s=>document.querySelector(s),url=new URL(location.href);
-let zh=(url.searchParams.get('lang')||navigator.language).startsWith('zh');
-const L=(a,b)=>zh?b:a, text=(s,a,b)=>$(s).textContent=L(a,b);
-let current=Math.max(0,studies.findIndex(c=>c.id===url.hash.slice(1)));
-const gh='https://github.com/qiushi-dev/awesome-gpt-6.3-astra';
-for(let j=0;j<12;j++)$('#bloom').innerHTML+='<ellipse cx="16" cy="8.9" rx="2.1" ry="7.2" transform="rotate('+j*30+' 16 16)"/>';
-function show(i){
-  current=i;const cfg=studies[i],id=cfg.id,base='play/'+id+'.html',play=base+'?lang='+L('en','zh');
-  document.documentElement.lang=L('en','zh-CN');
-  text('.lang','中文','English');
-  text('#edition','GPT-6.3 Astra / Playable studies','GPT-6.3 Astra / 原创互动实验');
-  $('#count').textContent=cfg.number+' / 07';
-  $('#ab').href='compare.html?lang='+L('en','zh');text('#radar','X Index ↗','X 作品库 ↗');$('#radar').href='radar.html?lang='+L('en','zh');
-  text('#challenge','Try a blind A/B test →','做一次盲测，找出不同 →')
-  $('#challenge').href='compare.html?scene='+id+'&lang='+L('en','zh');
-  text('#tag',...cfg.tag);text('h1',...cfg.name);text('#lead',...cfg.lead);
-  text('.primary','Play now ↗','立即体验 ↗');text('.secondary','HTML ↓','下载 HTML ↓');
-  text('#file','One file · Runs offline · No sign-in','单文件 · 支持离线 · 无需登录');
-  $('.primary').href=$('.poster').href=play;$('.secondary').href=base;
-  $('.poster img').src='assets/'+id+'-0.jpg';$('.poster img').alt=cfg.detail[+zh];
-  text('#remix','Rebuild prompt','复现提示词');text('#copy','Copy','复制');
-  text('#source','Inspect the source ↗','查看源码 ↗');$('#source').href=gh+'/blob/main/src/'+id+'.js';
-  text('#test','Try this check','验证一下');text('#check',...cfg.check);text('#prompt',...cfg.prompt);
-  text('#notebook','Replay notebook ↗','复现实验簿 ↗');$('#notebook').href='checks.html?lang='+L('en','zh')
-  text('#credit','Independent project · Made with Codex · Briefs for reconstruction, not generation logs.','独立项目 · 使用 Codex 制作 · 提示词用于重建，不代表原始对话。');
-  $('#rail').replaceChildren();$('#frames').replaceChildren();
-  studies.forEach((s,k)=>{
-    const b=document.createElement('button');
-    b.innerHTML='<img src="assets/'+s.id+'-0.jpg" alt=""><span class="name"><small>'+s.number+' / '+s.tag[+zh]+'</small>'+s.name[+zh]+'</span>';
-    b.setAttribute('aria-pressed',i===k);
-    b.onclick=()=>{location.hash=s.id;if(innerWidth<761)window.scrollTo(0,0)};
-    $('#rail').append(b);
-    const a=document.createElement('a');
-    a.href=play+'&seed=6301&v='+cfg.start+'&m='+k+'&t='+[[5.1,40,18],[3.35,7,14],[1,7,12]][i][k]+(i===2?'&trace=1':'');
-    a.innerHTML='<img alt="" src="assets/'+id+'-'+k+'.jpg">'+cfg.modes[k][+zh]+' ↗';
-    $('#frames').append(a)
-  })
-  const lab=document.createElement('a')
-  lab.href='play/echo.html?lang='+L('en','zh')
-  lab.innerHTML='<img src="assets/echo-0.jpg" alt=""><span class="name"><small>04 / '+L('Acoustics','声音实验')+'</small>'+L('Echo Height','听见弹跳')+'&nbsp;↗</span>'
-  const pool=document.createElement('a')
-  pool.href='play/pool.html?lang='+L('en','zh')
-  pool.innerHTML='<img src="assets/pool-0.jpg" alt=""><span class="name"><small>05 / '+L('Optics','光学实验')+'</small>'+L('Lightwell','一池碎光')+'&nbsp;↗</span>'
-  const sand=document.createElement('a')
-  sand.href='play/sand.html?lang='+L('en','zh')
-  sand.innerHTML='<img src="assets/sand-0.jpg" alt=""><span class="name"><small>06 / '+L('Granular flow','颗粒运动')+'</small>'+L('Starfall','星砂漏')+'&nbsp;↗</span>'
-  const line=document.createElement('a')
-  line.href='play/line.html?lang='+L('en','zh')
-  line.innerHTML='<img src="assets/line-0.jpg" alt=""><span class="name"><small>07 / '+L('Sampling','时间采样')+'</small>'+L('Chalk','一线之差')+'&nbsp;↗</span>'
-  $('#rail').append(lab,pool,sand,line)
+const studies=/*CATALOG*/,picks=/*FEATURED*/
+const $=s=>document.querySelector(s),dialog=$('dialog'),gh=$('#gh').href
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
+const L=(a,b)=>zh?b:a,put=(s,...t)=>$(s).textContent=L(...t)
+const url=(page,args='')=>page+'?lang='+L('en','zh')+args
+const el=(tag,cls='',text='')=>{const node=document.createElement(tag);node.className=cls;node.textContent=text;return node}
+const anchor=(text,href,cls='')=>Object.assign(el('a',cls,text),{href})
+const fill=(s,en,cn,href)=>{put(s,en,cn);$(s).href=href}
+for(let j=0;j<12;j++)$('#bloom').innerHTML+='<ellipse cx="16" cy="8.9" rx="2.1" ry="7.2" transform="rotate('+j*30+' 16 16)"/>'
+const replyLink=()=>url('radar.html','&pick=all&only=reply&sort=saves')
+function paint(){
+ document.documentElement.lang=L('en','zh-CN')
+ document.title=L('Astra Studies · Play and rebuild','Astra Studies · 互动作品与复现')
+ put('#lang','中文','English')
+ put('#collection','Gallery','互动作品')
+ fill('#radar','X index','X 作品库',url('radar.html'))
+ fill('#stories','Stories','创作手记',url('paths.html'))
+ fill('#notebook','Notebook','复现实验簿',url('checks.html'))
+ put('#intro','Play seven original studies. Follow the work on X back to its prompts and code.','试玩七个原创实验，沿着 X 上的作品找到作者公开的提示词和源码。')
+ put('#explore','Gallery ↓','浏览作品 ↓')
+ fill('#replies','Prompts in replies ↗','评论区提示词 ↗',replyLink())
+ put('#original','The gallery','互动作品')
+ put('#offline','7 studies + a blind test','7 个实验 + 1 组盲测')
+ $('#rail').replaceChildren()
+ for(const c of studies){
+  const card=el('article','card'),title=L(...c.name),play=url(c.page)
+  const tile=anchor('',play,'thumb'),img=el('img'),go=L('Play ','体验')+title
+  tile.setAttribute('aria-label',go);img.alt='';img.src='assets/gallery/'+c.id+'.jpg'
+  tile.append(img,el('span','num',c.number),el('span','play','▶'))
+  const row=el('div','desc'),titleNode=el('h3'),details=el('button','',L('Brief + code','提示词与源码'))
+  details.onclick=()=>{location.hash=c.id}
+  details.setAttribute('aria-label',title+' · '+details.textContent);details.setAttribute('aria-haspopup','dialog')
+  titleNode.append(anchor(title,play));row.append(titleNode,details)
+  card.append(tile,row,el('p','',L(...c.line)));$('#rail').append(card)
+ }
+ put('#picks','From the creators','作者公开的材料')
+ fill('#more','X index →','全部作品 →',url('radar.html'))
+ $('#links').replaceChildren()
+ for(const p of picks){
+  const box=el('article','project'),row=el('div','row'),code=p.reply.kind==='source'
+  row.append(anchor(L('Original ↗','看原帖 ↗'),p.url,'action'),anchor(code?L('Code reply ↗','源码回复 ↗'):L('Prompt ↗','提示词回复 ↗'),p.reply.url,'action'))
+  if(code)row.append(anchor(L('GitHub ↗','固定版源码 ↗'),p.source,'action'))
+  box.append(el('span','status','@'+p.by),el('h3','',L(...p.title).split(' · ')[0]),el('p','',L(...p.reply.note)),row)
+  $('#links').append(box)
+ }
+ fill('#saves','Most bookmarked →','高收藏 →',url('radar.html','&pick=saves&sort=saves'))
+ fill('#direct','Demos in posts →','原帖体验链接 →',url('radar.html','&pick=all&only=direct'))
+ fill('#allReplies','All prompts in replies →','更多评论区提示词 →',replyLink())
+ put('#about','Independent collection · Built with Codex · Seven offline studies and a blind test.','独立社区项目 · 使用 Codex 制作 · 原创实验与盲测均可下载离线体验。')
+ fill('#sources','Sources and method ↗','来源与方法 ↗',gh+'/blob/main/notes/index.md')
 }
-$('.lang').onclick=()=>{zh=!zh;const u=new URL(location.href);u.searchParams.set('lang',L('en','zh'));history.replaceState({},'',u);show(current)};
+function details(){
+ const c=studies.find(x=>x.id===location.hash.slice(1))
+ if(!c){dialog.close();return}
+ $('#close').setAttribute('aria-label',L('Close','关闭'))
+ $('#tag').textContent=c.number+' / '+L(...c.tag)
+ put('#name',...c.name);put('#lead',...c.line);put('#remix','Rebuild prompt','复现提示词');put('#copy','Copy','复制')
+ put('#prompt',...c.prompt);put('#test','What to check','如何验证');put('#check',...c.check)
+ fill('.primary','Play ↗','立即体验 ↗',url(c.page));fill('#source','Source ↗','查看源码 ↗',gh+'/blob/main/'+c.source)
+ fill('#file','Offline HTML ↓','下载 HTML ↓',c.page)
+ put('#credit','Written for reconstruction. The original generation dialogue is separate.','这段提示词根据成品整理，供重新实现时参考。')
+ $('#frames').replaceChildren()
+ c.frames.forEach((f,i)=>{
+  const a=anchor(L(...f.name)+' ↗',url(c.page,f.query)),img=el('img')
+  img.src='assets/'+c.id+'-'+i+'.jpg';img.alt='';a.prepend(img);$('#frames').append(a)
+ })
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+}
+$('#lang').onclick=()=>{
+ zh=!zh
+ const u=new URL(location.href);u.searchParams.set('lang',L('en','zh'));history.replaceState({},'',u)
+ paint();details()
+}
 $('#copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText($('#prompt').textContent);text('#copy','Copied ✓','已复制 ✓')}
-  catch{const s=getSelection();s.selectAllChildren($('#prompt'));text('#copy','Selected','已选中')}
-};
-window.onhashchange=()=>show(Math.max(0,studies.findIndex(c=>c.id===location.hash.slice(1))));
-show(current)
+ try{await navigator.clipboard.writeText($('#prompt').textContent);put('#copy','Copied ✓','已复制 ✓')}
+ catch{getSelection().selectAllChildren($('#prompt'));put('#copy','Selected','已选中')}
+}
+$('#close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+dialog.onclose=()=>{
+ if(studies.some(c=>'#'+c.id===location.hash)){
+  const u=new URL(location.href);u.hash='gallery';history.replaceState({},'',u)
+ }
+}
+window.onhashchange=details
+paint();details()
 </script>
 </html>

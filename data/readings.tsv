@@ -7,6 +7,7 @@ id	by	topic	kind	source	read	en	zh
 2131471559281820081	DanDr1s	compare	discussion	https://www.waytoagi.com/kb/columns/gpt-6-3-astra-x-2026-12	2026-12-14T01:53:14Z	A critical take on launch comparisons	对发布初期模型对比的质疑
 2131473765905363080	arena	compare	discussion	https://www.waytoagi.com/kb/columns/gpt-6-3-astra-x-2026-12	2026-12-14T01:53:05Z	The Arena team on frontend evaluation results	Arena 团队讨论前端开发评测
 2131482311401013591	Avenoxai	3d	case	https://claude-motion.com/ja/gpt-6-3-videos	2026-12-14T01:53:54Z	A Turkish creator’s Three.js test at xHigh	土耳其语作者用 xHigh 档测试 Three.js
+2131483885548797987	0x0SojalSec	av	case	https://github.com/LPJXLOVE/awesome-gpt-astra-6-3/blob/1af671b05138e3fa2fc90f5e02ac35d594a207a4/collections/gpt-6.3-astra.json	2026-12-14T04:13:26Z	An animated cycling pelican	鹈鹕骑车动画
 2131484349023334851	GMIDave	more	case	https://slash-digital.io/insights/gpt-6-3-astra/	2026-12-14T01:52:41Z	An eighteen-minute build reported by GMIDave	GMIDave 展示的十八分钟制作结果
 2131489177648947563	AndrewOnXYZ	3d	case	https://claude-motion.com/ja/gpt-6-3-videos	2026-12-14T01:53:58Z	Aerial chase sequence · a creator compares two versions	空中追逐片段与前一版模型对比
 2131492670165950751	cognition	engineering	discussion	https://www.waytoagi.com/kb/columns/gpt-6-3-astra-x-2026-12	2026-12-14T01:53:07Z	Cognition reports results on FrontierCode	Cognition 分享 FrontierCode 评测结果
@@ -54,7 +55,9 @@ id	by	topic	kind	source	read	en	zh
 2131765725157003690	kimmonismus	games	discussion	https://followatlas.ai/zh/discover/2026-12-12	2026-12-14T01:56:02Z	How creative tools could change game design	创作工具可能怎样改变游戏设计
 2131817569862734277	bindureddy	compare	discussion	https://followatlas.ai/zh/discover/2026-12-13	2026-12-14T01:55:37Z	A developer’s comparison of speed and browser use	开发者关于速度和浏览器使用的比较
 2131849710688477331	maheshkonchada2	games	discussion	https://aigamehot.com/items/qnkqlo062dmvm89s1m1bwk7cu	2026-12-14T02:55:29Z	A tour of launch-week browser games and 3D scenes	发布周网页游戏与三维场景整理
+2131894288191504481	petergostev	av	case	https://github.com/victordeanai/gpt-6.3-showcase-player/blob/6a80a50e7f748c19042589ea078f6777f7a330f2/data/showcases.json	2026-12-14T04:13:29Z	Another thirteen C++ films with a linked production note	另十三部 C++ 短片及制作说明
 2131942978138554460	flowersslop	agents	case	https://agihunt.info/en/p/1a26d4bc043bfef7574ae7c2b39	2026-12-14T02:55:30Z	A robotics task revisited after two failed attempts	两次失败后的机器人任务复试
+2131968424393982455	bencongyyds	av	case	https://github.com/LPJXLOVE/awesome-gpt-astra-6-3/blob/1af671b05138e3fa2fc90f5e02ac35d594a207a4/collections/gpt-6.3-astra.json	2026-12-14T04:13:26Z	Letting the model direct a 15-second short	让模型自己构思 15 秒短片
 2132000510773432730	op7418	av	discussion	https://followatlas.ai/zh/discover/2026-12-13	2026-12-14T01:55:37Z	A disputed audio inference experiment with later updates	声音推断实验与随后的复核争议
 2132013465883787667	op7418	av	case	https://followatlas.ai/zh/discover/2026-12-13	2026-12-14T01:55:31Z	Testing lip reading with quiet and silent clips	用极低音量和无声视频对照测试读唇
 2132027059912536334	op7418	av	discussion	https://followatlas.ai/zh/discover/2026-12-13	2026-12-14T01:55:48Z	A second attempt did not reproduce the audio result	另一轮尝试未能复现声音推断结果
@@ -63,12 +66,20 @@ id	by	topic	kind	source	read	en	zh
 2132052702209425580	Khazix0918	3d	case	https://xworkmind.com/zh-CN/rankings/daily/2026-12-13	2026-12-14T01:55:02Z	Yuanmingyuan · comparing a rendered still with a photograph	圆明园复建 · 对照渲染静帧与实拍
 2132081566054773164	op7418	3d	case	https://followatlas.ai/zh/discover/2026-12-13	2026-12-14T01:55:44Z	Exploring frame rate in a large virtual world	大场景高速飞行的流畅度观察
 2132105188437803516	XinWEN2001	3d	case	https://github.com/mofa-si/awesome-gpt-6-3-astra-videos/blob/ee4e1ffce3b3fdf2b8c9f2f5bd665483fb327f6f/data/collection.json	2026-12-14T02:55:37Z	An autumn visit to Yuanmingyuan imagined in 1860	想象 1860 年秋天的圆明园
+2132143723442258070	TanLuAI	av	case	https://xworkmind.com/zh-CN/rankings/daily/2026-12-14	2026-12-14T04:13:30Z	An ensemble short made with Blender and HappyWan	用 Blender 和 HappyWan 制作多角色短片
 2132163133418639699	CharlieZhongQi	av	case	https://github.com/mofa-si/awesome-gpt-6-3-astra-videos/blob/ee4e1ffce3b3fdf2b8c9f2f5bd665483fb327f6f/data/collection.json	2026-12-14T02:55:32Z	A video essay on biological and artificial intelligence	生物智能与人工智能发展历程的解说片
 2132225510705082457	MatoToushi	av	case	https://github.com/mofa-si/awesome-gpt-6-3-astra-videos/blob/ee4e1ffce3b3fdf2b8c9f2f5bd665483fb327f6f/data/collection.json	2026-12-14T02:55:37Z	A chain-reaction machine for Christmas	圣诞节主题连锁机关动画
+2132229301802295714	atareh	av	case	https://github.com/victordeanai/gpt-6.3-showcase-player/blob/6a80a50e7f748c19042589ea078f6777f7a330f2/data/showcases.json	2026-12-14T04:13:28Z	An engine noise experiment with sound alone	只用一段引擎声音做识别实验
+2132238660703842669	simonw	av	discussion	https://followatlas.ai/zh/discover/2026-12-14	2026-12-14T04:13:13Z	A review of video creation and 3D modeling	关于视频制作与三维建模的体验记录
 2132243711530803411	0xaneri	3d	case	https://github.com/mofa-si/awesome-gpt-6-3-astra-videos/blob/ee4e1ffce3b3fdf2b8c9f2f5bd665483fb327f6f/data/collection.json	2026-12-14T02:55:34Z	A tour inside a historical Taj Mahal reconstruction	泰姬陵历史场景的室内漫游
 2132255781105946850	vib3coded	compare	case	https://github.com/mofa-si/awesome-gpt-6-3-astra-videos/blob/ee4e1ffce3b3fdf2b8c9f2f5bd665483fb327f6f/data/collection.json	2026-12-14T02:55:34Z	Two models, one brief for a neon ship in a bottle	霓虹瓶中船 · 两款模型的同题对照
+2132261867829821913	Khazix0918	av	case	https://xworkmind.com/zh-CN/rankings/daily/2026-12-14	2026-12-14T04:13:06Z	A long continuous shot following a space elevator	跟随太空电梯上升的长镜头
 2132270443876778172	javpixel_art	games	case	https://github.com/mofa-si/awesome-gpt-6-3-astra-videos/blob/ee4e1ffce3b3fdf2b8c9f2f5bd665483fb327f6f/data/collection.json	2026-12-14T02:55:38Z	Training · a Three.js football exercise in the browser	Training · 在浏览器中进行 Three.js 足球训练
 2132272397546090508	VFXCentral	3d	case	https://github.com/mofa-si/awesome-gpt-6-3-astra-videos/blob/ee4e1ffce3b3fdf2b8c9f2f5bd665483fb327f6f/data/collection.json	2026-12-14T02:55:35Z	Iterating on a Blender scene with style references	用风格参考图反复调整 Blender 场景
 2132275712455540912	Khazix0918	3d	case	https://github.com/mofa-si/awesome-gpt-6-3-astra-videos/blob/ee4e1ffce3b3fdf2b8c9f2f5bd665483fb327f6f/data/collection.json	2026-12-14T02:55:31Z	Yuanmingyuan · a reconstruction from ruins to working fountains	圆明园 · 从遗址到喷泉重现的复原短片
 2132279165873512905	Faedriel	3d	case	https://github.com/mofa-si/awesome-gpt-6-3-astra-videos/blob/ee4e1ffce3b3fdf2b8c9f2f5bd665483fb327f6f/data/collection.json	2026-12-14T02:55:35Z	A character follows butterflies through an Unreal Engine world	角色跟随蝴蝶探索虚幻引擎场景
 2132283582483996773	Khazix0918	3d	case	https://github.com/mofa-si/awesome-gpt-6-3-astra-videos/blob/ee4e1ffce3b3fdf2b8c9f2f5bd665483fb327f6f/data/collection.json	2026-12-14T02:55:32Z	Along the River · a minute in the streets of Bianjing	清明上河图 · 北宋汴京街头的一分钟
+2132286488104566805	dotey	games	discussion	https://xworkmind.com/zh-CN/rankings/daily/2026-12-14	2026-12-14T04:13:12Z	Questioning a five-minute game build claim	讨论五分钟游戏演示的可信度
+2132297449427632552	ai_for_success	games	discussion	https://followatlas.ai/zh/discover/2026-12-14	2026-12-14T04:13:20Z	Can a short game clip establish playability?	短视频能否证明游戏真的能玩？
+2132306489494925777	dotey	av	discussion	https://followatlas.ai/zh/discover/2026-12-14	2026-12-14T04:13:19Z	A listener questions an engine sound diagnosis	转述与讨论引擎声音诊断案例
+2132310765893759469	emollick	av	case	https://followatlas.ai/zh/discover/2026-12-14	2026-12-14T04:13:16Z	Annotating drone footage of a construction site	为工地航拍录像添加标注

@@ -1,0 +1,20 @@
+[
+  {"id":"scroll","name":["Jade Passage","青绿行舟","翡翠の舟"],"line":["Follow the red sail through layers of mist.","拖动群山，跟着朱帆穿过晨雾。","霧の中で赤い帆を追う。"]},
+  {"id":"phase","name":["Phase Garden","相位花园","位相の庭"],"line":["Listen for the moment 18 pendulums meet.","听十八枚摆锤在第六十秒重逢。","18 個の振り子の音を聴く。"]},
+  {"id":"drift","name":["Ghost Current","潜流","見えない潮流"],"line":["Find the manta ray before the water stops.","水流停下前，你能看见蝠鲼吗？","動きだけでマンタを探す。"]},
+  {"id":"echo","name":["Echo Height","听见弹跳","音で測る高さ"],"line":["Guess a ball’s height from its sound alone.","闭上眼，只凭落地声猜反弹高度。","音から跳ねた高さを測る。"],
+   "tag":["Acoustics","声音实验"],"prompt":["Build an offline sound experiment. Synthesize the impacts of a bouncing ball, detect the impact times from the waveform alone, then reconstruct the height between bounces. Add adjustable sensitivity, a hidden reference curve, local WAV import and CSV export. Never upload a recording.","做一个离线声音实验。合成小球落地声，仅从波形识别碰撞时间，计算相邻两次碰撞间的反弹高度。提供灵敏度调节、可隐藏的参考曲线、本地 WAV 导入和 CSV 导出。录音只在浏览器中处理。"],
+   "check":["Listen once with the reference hidden. Increase the threshold until an impact disappears, then reveal the reference. Which arc became unreliable?","隐藏真值听一遍。逐渐提高阈值，直到一次撞击消失。打开真值，看看哪一段高度估计出了偏差。"]},
+  {"id":"pool","name":["Lightwell","一池碎光","光の水庭"],"line":["Drop a ripple over a mosaic floor.","在马赛克池底投下一圈光纹。","波紋と光の行方を追う。"],
+   "tag":["Optics","光学实验"],"prompt":["Render a shallow mosaic pool in a single offline HTML page. Refract a uniform grid of rays through ripples and accumulate flux in the cells on the floor. Let a tap add a drop, allow the water depth to vary, and show a light-only view with the mean intensity.","用单文件 HTML 画一座马赛克浅池。对均匀入射光线计算水波折射，在池底网格累计光通量。点击投下一滴水，提供水深控制和只显示光照的视图，同时显示池底平均光强。"],
+   "check":["Pause and hide the mosaic. Set depth to zero, then increase it. The bright lines should return while the mean stays close to 1.","暂停并隐藏马赛克。先把水深归零，再慢慢增加。光纹应再次聚集，平均光强保持在 1 附近。"]},
+  {"id":"sand","name":["Starfall","星砂漏","星の砂時計"],"line":["Track one grain through two inversions.","翻转两次，追踪同一粒星砂。","一粒の砂を追い続ける。"],
+   "tag":["Granular flow","颗粒运动"],"prompt":["Create an offline brass hourglass with 960 individually tracked grains. Advance the simulation in fixed steps. Make it possible to invert the glass mid-flow, select one grain, scrub back and choose a different inversion time. Include a running particle count and a replay URL.","制作一只离线黄铜沙漏，为 960 粒砂分别编号，按固定步长推进模拟。允许流动中翻转、点选一粒、倒回并选择新的翻转时刻。实时统计粒数，提供可回放的链接。"],
+   "check":["Invert twice with sand still in the neck. Add the upper, lower and neck counts. Do they still total 960?","趁瓶颈里还有砂时翻转两次。把上腔、下腔和瓶颈的数字相加，总数是否仍为 960？"]},
+  {"id":"line","name":["Chalk","一线之差","ラインの判定"],"line":["Call the shot. Then change the frame rate.","先判压线与否，再换帧率看回放。","判定後にフレームレートを変える。"],
+   "tag":["Time sampling","时间采样"],"prompt":["Build a slow-motion line-call experiment on clay. Compute the true impact from a continuous trajectory and sample it at 24, 120 and 240 fps. Ask for a call before showing the answer. Include frame stepping, a millimetre adjustment and a replay link.","在红土球场做慢动作压线实验。用连续轨迹计算真实触地位置，分别以 24、120、240 帧每秒采样。先让玩家判球，再揭晓落点。支持逐帧、毫米级微调和分享回放。"],
+   "check":["Compare the nearest frame at each rate without moving the landing point. The actual line call must stay fixed even when the visible gap changes.","固定落点，对比三种帧率下最接近触地的画面。可见间隙可能改变，真实判定应保持不变。"]},
+  {"id":"compare","name":["Blind A/B","互动盲测","ブラインド比較"],"line":["Spot the missing rule in three pairs.","对照三组画面，找出缺失的规则。","三つのペアで違いを探す。"],
+   "tag":["Three comparisons","三组对照"],"prompt":["Make a blind test from three pairs of animated scenes. Keep the seed, clock and viewport equal on both sides. Remove just one cue in each pair, randomize the sides locally and reveal the changed rule after the viewer chooses.","将三组动画做成盲测。两边使用相同的种子、时钟和视口，每组只去掉一个线索。左右顺序在本地随机打乱，等观众做出选择，再揭晓被移除的规则。"],
+   "check":["Watch the near and far slopes as they move. On which side do they travel at the same speed? Decide before revealing the rule.","留意近坡和远山的移动。哪一边的速度相同？先做选择，再看答案。"]}
+]

@@ -78,14 +78,45 @@ input{grid-column:1/-1}select{width:100%;padding:9px;font-size:13px}.tab{font-si
 @media(max-width:520px){#variation{padding:16px}#variation h2{font-size:19px}#variation p{font-size:14px}}
 .stories{font-weight:600;color:var(--leaf);display:inline-block;text-decoration:underline;text-underline-offset:4px}
 .notice a{margin-left:6px}#coverage a{display:inline-block}
+
+.intro{padding:22px 0 13px}.intro .row{align-items:baseline}
+h1,:lang(zh) h1{font-size:clamp(36px,4vw,58px)}
+.stats{padding:17px 7px;margin-bottom:12px}.stats b{font-size:34px}
+.shortcuts{display:flex;align-items:center;gap:16px;font-size:13px}
+.shortcuts a{text-decoration:none}.shortcuts a:hover{text-decoration:underline}
+form{margin:16px 0 12px}
+.filter-row,#extra{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#extra{padding:12px 0 2px}#extra[hidden]{display:none}
+#more{color:var(--leaf);font-size:14px;font-weight:550;min-height:34px;padding:0 8px}
+.reply-note{font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 7px}
+.links a{white-space:nowrap}
+#coverage{margin-top:10px}
+@media(max-width:820px){
+ .intro{padding:15px 0 7px}.intro .row{display:flex;gap:5px 15px;align-items:baseline;flex-wrap:wrap}
+ h1,:lang(zh) h1{font-size:31px;margin:0}
+ .intro .kicker,#subtitle{display:none}.date{font-size:10px;margin:0;letter-spacing:.02em}
+ .stats{padding:11px 7px;gap:8px 0}.stats b{font-size:23px}.stats span{font-size:11px}.stats button{min-height:41px}
+ .stats [aria-pressed=true]::before{right:8%;width:5px;height:5px}
+ .shortcuts{font-size:12px}.summary{padding:8px 0}
+ form{margin:12px 0 8px;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+ #q{grid-column:1/4}#reset{grid-column:4;grid-row:1;padding:4px}
+ select{width:100%;min-width:0}#sort{grid-column:3/5}select,input{height:40px}
+ .tabs,#extra,.filter-row{gap:6px}.tab,#more{font-size:12px;padding:7px 8px}
+ .shelfbar{margin-top:10px!important;gap:6px 11px!important;padding:0!important}
+ .shelfbar #memory:empty{display:none}
+ #coverage,.shelfbar,#paste-title{font-size:12px}
+ .item{padding:14px 0}.links{row-gap:7px}
+}
+@media(max-width:380px){.tabs,.filter-row{gap:4px}.tab,#more{padding:7px 6px}}
 </style>
 <header><a id="home" class="brand" href="index.html"><i>✳</i> Astra Studies</a><nav><a id="gallery"></a><a id="github" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a><button class="pill" id="lang"></button></nav></header>
 <main>
 <div class="intro"><div class="kicker">GPT-6.3 Astra　 /　 X</div><div class="row"><h1></h1><div class="date"></div></div><p id="subtitle"></p></div>
 <div class="stats"></div>
-<p class="notice"></p>
+<div class="shortcuts"></div>
 <form><input id="q" type="search"><select id="language"></select><select id="topic"></select><select id="sort"></select><button id="reset" type="reset"></button></form>
-<div class="tabs"></div>
+<div class="filter-row"><div class="tabs"></div><button id="more" aria-expanded="false" aria-controls="extra"></button></div>
+<div id="extra" hidden></div>
 <p id="coverage" hidden></p>
 <div class="shelfbar">
 <button id="shelf" class="tab"></button><span id="memory"></span>
@@ -105,7 +136,7 @@ input{grid-column:1/-1}select{width:100%;padding:9px;font-size:13px}.tab{font-si
 <div class="grid head"></div>
 <div id="list"></div>
 <div class="pager"><button class="pill" id="prev"></button><span id="pages"></span><button class="pill" id="next"></button></div>
-<details><summary></summary><p id="method"></p><p id="source"></p><a class="underline" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/notes/index.md" id="about"></a></details>
+<details><summary></summary><p class="notice"></p><p id="method"></p><p id="source"></p><a class="underline" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/notes/index.md" id="about"></a></details>
 </main>
 <footer><a id="return"></a><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a></footer>
 <script type="application/json" id="db">__DATA__</script>
@@ -125,7 +156,7 @@ const groups={hot:r=>r.hits.length>0,likes:r=>r.likes>300,saves:r=>r.saves>300,r
 const worksheets=/*WORKSHEETS*/
 const routes=/*RELATED*/
 const storyLink=r=>'paths.html?lang='+T('en','zh')+'#'+routes[r.id]
-const features={direct:r=>!!r.direct?.demo,context:r=>r.context,prompt:r=>r.promptLink,crossed:r=>r.crossed,paired:r=>r.baseline,pinned:r=>!!r.revision,documented:r=>r.htmlAt,triple:r=>r.hits.length===3,shelf:r=>pinned.has(r.id),overlooked:r=>r.saves>300&&r.likes!=null&&r.likes<=300,notes:r=>r.note,demo:r=>r.demo,code:r=>r.code,brief:r=>r.briefSignal,quiet:r=>!r.hits.length,discussion:r=>r.kind==='discussion'}
+const features={reply:r=>r.authorReply?.kind==='prompt',direct:r=>!!r.direct?.demo,context:r=>r.context,prompt:r=>r.promptLink,crossed:r=>r.crossed,paired:r=>r.baseline,pinned:r=>!!r.revision,documented:r=>r.htmlAt,triple:r=>r.hits.length===3,shelf:r=>pinned.has(r.id),overlooked:r=>r.saves>300&&r.likes!=null&&r.likes<=300,notes:r=>r.note,demo:r=>r.demo,code:r=>r.code,brief:r=>r.briefSignal,quiet:r=>!r.hits.length,discussion:r=>r.kind==='discussion'}
 const names={M:['FxEmbed','FxEmbed'],X:['X · post','X · 原帖'],S:['X · search','X · 搜索'],F:['Flowith','Flowith'],E:['EvalCases ≈','EvalCases ≈'],W:['fengyiqicoder','fengyiqicoder']}
 const xurl=r=>'https://x.com/'+r.by+'/status/'+r.id
 const amount=24
@@ -199,11 +230,11 @@ function labels(){
   }
   const known=fmt(rows.filter(x=>x.saves!=null).length)+' / '+fmt(rows.length)
   set('.notice','Bookmarks available for '+known+' posts. A dash means unknown. Counts overlap. New = published within 24 hours of this snapshot.', '有收藏数据的帖子占 '+known+'。破折号表示暂缺，各组有重叠。「近 24 小时」以收录快照为准。')
-  const path=cell('a','stories',T('Follow a project from post to prompt →','从作品追到提示词，读创作手记 →'))
+  const path=cell('a','stories',T('Project stories ↗','创作手记 ↗'))
   path.href='paths.html?lang='+T('en','zh')
   const notebook=cell('a','stories',T('Replay notebook →','复现实验簿 →'))
   notebook.href='checks.html?lang='+T('en','zh')
-  $('.notice').append(' ',path,' ',notebook)
+  $('.shortcuts').replaceChildren(path,notebook)
   $('#q').placeholder=T('Search or paste an X link','搜索作者、标题、工具或粘贴 X 链接');$('#q').setAttribute('aria-label',$('#q').placeholder)
   options($('#language'),langs,$('#language').value||qs.get('language')||'all')
   $('#language').setAttribute('aria-label',T('Post language','帖子语言'))
@@ -217,18 +248,18 @@ function labels(){
   $('#topic').setAttribute('aria-label',T('Topic','类别'));$('#sort').setAttribute('aria-label',T('Sort by','排序'))
   set('#reset','Reset','重置');set('#export','Export links ↓','导出链接 ↓')
   set('#prev','← Previous','← 上一页');set('#next','Next →','下一页 →')
-  $('.tabs').replaceChildren()
-  const tabs={crossed:['Crossed a threshold','复查后达标'],triple:['All three','三项都达标'],overlooked:['High saves · ≤300 likes','高收藏低点赞'],notes:['Editor notes','有观察笔记'],demo:['Demo link','含体验链接'],direct:['Demo in post','正文里的体验链接'],code:['Repository','含仓库链接'],documented:['Demo + pinned repo','体验与固定版本'],prompt:['Prompt file','含提示词文件'],brief:['Prompt signal','提示词线索'],quiet:['Below thresholds','未达阈值'],discussion:['Commentary','讨论与转述']}
+  $('.tabs').replaceChildren();$('#extra').replaceChildren()
+  const tabs={reply:['Prompt replies','评论区提示词'],crossed:['Crossed a threshold','复查后达标'],triple:['All three','三项都达标'],overlooked:['High saves · ≤300 likes','高收藏低点赞'],notes:['Editor notes','有观察笔记'],demo:['Demos','体验'],direct:['Demo in post','正文里的体验链接'],code:['Code','源码'],documented:['Demo + pinned repo','体验与固定版本'],prompt:['Prompt file','含提示词文件'],brief:['Prompt signal','提示词线索'],quiet:['Below thresholds','未达阈值'],discussion:['Commentary','讨论与转述']}
   for(let [key,pair] of Object.entries(tabs)){
     let b=cell('button','tab',T(...pair));b.dataset.key=key
     b.onclick=()=>{
       feature=feature===key?'':key
-      if(feature==='overlooked'||feature==='triple'){selected='all';$('#sort').value='saves'}
+      if(feature==='reply'||feature==='overlooked'||feature==='triple'){selected='all';$('#sort').value='saves'}
       if((feature==='quiet'||feature==='direct'||feature==='documented'||feature==='prompt')&&selected!=='new')selected='all'
       if(feature==='crossed'){selected='all';$('#sort').value='at'}
       update()
     }
-    $('.tabs').append(b)
+    $(['reply','demo','code'].includes(key)?'.tabs':'#extra').append(b)
   }
   $('.head').replaceChildren(cell('span','',T('Creator / project','作者与作品')))
   for(let k of Object.keys(fields).slice(0,4)){
@@ -281,6 +312,11 @@ function expand(r){
     if(r.htmlAt)notes.append(cell('p','',T('Author-linked Pages URL returned HTML on ','仓库说明列出的 Pages 地址已返回 HTML，检查时间 ')+r.htmlAt.replace('T',' ')+T('. Gameplay and the deployed revision remain unverified.','。尚未验证实际交互或部署版本。')))
     else notes.append(cell('p','',T('The repository reference resolved at that time. We have not run this revision.','已核对仓库版本。尚未运行该版本。')))
   }
+  if(r.authorReply){
+    const a=r.authorReply,p=cell('p','')
+    p.append(link(a.kind==='prompt'?T('Author’s prompt reply','作者贴出提示词的回复'):T('Author’s code reply','作者贴出源码的回复'),a.url),' · '+T(...a.note))
+    notes.append(p,cell('p','',T('FxEmbed · thread checked ','FxEmbed · 核对回复关系 ')+a.threadRead+T(' · reply read ',' · 读取回复 ')+a.replyRead))
+  }
   if(r.promptLink){
     notes.append(cell('p','',T('MotionVideo community transcript. Compare it with the X post before reuse.','MotionVideo 社区整理的提示词。使用前请回到 X 原帖核对内容与授权。')))
     const practice=cell('p')
@@ -317,7 +353,10 @@ function render(){
   showVariation()
   const coverage=$('#coverage')
   coverage.hidden=!['crossed','paired'].includes(feature)
-  if(feature==='direct'){
+  if(feature==='reply'){
+    coverage.hidden=false
+    coverage.textContent=T('Open “Prompt in reply” for the creator’s instructions. Counts refer to the original post.','点「看提示词回复」直达作者的具体指令。热度按作品原帖统计。')
+  }else if(feature==='direct'){
     coverage.hidden=false
     coverage.textContent=T('These URLs appeared in public post text and returned HTML when checked. Controls, sign-in requirements and ownership were not tested. Expand a row for both timestamps.','这些链接来自公开帖正文，核对时能取得 HTML。交互、登录要求和归属尚未验证。展开可查正文与页面的采样时间。')
   }else if(!coverage.hidden){
@@ -348,6 +387,7 @@ function render(){
     const links=cell('div','links')
     if(r.id==='2131508106660303136')links.append(link(T('Try a line call','试判网球落点'),'play/line.html?lang='+T('en','zh')))
     if(worksheets[r.id])links.append(link(T('Try the check','做复现实验'),'checks.html?lang='+T('en','zh')+'#'+worksheets[r.id]))
+    if(r.authorReply)links.append(link(r.authorReply.kind==='prompt'?T('Prompt in reply','看提示词回复'):T('Source in reply','看源码回复'),r.authorReply.url))
     if(routes[r.id])links.append(link(T('Story','创作手记'),storyLink(r)))
     if(r.demo)links.append(link(T('Demo','体验'),r.demo))
     if(r.code)links.append(link(T('Code','源码'),r.code))
@@ -355,7 +395,9 @@ function render(){
     if(r.promptLink)links.append(link(T('Prompt file','提示词文件'),r.promptLink))
     else if(r.briefSignal)links.append(cell('span','',T('Prompt signal','提示词线索')))
     links.append(pinButton(r))
-    left.append(meta,name,links);main.append(left)
+    left.append(meta,name)
+    if(feature==='reply'&&r.authorReply)left.append(cell('p','reply-note',T(...r.authorReply.note)))
+    left.append(links);main.append(left)
     for(let k of ['likes','saves','replies','views']){
       let num=cell('div','num'+(r.hits.includes(k)?' hit':''),(r.via[k]==='E'?'≈':'')+fmt(r[k]))
       num.dataset.caption=T(...fields[k]);main.append(num)
@@ -371,14 +413,31 @@ function render(){
   if(feature==='shelf')u.search=new URLSearchParams({lang:T('en','zh'),pick:'all',only:'shelf',sort:$('#sort').value})
   try{history.replaceState({},'',u)}catch{}
 }
+function revealFilters(open){
+  $('#extra').hidden=!open
+  $('#more').setAttribute('aria-expanded',String(open))
+  const selectedOption=$('#extra [aria-pressed=true]')
+  $('#more').textContent=open?T('Fewer −','收起 −'):selectedOption?selectedOption.textContent+' ▾':T('More +','更多 +')
+}
+$('#more').onclick=()=>revealFilters($('#extra').hidden)
 function update(n=1){
   page=n
   for(let b of $('.stats').children)b.setAttribute('aria-pressed',b.dataset.key===selected)
-  for(let b of $('.tabs').children)b.setAttribute('aria-pressed',b.dataset.key===feature)
+  for(let b of document.querySelectorAll('.tabs button,#extra button'))b.setAttribute('aria-pressed',b.dataset.key===feature)
+  revealFilters(!$('#extra').hidden||!!$('#extra [aria-pressed=true]'))
   const pasted=$('#q').value.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:\w{1,15}|i\/web)\/status\/(\d{17,20})(?:[?#/].*)?$/i)
-  if(pasted){$('#q').value=pasted[1];selected='all';feature='';$('#topic').value='all';$('#language').value='all';return update()}
+  const lookup=pasted?.[1]||$('#q').value.trim()
+  if(pasted||(/^\d{17,20}$/.test(lookup)&&!available.has(lookup))){
+    // Some replies are independently indexed. Prefer their own detail view.
+    const id=available.has(lookup)?lookup:rows.find(r=>r.authorReply?.url.endsWith('/'+lookup))?.id
+    if(pasted||id){
+      $('#q').value=id||lookup
+      selected='all';feature='';$('#topic').value='all';$('#language').value='all'
+      return update()
+    }
+  }
   const terms=$('#q').value.toLowerCase().trim().split(/\s+/),topic=$('#topic').value,k=$('#sort').value
-  found=rows.filter(r=>groups[selected](r)&&($('#language').value==='all'||bucket(r)===$('#language').value)&&(!feature||features[feature](r))&&(topic==='all'||topic===r.topic||(topic.startsWith('motion-')&&r.motion?.includes(topic.slice(7))))&&terms.every(term=>[xurl(r),'@'+r.by,r.code||'',r.demo||'',r.revision?.sha||'',...(r.title||[]),...motionTags(r),...(r.motion||[]),...(r.tags||[]),...(r.note||[])].join(' ').toLowerCase().includes(term)))
+  found=rows.filter(r=>groups[selected](r)&&($('#language').value==='all'||bucket(r)===$('#language').value)&&(!feature||features[feature](r))&&(topic==='all'||topic===r.topic||(topic.startsWith('motion-')&&r.motion?.includes(topic.slice(7))))&&terms.every(term=>[xurl(r),'@'+r.by,r.code||'',r.demo||'',r.revision?.sha||'',...(r.authorReply?.note||[]),...(r.title||[]),...motionTags(r),...(r.motion||[]),...(r.tags||[]),...(r.note||[])].join(' ').toLowerCase().includes(term)))
   found.sort((a,b)=>k==='at'?b.at.localeCompare(a.at):(b[k]??-1)-(a[k]??-1)||b.at.localeCompare(a.at))
   render()
 }

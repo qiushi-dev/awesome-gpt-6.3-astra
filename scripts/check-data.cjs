@@ -180,8 +180,8 @@ assert.equal(packed.snapshot,db.snapshot)
 assert.deepEqual(packed.stories,stories)
 assert.deepEqual(new Set(Object.keys(packed.posts)),members)
 for(const id of members){
- const {by,at,likes,saves,replies,demo}=byId.get(id)
- assert.deepEqual(packed.posts[id],{by,at,likes,saves,replies,...(demo?{demo}:{})})
+ const {by,at,likes,saves,replies,demo,revision}=byId.get(id)
+ assert.deepEqual(packed.posts[id],{by,at,likes,saves,replies,...(demo?{demo}:{}),...(revision?{source:revision.url}:{})})
 }
 console.log(stories.length,'stories linking',members.size,'posts in chronological order')
 const readingLog=sourceFile('readings.tsv').slice(1)
@@ -223,3 +223,24 @@ for(const [n,c] of book.cards.entries()){
 }
 assert(!/\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(/.test(notebook))
 console.log(assignments.length,'bilingual checks tied to demos, README files and specific commits')
+
+const replyRows=sourceFile('replies.tsv').slice(1),replyIDs=new Set()
+for(const [id,by,reply,kind,threadRead,replyRead,en,zh,topic] of replyRows){
+ const r=byId.get(id)
+ assert.equal(by,r.by)
+ assert.equal(topic,r.topic)
+ assert(['source','prompt'].includes(kind)&&en&&zh)
+ assert(!replyIDs.has(reply)&&BigInt(id)<BigInt(reply))
+ replyIDs.add(reply)
+ const when=Number((BigInt(reply)>>22n)+1288834974657n)
+ assert(when<=Date.parse(threadRead)&&when<=Date.parse(replyRead))
+ assert.deepEqual(r.authorReply,{url:'https://x.com/'+by+'/status/'+reply,kind,threadRead,replyRead,note:[en,zh]})
+ if(kind==='source'){
+  const followup=byId.get(reply)
+  assert.equal(followup.context.url,'https://x.com/'+by+'/status/'+id)
+  assert.equal(followup.code,r.code)
+  assert.equal(followup.revision.sha,r.revision.sha)
+ }
+}
+assert.equal(replyRows.length,db.rows.filter(r=>r.authorReply).length)
+console.log(replyRows.length,'creator replies matched to the accounts that posted the projects')

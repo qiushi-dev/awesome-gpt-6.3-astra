@@ -168,6 +168,15 @@ function show(){
   const noun=(k,one,many)=>fmt(k)+' '+(r[k]===1?one:many)
   const stats=link('metrics',T(noun('likes','like','likes')+' · '+noun('saves','save','saves')+' · '+noun('replies','reply','replies'),fmt('likes')+' 赞 · '+fmt('saves')+' 收藏 · '+fmt('replies')+' 回复'),index+'&pick=all&q='+id)
   div.append(meta,h,stats)
+  if(r.source&&id!=='2131810927817466221'){
+   const group=el('div')
+   group.append(link('metrics',T('Pinned source ↗','固定版本源码 ↗'),r.source))
+   if(id==='2132097856182132875'){
+    const notebook=r.source.replace('https://github.com/','https://colab.research.google.com/github/').replace('/tree/','/blob/')+'/remix.ipynb'
+    group.append(' · ',link('metrics',T('View Colab notebook ↗','查看 Colab 笔记本 ↗'),notebook))
+   }
+   div.append(group)
+  }
   row.append(div)
   if(r.demo)row.append(link('demo',T('Demo ↗','体验 ↗'),r.demo))
   $('#steps').append(row)

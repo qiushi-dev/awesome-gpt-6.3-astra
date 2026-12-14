@@ -26,6 +26,12 @@ const url=name=>process.env.BASE_URL?new URL(name,process.env.BASE_URL).href:pat
     assert.equal(await p.textContent('h1'),s.title[cn])
     assert.equal(await p.textContent('#check'),s.check[cn])
     assert(await fits(),width+' '+s.id)
+    if(s.id==='remix'){
+     const sha=members.get('2132097856182132875').revision.sha
+     const hrefs=await p.locator('#steps a').evaluateAll(nodes=>nodes.map(x=>x.href))
+     assert(hrefs.includes('https://github.com/MaksZeD/motion-remix/tree/'+sha))
+     assert(hrefs.includes('https://colab.research.google.com/github/MaksZeD/motion-remix/blob/'+sha+'/remix.ipynb'))
+    }
     const links=await p.locator('.post').evaluateAll(items=>items.map(a=>a.href))
     assert.deepEqual(links,s.steps.map(([id])=>'https://x.com/'+members.get(id).by+'/status/'+id))
     assert.deepEqual(await p.locator('.demo').evaluateAll(items=>items.map(a=>a.getAttribute('href'))),s.steps.map(([id])=>members.get(id).demo).filter(Boolean))
@@ -41,12 +47,13 @@ const url=name=>process.env.BASE_URL?new URL(name,process.env.BASE_URL).href:pat
    assert.equal(copied.searchParams.get('lang'),cn?'en':'zh')
    await p.reload()
    assert.equal(await p.textContent('h1'),stories.find(s=>s.id==='metro').title[1-cn])
-   await p.locator('.metrics').last().click()
+   await p.locator('.metrics[href*="radar.html"]').last().click()
    await p.locator('.inside').waitFor()
    assert.equal(await p.inputValue('#q'),stories.find(s=>s.id==='metro').steps.at(-1)[0])
    const path=await p.locator('.links a[href*="paths.html"]').first().getAttribute('href')
    assert(path.endsWith('#metro'))
    await p.goto(url('radar.html')+'?lang='+lang)
+   await p.click('#more')
    await p.click('[data-key=direct]')
    const direct=rows.filter(r=>r.direct?.demo)
    assert.equal(parseInt(await p.textContent('#matches')),direct.length)

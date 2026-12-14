@@ -2,7 +2,7 @@
 
 [Browse posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=pinned&lang=en) · [按帖子浏览 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=pinned&lang=zh) · [Method / 方法](index.md)
 
-76 distinct repository paths across 79 posts. Links below pin the revision observed during collection. The linked version may differ from the post or the public demo. The questions are suggestions for your own tests.
+77 distinct repository paths across 81 posts. Links below pin the revision observed during collection. The linked version may differ from the post or the public demo. The questions are suggestions for your own tests.
 
 这里按仓库路径合并重复链接。固定版本对应核对时刻，可能与作者发帖时或线上演示的版本有差异。下面是根据项目说明设计的验证问题，实际效果有待读者和维护者检查。
 
@@ -135,6 +135,7 @@ Ordered by the largest observed bookmark count in each group. Counts are never a
 | Path / 路径 | Post / 原帖 | Revision / 版本 | README | HTML · UTC |
 |---|---|---|---|---|
 | [`norio/tokyo-platform`](https://github.com/norio/tokyo-platform) | [@norio](https://x.com/norio/status/2131837319884013804) | [`7108fac2`](https://github.com/norio/tokyo-platform/tree/7108fac20b84eff79ce883fa3d9161f4b738f5e5) | [Read / 阅读](https://github.com/norio/tokyo-platform/blob/7108fac20b84eff79ce883fa3d9161f4b738f5e5/README.md) | [2026-12-13 19:52](https://norio.github.io/tokyo-platform/) |
+| [`MaksZeD/motion-remix`](https://github.com/MaksZeD/motion-remix) | [@redkendl](https://x.com/redkendl/status/2131810927817466221) · [@redkendl](https://x.com/redkendl/status/2132097856182132875) | [`dea6de98`](https://github.com/MaksZeD/motion-remix/tree/dea6de98b55d43e8f8a7d1185218c09515a3d387) | [Read / 阅读](https://github.com/MaksZeD/motion-remix/blob/dea6de98b55d43e8f8a7d1185218c09515a3d387/README.md) | — |
 | [`byrohan/Vetamore`](https://github.com/byrohan/Vetamore) | [@byrohanphilip](https://x.com/byrohanphilip/status/2131592830904918460) | [`4c0c9f41`](https://github.com/byrohan/Vetamore/tree/4c0c9f41228f1bb76d35c0c925cd0fcc4a3e461d) | [Read / 阅读](https://github.com/byrohan/Vetamore/blob/4c0c9f41228f1bb76d35c0c925cd0fcc4a3e461d/README.md) | — |
 | [`petergpt/cpp-3d-styles`](https://github.com/petergpt/cpp-3d-styles) | [@petergostev](https://x.com/petergostev/status/2131482853779349679) | [`839fc738`](https://github.com/petergpt/cpp-3d-styles/tree/839fc738a85513fc7bd14fb36076029e3d6ac89f) | [Read / 阅读](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/README.md) | — |
 | [`petergpt/cpp-3d-styles/films/parkour`](https://github.com/petergpt/cpp-3d-styles/tree/main/films/parkour) | [@petergostev](https://x.com/petergostev/status/2131487507871322476) | [`839fc738`](https://github.com/petergpt/cpp-3d-styles/tree/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/parkour) | [Read / 阅读](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/parkour/README.md) | — |

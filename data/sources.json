@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-14T02:54:24Z",
+  "snapshot": "2026-12-14T04:09:49Z",
   "repos": {
     "F": {
       "slug": "flowith-ai/awesome-gpt-6.3-astra",
@@ -15,8 +15,8 @@
     },
     "E": {
       "slug": "evalcases/awesome-gpt-6-3-astra-cases",
-      "sha": "8ca77cc9133a5d5bacde87d3edda5815097e0603",
-      "at": "2026-12-14T02:01:02Z"
+      "sha": "90ec0c35e7089d119ba67fc10f13097651cef890",
+      "at": "2026-12-14T04:01:00Z"
     }
   }
 }

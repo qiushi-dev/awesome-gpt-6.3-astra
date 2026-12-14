@@ -78,6 +78,10 @@ $('#save-list').onclick=()=>{
   }
   if(r.reading)lines.push('- ['+T('Discovery source','发现来源')+']('+r.reading.source+') · FxEmbed · '+r.reading.at)
   if(r.context)lines.push('- ['+T(...evidence[r.context.basis])+']('+r.context.url+')')
+  if(r.authorReply){
+   const a=r.authorReply
+   lines.push('- ['+(a.kind==='prompt'?T('Prompt in reply','评论区提示词'):T('Source in reply','评论区源码'))+']('+a.url+') · '+T(...a.note)+' · '+a.replyRead)
+  }
   if(r.promptLink)lines.push('- ['+T('Community prompt file','社区整理的提示词文件')+']('+r.promptLink+')')
   if(r.revision){
    const rev=r.revision

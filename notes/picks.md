@@ -2,7 +2,7 @@
 
 [简体中文](picks.zh-CN.md) · [Full index](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en) · [Sources and limits](index.md)
 
-Snapshot 2026-12-14 03:01 UTC
+Snapshot 2026-12-14 04:18 UTC
 
 ## Six things to try
 
@@ -46,9 +46,9 @@ Guitar fingerings can be ambiguous. Start with a simpler sound. Raise the detect
 
 ## What the filters catch
 
-This snapshot has 4,170 unique post IDs. 623 exceed 300 likes, 371 exceed 300 bookmarks and 118 exceed 100 replies. After overlap, 641 match at least one condition. Bookmarks are available for 4,168 posts.
+This snapshot has 4,191 unique post IDs. 628 exceed 300 likes, 375 exceed 300 bookmarks and 120 exceed 100 replies. After overlap, 647 match at least one condition. Bookmarks are available for 4,189 posts.
 
-Among the qualifying posts, 425 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json). This is an ID comparison. Several posts can describe the same project.
+Among the qualifying posts, 431 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/384a84a40020201bbb5882712c51646e1c16bb47/data/works.json). This is an ID comparison. Several posts can describe the same project.
 
 Counts are observations from different times. The details link shows field sources in the current index. A demo or code link may be unverified.
 

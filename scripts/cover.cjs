@@ -1,19 +1,50 @@
-const fs=require('node:fs')
-const {chromium}=require('playwright')
-const {pathToFileURL}=require('node:url')
-const {resolve}=require('node:path')
+// Render the same set of linked plates for each README, using only frames from the studies.
+const fs=require('node:fs'),{chromium}=require('playwright')
+const {resolve}=require('node:path'),{pathToFileURL}=require('node:url')
+const cards=require('./gallery.cjs')
 ;(async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined})
- try {
-  const page=await b.newPage({viewport:{width:1680,height:684}})
-  await page.goto(pathToFileURL(resolve('index.html')).href)
-  await page.setContent(`<style>
-    body{margin:0;font-family:Helvetica,Arial,sans-serif;color:#f6f7e9;background:#062922;overflow:hidden}
-    section{position:absolute;inset:0;background:linear-gradient(90deg,#061f1d 0 31%,#061f1ddc 35%,transparent 61%),url(data:image/jpeg;base64,${fs.readFileSync('assets/scroll-0.jpg').toString('base64')}) right center/70% auto no-repeat}
-    main{position:absolute;left:76px;top:78px}h1{font:normal 139px/1 Georgia,serif;letter-spacing:-8px;margin:91px 0 32px}
-    span,b,footer{font:23px ui-monospace,Menlo,monospace;letter-spacing:3px}
-    span{color:#fbe6ad}b{color:#ff8753;font-size:42px}p{font-size:33px;letter-spacing:-.7px}footer{position:absolute;left:78px;bottom:70px;color:#c2dec7;font-size:19px}
-  </style><section></section><main><span><b>✳</b> &nbsp; GPT-6.3 ASTRA</span><h1>Astra Studies</h1><p>Play it. Freeze a frame. Rebuild it.</p></main><footer>01 &nbsp; / &nbsp; LANDSCAPE &nbsp; + &nbsp; SOUND &nbsp; + &nbsp; PERCEPTION</footer>`)
-  await page.screenshot({path:'assets/cover.jpg',quality:93})
+ try{
+  const page=await b.newPage({viewport:{width:1920,height:548}})
+  const jpg=(name,quality=90)=>page.screenshot({path:'assets/'+name+'.jpg',quality})
+  const src=name=>pathToFileURL(resolve('assets/'+name+'.jpg')).href
+  const paint=async body=>{
+   await page.goto(pathToFileURL(resolve('index.html')).href)
+   await page.setContent('<meta charset=utf-8><style>*{box-sizing:border-box}body{padding:0;margin:0;background:#081d21;color:#fffaf0;font-family:Helvetica Neue,Arial,sans-serif;overflow:hidden}</style>'+body)
+   await page.evaluate(()=>document.fonts.ready)
+  }
+  await paint(`<style>
+  body{background:linear-gradient(90deg,#072421 0%,#072421 29%,#072421ec 35%,#07242166 50%,transparent 65%),url("${src('scroll-0')}") right 48%/72% auto no-repeat}
+  main{position:absolute;top:105px;left:108px}h1{font:normal 179px/1 Georgia,serif;letter-spacing:-10px;margin:40px 0}
+  small{font:500 29px/1.2 Menlo,monospace;letter-spacing:6px;color:#f5edcf}
+  svg{width:47px;height:47px;margin-right:24px;vertical-align:middle}
+  </style><main><small><svg viewBox="0 0 50 50" fill="none" stroke="#ff8658" stroke-width="2">${Array.from({length:12},(_,j)=>'<ellipse cx="25" cy="14" rx="3.3" ry="11.5" transform="rotate('+j*30+' 25 25)"/>').join('')}</svg>GPT-6.3 ASTRA</small><h1>Astra Studies</h1></main>`)
+  await jpg('cover',92)
+  await page.setViewportSize({width:960,height:550})
+  fs.mkdirSync('assets/gallery',{recursive:true})
+  for(const c of cards){
+   // The two halves of the blind-test tile are independent stills of our landscape.
+   const compare=c.id==='compare'
+   const image=src(compare?'scroll-1':c.id+'-0')
+   const fit=c.id==='echo'?'auto 72%':c.id==='sand'?'87% auto':'cover'
+   await paint(`<style>
+   .image,.clip,.shade,.art{position:absolute;inset:0}
+   .image{background:center/cover url("${image}");filter:blur(14px) brightness(.65);transform:scale(1.1)}
+   .art{background:center ${c.id==='drift'?'43%':'center'}/${fit} no-repeat url("${image}")}
+   .echo{mask-image:linear-gradient(0deg,transparent 12%,black 24%,black 75%,transparent 87%)}
+   .sand{mask-image:linear-gradient(90deg,transparent 6%,black 22%,black 78%,transparent 94%);background-size:auto 98%}
+   .clip{clip-path:polygon(57% 0,100% 0,100% 100%,43% 100%);background:center/cover url("${src('scroll-2')}")}
+   .shade{background:linear-gradient(0deg,rgba(1,13,20,.85),rgba(1,13,20,.38) 24%,transparent 48%)}
+   h1{position:absolute;margin:0;bottom:43px;left:47px;font-size:56px;font-weight:600;line-height:1.15;letter-spacing:-1.7px}
+   b{font:25px/1.2 Menlo,monospace;letter-spacing:2px;position:absolute;left:40px;top:34px;background:#061318aa;padding:10px 16px;border:1px solid #ffffff55;border-radius:90px}
+   svg{position:absolute;bottom:43px;right:44px}
+   </style><div class="image"></div><div class="art ${c.id}"></div>${compare?'<div class="clip"></div>':''}<aside><div class="shade"></div><b>${c.number}</b><h1></h1><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="33" fill="#fffdf4"/><path d="M27 20L49 34L27 48Z" fill="#112a27"/></svg></aside>`)
+   await page.evaluate(()=>{document.querySelector('aside').hidden=true})
+   await jpg('gallery/'+c.id,86)
+   for(const [i,lang] of ['en','zh','ja'].entries()){
+    await page.evaluate(([t,l])=>{document.documentElement.lang=l;document.querySelector('aside').hidden=false;document.querySelector('h1').textContent=t},[c.name[i],lang])
+    await jpg('gallery/'+c.id+'-'+lang,87)
+   }
+  }
  }finally{await b.close()}
 })()

@@ -1,43 +1,53 @@
-[![Astra Studies 青い山々と赤い帆](assets/cover.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/)
+<p align="center">
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en"><img src="assets/cover.jpg" width="100%" alt="Astra Studies · GPT-6.3 Astra 作品集"></a>
+</p>
 
-# Awesome GPT-6.3 Astra · 触って確かめる実験集
+<p align="center">
+  <a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <strong>日本語</strong>
+</p>
 
-[**作品を開く ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en)　 [**制作ノート ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en)　 [**日本語の投稿を探す ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&language=ja&sort=saves)　 [English](README.md)　 [简体中文](README.zh-CN.md)
+<p align="center">
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en"><strong>作品一覧</strong></a> &nbsp;·&nbsp; <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en"><strong>X 一覧</strong></a> &nbsp;·&nbsp; <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves"><strong>返信の指示文</strong></a>
+</p>
 
-**動いているときだけ見える生き物を探してみてください。** [Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) を数秒眺め、いったん止めてから **Trace** を押すと輪郭が現れます。
+<p align="center">
+  七つの実験とブラインドテスト。画像を押すとブラウザーで遊べます。各作品は単一の HTML ファイルとして保存できます。
+</p>
 
-7 作品ともブラウザーですぐに試せます。ログインや API キーは不要です。HTML を 1 ファイル保存すればオフラインでも動きます。操作画面は英語と中国語に対応しています。
+<p align="center">
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=en"><img src="assets/gallery/scroll-ja.jpg" width="49%" alt="翡翠の舟 · 霧の中で赤い帆を追う。"></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=en"><img src="assets/gallery/phase-ja.jpg" width="49%" alt="位相の庭 · 18 個の振り子の音を聴く。"></a><br>
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en"><img src="assets/gallery/drift-ja.jpg" width="49%" alt="見えない潮流 · 動きだけでマンタを探す。"></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=en"><img src="assets/gallery/echo-ja.jpg" width="49%" alt="音で測る高さ · 音から跳ねた高さを測る。"></a><br>
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=en"><img src="assets/gallery/pool-ja.jpg" width="49%" alt="光の水庭 · 波紋と光の行方を追う。"></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=en"><img src="assets/gallery/sand-ja.jpg" width="49%" alt="星の砂時計 · 一粒の砂を追い続ける。"></a><br>
+  <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=en"><img src="assets/gallery/line-ja.jpg" width="49%" alt="ラインの判定 · 判定後にフレームレートを変える。"></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=en"><img src="assets/gallery/compare-ja.jpg" width="49%" alt="ブラインド比較 · 三つのペアで違いを探す。"></a>
+</p>
 
-| 作品 | 試してみること | ソース |
-|---|---|---|
-| [01　Jade Passage](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=en) | 山水画を横にドラッグして、手前と奥の山の動きを比べます。 | [JS](src/scroll.js) |
-| [02　Phase Garden](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=en) | 18 個の振り子が少しずつずれて、60 秒後に再びそろいます。音は最初はオフです。 | [JS](src/phase.js) |
-| [03　Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) | 速度差をゼロにしたら、マンタとクラゲを見分けられますか。 | [JS](src/drift.js) |
-| [04　Echo Height](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=en) | ボールが床に当たる音から跳ねた高さを推定します。**Show reference** で合成音の正解と比べられます。 | [JS](src/echo.js) |
-| [05　Lightwell](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=en) | 水面をタップして波紋を広げます。**Depth** を動かして、光が集まっても平均値は変わらないことを確かめてください。 | [JS](src/pool.js) |
-| [06　Starfall](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=en&t=168&f=185,334) | 砂粒を一つ選び、**Play** を押します。砂時計が 2 回反転しても、上下の容器とくびれ部分の合計は 960 粒のままでしょうか。 | [JS](src/sand.js) |
-| [07　Chalk](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=en) | テニスの打球がラインに触れたかを 24 fps で判定し、240 fps と比べます。**See mark** で接地の瞬間を確認できます。 | [JS](src/line.js) |
+## 制作者の投稿からたどる
 
-[左右を比べる 3 問のクイズ](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=en)では、同じ初期状態から一方だけ動きの規則を変えています。選んだ後に仕組みがわかります。
+**[Motion Remix](https://x.com/redkendl/status/2131810927817466221)** は @redkendl による映像作品です。[作者の返信](https://x.com/redkendl/status/2132097856182132875)に[編集可能なコード](https://github.com/MaksZeD/motion-remix/tree/dea6de98b55d43e8f8a7d1185218c09515a3d387)があります。609 フレーム目と 610 フレーム目を比較してみてください。[制作ノート →](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#remix)
 
-[11 の練習問題](notes/practice.md)からは、英語と中国語で課題と確認方法をコピーできます。[砂時計の問題](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=prompt&sort=saves&topic=motion-particles)では、途中で上下を入れ替えても粒の数が変わらないか確かめてみてください。
+| 作品の投稿 | 返信で共有されたプロンプト |
+| --- | --- |
+| [パリの地下鉄](https://x.com/Dimillian/status/2131480908460957867) | [路線、車両と運行情報](https://x.com/Dimillian/status/2131480914714931497) |
+| [ギターレッスン](https://x.com/gakonst/status/2131513729556815971) | [演奏と指板を同期する方法](https://x.com/gakonst/status/2131516434417398239) |
+| [ガラスの質感を使った UI](https://x.com/jaimintf/status/2131503341771645090) | [変位効果と使用ツール](https://x.com/jaimintf/status/2131504810549711274) |
 
-## X で投稿を探す
+[返信のプロンプト一覧](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [制作ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [再現ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
 
-[**再現ノート**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)には、12 作品を試すための問いを英語と中国語で用意しました。[光の向きだけを変えたとき、雲の形も変わるでしょうか？](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en#clouds) 公開デモで試した結果と、指定されたコミットを手元で実行した結果を別々に記録し、Markdown で保存できます。
+## X の投稿を探す
 
-[制作ノート全 19 組](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en)では 41 件の投稿を時系列でたどれます。[ギター教材と作者のプロンプト](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#guitar) や [短編コメディの前半と後半](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#office) を見比べてください。解説は英語と中国語で読めます。
+[ブックマーク順](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=saves&sort=saves) · [新着](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=new&sort=at) · [公開デモ](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=direct) · [ソースコード](notes/repositories.md)
 
-[投稿本文にあるデモを新着順で見る](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=direct&sort=at)。HTML の取得時刻を記録しています。操作やログインの要否は未確認です。
+メインの一覧は、いいね 300 件超、ブックマーク 300 件超、返信 100 件超のいずれかを満たす投稿が対象です。新着はこの条件に関係なく表示できます。[集計方法](notes/index.md) · [データ](data/posts.json)
 
-[ブックマークの多い投稿](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=saves&sort=saves) · [日本語の新着](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=new&sort=at&language=ja) · [コード付き](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=code)
+## 手元で試す
 
-いいねが 300 件超、ブックマークが 300 件超、返信が 100 件超のいずれかに該当する投稿を集めています。新着は収集時点から 24 時間以内で、反応数を問いません。集計単位は投稿 ID です。未取得の値は「—」で示します。[集計方法と制約](notes/index.md)
+[作品一覧](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en)の「Brief + code」から再現用のプロンプトと単一の HTML ファイルを取得できます。サイトの表示は英語と中国語です。開発には Node.js 20 以降を使います。
 
-[リポジトリ別の一覧](notes/repositories.md)では、収集時点のコミットと README を開けます。公開デモが同じコミットで動いているかどうかは未確認です。
+```sh
+npm run build
+npm test
+```
 
-[日本語の投稿とプロンプトへのリンク](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&language=ja&pick=all&only=prompt&sort=saves)も探せます。プロンプトはコミュニティーが整理したものです。使う前に元の投稿と利用条件を確認してください。
+[再現とテスト](notes/replay.md) · [ソース](src/) · [MIT](LICENSE)
 
-**＋ List** で気になる投稿を選び、**List as Markdown** で出典や記録日時も一緒に保存できます。**Match X links** に複数の投稿 URL を貼り付けると、収録済みの投稿がリストに加わります。照合はブラウザー内で行います。
-
-Codex を使って制作した独立のコミュニティープロジェクトです。掲載するプロンプトは実験を再構成するための説明です。モデルの性能評価や一度の生成で完成したことを示すものではありません。
+Codex で制作した独立プロジェクトです。実験の再現用プロンプトと、X で作者が公開したプロンプトは区別して掲載しています。

@@ -13,12 +13,17 @@ for (const cfg of meta) {
     .replace('/*PLAYER*/',()=>read('player.js'))
   fs.writeFileSync('play/'+cfg.id+'.html',html)
 }
-fs.writeFileSync('index.html', read('index.html').replace('/*CATALOG*/',()=>JSON.stringify(meta)))
 const index = JSON.parse(fs.readFileSync('data/posts.json','utf8'))
 const stories=JSON.parse(read('paths.json'))
 const related=Object.fromEntries(stories.flatMap(s=>s.steps.map(([id])=>[id,s.id])))
-const posts=Object.fromEntries(index.rows.filter(r=>related[r.id]).map(({id,by,at,likes,saves,replies,demo})=>[id,{by,at,likes,saves,replies,demo}]))
+const posts=Object.fromEntries(index.rows.filter(r=>related[r.id]).map(({id,by,at,likes,saves,replies,demo,revision})=>[id,{by,at,likes,saves,replies,demo,source:revision?.url}]))
 const embedded=data=>JSON.stringify(data).replaceAll('<','\\u003c')
+const picks=['2131810927817466221','2131480908460957867','2131513729556815971'].map(id=>{
+  const r=index.rows.find(x=>x.id===id)
+  if(!r?.authorReply)throw Error('Missing reply for '+id)
+  return {by:r.by,title:r.title,reply:r.authorReply,source:r.revision?.url,url:'https://x.com/'+r.by+'/status/'+id}
+})
+fs.writeFileSync('index.html',read('index.html').replace('/*CATALOG*/',()=>embedded(require('./gallery.cjs'))).replace('/*FEATURED*/',()=>embedded(picks)))
 fs.writeFileSync('paths.html',read('paths.html').replace('/*PATHS*/',()=>embedded({stories,posts,snapshot:index.snapshot})))
 const cards=JSON.parse(read('checks.json')).map(item=>{
   const r=index.rows.find(r=>r.id===item.id)

@@ -35,6 +35,14 @@ The demo pass accepted public HTTPS responses with a 200 status, HTML content, a
 
 We rerun a subset of posts near a cutoff, so the fraction of newly qualifying posts in this sample cannot predict the growth rate of all posts. Upstream caching and unequal observation intervals prevent inferring the precise crossing time or comparing growth rates from raw changes.
 
+## Prompts shared in replies
+
+[Browse works with prompt replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves). Each result links the work to instructions posted in its public thread by the same account. We read public thread data via FxEmbed, checked the handle and post IDs against the individual reply, and reviewed the text for an actual instruction. A promise to share, a prompt request and a link to a prompt library are insufficient. The [review log](../data/replies.tsv) keeps separate timestamps for the thread and reply, plus a short description of what to look for. No third-party prompt text is copied into this list.
+
+The displayed counts belong to the original post. A reply can also have its own entry in a project story. A creator may reuse somebody else's prompt, omit references or include just the first turn. This is a selected set of public replies, with no guarantee of complete conversations or reproducible results.
+
+[Motion Remix](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#remix) illustrates the separate **Source in reply** label. The [creator's reply](https://x.com/redkendl/status/2132097856182132875) links the repository. Its [pinned README](https://github.com/MaksZeD/motion-remix/blob/dea6de98b55d43e8f8a7d1185218c09515a3d387/README.md) links back to the original edit. The author reports 29 minutes 56 seconds of work, while the public template specifies 737 frames at 25 fps, or 29.48 seconds. The template has not been run here.
+
 ## Prompt files
 
 [Prompt file](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=prompt&sort=saves) opens a community transcription at a specific [MotionVideo repository revision](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design). The [manifest](../data/prompt-paths.tsv) matches X post ID, handle, model label, a nonempty prompt field and a corresponding nonempty Markdown file in the Git tree. Topic hints use the same catalog. This checks the reference only. Confirm whether the text was shared by the creator, whether it is complete and whether you can reuse it. The broader Flowith prompt signal has a separate filter. No third-party prompt text is embedded in the page.
@@ -107,6 +115,10 @@ For a bounded second reading, use `python3 scripts/enrich.py --near --max-age 3 
 Pass `--source motionvideohq/awesome-gpt-6-3-astra-motion-design` to `scripts/leads.py --discover` to check only the motion catalog. After importing the eligible posts and rebuilding the index, run `python3 scripts/prompt-links.py --revision <full-commit-id>` to resolve prompt files. Repeat the collector and build for the site. Retain the existing link for an already pinned post.
 
 ## 中文口径
+
+[评论区提示词](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=reply&sort=saves)展示作品原帖，点「看提示词回复」打开同一账号在评论区贴出的具体指令。通过 FxEmbed 分别读取公开讨论串与回复，核对账号、帖子编号、上下文和指令内容。[核对记录](../data/replies.tsv)保留两次读取的时间和中英文摘要。只说稍后分享、询问提示词或仅附提示词网站链接的回复不计入这个筛选。发帖者有时会沿用他人的提示词，也可能只给出第一轮指令。原帖和回复的热度分开记录，不保证已看完全部评论或取得所有输入素材。
+
+[Motion Remix](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#remix)标为「看源码回复」。[作者回复](https://x.com/redkendl/status/2132097856182132875)给出了仓库，[固定版说明](https://github.com/MaksZeD/motion-remix/blob/dea6de98b55d43e8f8a7d1185218c09515a3d387/README.md)也回链原帖。作者自述用时 29 分 56 秒，公开模板共 737 帧，按每秒 25 帧播放，片长 29.48 秒。这里核对了源码入口和说明，未运行第三方渲染工程。
 
 [公开选集与日榜线索](../data/readings.tsv)逐条保留发现页面、作者、帖子 ID 和正文读取时间。入选部分已按 FxEmbed 返回的公开内容核对作者、ID 和型号。热度数值与发现页面分开采集。页面之后可能变化。讨论与转述包括评测榜单、复测失败和个人观点。部分作品混用了多种工具，不能把结果全部归给单一模型。
 
