@@ -4,6 +4,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111312">
 <title>Phase Garden · Astra Studies</title>
+<meta name="description" content="Listen for the moment 18 pendulums meet. 听十八枚摆锤在第六十秒重逢。 Play offline and read the source on GitHub.">
+<meta property="og:site_name" content="Astra Studies">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Phase Garden · 相位花园 | Astra Studies">
+<meta property="og:description" content="Listen for the moment 18 pendulums meet. 听十八枚摆锤在第六十秒重逢。 Play offline and read the source on GitHub.">
+<meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/gallery/phase.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="550">
+<meta property="og:image:alt" content="A row of glowing pendulums traces a wave in a dark room.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phase Garden · 相位花园 | Astra Studies">
+<meta name="twitter:description" content="Listen for the moment 18 pendulums meet. 听十八枚摆锤在第六十秒重逢。 Play offline and read the source on GitHub.">
+<meta name="twitter:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/gallery/phase.jpg">
+<meta name="twitter:image:alt" content="A row of glowing pendulums traces a wave in a dark room.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101313;color:#fff;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;--accent:#f2ff9c}
 main{position:absolute;inset:0;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:ew-resize}
@@ -35,6 +49,29 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
  #lang{min-width:40px;white-space:nowrap;padding:0 7px}
  h1{font-size:clamp(17px,5.5vw,20px)}
 }
+.notes{flex-wrap:nowrap;gap:12px}
+.notes #hint{min-width:0}
+#guide{flex:none;min-height:36px;font-size:13px;padding:6px 14px;color:#fffde7;background:#111b1c98}
+dialog{width:min(92vw,550px);max-height:90svh;padding:22px 24px}
+dialog[open]{display:flex;flex-direction:column}
+dialog h2{font-size:27px;margin:0;line-height:1.16}
+.note-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex:none}
+.note-body{min-height:0;overflow:auto;overscroll-behavior:contain}
+#done{min-width:40px;font-size:23px;padding:0;flex:none}
+#materials{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;flex:none;align-items:center;border-top:1px solid #ffffff40;padding-top:16px}
+#materials button,#materials a{font-size:14px;min-height:42px;padding-inline:6px}
+#copyPrompt{color:#112522;background:#eff9ad}
+#promptNotice{font-size:13px;margin:8px 0;color:var(--accent)}
+#promptNotice:empty{display:none}
+#copyManual{width:100%;margin-top:10px;font:inherit;color:inherit;line-height:1.5;background:#0b1212;border-radius:8px;padding:8px}
+@media(max-width:575px){
+ .notes{gap:8px}.notes .seed{font-size:10px;letter-spacing:0}
+ #guide{font-size:12px;padding:4px 10px}
+ dialog{padding:18px}dialog h2{font-size:24px}
+ #materials{gap:6px;padding-top:12px}
+ #materials a,#materials button{font-size:clamp(12px,3.6vw,14px);padding:0 4px}
+}
+@media(max-height:510px){.notes{position:absolute;right:18px;bottom:100%}#guide{min-height:31px}}
 </style>
 <main>
 <canvas id="scene"></canvas>
@@ -49,7 +86,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 </nav></header>
 <footer>
 <div id="toast" role="status"></div>
-<div class="row"><span id="hint"></span><span class="mono seed"></span></div>
+<div class="row notes"><span id="hint"></span><span class="mono seed"></span><button id="guide" aria-haspopup="dialog"></button></div>
 <div class="row">
 <div class="modes"></div>
 <button id="extra"></button>
@@ -59,7 +96,13 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 <button id="mix"><svg viewBox="0 0 24 24"><path d="M2 6h3c5 0 9 12 14 12h3l-4-4m4 4-4 4M2 18h3c2 0 3-2 5-4m4-5c2-2 3-3 5-3h3l-4-4m4 4-4 4"/></svg><span></span></button>
 </div></footer>
 <button id="restore" aria-label="Show interface">+</button>
-<dialog><h2></h2><p id="brief"></p><p id="inspect"></p><input readonly hidden><button id="done">OK</button></dialog>
+<dialog aria-labelledby="noteTitle">
+ <div class="note-head"><h2 id="noteTitle"></h2><button id="done" autofocus>×</button></div>
+ <div class="note-body" tabindex="0"><p id="brief"></p><p id="inspect"></p><input readonly hidden>
+  <p id="promptNotice" role="status"></p><textarea id="copyManual" rows="4" readonly hidden></textarea>
+ </div>
+ <div id="materials" hidden><button id="copyPrompt" aria-live="polite"></button><a id="htmlFile" download>HTML ↓</a><a id="source" rel="noreferrer">GitHub ↗</a></div>
+</dialog>
 </main>
 <script>
 'use strict';
@@ -208,6 +251,14 @@ function localize(){
   $('#tag').textContent='GPT-6.3 Astra  /  '+cfg.number;
   $('#lang').textContent=zh?'EN':'中文';
   $('#back').href=(/\/play\//.test(location.pathname)?'../index.html':'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/')+'?lang='+(zh?'zh':'en');
+  $('#back').setAttribute('aria-label',tr(['Gallery','互动作品']));
+  label($('#guide'),tr(['Brief + code','提示词与源码']));
+  $('#done').setAttribute('aria-label',tr(['Close','关闭']));
+  label($('#copyPrompt'),tr(['Copy brief','复制提示词']));
+  $('#source').setAttribute('aria-label',tr(['View source on GitHub','在 GitHub 上查看源码']));
+  $('#htmlFile').setAttribute('aria-label',tr(['Download standalone HTML','下载单文件 HTML']));
+  $('dialog input').setAttribute('aria-label',tr(['Frame link','此帧链接']));
+  $('#copyManual').setAttribute('aria-label',tr(['Rebuild brief','复现提示词']));
   $('#hint').textContent=tr(cfg.hint);
   $('#knob span').textContent=tr(cfg.axis);
   $('.seed').textContent='#'+String(seed).padStart(6,'0');
@@ -278,12 +329,42 @@ canvas.onpointermove=e=>{if(point)setValue(point.v+(e.clientX-point.x)*100/inner
 canvas.onlostpointercapture=()=>{point=null};
 $('#mix').onclick=()=>{seed=(Math.imul(seed,1733)+47)>>>0;seed%=1000000;init();localize()};
 const dialog=$('dialog');
-function note(txt,a,b,link=''){
+let resumeAfterGuide=false;
+$('#source').href='https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/'+cfg.id+'.js';
+$('#htmlFile').href=location.href.split(/[?#]/)[0];
+$('#htmlFile').download=cfg.id+'.html';
+function note(txt,a,b,link='',materials=false){
+  $('#materials').hidden=!materials;$('#copyManual').hidden=true;
+  $('#promptNotice').textContent='';
   $('dialog h2').textContent=txt;$('#brief').textContent=a;$('#inspect').textContent=b;
   $('dialog input').hidden=!link;$('dialog input').value=link;
-  dialog.showModal();if(link)$('dialog input').select();
+  dialog.showModal();$('.note-body').scrollTop=0;
+  if(link){const box=$('dialog input');box.focus();box.select()}
 }
 $('#done').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+dialog.onclose=()=>{
+  if(resumeAfterGuide){resumeAfterGuide=false;freeze(true)}
+};
+$('#guide').onclick=()=>{
+  resumeAfterGuide=playing;
+  if(playing)freeze(false);
+  label($('#copyPrompt'),tr(['Copy brief','复制提示词']));
+  note(tr(['Rebuild brief','复现提示词'])+' · '+tr(cfg.name),tr(cfg.prompt),tr(cfg.check),'',true);
+};
+$('#copyPrompt').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(tr(cfg.prompt));
+    $('#promptNotice').textContent='';$('#copyManual').hidden=true;
+    label($('#copyPrompt'),tr(['Copied ✓','已复制 ✓']));
+  }catch{
+    label($('#copyPrompt'),tr(['Copy brief','复制提示词']));
+    $('#promptNotice').textContent=tr(['Select and copy the text','长按文字以复制']);
+    const box=$('#copyManual');
+    box.value=tr(cfg.prompt);box.hidden=false;box.focus();box.select();
+    $('.note-body').scrollTop=$('.note-body').scrollHeight;
+  }
+};
 extra.onclick=async()=>{
   if(cfg.id==='phase'){
     try{

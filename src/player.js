@@ -24,6 +24,14 @@ function localize(){
   $('#tag').textContent='GPT-6.3 Astra  /  '+cfg.number;
   $('#lang').textContent=zh?'EN':'中文';
   $('#back').href=(/\/play\//.test(location.pathname)?'../index.html':'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/')+'?lang='+(zh?'zh':'en');
+  $('#back').setAttribute('aria-label',tr(['Gallery','互动作品']));
+  label($('#guide'),tr(['Brief + code','提示词与源码']));
+  $('#done').setAttribute('aria-label',tr(['Close','关闭']));
+  label($('#copyPrompt'),tr(['Copy brief','复制提示词']));
+  $('#source').setAttribute('aria-label',tr(['View source on GitHub','在 GitHub 上查看源码']));
+  $('#htmlFile').setAttribute('aria-label',tr(['Download standalone HTML','下载单文件 HTML']));
+  $('dialog input').setAttribute('aria-label',tr(['Frame link','此帧链接']));
+  $('#copyManual').setAttribute('aria-label',tr(['Rebuild brief','复现提示词']));
   $('#hint').textContent=tr(cfg.hint);
   $('#knob span').textContent=tr(cfg.axis);
   $('.seed').textContent='#'+String(seed).padStart(6,'0');
@@ -94,12 +102,42 @@ canvas.onpointermove=e=>{if(point)setValue(point.v+(e.clientX-point.x)*100/inner
 canvas.onlostpointercapture=()=>{point=null};
 $('#mix').onclick=()=>{seed=(Math.imul(seed,1733)+47)>>>0;seed%=1000000;init();localize()};
 const dialog=$('dialog');
-function note(txt,a,b,link=''){
+let resumeAfterGuide=false;
+$('#source').href='https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/'+cfg.id+'.js';
+$('#htmlFile').href=location.href.split(/[?#]/)[0];
+$('#htmlFile').download=cfg.id+'.html';
+function note(txt,a,b,link='',materials=false){
+  $('#materials').hidden=!materials;$('#copyManual').hidden=true;
+  $('#promptNotice').textContent='';
   $('dialog h2').textContent=txt;$('#brief').textContent=a;$('#inspect').textContent=b;
   $('dialog input').hidden=!link;$('dialog input').value=link;
-  dialog.showModal();if(link)$('dialog input').select();
+  dialog.showModal();$('.note-body').scrollTop=0;
+  if(link){const box=$('dialog input');box.focus();box.select()}
 }
 $('#done').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+dialog.onclose=()=>{
+  if(resumeAfterGuide){resumeAfterGuide=false;freeze(true)}
+};
+$('#guide').onclick=()=>{
+  resumeAfterGuide=playing;
+  if(playing)freeze(false);
+  label($('#copyPrompt'),tr(['Copy brief','复制提示词']));
+  note(tr(['Rebuild brief','复现提示词'])+' · '+tr(cfg.name),tr(cfg.prompt),tr(cfg.check),'',true);
+};
+$('#copyPrompt').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(tr(cfg.prompt));
+    $('#promptNotice').textContent='';$('#copyManual').hidden=true;
+    label($('#copyPrompt'),tr(['Copied ✓','已复制 ✓']));
+  }catch{
+    label($('#copyPrompt'),tr(['Copy brief','复制提示词']));
+    $('#promptNotice').textContent=tr(['Select and copy the text','长按文字以复制']);
+    const box=$('#copyManual');
+    box.value=tr(cfg.prompt);box.hidden=false;box.focus();box.select();
+    $('.note-body').scrollTop=$('.note-body').scrollHeight;
+  }
+};
 extra.onclick=async()=>{
   if(cfg.id==='phase'){
     try{

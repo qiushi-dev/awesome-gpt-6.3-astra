@@ -27,6 +27,20 @@ assert(fs.statSync('assets/candy-0.jpg').size>5000)
 require('./test-line.cjs')
 assert(fs.statSync('assets/line-0.jpg').size>5000)
 const gallery=require('./gallery.cjs')
+const previews=require('./previews.cjs')
+assert.equal(fs.readFileSync('sitemap.xml','utf8'),previews.sitemap())
+for(const file of files){
+ const html=fs.readFileSync(file,'utf8')
+ const expected=previews.spec(file.split('/').at(-1))
+ const image=html.match(/<meta property="og:image" content="https:\/\/qiushi-dev\.github\.io\/awesome-gpt-6\.3-astra\/(assets\/[a-z./-]+)"/)?.[1]
+ assert(image&&fs.existsSync(image),file+' needs an accessible preview image')
+ if(expected){
+  assert.equal(image,expected.image)
+  assert(html.includes('name="twitter:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'+image+'"'))
+  assert(html.includes('name="twitter:image:alt"'))
+ }
+ assert.equal((html.match(/<meta name="description"/g)||[]).length,1)
+}
 const tools=require('../src/showcase.json')
 const covers=[...gallery,...tools]
 assert.deepEqual(gallery.map(c=>c.page).sort(),files.filter(name=>name==='compare.html'||name.startsWith('play/')).sort())

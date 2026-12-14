@@ -176,7 +176,7 @@ function markdown(){
  ].join('\n')
 }
 function html(){
- return fs.readFileSync('src/rednote.html','utf8').replace('/*REDNOTE*/',()=>JSON.stringify(payload).replaceAll('<','\\u003c'))
+ return require('./previews.cjs').decorate('rednote.html',fs.readFileSync('src/rednote.html','utf8')).replace('/*REDNOTE*/',()=>JSON.stringify(payload).replaceAll('<','\\u003c'))
 }
 function build(){
  fs.writeFileSync('rednote.html',html())

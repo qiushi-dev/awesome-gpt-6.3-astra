@@ -35,6 +35,29 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
  #lang{min-width:40px;white-space:nowrap;padding:0 7px}
  h1{font-size:clamp(17px,5.5vw,20px)}
 }
+.notes{flex-wrap:nowrap;gap:12px}
+.notes #hint{min-width:0}
+#guide{flex:none;min-height:36px;font-size:13px;padding:6px 14px;color:#fffde7;background:#111b1c98}
+dialog{width:min(92vw,550px);max-height:90svh;padding:22px 24px}
+dialog[open]{display:flex;flex-direction:column}
+dialog h2{font-size:27px;margin:0;line-height:1.16}
+.note-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex:none}
+.note-body{min-height:0;overflow:auto;overscroll-behavior:contain}
+#done{min-width:40px;font-size:23px;padding:0;flex:none}
+#materials{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;flex:none;align-items:center;border-top:1px solid #ffffff40;padding-top:16px}
+#materials button,#materials a{font-size:14px;min-height:42px;padding-inline:6px}
+#copyPrompt{color:#112522;background:#eff9ad}
+#promptNotice{font-size:13px;margin:8px 0;color:var(--accent)}
+#promptNotice:empty{display:none}
+#copyManual{width:100%;margin-top:10px;font:inherit;color:inherit;line-height:1.5;background:#0b1212;border-radius:8px;padding:8px}
+@media(max-width:575px){
+ .notes{gap:8px}.notes .seed{font-size:10px;letter-spacing:0}
+ #guide{font-size:12px;padding:4px 10px}
+ dialog{padding:18px}dialog h2{font-size:24px}
+ #materials{gap:6px;padding-top:12px}
+ #materials a,#materials button{font-size:clamp(12px,3.6vw,14px);padding:0 4px}
+}
+@media(max-height:510px){.notes{position:absolute;right:18px;bottom:100%}#guide{min-height:31px}}
 </style>
 <main>
 <canvas id="scene"></canvas>
@@ -49,7 +72,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 </nav></header>
 <footer>
 <div id="toast" role="status"></div>
-<div class="row"><span id="hint"></span><span class="mono seed"></span></div>
+<div class="row notes"><span id="hint"></span><span class="mono seed"></span><button id="guide" aria-haspopup="dialog"></button></div>
 <div class="row">
 <div class="modes"></div>
 <button id="extra"></button>
@@ -59,7 +82,13 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 <button id="mix"><svg viewBox="0 0 24 24"><path d="M2 6h3c5 0 9 12 14 12h3l-4-4m4 4-4 4M2 18h3c2 0 3-2 5-4m4-5c2-2 3-3 5-3h3l-4-4m4 4-4 4"/></svg><span></span></button>
 </div></footer>
 <button id="restore" aria-label="Show interface">+</button>
-<dialog><h2></h2><p id="brief"></p><p id="inspect"></p><input readonly hidden><button id="done">OK</button></dialog>
+<dialog aria-labelledby="noteTitle">
+ <div class="note-head"><h2 id="noteTitle"></h2><button id="done" autofocus>×</button></div>
+ <div class="note-body" tabindex="0"><p id="brief"></p><p id="inspect"></p><input readonly hidden>
+  <p id="promptNotice" role="status"></p><textarea id="copyManual" rows="4" readonly hidden></textarea>
+ </div>
+ <div id="materials" hidden><button id="copyPrompt" aria-live="polite"></button><a id="htmlFile" download>HTML ↓</a><a id="source" rel="noreferrer">GitHub ↗</a></div>
+</dialog>
 </main>
 <script>
 'use strict';

@@ -4,6 +4,10 @@
 
 ## Replay contract
 
+Open **Brief + code** in Jade Passage, Phase Garden or Ghost Current to copy a reconstruction prompt, download the standalone HTML or inspect the drawing code on GitHub. The dialog pauses the scene and restores the previous playback state when closed. Social previews show a representative cover. Open the actual replay URL to see the shared time, seed and controls.
+
+在青绿行舟、相位花园或潜流里，点「提示词与源码」可以复制复现提示词、下载单文件 HTML，或去 GitHub 查看绘图代码。打开面板会暂停画面，关闭后恢复原来的播放状态。分享卡片用的是作品封面，点开回放链接才会看到对应时刻和参数。
+
 `play/phase.html?seed=6301&m=0&v=38&t=3.35&lang=en` selects an unsigned integer seed, preset index (0–2), control (0–100), paused elapsed seconds and UI language. Add `trace=1` on Drift to show the silhouette. Omitting time starts playback unless reduced motion is requested. **H** hides or restores controls. A shared link contains settings only. An offline file generates a link to the public build. Pin a commit and keep the original HTML to reproduce older versions.
 
 - **Jade Passage** draws seven cached mountain planes. Camera displacement grows quadratically with plane index. A separate scan-line pass reflects the riverbanks. The result is an illustrated parallax scene, not a reconstruction of a real location.

@@ -3,6 +3,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spot the difference · Astra Studies</title>
+<meta name="description" content="Spot the missing rule in three pairs. 对照三组画面，找出缺失的规则。 Play offline and read the source on GitHub.">
+<meta property="og:site_name" content="Astra Studies">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blind A/B · 互动盲测 | Astra Studies">
+<meta property="og:description" content="Spot the missing rule in three pairs. 对照三组画面，找出缺失的规则。 Play offline and read the source on GitHub.">
+<meta property="og:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/gallery/compare.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="550">
+<meta property="og:image:alt" content="Two views of the same mountain landscape divided diagonally.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blind A/B · 互动盲测 | Astra Studies">
+<meta name="twitter:description" content="Spot the missing rule in three pairs. 对照三组画面，找出缺失的规则。 Play offline and read the source on GitHub.">
+<meta name="twitter:image" content="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/assets/gallery/compare.jpg">
+<meta name="twitter:image:alt" content="Two views of the same mountain landscape divided diagonally.">
 <style>
 *{box-sizing:border-box}
 body{background:#0d1a1b;color:#f6f4e8;margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--lime:#e0f79a;--quiet:#b5c4bb}
@@ -25,7 +39,8 @@ canvas{display:block;width:100%;aspect-ratio:1.65}
 .lower{padding-top:22px;align-items:flex-start}
 .result{align-items:flex-start;flex-direction:column;gap:6px;max-width:830px}.cta{flex-shrink:0}
 #answer{font-size:20px;line-height:1.25}.cta button[hidden]{display:none}
-footer{color:#8baba8;font-size:13px;margin-top:18px}
+footer{color:#a8c2be;font-size:13px;margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+footer a{color:var(--lime);padding-block:8px}
 @media(max-width:775px){
  main{width:92%}header{height:auto;flex-wrap:wrap;gap:10px;padding:12px 0}header a{font-size:21px}nav{order:3;width:100%}nav button{font-size:12px;padding:6px 9px;flex:1}
  .intro{padding:16px 0 14px}.intro p{font-size:13px}h1{font-size:26px;margin:5px auto}
@@ -46,7 +61,7 @@ footer{color:#8baba8;font-size:13px;margin-top:18px}
 <div class="lower">
 <div class="result" aria-live="polite"><strong id="answer"></strong><p id="why"></p></div>
 <div class="cta"><a id="solo"></a><button id="next"></button></div>
-</div><footer></footer>
+</div><footer><span></span><a href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/compare.html">GitHub ↗</a></footer>
 </main>
 <script>
 'use strict'
@@ -506,7 +521,7 @@ function words(){
   txt('#play',playing?'Pause':'Play',playing?'暂停':'播放');txt('#reset','Shuffle','换序重试')
   txt('#solo','Full study ↗','打开完整实验 ↗');$('#solo').href='play/'+data.id+'.html?lang='+L('en','zh')
   txt('#next','Next pair →','下一组 →')
-  txt('footer','Same seed, same clock. A different rendering rule in one panel. No models are being ranked.','两边共用一个种子和时钟，只改变一条绘制规则。这里比较的是机制，不给模型排名。')
+  txt('footer span','Same seed, same clock. A different rendering rule in one panel. No models are being ranked.','两边共用一个种子和时钟，只改变一条绘制规则。这里比较的是机制，不给模型排名。')
   if(choice===null){
     txt('#answer','One variable changes.','只改一个条件。')
     txt('#why','Choose A or B to see the control and the explanation.','点击 A 或 B，看哪一边是对照组，以及差异产生的原因。')
