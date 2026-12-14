@@ -54,8 +54,8 @@ function panel(lang,open){
   center('<br>'+link(url(),'<picture><source media="(max-width: 560px)" srcset="assets/cover-mobile.jpg"><img src="assets/cover.jpg" width="100%" alt="Astra Studies · GPT-6.3 Astra · '+alt+'"></picture>'),'user-content-astra-'+id),
   center(languages),
   center(nav),
-  center('<strong>'+['Play the originals','原创试玩','オリジナル作品'][i]+'</strong> · '+
-   link('https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip',['Download offline ZIP ↓','下载离线包 ↓','オフライン版 ZIP ↓'][i])),
+  center(link(url('collection.html','#gallery?p=scroll.sand.phase.drift'),'<strong>'+['Four from the film','试玩片中四个实验','映像の4作品'][i]+'</strong>')+' · '+
+   link('https://qiushi-dev.github.io/awesome-gpt-6.3-astra/downloads/astra-offline.zip',['Offline ZIP ↓','下载离线包 ↓','オフライン ZIP ↓'][i])),
   grid(tiles.slice(0,-1)),
   grid([tiles.at(-1),...workshop]),
   center(row([
@@ -68,6 +68,7 @@ function panel(lang,open){
   grid(chosen.map(community)),
   '### '+['From RedNote','小红书精选','小紅書から'][i]+' · '+link(url('rednote.html','&amp;filter=timeline'),['Video timecodes','合集时间轴','動画のタイムコード'][i]),
   grid(red.map(community)),
+  center(link('https://github.com/qiushi-dev/awesome-gpt-6.3-astra/issues/new?template=suggest-a-case.md',['Suggest a project with a public link ↗','有好作品？贴一条公开链接推荐给我们 ↗','公開リンクで作品を推薦する ↗'][i])),
   center(link(url('paths.html','#remix'),'<img src="assets/motion-'+id+'.svg" width="100%" alt="Motion Remix · @redkendl · '+['Explore the frame map','逐帧查看源码','フレーム別のソース'][i]+'">')),
   fs.readFileSync('src/readme/'+id+'.md.in','utf8').trim(),
   '</details>'

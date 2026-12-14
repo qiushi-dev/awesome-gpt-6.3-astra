@@ -75,7 +75,13 @@ const link=name=>process.env.BASE_URL?new URL(name,process.env.BASE_URL):pathToF
    const [file]=await Promise.all([page.waitForEvent('download'),page.click('#png')])
    assert.equal(file.suggestedFilename(),'chalk.png')
    assert.equal(await file.failure(),null)
-   await page.goto(await page.locator('#source').evaluate(a=>a.href))
+   // The small offline ZIP leaves the full X index online. Check the link
+   // exactly, then use the matching local index when running disconnected.
+   const context=new URL(await page.locator('#source').evaluate(a=>a.href))
+   const root=process.env.BASE_URL||'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'
+   const query='?pick=all&q=2131508106660303136&lang='+(lang==='en'?'zh':'en')
+   assert.equal(context.href,new URL('radar.html'+query,root).href)
+   await page.goto(link('radar.html').href+context.search)
    const back=await page.locator('.links a[href*="play/line.html"]').getAttribute('href')
    assert(back.includes('lang='))
    assert.deepEqual(errors,[])

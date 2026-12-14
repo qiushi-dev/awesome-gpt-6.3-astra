@@ -116,7 +116,19 @@ footer a{font-weight:600;color:var(--warm)}
  h1{font-size:36px}
  #lead{margin-top:11px}
 }
-@media(max-width:365px){.brand{font-size:20px}header .group{gap:10px}.primary,.secondary,.plain{font-size:13px;padding:8px 10px}#lang{font-size:13px}#filters button{padding:7px 6px}.move button{min-width:32px}.piece h3{font-size:15px}}
+@media(max-width:365px){.brand{font-size:20px}header .group{gap:10px}.primary,.secondary,.plain{font-size:13px;padding:8px 10px}#lang{font-size:13px}.heading .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}#filters button{padding:7px 6px}.move button{min-width:32px}.piece h3{font-size:15px}}
+#sheet{width:min(92vw,780px);max-height:93svh;border:none;background:#fcfaf3;color:var(--ink);border-radius:15px;padding:0;box-shadow:0 12px 65px #0003}
+#sheet::backdrop{background:#071e1cc9}
+#sheet .sheet-inside{padding:16px 23px 20px}
+#sheet h2{font-size:24px}#sheetClose{font-size:25px;min-width:38px;min-height:38px}
+#sheetArt{display:block;max-width:100%;height:auto;max-height:58svh;width:auto;margin:9px auto 17px;border-radius:8px}
+#sheetNotice{color:var(--muted);font-size:14px;margin:0 0 9px}
+#sheet .actions{gap:8px}
+#sheetLink{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);font:13px ui-monospace,Menlo,monospace;margin:12px 0 0}
+#sheetSaved{font-size:13px;color:var(--muted)}
+#sheetSaved:empty{display:none}
+#sheetWeb{color:var(--warm);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:490px){#sheet .sheet-inside{padding:12px}#sheet h2{font-size:22px}#sheet #sheetNotice{font-size:13px}.heading .actions{gap:7px}.heading .actions .primary,.heading .actions .secondary{padding-inline:10px}}
 </style>
 <header>
  <a id="home" class="brand" href="index.html">Astra Studies</a>
@@ -129,7 +141,7 @@ footer a{font-weight:600;color:var(--warm)}
    <label id="titleInput" class="edit-title"><input maxlength="52" id="title" autocomplete="off" spellcheck="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 16 13-13 4 4L8 20l-5 1Z M14 6l4 4"/></svg></label>
    <h1 id="name"></h1>
    <div class="actions"><button class="secondary" id="mode"></button><button class="primary" id="share"></button>
-    <a class="plain" id="goPublish" href="#publish"></a></div>
+    <button class="secondary" id="poster" aria-haspopup="dialog"></button><a class="plain" id="goPublish" href="#publish"></a></div>
   </div>
   <p id="lead"></p>
  </section>
@@ -153,10 +165,103 @@ footer a{font-weight:600;color:var(--warm)}
  </section>
 </main>
 <footer><span id="credit"></span><a id="footerLink"></a></footer>
+<dialog id="sheet" aria-labelledby="sheetHeader">
+ <div class="sheet-inside">
+  <div class="spread"><h2 id="sheetHeader"></h2><button id="sheetClose" autofocus>×</button></div>
+  <canvas id="sheetArt" role="img" hidden></canvas>
+  <p id="sheetNotice"></p>
+  <a id="sheetWeb" hidden></a>
+  <div class="actions">
+   <a id="sheetSave" download="astra-gallery.png" class="primary" hidden></a>
+   <button id="sheetCopy" class="secondary"></button>
+   <button id="sheetSend" class="plain" hidden></button>
+   <span id="sheetSaved" role="status"></span>
+  </div>
+  <input id="sheetLink" readonly hidden>
+ </div>
+</dialog>
 <div id="status" role="status"></div>
 <script>
 'use strict'
 const items=[{"id":"scroll","name":["Jade Passage","青绿行舟","翡翠の舟"],"by":"Astra Studies","type":"o","page":"play/scroll.html","hook":["Follow the red sail through layers of mist.","拖动群山，跟着朱帆穿过晨雾。"]},{"id":"phase","name":["Phase Garden","相位花园","位相の庭"],"by":"Astra Studies","type":"o","page":"play/phase.html","hook":["Listen for the moment 18 pendulums meet.","听十八枚摆锤在第六十秒重逢。"]},{"id":"drift","name":["Ghost Current","潜流","見えない潮流"],"by":"Astra Studies","type":"o","page":"play/drift.html","hook":["Find the manta ray before the water stops.","水流停下前，你能看见蝠鲼吗？"]},{"id":"echo","name":["Echo Height","听见弹跳","音で測る高さ"],"by":"Astra Studies","type":"o","page":"play/echo.html","hook":["Guess a ball’s height from its sound alone.","闭上眼，只凭落地声猜反弹高度。"]},{"id":"pool","name":["Lightwell","一池碎光","光の水庭"],"by":"Astra Studies","type":"o","page":"play/pool.html","hook":["Drop a ripple over a mosaic floor.","在马赛克池底投下一圈光纹。"]},{"id":"sand","name":["Starfall","星砂漏","星の砂時計"],"by":"Astra Studies","type":"o","page":"play/sand.html","hook":["Track one grain through two inversions.","翻转两次，追踪同一粒星砂。"]},{"id":"line","name":["Chalk","一线之差","ラインの判定"],"by":"Astra Studies","type":"o","page":"play/line.html","hook":["Call the shot. Then change the frame rate.","先判压线与否，再换帧率看回放。"]},{"id":"candy","name":["The Candy Box","糖果盲盒","キャンディの箱"],"by":"Astra Studies","type":"o","page":"play/candy.html","hook":["Find the one unlucky hand in 17 billion.","176 亿多种拿法，找出唯一会输的一把。"]},{"id":"compare","name":["Blind A/B","互动盲测","ブラインド比較"],"by":"Astra Studies","type":"o","page":"compare.html","hook":["Spot the missing rule in three pairs.","对照三组画面，找出缺失的规则。"]},{"id":"p-remix","name":["Motion Remix","动态海报","動くポスター"],"by":"@redkendl","type":"x","page":"index.html","hash":"#case-remix","hook":["Step from frame 609 to 610. A new drawing function takes over the entire poster.","从第 609 帧走到 610 帧，看整张海报如何交给下一段绘图程序。"]},{"id":"p-station","name":["Kōenji Station","高圆寺站","高円寺駅"],"by":"@norio","type":"x","page":"index.html","hash":"#case-station","hook":["Walk down the platform, then press T. Compare the same view a century apart.","沿站台向前走，按 T 切换年代。在同一机位找出百年间的变化。"]},{"id":"p-guitar","name":["Little Wing","现场吉他课","ギターの演奏分析"],"by":"@gakonst","type":"x","page":"index.html","hash":"#case-guitar","hook":["Slow the lesson down. Does the first change of fingering land on the same beat as the tab?","把教学片段放慢。第一次换指和六线谱标注落在同一拍吗？"]},{"id":"p-forest","name":["Cloud Forest","云雾林展箱","雲霧林の展示室"],"by":"@RobinDenmark","type":"x","page":"index.html","hash":"#case-forest","hook":["Start at the glass, then zoom into a leaf. The maker’s brief includes checks for both distances.","先隔着玻璃看全景，再放大到叶片。作者给远近两个尺度都写了验收条件。"]},{"id":"p-afterrain","name":["After the Rain","雨后归途","雨上がりの帰り道"],"by":"@Guxingbaby","type":"x","page":"index.html","hash":"#case-afterrain","hook":["Choose 开始漫步 to enter the film’s landscape. Use Space to cruise or walk the path with WASD.","看完 18 秒短片，点“开始漫步”走进田埂。空格巡航，WASD 自己走。"]},{"id":"p-lastdrop","name":["Last Drop","最后一滴","最後の一滴"],"by":"@Vexo200","type":"x","page":"index.html","hash":"#case-lastdrop","hook":["Run the game. Can you fill up at the lake twice? Compare the scene with the long brief and the author’s note about later edits.","点 Run game，试试在湖面完成两次取水。再看长提示词和作者补充的后期修整。"]},{"id":"p-pcatlas","name":["PC Atlas","拆开电脑","PC の内部"],"by":"@Mmdrezafl","type":"x","page":"index.html","hash":"#case-pcatlas","hook":["Select Graphics card, then Explode. Find the power cable before pressing Assemble.","点 Graphics card 再点 Explode。找到显卡供电线，按 Assemble 装回去。"]},{"id":"p-sonomika","name":["SonomikaAble","音轨变画面","音と映像の同期"],"by":"@Voltaine1","type":"x","page":"index.html","hash":"#case-sonomika","hook":["Start with the Interlock patch. The local setup calls for Windows, Python and Ableton Live with a remote script.","从 Interlock 示例看起。连接音轨需要 Windows、Python、Ableton Live 和配套脚本。"]},{"id":"p-shibuya","name":["Shibuya at Night","雨夜涩谷","雨の渋谷"],"by":"@SuguruKun_ai","type":"x","page":"index.html","hash":"#case-shibuya","hook":["Compare the driving instructions with the wet street. Watch the reflections as a car passes.","对照驾驶指令看雨后街景，盯住车辆经过时路面上的倒影。"]},{"id":"p-kun","name":["From Fin to Wing","鲲化为鹏","鯤から鵬へ"],"by":"@lanshu","type":"x","page":"index.html","hash":"#case-kun","hook":["Find the last frame that looks like a fish. The creator published the brief in a later post.","找到最后一帧还能看出鱼的画面。原作者在后续帖子里放出了指令。"]},{"id":"p-pool","name":["Afterlight","光影泳池","光のプール"],"by":"@Dimillian","type":"x","page":"index.html","hash":"#case-pool","hook":["Step away from the opening view. Which bands of light stick to the tiles as you move?","离开开场的机位，看哪些亮纹仍然贴在瓷砖上。"]},{"id":"p-boat","name":["Storm Run","风暴渔船","嵐の漁船"],"by":"@prasenx","type":"x","page":"index.html","hash":"#case-boat","hook":["Use a second camera to tell a pitching deck from a moving horizon. Check the same swell twice.","换个机位再看同一道浪，分清是甲板倾斜还是地平线在动。"]},{"id":"p-garden","name":["Peach Blossom","桃花源记","桃源郷"],"by":"@dotey","type":"x","page":"index.html","hash":"#case-garden","hook":["The prompt was reconstructed after the film. Compare each camera move with the published scene.","这份参考指令由作者在成片后反推。可以沿片中的镜头运动逐段对照。"]},{"id":"p-metro","name":["Paris Métro","巴黎地铁","パリの地下鉄"],"by":"@Dimillian","type":"x","page":"index.html","hash":"#case-metro","hook":["Try driver and passenger views. Compare the order of the station announcement and the doors opening.","分别从司机和乘客视角进站，检查报站和开门的先后次序。"]},{"id":"p-glass","name":["Liquid Glass","玻璃界面","ガラスの画面"],"by":"@jaimintf","type":"x","page":"index.html","hash":"#case-glass","hook":["The same onboarding task went to several models. Check legibility on both bright and dark backgrounds.","同一份引导页任务交给多个模型。分别看亮处和暗处的文字是否清晰。"]},{"id":"p-car","name":["Linea GT","环道竞速","サーキット走行"],"by":"@skirano","type":"x","page":"index.html","hash":"#case-car","hook":["A reader asked for the first request. The driver’s brief and the later track list are in separate replies.","读者追问后，作者在下一层给出赛车指令。另一条回复列出了后续赛道。"]},{"id":"p-temple","name":["Sagrada Família","圣家堂年表","聖堂の建設史"],"by":"@krishnerkar","type":"x","page":"index.html","hash":"#case-temple","hook":["Choose one year and compare the towers in the build with the historical sources kept in its repository.","任选一年，数一数当时的塔楼，再去项目仓库找对应的历史材料。"]},{"id":"p-cloud","name":["Cloud Lab","云层实验室","雲の実験室"],"by":"@OdinLovis","type":"x","page":"index.html","hash":"#case-cloud","hook":["Hold the sun still. Vary the cloud density, then change only the light scattering and compare.","锁定太阳位置。先调云层密度，再单独调整光的散射，对照轮廓变化。"]},{"id":"p-keyboard","name":["Keyboard Skies","键盘上的逃亡","鍵盤を駆ける"],"by":"@kevin_t_ngo","type":"x","page":"index.html","hash":"#case-keyboard","hook":["The maker separates time to first play from the time spent finishing both the game and its trailer.","首个能玩的版本和游戏加预告片的成品分别花了多久？作者在回复里拆开了时间。"]},{"id":"p-goal","name":["Goal Replay","进球复盘","ゴールの分析"],"by":"@TheMoustafa_","type":"x","page":"index.html","hash":"#case-goal","hook":["Pause on a pass. When the camera pans, do the arrows stay on the right players?","在传球前暂停。画面横移后，战术箭头还能跟住对应的球员吗？"]},{"id":"p-mountains","name":["Watershed","山河航拍","山河の空撮"],"by":"@LexnLin","type":"x","page":"index.html","hash":"#case-mountains","hook":["Follow a ridge through a transition. Use the public Python and GLSL source to locate the cut.","顺着山脊追一次转场，到公开的 Python 和 GLSL 代码里找对应镜头。"]},{"id":"p-tree","name":["TreeGen Studio","程序化造树","樹木の生成"],"by":"@SamGCoder","type":"x","page":"index.html","hash":"#case-tree","hook":["Vary one growth setting at a time. Check which branches keep their shape as the crown fills out.","一次只调一项生长参数。树冠变密时，观察哪些枝条还保留原来的形状。"]},{"id":"p-towers","name":["Aftershock","建筑坍塌模拟","建物の崩壊"],"by":"@mattshumer_","type":"x","page":"index.html","hash":"#case-towers","hook":["Compare two runs on the same map. Watch where movement begins and which parts remain connected.","在同一张地图观察两次变化，看哪里最先移动，哪些结构一直连在一起。"]},{"id":"p-music","name":["Music in Motion","从作曲到剪辑","作曲から編集へ"],"by":"@bravebass","type":"x","page":"index.html","hash":"#case-music","hook":["Listen for the first beat of the interlude. Find the cut nearest that beat and compare the timing.","先只听声音，记下间奏的第一拍。再打开画面，看最近的一刀剪在哪里。"]},{"id":"p-bath","name":["Sutro Baths","苏特罗浴场","スートロ浴場"],"by":"@sharifshameem","type":"x","page":"index.html","hash":"#case-bath","hook":["The first request reconstructed a lost bathhouse. The next pushed for realism. Compare the roof structure in both.","先复原消失的浴场，再提高真实感。对照两轮结果，看屋架结构有没有跟着改变。"]},{"id":"p-printer","name":["Print Lab","打印机拆解","プリンターの分解"],"by":"@cellinlab","type":"x","page":"index.html","hash":"#case-printer","hook":["Move the housing away from the frame. Follow the path of one component in the exploded view.","移开外壳，在爆炸视图中沿一个零件的移动路径找到它原来的位置。"]},{"id":"p-sundrive","name":["Sunflower Drive","向日葵公路","ひまわりの道"],"by":"@looper_in_time","type":"x","page":"index.html","hash":"#case-sundrive","hook":["The author explains the English request in Persian. Compare the road and field with that description.","作者用波斯语转述了英文要求。把道路和田野的画面与这段描述对照。"]},{"id":"p-hand","name":["Pen in Motion","遮挡书写实验","筆跡の推測"],"by":"@skalskip92","type":"x","page":"index.html","hash":"#case-hand","hook":["Watch the demonstration for frames that reveal a line of ink. Judge stroke order separately from final shape.","先找演示里有没有露出墨迹的帧。笔顺和最后的形状要分开看。"]},{"id":"p-echoes","name":["Vespers","沉水圣堂","水没した聖堂"],"by":"@TokenGremlin","type":"x","page":"index.html","hash":"#case-echoes","hook":["The reply asks for procedural architecture. Walk from the flooded court to the stonework and look for repeated details.","作者在回复里要求用程序生成建筑。从积水庭院走近石柱，检查纹理重复的位置。"]},{"id":"p-bounce","name":["Light from Below","画外反弹光","画面外の反射光"],"by":"@Dimillian","type":"x","page":"index.html","hash":"#case-bounce","hook":["Keep the floor out of frame. Change its color and check only the light returned to a wall. The prompt link opens this test.","把地板移出镜头，改地板颜色，只观察墙面反光。下方链接直达这条测试要求。"]},{"id":"p-street","name":["A Street in C++","街景十九镜","街の十九カット"],"by":"@studio_yebisu","type":"x","page":"index.html","hash":"#case-street","hook":["Pick a building edge and follow its shadow between cuts. The maker explains the custom renderer in a follow-up.","在切镜间跟住一条建筑边缘的阴影。作者在后续帖子里讲了自写渲染器的过程。"]},{"id":"p-trail","name":["Last Trace","消失的赛道","消えるコース"],"by":"@Avenoxai","type":"x","page":"index.html","hash":"#case-trail","hook":["The route skated on lap one determines what remains for lap two. Compare the request with the released code.","第一圈滑过的路线决定第二圈还剩下什么。可以把作者的原始要求与公开工程对照。"]},{"id":"p-glasshouse","name":["Crystal Palace","伦敦水晶宫","水晶宮"],"by":"@Dimillian","type":"x","page":"index.html","hash":"#case-glasshouse","hook":["Compare a span of roof with period drawings. The author splits scene assembly and frame rendering into separate estimates.","选一处拱顶和同期图纸核对跨度。作者把搭景和逐帧渲染的耗时拆开了。"]},{"id":"p-nightshift","name":["Database City","数据库夜班","データベースの街"],"by":"@samokhvalov","type":"x","page":"index.html","hash":"#case-nightshift","hook":["Follow one request through the city. See which scene element changes as a queue starts forming.","沿一条请求在城市里的路径往前看。排队刚开始时，哪个场景元素先变？"]},{"id":"p-chip","name":["Circuit Layers","电路板分层","基板のレイヤー"],"by":"@meishengsimon","type":"x","page":"index.html","hash":"#case-chip","hook":["The two replies specify deliverable files. Separate the digital design checks from any claims about fabricated hardware.","把两条回复要求的文件列出来。设计检查结果和实物测试记录要分开看。"]},{"id":"p-storm","name":["Canoe at Sea","雷暴独木舟","嵐のカヌー"],"by":"@jxnlco","type":"x","page":"index.html","hash":"#case-storm","hook":["The prompt specifies a non-interactive scene. Compare the change of sound above and below the surface.","作者明确要求自动播放。对照落水前后，听听水面上下的声音怎样变化。"]},{"id":"p-lantern","name":["Island of Lights","夜色中国","夜景の島"],"by":"AI says","type":"r","page":"index.html","hash":"#case-lantern","hook":["The only reply is an image. Zoom in to see the different light and reflection requirements for each landmark.","唯一一条回复是一张长图。放大后可以看到每处地标各自的灯光和倒影要求。"]},{"id":"p-campus","name":["PlayUBC","温哥华校园","夜のキャンパス"],"by":"sishenx","type":"r","page":"index.html","hash":"#case-campus","hook":["The post names the map sources and the multiplayer tools. We verified the tour bus and guest option on the opening screen.","正文给出地图来源和联机方案。我们在项目起始页确认了校园巴士和访客入口。"]},{"id":"p-sectors","name":["Circle to Strip","把圆拼成长条","円を並べ替える"],"by":"草莓派","type":"r","page":"index.html","hash":"#case-sectors","hook":["Compare the arc labels at 0:24 and 0:34. Check the post for the original classroom instructions.","对照 0:24 和 0:34 的弧线标注，看扇形怎样从 8 份变成 64 份。正文有课件指令。"]},{"id":"p-orbit","name":["Edge-on Saturn","侧看土星","横から見る土星"],"by":"PhyX AI","type":"r","page":"index.html","hash":"#case-orbit","hook":["Slide 7 pairs a nearly edge-on view with the short setup prompt. Look for the shadow on the planet.","第 7 张图把侧视效果和简版指令放在一起。光环薄成一条线时，球面上的阴影在哪？"]},{"id":"p-letter","name":["A Letter Online","小信封上网","ネットを渡る手紙"],"by":"双双的养育探索","type":"r","page":"index.html","hash":"#case-letter","hook":["Watch 0:12 to 0:23 with sound off. Can a child follow the envelope from the browser to an address card?","静音看 0:12 到 0:23。孩子能跟着信封从浏览器走到地址卡吗？"]},{"id":"p-sweet","name":["Lucky Pair","糖果题的两解","キャンディの問題"],"by":"无问硅基行","type":"r","page":"index.html","hash":"#case-sweet","hook":["Try the puzzle with and without a shape clue. Our interactive version shows a losing hand whenever one exists.","摸得出形状和完全盲取，答案差几颗？点本站实验，亲手试一把。"]},{"id":"p-cat","name":["A Cat on Stage","家猫发布会","猫の発表会"],"by":"礼核桃","type":"r","page":"index.html","hash":"#case-cat","hook":["The maker posted nine images in the comments. Match each scene of the 55-second plan to the right picture.","作者在评论里放了九张图。按 55 秒分镜表，逐段找到对应的图片。"]},{"id":"p-patio","name":["Lakeside Pavilion","湖心亭运镜","湖畔の東屋"],"by":"zzz01","type":"r","page":"index.html","hash":"#case-patio","hook":["Compare the VELA description and its compiled SVG to locate the camera path around the pavilion.","对照 VELA 描述和编译出的 SVG，找到绕亭一周的镜头路径。"]},{"id":"p-pantheon","name":["Pantheon","万神庙剖面","パンテオンの断面"],"by":"AI.Simplify","type":"r","page":"index.html","hash":"#case-pantheon","hook":["One post shows 58 seconds of construction, the other a 45-second tour. Compare both with the seven requested shots.","一篇用 58 秒展示建模过程，另一篇用 45 秒漫游。对照正文要求的七个镜头。"]},{"id":"p-ski","name":["Paper Mountains","纸上雪场","紙のスキー場"],"by":"小萨摩耶","type":"r","page":"index.html","hash":"#case-ski","hook":["The paper trees fold up as you pass. A follow-up clarifies that Astra was used only at the end of a five-day project.","经过时树从纸面上立起来。作者在追问下说明，五天的项目里 6.3 只参与收尾。"]},{"id":"p-studio","name":["CoverLab","科学封面实验","科学の表紙"],"by":"川柏同学","type":"r","page":"index.html","hash":"#case-studio","hook":["The maker distinguishes studies from originals. Open the project notes to see the pieces left out of the gallery.","作者把临摹练习和原创分开统计。项目文档里还能找到没进入画廊的尝试。"]},{"id":"p-notes","name":["16 Miniatures","十六个原帖","十六の出典"],"by":"十月妈妈会发光","type":"r","page":"index.html","hash":"#case-notes","hook":["Sixteen clips come with on-screen credits. Use the chapter times to reach each post and the prompt replies we located.","按成片中的时间点查十六段作品。每一段都能找到 X 原帖，部分还附上作者的后续回复。"]}]
+// Format a locally composed cover sheet. The browser only draws artwork
+// already in this collection. No request is made with the visitor's title.
+function coverSheet(canvas,entries,title,zh){
+ const w=1440,count=entries.length
+ const cols=count===1?1:count<=4?2:count<=6||count===9?3:4
+ const rows=Math.ceil(count/cols)
+ const gap=22,pad=60,tw=(w-2*pad-(cols-1)*gap)/cols
+ const th=Math.round(tw*5/8),rowH=th+107
+ const font='-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",Arial,sans-serif'
+ const serif='Georgia,"Songti SC",serif'
+ const paper='#fbf7ec',ink='#0a2e29',muted='#b6d1c6',warm='#ffbe85'
+ const ctx=canvas.getContext('2d',{alpha:false})
+ const headline=(size)=>ctx.font=(zh?'600 ':'400 ')+size+'px '+serif
+ const measured=s=>ctx.measureText(s).width
+ const text=(s,x,y,color,face,align='left')=>{
+  if(face)ctx.font=face
+  ctx.textAlign=align
+  ctx.fillStyle=color
+  ctx.fillText(s,x,y)
+ }
+ const crop=(s,limit)=>{
+  if(measured(s)<=limit)return s
+  const chars=Array.from(s)
+  while(chars.length&&measured(chars.join('')+'…')>limit)chars.pop()
+  return chars.join('')+'…'
+ }
+ const lines=size=>{
+  headline(size)
+  const rows=[]
+  let current=''
+  for(const segment of title.split(/(\s+|[\u3040-\u30ff\u3400-\u9fff])/u)){
+   if(!segment)continue
+   if(current&&measured(current+segment)>w-2*pad){
+    rows.push(current.trimEnd());current=''
+   }
+   if(!current&&!segment.trim())continue
+   for(const c of Array.from(segment)){
+    if(measured(current+c)>w-2*pad){rows.push(current);current=''}
+    current+=c
+   }
+  }
+  if(current)rows.push(current)
+  return rows
+ }
+ let size=88,parts=lines(size)
+ while(parts.length>2&&size>42){size-=2;parts=lines(size)}
+ const top=117+parts.length*(size+13),h=top+rowH*rows+113
+ canvas.width=w;canvas.height=h
+ ctx.fillStyle=ink
+ ctx.fillRect(0,0,w,h)
+ const wash=ctx.createRadialGradient(1220,10,20,1220,10,1240)
+ wash.addColorStop(0,'#285951');wash.addColorStop(1,'#143c3600')
+ ctx.fillStyle=wash;ctx.fillRect(0,0,w,h)
+ const small='500 28px '+font
+ text('Astra Studies     /     GPT-6.3 Astra',pad,70,warm,small)
+ text(zh?count+' 件作品':count+(count===1?' selection':' selections'),w-pad,70,muted,small,'right')
+ parts.forEach((s,j)=>{headline(size);text(s,pad,81+(j+1)*(size+13),paper)})
+ entries.forEach(({img,name,by,local},i)=>{
+  const row=Math.floor(i/cols),remaining=Math.min(count-row*cols,cols)
+  const x=Math.round(pad+(cols-remaining)*(tw+gap)*.5+(i%cols)*(tw+gap)),y=top+row*rowH
+  ctx.save()
+  ctx.beginPath();ctx.roundRect(x,y,tw,th,16);ctx.clip()
+  const scale=Math.max(tw/img.naturalWidth,th/img.naturalHeight)
+  const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale
+  ctx.drawImage(img,x+(tw-dw)/2,y+(th-dh)/2,dw,dh)
+  ctx.restore()
+  ctx.strokeStyle='#ffffff3a';ctx.lineWidth=1.5
+  ctx.beginPath();ctx.roundRect(x+1,y+1,tw-2,th-2,16);ctx.stroke()
+  ctx.font='600 '+(cols===4?25:30)+'px '+font
+  text(crop(name,tw-1),x+1,y+th+39,paper)
+  ctx.font='400 22px '+font
+  text(crop(local?(zh?'本站原创':'Astra Studies'):by,tw-2),x+1,y+th+72,muted)
+ })
+ ctx.fillStyle='#709488';ctx.fillRect(pad,h-112,w-2*pad,1)
+ text('github.com/qiushi-dev/awesome-gpt-6.3-astra',pad,h-48,paper,'500 28px Menlo,monospace')
+ text(zh?'精选作品集':'Selected works',w-pad,h-48,warm,small,'right')
+}
+
 // Only known gallery keys become links or image paths. Titles are plain text.
 ;(()=>{
  const $=id=>document.getElementById(id)
@@ -170,10 +275,11 @@ const items=[{"id":"scroll","name":["Jade Passage","青绿行舟","翡翠の舟"
  let editing=true,chosen=[],topic='*',name='',toast,notice=''
  const L=(a,b)=>zh?b:a,put=(id,en,cn)=>$(id).textContent=L(en,cn)
  const lang=()=>L('en','zh')
- const title=()=>name||L('My Astra gallery','我的 Astra 作品集')
+ const defaultTitle=()=>chosen.join('.')==='scroll.sand.phase.drift'?L('Four offline experiments','四个离线互动实验'):L('My Astra gallery','我的 Astra 作品集')
+ const title=()=>name||defaultTitle()
  const itemName=x=>x.name[Number(zh)]
  const target=x=>x.page+'?lang='+lang()+(x.hash||'')
- const image=(x,label=false)=>x.type==='o'?'assets/gallery/'+x.id+(label?'-'+lang():'')+'.jpg':'assets/guide/'+x.id.slice(2)+'-'+lang()+'.svg'
+ const image=(x,label=false)=>x.type==='o'?'assets/gallery/'+x.id+(label?'-'+lang():'')+'.jpg':'assets/guide/'+x.id.slice(2)+'-'+(label?lang():'art')+'.svg'
  const node=(tag,css='',text='')=>{const e=document.createElement(tag);e.className=css;e.textContent=text;return e}
  const link=(label,href,css='')=>Object.assign(node('a',css,label),{href})
  const clean=t=>Array.from(String(t||'').replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()).slice(0,52).join('')
@@ -230,6 +336,7 @@ const items=[{"id":"scroll","name":["Jade Passage","青绿行舟","翡翠の舟"
  }
  function refresh(){
   sync()
+  $('title').placeholder=defaultTitle()
   const wall=$('wall')
   wall.replaceChildren()
   if(!chosen.length){
@@ -263,7 +370,7 @@ const items=[{"id":"scroll","name":["Jade Passage","青绿行舟","翡翠の舟"
   })
   $('count').textContent=chosen.length+' / '+maximum
   $('mode').disabled=editing&&!chosen.length
-  for(const id of ['copy','download','share','clear'])$(id).disabled=!chosen.length
+  for(const id of ['copy','download','share','clear','poster'])$(id).disabled=!chosen.length
   for(const b of $('choices').children){
    if(!b.dataset.id)continue
    const picked=chosen.includes(b.dataset.id)
@@ -301,13 +408,20 @@ const items=[{"id":"scroll","name":["Jade Passage","青绿行舟","翡翠の舟"
   put('label',editing?'Curate a collection':'Selected works · Astra Studies',editing?'自选作品集':'精选作品 · Astra Studies')
   $('name').textContent=title()
   $('title').value=name
-  $('title').placeholder=L('My Astra gallery','我的 Astra 作品集')
   $('title').setAttribute('aria-label',L('Gallery title','作品集标题'))
   $('name').hidden=editing
   for(const id of ['titleInput','tray','editor'])$(id).hidden=!editing
   put('mode',editing?'Preview':'Remix',editing?'预览':'改成我的')
   put('share','Copy link','复制分享链接')
   put('goPublish','Export ↓','导出 ↓')
+  put('poster','Poster','海报')
+  put('sheetHeader','Share your selection','分享你的精选')
+  put('sheetSave','Save PNG','保存 PNG')
+  put('sheetCopy','Copy link','复制链接')
+  put('sheetSend','Share link…','分享链接…')
+  put('sheetWeb','Open on the website →','到网页版生成海报 →')
+  $('sheetLink').setAttribute('aria-label',L('Share URL','分享链接'))
+  $('sheetClose').setAttribute('aria-label',L('Close','关闭'))
   const more=link(L('Search all posts ↗','全站搜索 ↗'),'index.html?lang='+lang()+'#find')
   $('lead').replaceChildren(notice+' '+(editing?
    L('Choose up to 12 covers. Use the arrows to set the order. ','最多选 12 张封面，用箭头调整顺序。'):
@@ -366,6 +480,72 @@ const items=[{"id":"scroll","name":["Jade Passage","青绿行舟","翡翠の舟"
    announce(L('Text selected. Copy it now.','已选中文字，可直接复制。'))
   }
  }
+ const sheet=$('sheet'),art=$('sheetArt')
+ let generation=0
+ function release(){
+  generation++
+  $('sheetSave').removeAttribute('href')
+  for(const id of ['sheetLink','sheetSave','sheetArt','sheetWeb','sheetSend'])$(id).hidden=true
+  $('sheetSaved').textContent=''
+ }
+ sheet.onclose=release
+ // Show the canvas immediately. Encode it only when the visitor saves a copy.
+ // This also avoids relying on idle time for hidden-canvas PNG encoding.
+ $('sheetSave').onclick=e=>{
+  try{
+   const url=art.toDataURL('image/png')
+   if(!url.startsWith('data:image/png;base64,'))throw Error('PNG unavailable')
+   $('sheetSave').href=url
+  }catch{
+   e.preventDefault()
+   put('sheetSaved','PNG unavailable. Copy the link instead.','当前无法保存图片，可以复制链接。')
+  }
+ }
+ sheet.onclick=e=>{if(e.target===sheet)sheet.close()}
+ $('sheetClose').onclick=()=>sheet.close()
+ $('sheetCopy').onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(shared())
+   put('sheetSaved','Link copied','已复制链接')
+  }catch{
+   $('sheetLink').hidden=false;$('sheetLink').value=shared();$('sheetLink').select()
+   put('sheetSaved','Select and copy the link','长按以复制链接')
+  }
+ }
+ $('sheetSend').onclick=async()=>{
+  try{await navigator.share({title:title(),url:shared()})}
+  catch(e){if(e.name!=='AbortError')$('sheetCopy').click()}
+ }
+ $('poster').onclick=async()=>{
+  release()
+  const key=generation
+  put('sheetNotice','Preparing cover…','正在排版…')
+  $('sheetSend').hidden=typeof navigator.share!=='function'
+  sheet.showModal()
+  const entries=Array.from($('wall').children).map(node=>{
+   const item=lookup.get(node.dataset.id)
+   return {name:itemName(item),by:item.by,local:item.type==='o',img:node.querySelector('img')}
+  })
+  try{
+   await Promise.all(entries.map(entry=>entry.img.decode()))
+   await document.fonts.ready
+   if(key!==generation||!sheet.open)return
+   coverSheet(art,entries,title(),zh)
+   // Fail early for a canvas that the browser cannot safely export (e.g. file://).
+   art.getContext('2d').getImageData(0,0,1,1)
+   art.setAttribute('aria-label',title()+' · '+entries.map(e=>e.name+' '+e.by).join(' · '))
+   $('sheetSave').href='#save-poster'
+   art.hidden=$('sheetSave').hidden=false
+   $('sheetNotice').textContent=L('Save the poster and copy the link.','保存海报，配上链接一起分享。')+
+    (entries.every(e=>e.local)?'':L(' Guide artwork is illustrated by Astra Studies.','社区作品封面为 Astra Studies 绘制的导览插画。'))
+  }catch{
+   if(key!==generation||!sheet.open)return
+   put('sheetNotice','This browser cannot export the image. The gallery link still works.','当前浏览器不能导出图片，仍可复制作品集链接。')
+   if(location.protocol==='file:'){
+    $('sheetWeb').href=shared();$('sheetWeb').hidden=false
+   }
+  }
+ }
  $('goPublish').onclick=e=>{e.preventDefault();$('publishing').scrollIntoView({block:'start'});$('copy').focus({preventScroll:true})}
  $('lang').onclick=()=>{zh=!zh;screen()}
  $('title').oninput=()=>{name=clean($('title').value);sync()}
@@ -380,7 +560,7 @@ const items=[{"id":"scroll","name":["Jade Passage","青绿行舟","翡翠の舟"
   const a=link('',URL.createObjectURL(file))
   a.download='MY-GALLERY.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
- window.onhashchange=()=>{read();screen()}
+ window.onhashchange=()=>{sheet.close();read();screen()}
  read();screen()
 })()
 

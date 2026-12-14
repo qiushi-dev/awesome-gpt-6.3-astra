@@ -2,7 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('nod
 const files=['collection.html','rednote.html','radar.html','paths.html','checks.html','index.html','compare.html','play/echo.html','play/pool.html','play/sand.html','play/line.html','play/candy.html',...JSON.parse(fs.readFileSync('src/studies.json','utf8')).map(m=>'play/'+m.id+'.html')]
 for (const f of files){
  const html=fs.readFileSync(f,'utf8')
- assert(!/\/\*(REDNOTE|REDLINKS|CONFIG|CATALOG|CUTS|MOTION|FEATURED|SHOWCASE|CURATE|DISPLAY_ITEMS|DIRECTORY|SHORTLIST|THREADS|STUDY|PLAYER|ACOUSTICS|FACTORIES|OPTICS|TILES|GRAINS|BRASS|PARTICLES|VARIATIONS|PATHS|RELATED|LINEART|LINEPHYS|CANDY_MATH|CANDY_ART|CANDY_APP|CHECKBOOK|WORKSHEETS)\*\//.test(html))
+ assert(!/\/\*(REDNOTE|REDLINKS|CONFIG|CATALOG|CUTS|MOTION|FEATURED|SHOWCASE|SHEET|CURATE|DISPLAY_ITEMS|DIRECTORY|SHORTLIST|THREADS|STUDY|PLAYER|ACOUSTICS|FACTORIES|OPTICS|TILES|GRAINS|BRASS|PARTICLES|VARIATIONS|PATHS|RELATED|LINEART|LINEPHYS|CANDY_MATH|CANDY_ART|CANDY_APP|CHECKBOOK|WORKSHEETS)\*\//.test(html))
  for(const s of html.matchAll(/<script>([\s\S]+?)<\/script>/g))new vm.Script(s[1],{filename:f})
  if(f.startsWith('play/')){
    assert(!/<(script|link|iframe|img|video|audio)\s+[^>]*(src|href)=/i.test(html))
@@ -51,6 +51,8 @@ for(const [i,entry]of locales.entries()){
   assert.equal(!!open,id===lang)
   assert(body.includes('title="'+locale.label+'">'+locale.summary+'</summary>'))
   assert(body.includes('#remix"><img src="assets/motion-'+id+'.svg"'))
+  assert(body.includes('collection.html?lang='+(id==='zh'?'zh':'en')+'#gallery?p=scroll.sand.phase.drift"'))
+  assert(body.includes('issues/new?template=suggest-a-case.md"'))
   assert(body.includes('srcset="assets/cover-mobile.jpg"')&&body.includes('src="assets/cover.jpg"'))
   assert.deepEqual([...body.matchAll(/href="#user-content-astra-(\w+)"/g)].map(m=>m[1]),locales.map(l=>l.id).filter(x=>x!==id))
  }
@@ -77,6 +79,7 @@ for(const [i,entry]of locales.entries()){
   const tile=guide.find(t=>t[2]===file)
   assert(tile&&tile[4].includes(c.name[i]),file)
   assert.equal(tile[1],'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang='+(i===1?'zh':'en')+'#case-'+c.slug)
+  if(i===0)assert.equal(fs.readFileSync(featured.src(c,'art'),'utf8'),featured.draw(c,null))
   const art=fs.readFileSync(file,'utf8')
   assert.equal(art,featured.draw(c,i))
   assert(!/NaN|Infinity|<(?:script|image|foreignObject|iframe)\b|\shref=/i.test(art))

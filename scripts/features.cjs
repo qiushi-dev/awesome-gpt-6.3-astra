@@ -56,6 +56,7 @@ const src=(c,id)=>'assets/guide/'+c.slug+'-'+id+'.svg'
 function build(){
  fs.mkdirSync('assets/guide',{recursive:true})
  for(const c of cards){
+  fs.writeFileSync(src(c,'art'),draw(c,null))
   languages.forEach((id,i)=>fs.writeFileSync(src(c,id),draw(c,i)))
  }
 }

@@ -30,7 +30,7 @@ const repo='https://github.com/qiushi-dev/awesome-gpt-6.3-astra'
      const tiles=[...section.querySelectorAll('picture img[width="24%"]')]
      for(const img of [cover,feature,...tiles])img.loading='eager'
      await Promise.all([cover,feature,...tiles].map(i=>i.decode()))
-     const rows=[section.querySelector('summary'),...Array.from(section.querySelectorAll('p')).slice(1,3)]
+     const rows=[section.querySelector('summary'),...Array.from(section.querySelectorAll('p')).slice(1,4)]
      return {
       overflow:document.documentElement.scrollWidth>innerWidth,
       navFits:rows.every(n=>n.offsetHeight<=Math.ceil(parseFloat(getComputedStyle(n).lineHeight))),

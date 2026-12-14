@@ -27,6 +27,16 @@ const url=file=>base?new URL(file,base).href:local(file)
   const gallery=require('./gallery.cjs')
   assert.equal(await p.locator('#rail button').count(),gallery.length)
   assert.deepEqual(await p.locator('#rail .thumb').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),gallery.map(c=>c.page+'?lang='+lang))
+  // Load does not wait for guide images far below the viewport. Require every
+  // cover to decode, including the ones that an ordinary visit would defer.
+  assert.deepEqual(await p.evaluate(async()=>{
+    const missing=[]
+    await Promise.all(Array.from(document.images,async img=>{
+      img.loading='eager'
+      try{await img.decode()}catch{missing.push(img.getAttribute('src'))}
+    }))
+    return missing
+  }),[])
   assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&[...document.images].every(i=>i.naturalWidth)))
   for(const [i,c] of studies.entries()){
     await p.locator('#rail button').nth(i).click()

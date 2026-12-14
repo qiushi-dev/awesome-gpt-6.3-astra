@@ -87,6 +87,8 @@ After publishing, `node scripts/verify-readme.cjs` opens the public GitHub repos
 
 ## Contribute
 
+[Suggest a community project](https://github.com/qiushi-dev/awesome-gpt-6.3-astra/issues/new?template=suggest-a-case.md) with a public creator link. A direct link to the author's prompt reply can save other readers a long search. Remove access and tracking parameters before posting.
+
 Submit an original scene, an input or control that materially changes the result, an offline path, and one observable check that can fail. Include any assets you have permission to distribute, their credits, an editable brief, and limitations. For a community link, supply the public creator post and date, and distinguish personal observations from creator claims. Never submit credentials, unlicensed media or private conversations.
 
 ### The Candy Box
@@ -102,6 +104,8 @@ The [15-second film](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.ht
 After building the site, use Chromium and Playwright with Node to run `node scripts/study-posters.cjs`, `node scripts/cover.cjs` and `node scripts/showcase.cjs`. With FFmpeg installed, `node scripts/reel.cjs` and `node scripts/reel.cjs --zh` generate the two masters under `.cache/reel/`. Set `CHROME_BIN` or `FFMPEG_BIN` for nonstandard executable paths. The player uses 960 × 640 H.264 copies with AAC audio, loaded on demand.
 
 [Make a collection](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/collection.html?lang=en#edit) with up to twelve covers. Order and title live in the URL fragment. The share button uses the public gallery, including when the editor runs offline. A saved MY-GALLERY.md references the public cover files. It needs network access for those images. Put it in your own repository or [fork this one](https://github.com/qiushi-dev/awesome-gpt-6.3-astra/fork) and create a new file. Keep your personal page outside the generated READMEs so future builds leave it alone.
+
+Open [the four studies from the film](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/collection.html?lang=en#gallery?p=scroll.sand.phase.drift) and select **Poster** to save a 1,440-pixel-wide PNG and copy its gallery link. The browser combines the selected covers, title and credits locally. Cover images use our own renderings and guide illustrations. Anyone with the link can see its title and selection. If a browser restricts canvas export from local files, use the website link in the dialog.
 
 ### Offline pack
 

@@ -335,7 +335,7 @@ dialog .row:first-child{margin-bottom:12px}
   <div class="end"><a class="more" id="saves"></a><a class="more" id="direct"></a><a class="more" id="replies"></a><a class="more" id="redReplies"></a></div>
  </section>
 </main>
-<footer><span id="about"></span><a id="sources"></a></footer>
+<footer><span id="about"></span><a id="suggest"></a><a id="sources"></a></footer>
 <dialog aria-labelledby="name"><div class="inner">
  <div class="row"><span id="tag" class="status"></span><button id="close">×</button></div>
  <h2 id="name"></h2><p id="lead"></p>
@@ -870,6 +870,7 @@ function paint(){
  fill('#direct','Demos in posts →','原帖体验链接 →',url('radar.html','&pick=all&only=direct'))
  fill('#redReplies','RedNote creator replies →','小红书作者回复 →',url('rednote.html','&filter=reply'))
  put('#about','Independent collection · Built with Codex · Download any original to play offline.','独立社区项目 · 使用 Codex 制作 · 原创实验与盲测均可下载离线体验。')
+ fill('#suggest','Suggest a project ↗','推荐作品 ↗',gh+'/issues/new?template=suggest-a-case.md')
  fill('#sources','Sources and method ↗','来源与方法 ↗',gh+'/blob/main/notes/index.md')
 }
 const film=$('#trailer'),movie=$('#filmContent')
@@ -886,9 +887,10 @@ function details(){
   panel.close();dialog.close();finder.close()
   put('#filmLabel','Astra Studies · 15 s','Astra Studies · 15 秒短片')
   $('#closeFilm').setAttribute('aria-label',L('Close','关闭'))
-  fill('#filmStart','Play Jade Passage','试玩青绿行舟',url('play/scroll.html'))
+  const four='?p=scroll.sand.phase.drift'
+  fill('#filmStart','Play all four','试玩片中四个实验',url('collection.html','#gallery'+four))
   fill('#filmCode','How it was made','短片生成代码',gh+'/blob/main/scripts/reel.cjs')
-  fill('#filmFork','Make a gallery →','做一页精选 →',url('collection.html','#edit'))
+  fill('#filmFork','Remix this set →','改成我的精选 →',url('collection.html','#edit'+four))
   movie.src='assets/reel-'+L('en','zh')+'.mp4'
   if(!film.open)film.showModal()
   movie.play().catch(()=>{})

@@ -11,10 +11,11 @@
  let editing=true,chosen=[],topic='*',name='',toast,notice=''
  const L=(a,b)=>zh?b:a,put=(id,en,cn)=>$(id).textContent=L(en,cn)
  const lang=()=>L('en','zh')
- const title=()=>name||L('My Astra gallery','我的 Astra 作品集')
+ const defaultTitle=()=>chosen.join('.')==='scroll.sand.phase.drift'?L('Four offline experiments','四个离线互动实验'):L('My Astra gallery','我的 Astra 作品集')
+ const title=()=>name||defaultTitle()
  const itemName=x=>x.name[Number(zh)]
  const target=x=>x.page+'?lang='+lang()+(x.hash||'')
- const image=(x,label=false)=>x.type==='o'?'assets/gallery/'+x.id+(label?'-'+lang():'')+'.jpg':'assets/guide/'+x.id.slice(2)+'-'+lang()+'.svg'
+ const image=(x,label=false)=>x.type==='o'?'assets/gallery/'+x.id+(label?'-'+lang():'')+'.jpg':'assets/guide/'+x.id.slice(2)+'-'+(label?lang():'art')+'.svg'
  const node=(tag,css='',text='')=>{const e=document.createElement(tag);e.className=css;e.textContent=text;return e}
  const link=(label,href,css='')=>Object.assign(node('a',css,label),{href})
  const clean=t=>Array.from(String(t||'').replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()).slice(0,52).join('')
@@ -71,6 +72,7 @@
  }
  function refresh(){
   sync()
+  $('title').placeholder=defaultTitle()
   const wall=$('wall')
   wall.replaceChildren()
   if(!chosen.length){
@@ -104,7 +106,7 @@
   })
   $('count').textContent=chosen.length+' / '+maximum
   $('mode').disabled=editing&&!chosen.length
-  for(const id of ['copy','download','share','clear'])$(id).disabled=!chosen.length
+  for(const id of ['copy','download','share','clear','poster'])$(id).disabled=!chosen.length
   for(const b of $('choices').children){
    if(!b.dataset.id)continue
    const picked=chosen.includes(b.dataset.id)
@@ -142,13 +144,20 @@
   put('label',editing?'Curate a collection':'Selected works · Astra Studies',editing?'自选作品集':'精选作品 · Astra Studies')
   $('name').textContent=title()
   $('title').value=name
-  $('title').placeholder=L('My Astra gallery','我的 Astra 作品集')
   $('title').setAttribute('aria-label',L('Gallery title','作品集标题'))
   $('name').hidden=editing
   for(const id of ['titleInput','tray','editor'])$(id).hidden=!editing
   put('mode',editing?'Preview':'Remix',editing?'预览':'改成我的')
   put('share','Copy link','复制分享链接')
   put('goPublish','Export ↓','导出 ↓')
+  put('poster','Poster','海报')
+  put('sheetHeader','Share your selection','分享你的精选')
+  put('sheetSave','Save PNG','保存 PNG')
+  put('sheetCopy','Copy link','复制链接')
+  put('sheetSend','Share link…','分享链接…')
+  put('sheetWeb','Open on the website →','到网页版生成海报 →')
+  $('sheetLink').setAttribute('aria-label',L('Share URL','分享链接'))
+  $('sheetClose').setAttribute('aria-label',L('Close','关闭'))
   const more=link(L('Search all posts ↗','全站搜索 ↗'),'index.html?lang='+lang()+'#find')
   $('lead').replaceChildren(notice+' '+(editing?
    L('Choose up to 12 covers. Use the arrows to set the order. ','最多选 12 张封面，用箭头调整顺序。'):
@@ -207,6 +216,72 @@
    announce(L('Text selected. Copy it now.','已选中文字，可直接复制。'))
   }
  }
+ const sheet=$('sheet'),art=$('sheetArt')
+ let generation=0
+ function release(){
+  generation++
+  $('sheetSave').removeAttribute('href')
+  for(const id of ['sheetLink','sheetSave','sheetArt','sheetWeb','sheetSend'])$(id).hidden=true
+  $('sheetSaved').textContent=''
+ }
+ sheet.onclose=release
+ // Show the canvas immediately. Encode it only when the visitor saves a copy.
+ // This also avoids relying on idle time for hidden-canvas PNG encoding.
+ $('sheetSave').onclick=e=>{
+  try{
+   const url=art.toDataURL('image/png')
+   if(!url.startsWith('data:image/png;base64,'))throw Error('PNG unavailable')
+   $('sheetSave').href=url
+  }catch{
+   e.preventDefault()
+   put('sheetSaved','PNG unavailable. Copy the link instead.','当前无法保存图片，可以复制链接。')
+  }
+ }
+ sheet.onclick=e=>{if(e.target===sheet)sheet.close()}
+ $('sheetClose').onclick=()=>sheet.close()
+ $('sheetCopy').onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(shared())
+   put('sheetSaved','Link copied','已复制链接')
+  }catch{
+   $('sheetLink').hidden=false;$('sheetLink').value=shared();$('sheetLink').select()
+   put('sheetSaved','Select and copy the link','长按以复制链接')
+  }
+ }
+ $('sheetSend').onclick=async()=>{
+  try{await navigator.share({title:title(),url:shared()})}
+  catch(e){if(e.name!=='AbortError')$('sheetCopy').click()}
+ }
+ $('poster').onclick=async()=>{
+  release()
+  const key=generation
+  put('sheetNotice','Preparing cover…','正在排版…')
+  $('sheetSend').hidden=typeof navigator.share!=='function'
+  sheet.showModal()
+  const entries=Array.from($('wall').children).map(node=>{
+   const item=lookup.get(node.dataset.id)
+   return {name:itemName(item),by:item.by,local:item.type==='o',img:node.querySelector('img')}
+  })
+  try{
+   await Promise.all(entries.map(entry=>entry.img.decode()))
+   await document.fonts.ready
+   if(key!==generation||!sheet.open)return
+   coverSheet(art,entries,title(),zh)
+   // Fail early for a canvas that the browser cannot safely export (e.g. file://).
+   art.getContext('2d').getImageData(0,0,1,1)
+   art.setAttribute('aria-label',title()+' · '+entries.map(e=>e.name+' '+e.by).join(' · '))
+   $('sheetSave').href='#save-poster'
+   art.hidden=$('sheetSave').hidden=false
+   $('sheetNotice').textContent=L('Save the poster and copy the link.','保存海报，配上链接一起分享。')+
+    (entries.every(e=>e.local)?'':L(' Guide artwork is illustrated by Astra Studies.','社区作品封面为 Astra Studies 绘制的导览插画。'))
+  }catch{
+   if(key!==generation||!sheet.open)return
+   put('sheetNotice','This browser cannot export the image. The gallery link still works.','当前浏览器不能导出图片，仍可复制作品集链接。')
+   if(location.protocol==='file:'){
+    $('sheetWeb').href=shared();$('sheetWeb').hidden=false
+   }
+  }
+ }
  $('goPublish').onclick=e=>{e.preventDefault();$('publishing').scrollIntoView({block:'start'});$('copy').focus({preventScroll:true})}
  $('lang').onclick=()=>{zh=!zh;screen()}
  $('title').oninput=()=>{name=clean($('title').value);sync()}
@@ -221,6 +296,6 @@
   const a=link('',URL.createObjectURL(file))
   a.download='MY-GALLERY.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
- window.onhashchange=()=>{read();screen()}
+ window.onhashchange=()=>{sheet.close();read();screen()}
  read();screen()
 })()
