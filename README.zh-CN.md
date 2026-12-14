@@ -6,7 +6,7 @@
 
 **一条鱼能在你按下暂停的瞬间消失吗？** 打开[潜流](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh)，看几秒钟，暂停，再点「显形」核对。这个实验不会在暂停时偷换图片。
 
-六个实验都用 Codex 原创开发。点图直接玩，或到作品页下载单个 HTML 文件离线打开。无需登录、安装依赖或提供密钥。可以把喜欢的一帧或整段回放分享给朋友。
+七个实验都用 Codex 原创开发。点图直接玩，或到作品页下载单个 HTML 文件离线打开。无需登录、安装依赖或提供密钥。可以把喜欢的一帧或整段回放分享给朋友。
 
 | [![青绿行舟](assets/scroll-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=zh) | [![相位花园](assets/phase-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh) | [![潜流，已开启显形](assets/drift-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh) |
 |:---|:---|:---|
@@ -36,6 +36,14 @@
 
 瓶颈里还有星砂时，翻转两次，会少一粒吗？打开[预设回放](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=zh&t=168&f=185,334)，点选一粒，按「播放」，再切到四分之一速。观察它穿过瓶颈时，上腔、瓶颈和下腔加起来是否仍有 960 粒。也可以拖回第一次翻转之前，自己决定何时翻转。
 
+## 07 · 一线之差
+
+[<img src="assets/line-0.jpg" width="480" alt="一颗网球落在红土场的边线附近">](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=zh)
+
+[**这球压线了吗？↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=zh) · [轨迹与采样](src/line.js) · [场景绘制](src/line-art.js) · [单文件](play/line.html)
+
+先用每秒 24 帧看第一球，自己判一次。再换到 [240 帧](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=zh&fps=240)，看看会不会改判。揭晓后移动球印，试试从 +11 毫米到 +12 毫米，结果在哪里改变？十组弹跳都可以逐帧回放。
+
 ## 哪边少了一条规则？
 
 [做三组盲测](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=zh)。同一颗种子，同一条时间轴。只在一侧拿掉分层视差、频率差或动速差。先选一边，再看解释。左右顺序在本地随机分配，不上传成绩。
@@ -50,7 +58,7 @@
 
 [直接看帖文里附的体验链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=direct&sort=at)，按发布时间从新到旧排列。每条都记录了取到 HTML 的时间。个别站点可能需要登录，交互尚未逐项实测。
 
-[**五条体验路线与各榜前十**](notes/picks.zh-CN.md) · [三项都达标](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=zh) · [高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves&lang=zh) · [低赞高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=zh) · [高回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies&lang=zh) · [近 24 小时](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at&lang=zh) · [附源码链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code&lang=zh) · [观察笔记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes&lang=zh)
+[**六条体验路线与各榜前十**](notes/picks.zh-CN.md) · [三项都达标](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=zh) · [高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves&lang=zh) · [低赞高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=zh) · [高回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies&lang=zh) · [近 24 小时](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at&lang=zh) · [附源码链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code&lang=zh) · [观察笔记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes&lang=zh)
 
 一条帖子只要点赞 > 300、收藏 > 300、回复 > 100 中的任意一项达标，就进入热门池。新帖另列，热度不设门槛。点开每行的加号可查看数据来自原帖还是公开索引，以及具体的采集日期。[收录范围与局限](notes/index.md) · [原始计数](data/posts.json)
 

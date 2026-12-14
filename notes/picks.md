@@ -4,9 +4,15 @@
 
 Snapshot 2026-12-14 01:56 UTC
 
-## Five things to try
+## Six things to try
 
 Each pair starts with a public post and leads to an original study that isolates one idea. The study does not recreate the author’s work or verify the generation process.
+
+### Is the ball in or out?
+
+[@random\_walker](https://x.com/random_walker/status/2131508106660303136) · 84 bookmarks · [**Try the experiment ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?case=1&lang=en)
+
+Call the bounce at 24 fps. Switch to 240 fps and compare the closest sample with the instant of contact. The original video remains unverified.
 
 ### Where does the light in a swimming pool collect?
 

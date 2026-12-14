@@ -6,7 +6,7 @@
 
 **動いているときだけ見える生き物を探してみてください。** [Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) を数秒眺め、いったん止めてから **Trace** を押すと輪郭が現れます。
 
-6 作品ともブラウザーですぐに試せます。ログインや API キーは不要です。HTML を 1 ファイル保存すればオフラインでも動きます。操作画面は英語と中国語に対応しています。
+7 作品ともブラウザーですぐに試せます。ログインや API キーは不要です。HTML を 1 ファイル保存すればオフラインでも動きます。操作画面は英語と中国語に対応しています。
 
 | 作品 | 試してみること | ソース |
 |---|---|---|
@@ -16,6 +16,7 @@
 | [04　Echo Height](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=en) | ボールが床に当たる音から跳ねた高さを推定します。**Show reference** で合成音の正解と比べられます。 | [JS](src/echo.js) |
 | [05　Lightwell](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=en) | 水面をタップして波紋を広げます。**Depth** を動かして、光が集まっても平均値は変わらないことを確かめてください。 | [JS](src/pool.js) |
 | [06　Starfall](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=en&t=168&f=185,334) | 砂粒を一つ選び、**Play** を押します。砂時計が 2 回反転しても、上下の容器とくびれ部分の合計は 960 粒のままでしょうか。 | [JS](src/sand.js) |
+| [07　Chalk](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=en) | テニスの打球がラインに触れたかを 24 fps で判定し、240 fps と比べます。**See mark** で接地の瞬間を確認できます。 | [JS](src/line.js) |
 
 [左右を比べる 3 問のクイズ](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=en)では、同じ初期状態から一方だけ動きの規則を変えています。選んだ後に仕組みがわかります。
 

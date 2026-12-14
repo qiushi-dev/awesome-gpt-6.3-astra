@@ -39,6 +39,18 @@ The [simulation](../src/sand.js) starts with 960 fixed identities. Each tick rot
 - [Check all 1,441 states](../scripts/test-sand.cjs), including the starting state. The test also moves three grains out of bounds to make sure the counter can fail.
 - [Check the player](../scripts/verify-sand.cjs) against Node at selected ticks and compare the pixels before and after reloading a share link. Exact replays are intended for the same revision and browser. A different engine can accumulate numerical differences over long sequences.
 
+### Chalk
+
+[Call the first shot](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=en&case=1&fps=24). Step through the frames with the two arrows. Choose **In** or **Out** to show the footprint. **See mark** skips the guess. The coloured mark on the clay always identifies the moment of contact. In the overhead diagram, the white dot is the actual impact centre and the small red ring shows the transverse position at the nearest camera sample.
+
+The [line rule](https://www.itftennis.com/media/13920/2025-wta-rulebook.pdf#page=522) counts a touch as in. The [flight model](../src/line.js) uses an invented trajectory. Take the outer edge as x = 0 mm, with positive x outside. For an imposed contact radius of 11 mm, the shot is in if x − 11 ≤ 0. At [+11 mm](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=en&reveal=1&exact=1&x=11) the footprint touches the edge. At [+12 mm](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=en&reveal=1&exact=1&x=12) the gap is 1 mm.
+
+Each simulated second contains 12,000 ticks. A camera samples every 500, 100 or 50 ticks for 24, 120 or 240 fps. The first shot crosses the line at a transverse speed of 1.4 mm/ms. Its centre lands at +8 mm. The nearest 24 fps sample is 12 ms late, when the centre has already reached +24.8 mm. At 240 fps the closest sample is 0.5 ms early. Changing the camera never changes the trajectory.
+
+The URL stores the shot `case`, `fps`, sampled tick `t` and language. Revealed links also carry the centre `x`, exact-impact switch `exact`, and optional call `guess`. The [checks](../scripts/test-line.cjs) cover camera phase, tangency, position and height. The [browser checks](../scripts/verify-line.cjs) cover all ten shots, playback and saved views.
+
+The ball follows two ballistic arcs with a prescribed rebound. The painted court, texture, shadow and spray are illustrative. The model omits spin forces, deformation and drag. The [X discussion](https://x.com/random_walker/status/2131508106660303136) inspired the sampling question. This simulated example cannot establish the outcome in that footage.
+
 ## Verification
 
 Run `npm run build && npm test` with Node 20+. No network or dependencies are needed for this step. For optional desktop and mobile-size regression checks, install Playwright in your development environment and run `npx playwright install chromium` then `npm run verify`. Alternatively set `CHROME_BIN` to a Chromium executable. `BASE_URL` can target a deployed gallery with a trailing slash. Tests instrument only the local clipboard method. They check pause, timestamp reload, permalink state, two frame sizes, and the zero-contrast and 60 s control pairs. Pixel hashes are compared within a browser session. Antialiasing and layout vary across devices.
@@ -56,6 +68,8 @@ To render the gallery artwork after rebuilding, run `node scripts/posters.cjs` a
 [星砂漏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=zh&t=168&f=185,334)的回放从第 168 步开始。点「追踪一粒」和「播放」，看第 185、334 步开始的两次翻转。每秒 60 步，完整翻转用时 42 步。分享链接记录当前步数、翻转时刻、追踪编号和慢放开关。回退后再翻转，会覆盖后续动作。月亮和太阳跟着各自的腔室移动，上下腔计数会随朝向交换。
 
 程序先检查每粒星砂的中心是否在允许范围内，再把距中线不超过 12 个单位的粒子计入瓶颈。三处之和应始终是 960。测试逐步检查 24 秒内的 1,441 个状态，并故意移出三粒，验证计数能否报错。模拟使用二维圆盘，简化了阻力和接触，允许细微重叠，忽略颗粒自转和容器加速度。建议在同一版本和浏览器下核对回放。
+
+[一线之差](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=zh)模拟网球在红土场触地的瞬间。白线外缘为零，朝外取正，假定接触区域是半径 11 毫米的圆。按[压线规则](https://www.itftennis.com/media/13920/2025-wta-rulebook.pdf#page=522)，相切也算界内。第一球的中心在 +8 毫米。每秒 24 帧时，最近一帧晚了 12 毫秒，球心已移至 +24.8 毫米。改成每秒 240 帧，最近一帧早了 0.5 毫秒。两次拍的是同一球。俯视图中的白点为触地中心，红圈是最近一帧的横向位置。回放链接记录球号、帧率、时刻和语言，揭晓后还会保留落点、是否显示精确瞬间以及此前的判断。实验没有模拟球体形变、旋转产生的力或空气阻力，也不能用来核实引发讨论的原视频。
 
 ## Contribute
 

@@ -448,6 +448,7 @@ function render(){
     if(r.kind==='discussion')meta.append(cell('span','',T('Commentary','讨论')))
     const name=cell('div','name');name.append(link(title(r),xurl(r)))
     const links=cell('div','links')
+    if(r.id==='2131508106660303136')links.append(link(T('Try a line call','试判网球落点'),'play/line.html?lang='+T('en','zh')))
     if(routes[r.id])links.append(link(T('Story','创作手记'),storyLink(r)))
     if(r.demo)links.append(link(T('Demo','体验'),r.demo))
     if(r.code)links.append(link(T('Code','源码'),r.code))

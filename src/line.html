@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7ef">
+<meta name="description" content="Call a tennis bounce on a clay court. Compare a 24-frame camera with 120 and 240 fps. Reveal the exact instant and move the mark one millimetre at a time.">
+<title>Chalk · Astra Studies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7ef;color:#172e28;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--rule:#d3d8ca;--ink:#172e28;--rust:#a83a15;--leaf:#164c3c;--muted:#506058}
+header,main,footer{width:min(92%,1330px);margin:auto}
+header,nav,.brand,.row,.actions,.transport,.timeline,.rate,footer,.meter{display:flex;align-items:center;gap:12px}
+header,footer,.row,.meter{justify-content:space-between}header{height:76px;border-bottom:1px solid var(--rule)}
+a,button{font:inherit;text-decoration:none;color:inherit;cursor:pointer}
+a:hover{color:var(--rust)}button,.pill{background:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #abb9ad;border-radius:30px;font-size:14px;font-weight:550;line-height:1.2;padding:10px 17px;white-space:nowrap}
+button:disabled{opacity:.4;cursor:default}
+button:enabled:hover,.pill:hover{border-color:var(--rust);color:var(--rust)}
+button[aria-pressed=true],button.primary{background:var(--leaf);border-color:var(--leaf);color:white}
+button[aria-pressed=true]:hover,button.primary:hover{background:#276551;color:white}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #c45523;outline-offset:3px}
+.brand{font:26px/1 Georgia,serif;letter-spacing:-.04em;gap:8px}.brand i{font:32px Georgia;color:var(--rust)}
+nav,footer{font-size:14px;gap:20px}.link{text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(372px,1fr);gap:clamp(36px,5.4vw,86px);align-items:center;padding:34px 0 38px}
+.scene{position:relative;border-radius:14px;overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:60/43;background:#c45128}
+.mono,.pin,.inside,.outside,.meter,#time{font:12px/1.45 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.mono{text-transform:uppercase;font-weight:600;color:var(--rust);letter-spacing:.1em}
+.pin,.inside,.outside{position:absolute;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:white;text-shadow:0 1px 5px #511b00}
+.pin{top:17px;left:18px;background:#231c14bd;backdrop-filter:blur(8px);padding:6px 12px;border-radius:19px}
+.pin:before{content:'';display:inline-block;width:7px;height:7px;background:#f2ff87;border-radius:50%;margin-right:8px}
+.outside{top:24px;right:23px}.inside{bottom:21px;left:22px}
+.transport{margin-top:15px;gap:8px;flex-wrap:wrap}.rate{margin-left:auto;gap:4px}
+.rate button{padding:9px 12px}.rate span{font:12px ui-monospace,monospace;color:var(--muted);margin-left:4px}
+#play{min-width:102px}#prev,#next{padding:10px 14px;font-size:17px}
+input{display:block;margin:0;cursor:pointer;accent-color:var(--leaf);min-width:0;width:100%;height:27px}
+.timeline{margin-top:10px}.timeline input{flex:1}#time{font-size:14px;min-width:82px;text-align:right}
+#sample{font-size:14px;color:var(--muted);margin:6px 0 0}
+p,h1,h2{margin:0}h1,h2{font:normal clamp(54px,5.8vw,95px)/1.07 Georgia,serif;letter-spacing:-.06em;margin:12px 0 15px;text-wrap:balance}
+h2{font-size:33px;letter-spacing:-.035em;margin:0 0 15px}
+:lang(zh) h1,:lang(zh) h2{font:600 clamp(43px,4.3vw,70px)/1.25 "Songti SC",serif;letter-spacing:.015em}
+:lang(zh) h2{font-size:30px}p{color:var(--muted);text-wrap:pretty}
+#lead{font-size:clamp(16px,1.3vw,21px)}
+#question{margin:24px 0 18px;gap:12px}#question button{flex:1;min-height:56px;font-size:18px}
+#out{background:#ad431e;color:#fff;border-color:transparent}#out:hover{background:#8c2e11}
+#question[hidden],#review[hidden],#answer[hidden]{display:none}
+.mini{margin:17px 0 13px;border-top:1px solid var(--rule);padding-top:15px}
+#result{font-weight:650;font-size:19px}#result.bad{color:var(--rust)}
+#verdict{font-size:14px;margin-top:6px}
+#plan{display:block;width:100%;margin:12px 0 9px;background:#efd7bd;border-radius:8px}
+#plan text{font:500 14px ui-monospace,Menlo,monospace;fill:#4a3824}
+.meter{font-size:13px;letter-spacing:0;margin-bottom:5px}.meter output{font-weight:700}
+#answer{font-size:14px;margin-top:4px}
+.actions{margin-top:17px;gap:8px;flex-wrap:wrap}.tools{border-top:1px solid var(--rule);padding-top:20px}
+#tip{font-size:14px}#tip:empty{display:none}
+section{display:grid;grid-template-columns:1fr 1fr;gap:6%;border-top:1px solid var(--rule);padding:34px 0 38px}
+section p{margin:12px 0 17px}.links{display:flex;flex-wrap:wrap;gap:18px;font-size:14px}
+footer{border-top:1px solid var(--rule);padding:22px 0 40px;flex-wrap:wrap}
+#status{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:25px;color:#fff;background:var(--ink);font-size:14px}
+#status:empty{display:none}
+@media(max-width:1030px){.hero{gap:32px;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr)}button,.pill{font-size:13px;padding:9px 12px}#play{min-width:85px}.rate button{padding:8px 9px}#prev,#next{padding:9px 12px}}
+@media(max-width:825px){
+ main,header,footer{max-width:620px}header{height:61px}.brand{font-size:21px;gap:6px}.brand i{font-size:25px}nav .link{display:none}
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding:20px 0 24px;gap:0}aside{display:contents}.intro{order:-1;margin-bottom:14px}
+ h1,:lang(zh) h1{font-size:37px;margin:6px 0 8px}.mono{font-size:11px}#lead{font-size:15px}
+ .pin,.inside,.outside{font-size:10px}.pin{left:10px;top:10px;padding:4px 8px}.outside{right:12px;top:14px}.inside{bottom:13px;left:13px}
+ .transport{gap:5px;margin-top:12px}.rate{gap:3px}.rate button{padding:7px 10px}.rate span{font-size:10px;margin-left:0}
+ #play{min-width:75px}#next,#prev{padding:8px 10px}
+ .timeline{margin-top:6px}#sample,#tip{font-size:13px}
+ #question{margin:19px 0 11px}#question button{min-height:49px;font-size:16px}.actions{margin-top:14px}
+ .mini{margin-top:14px}.tools{padding-top:16px}#result{font-size:18px}
+ section{display:block;padding:22px 0}section>div+div{margin-top:26px}h2,:lang(zh) h2{font-size:25px}section p{font-size:15px}
+}
+@media(max-width:370px){button,.pill{padding:8px 10px;font-size:12px}#play{min-width:0}.rate button{padding:7px 8px}#prev,#next{padding:8px 9px}.rate span{display:none}#sample{font-size:12px}.actions{gap:6px}.meter{font-size:12px}}
+</style>
+<header><a id="home" class="brand"><i>✳</i>Astra Studies</a>
+<nav><a class="link" id="code" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/line.js"></a><button id="lang"></button></nav></header>
+<main>
+<div class="hero">
+<div>
+<div class="scene"><canvas></canvas><div class="pin"></div><span class="inside"></span><span class="outside"></span></div>
+<div class="transport">
+<button id="play" class="primary"></button><button id="prev">←</button><button id="next">→</button>
+<div class="rate" role="group"><button data-rate="24">24</button><button data-rate="120">120</button><button data-rate="240">240</button><span>fps</span></div>
+</div>
+<div class="timeline"><input type="range" id="frame" min="0" step="1"><output id="time" for="frame"></output></div>
+<p id="sample"></p>
+</div>
+<aside>
+<div class="intro"><div class="mono" id="number"></div><h1></h1><p id="lead"></p></div>
+<div id="question" class="actions"><button id="in" class="primary"></button><button id="out"></button></div>
+<p id="tip"></p>
+<div id="review" hidden class="mini">
+<div id="result" role="status"></div><p id="verdict"></p>
+<svg id="plan" viewBox="0 0 440 107" role="img">
+<rect width="220" height="107" fill="#fffdf0"/>
+<path d="M220 0V107" fill="none" stroke="#382314" stroke-dasharray="5 4" stroke-width="1.8"/>
+<g id="ticks"></g>
+<text id="left" x="14" y="26"></text><text id="right" x="426" y="26" text-anchor="end"></text>
+<circle id="patch" cx="220" cy="47" fill="#285848" fill-opacity=".76" stroke="#15352a" stroke-width="2"/>
+<circle id="center" cx="220" cy="47" r="4" fill="#fff"/>
+<circle id="ghost" cx="220" cy="47" r="6" fill="none" stroke="#fffdf0" stroke-width="5"/>
+<circle id="ghostEdge" cx="220" cy="47" r="6" fill="none" stroke="#b03214" stroke-width="2.6"/>
+<path id="gap" d="M220 47H220" stroke="#181711" stroke-width="2.5"/>
+</svg>
+<label class="meter" for="offset"><span id="offsetTitle"></span><output id="pos" for="offset"></output></label>
+<input type="range" id="offset" min="-24" max="30" step="1">
+<p id="answer"></p>
+</div>
+<div class="actions"><button id="inspect"></button><button id="another"></button><button id="reset"></button></div>
+<div class="actions tools"><button id="share"></button><button id="png">PNG ↓</button><a id="offline" class="pill" download="chalk.html">HTML ↓</a></div>
+</aside>
+</div>
+<section>
+<div><h2 id="why"></h2><p id="model"></p><p id="limits"></p>
+<div class="links"><a class="link" id="rule" href="https://www.itftennis.com/media/13920/2025-wta-rulebook.pdf#page=522"></a><a class="link" id="source"></a></div></div>
+<div><h2 id="brief"></h2><p id="prompt"></p><button id="copy"></button></div>
+</section>
+<footer><a id="docs" class="link" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/notes/replay.md#chalk"></a><a class="link" id="art" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/line-art.js"></a></footer>
+</main>
+<div id="status" role="status"></div>
+<script>
+/*LINEPHYS*/
+/*LINEART*/
+const $=s=>document.querySelector(s)
+const T=(en,cn)=>zh?cn:en
+const put=(q,en,cn)=>$(q).textContent=T(en,cn)
+const {levels,trials,frames,sample,ms,closest,decision,patch}=linePhysics
+const canvas=$('canvas'),render=clayArtist(canvas)
+const q=new URLSearchParams(location.search)
+const base=location.pathname.includes('/play/')?'../':'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'
+const read=(key,min,max,def)=>q.has(key)&&/^-?\d{1,4}$/.test(q.get(key))?Math.max(min,Math.min(max,+q.get(key))):def
+let zh=(q.get('lang')||navigator.language).startsWith('zh')
+let challenge=read('case',1,trials.length,1),fps=levels.includes(+q.get('fps'))?+q.get('fps'):24
+let review=q.get('reveal')==='1',exact=review&&q.get('exact')==='1'
+let [x,delay]=trials[challenge-1]
+if(review)x=read('x',-24,30,x)
+let shots=frames(fps,delay),tick=exact?0:closest(shots,read('t',-888,888,0))
+let choice=review&&x===trials[challenge-1][0]&&['in','out'].includes(q.get('guess'))?q.get('guess'):''
+let timer,anim=0,start=0
+const planScale=3.6
+$('#patch').setAttribute('r',patch*planScale)
+function text(){
+ document.documentElement.lang=T('en','zh-CN')
+ document.title=T('Chalk · In or out?','一线之差 · 压线了吗？')+' · Astra Studies'
+ put('#lang','中文','English');put('#code','Trajectory code ↗','轨迹源码 ↗')
+ $('#home').href=base+'index.html?lang='+T('en','zh')
+ $('#source').href=base+'radar.html?pick=all&q=2131508106660303136&lang='+T('en','zh')
+ $('#offline').href=location.href.split('?')[0]
+ put('#number','07 / CHALK     ·     BALL '+challenge+' / '+trials.length,'07 / 一线之差　·　第 '+challenge+' 球 / 共 '+trials.length+' 球')
+ put('h1','In or out?','压线了吗？')
+ put('#lead','The white line counts as in. Step through the camera frames, then make your call.','白线算界内。逐帧看球落地，再来判这一球。')
+ put('.inside','↙ IN','↙ 界内');put('.outside','OUT ↗','界外 ↗')
+ put('#in','In','界内');put('#out','Out','界外')
+ put('#left','LINE','白线');put('#right','OUT','界外')
+ put('#another','Next ball','下一球');put('#reset','Reset','重置')
+ put('#offsetTitle','Impact centre · mm','触地中心偏移 · 毫米')
+ put('#share','Share replay','分享回放')
+ put('#why','What did the camera miss?','相机漏掉了什么？')
+ put('#model','Each shot has one exact bounce between two flight arcs. We give the contact mark a radius of 11 mm. The outer edge of the line is zero. A centre at +11 mm just touches it. At +12 mm the ball is out.','两段抛物线在触地时刻相接。我们把球印半径设为 11 毫米，把白线外缘定为零。中心在 +11 毫米时，球印刚好压线。移到 +12 毫米就出界。')
+ put('#limits','The camera samples this motion at a fixed rate. The mark on the court always shows the calculated impact, even on a later frame. The diagram is a top view. This invented scene uses a fixed footprint and omits spin forces, deformation and air drag. It cannot settle the call in the source video.','相机按固定帧率采样。球场上的彩色球印始终标在计算出的落点，示意图为俯视图。这是原创模拟，球印大小固定，忽略旋转产生的力、形变与空气阻力，不能用来裁决原视频里的落点。')
+ put('#rule','ITF · Rule 12 ↗','压线规则 · ITF 第 12 条 ↗')
+ put('#source','The debate on X ↗','X 上的争议 ↗')
+ put('#brief','Rebuild prompt','复现提示词')
+ put('#prompt','Build one offline HTML file with a sunlit clay court. Simulate a ball crossing the sideline, then sample the same flight at 24, 120 and 240 fps. Let me call it before seeing the exact impact. Show the footprint in plan view and let me move it one millimetre at a time. Count a tangent as in.','用一个离线 HTML 文件画出阳光下的红土球场。让网球飞过边线，以 24、120、240 帧每秒拍摄同一次弹跳。先让我判断界内或界外，再揭晓精确落点。俯视显示球印，允许每次移动一毫米。刚好相切算界内。')
+ put('#copy','Copy prompt','复制提示词');put('#docs','Method & checks ↗','方法和验证 ↗');put('#art','Court artwork ↗','球场绘制源码 ↗')
+ for(const [id,a,b] of [['#prev','Previous frame','上一帧'],['#next','Next frame','下一帧'],['#frame','Camera frame','相机画面'],['.rate','Camera rate in fps','每秒拍摄帧数']])$(id).setAttribute('aria-label',T(a,b))
+}
+function paint(){
+ const frame=shots.indexOf(closest(shots,tick)),n=shots.length
+ const nearest=closest(shots)
+ const {inside,clearance}=decision(x)
+ render(tick,x,review)
+ $('#question').hidden=review;$('#review').hidden=!review
+ $('#frame').max=n-1;$('#frame').value=frame
+ $('#prev').disabled=exact?shots[0]>=0:frame<=0
+ $('#next').disabled=exact?shots.at(-1)<=0:frame>=n-1
+ $('#time').textContent=(tick>0?'+':'')+ms(tick).toFixed(1)+' ms'
+ $('#frame').setAttribute('aria-valuetext',$('#time').textContent)
+ $('.pin').textContent=exact?T('Exact impact','精确触地'):(fps+' FPS　·　'+(frame+1)+' / '+n)
+ canvas.setAttribute('aria-label',T('Clay court, ball at ','红土球场，网球时刻 ')+$('#time').textContent)
+ for(const b of document.querySelectorAll('[data-rate]'))b.setAttribute('aria-pressed',String(+b.dataset.rate===fps))
+ put('#play',anim?'Ⅱ Pause':'▶ Replay',anim?'Ⅱ 暂停':'▶ 回放')
+ const dt=Math.abs(ms(nearest)).toFixed(1)
+ put('#sample','Closest frame is '+dt+' ms from impact. Playback at 1/16 speed.','最近一帧与触地相差 '+dt+' 毫秒。回放速度为 1/16。')
+ if(exact)put('#sample','Calculated impact · closest camera frame '+dt+' ms away.','此处为计算出的触地瞬间，与最近的相机采样帧相差 '+dt+' 毫秒。')
+ put('#tip',review?'':'Use the arrows to step. Switch frame rate without changing the shot.',review?'':'点箭头逐帧看。切换帧率时，球的轨迹不变。')
+ put('#inspect',!review?'See mark':exact?'Closest frame':'Exact impact',!review?'看球印':exact?'最近一帧':'精确触地')
+ if(!review)return
+ const correct=choice===(inside?'in':'out')
+ const verdict=inside?T('In','界内'):T('Out','界外')
+ const gap=Math.abs(clearance)
+ const dist=clearance===0?T('Just touching','恰好压线'):T(gap+' mm '+(inside?'inside':'clear'),inside?'压线 '+gap+' 毫米':'离白线 '+gap+' 毫米')
+ $('#result').textContent=verdict+' · '+dist
+ $('#result').classList.toggle('bad',!inside)
+ const prompt=choice?T(correct?'Good call. ':'Look again. ',correct?'判对了。':'再看一下。'):''
+ $('#verdict').textContent=prompt+T('Drag the centre to see when the call changes.','拖动球印中心，找到改变判定的那一毫米。')
+ $('#offset').value=x;$('#pos').textContent=(x>0?'+':'')+x
+ for(const q of ['#center','#patch'])$(q).setAttribute('cx',220+x*planScale)
+ $('#patch').setAttribute('fill',inside?'#285848':'#b3360f')
+ $('#gap').setAttribute('d','M220 47H'+(220+clearance*planScale))
+ $('#plan').setAttribute('aria-label',$('#result').textContent)
+ const shift=Number((sample(nearest,x).x-x).toFixed(1))
+ const val=(shift>0?'+':'')+shift
+ for(const id of ['#ghost','#ghostEdge'])$(id).setAttribute('cx',220+sample(nearest,x).x*planScale)
+ put('#answer','At '+fps+' fps the nearest frame puts the ball centre (red ring) '+val+' mm from its true impact position (white dot).',fps+' 帧下，最近一帧的球心（红圈）相对触地中心（白点）横向偏移 '+val+' 毫米。')
+}
+function stop(){cancelAnimationFrame(anim);anim=0}
+function jump(t){stop();exact=false;tick=closest(shots,t);paint()}
+function step(dir){
+ const options=shots.filter(t=>dir*(t-tick)>0)
+ if(options.length)jump(dir>0?options[0]:options.at(-1))
+}
+function reveal(guess){
+ stop();choice=guess;review=true;exact=true;tick=0;paint()
+}
+function setup(n){
+ stop();challenge=n
+ ;[x,delay]=trials[n-1]
+ choice='';review=false;exact=false
+ shots=frames(fps,delay);tick=closest(shots);text();paint()
+}
+function loop(now){
+ if(!start)start=now
+ const desired=shots[0]+(now-start)*12/16
+ const t=closest(shots,desired)
+ if(desired>=shots.at(-1)){jump(shots.at(-1));return}
+ anim=requestAnimationFrame(loop)
+ if(t!==tick){tick=t;paint()}
+}
+$('#play').onclick=()=>{
+ if(anim){stop();paint();return}
+ start=0;exact=false;tick=shots[0];anim=requestAnimationFrame(loop);paint()
+}
+$('#frame').oninput=e=>jump(shots[+e.target.value])
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+for(const b of document.querySelectorAll('[data-rate]'))b.onclick=()=>{
+ fps=+b.dataset.rate;shots=frames(fps,delay);jump(0)
+}
+$('#in').onclick=()=>reveal('in');$('#out').onclick=()=>reveal('out')
+$('#inspect').onclick=()=>review&&exact?jump(0):reveal(choice)
+$('#offset').oninput=e=>{x=+e.target.value;reveal('')}
+$('#another').onclick=()=>setup(challenge%trials.length+1)
+$('#reset').onclick=()=>{fps=24;setup(1)}
+$('#lang').onclick=()=>{zh=!zh;text();paint()}
+async function copy(body){
+ try{await navigator.clipboard.writeText(body);clearTimeout(timer);put('#status','Copied','已复制');timer=setTimeout(()=>$('#status').textContent='',1800)}
+ catch{window.prompt(T('Copy','复制'),body)}
+}
+$('#copy').onclick=()=>copy($('#prompt').textContent)
+$('#share').onclick=()=>{
+ stop();paint()
+ const url=new URL(location.protocol==='file:'?'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html':location.href)
+ url.search=new URLSearchParams({case:challenge,fps,t:tick,lang:T('en','zh'),...(review?{reveal:1,x,exact:+exact,guess:choice}:{})})
+ copy(url.href)
+}
+$('#png').onclick=()=>{
+ stop();paint()
+ const a=document.createElement('a');a.href=canvas.toDataURL();a.download='chalk.png';a.click()
+}
+for(let i=-50;i<=50;i+=5){
+ const m=document.createElementNS('http://www.w3.org/2000/svg','path')
+ m.setAttribute('stroke','#4a3824');m.setAttribute('d','M'+(220+i*planScale)+' 107v-'+(i%10?6:12));$('#ticks').append(m)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&anim){stop();paint()}})
+text();paint()
+</script>
+</html>

@@ -6,7 +6,7 @@
 
 **Can you hide a moving animal without making it transparent?** Try [Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en). Watch for a few seconds. Pause, look again, then turn on **Trace**.
 
-Six original experiments built with Codex for the GPT-6.3 Astra collection. Each runs from **one HTML file** with no installation, network calls, API keys or sign-in. Click the art to play. Share a frozen frame or a replay from the player.
+Seven original experiments built with Codex for the GPT-6.3 Astra collection. Each runs from **one HTML file** with no installation, network calls, API keys or sign-in. Click the art to play. Share a frozen frame or a replay from the player.
 
 | [![Jade Passage](assets/scroll-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=en) | [![Phase Garden](assets/phase-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=en) | [![Ghost Current with the outline enabled](assets/drift-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) |
 |:---|:---|:---|
@@ -35,6 +35,14 @@ Where does the light in the brightest line come from? Pause, hide the mosaic and
 [**Turn the glass ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=en) · [Particle model](src/sand.js) · [Brass artwork](src/sand-art.js) · [Offline HTML](play/sand.html)
 
 Can a grain disappear during a flip? Open the [two-turn replay](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=en&t=168&f=185,334), tap a grain and press **Play**. Switch to quarter speed as it passes through the neck. Do the three counters still add up to 960? Rewind and flip earlier to change its path.
+
+## 07 · Chalk
+
+[<img src="assets/line-0.jpg" width="480" alt="A tennis ball bouncing next to a white line on clay">](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=en)
+
+[**In or out? ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=en) · [Flight and sampling](src/line.js) · [Court artwork](src/line-art.js) · [Offline HTML](play/line.html)
+
+Make a call at 24 fps. Open the [same bounce at 240 fps](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=en&fps=240). Would you change your mind? After the reveal, move the mark from +11 to +12 mm and see where the decision changes. Try all ten shots frame by frame.
 
 ## Can you tell which version is missing one rule?
 
