@@ -46,7 +46,7 @@ Can a grain disappear during a flip? Open the [two-turn replay](https://qiushi-d
 
 ## From a popular post to a testable experiment
 
-[**Fourteen project stories**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) follow 30 posts. Start with [a guitar lesson and the prompt in its replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#guitar), [three versions of the same city](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#city) or [two cycling games with different rules](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#wind). Select a title to visit X or a count to see its source.
+[**Seventeen project stories**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) follow 37 posts. Start with [a guitar lesson and the prompt in its replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#guitar), [three versions of the same city](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#city) or [two cycling games with different rules](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#wind). Select a title to visit X or a count to see its source.
 
 [Browse demo links from public post text](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=direct&sort=at). The newest appear first. Each entry has a dated HTML check. The link can still require sign-in or have broken controls.
 

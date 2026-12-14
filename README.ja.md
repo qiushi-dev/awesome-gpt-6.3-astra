@@ -23,7 +23,7 @@
 
 ## X で投稿を探す
 
-[制作ノート全 14 組](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en)では 30 件の投稿を時系列でたどれます。[ギター教材と作者のプロンプト](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#guitar) や [短編コメディの前半と後半](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#office) を見比べてください。解説は英語と中国語で読めます。
+[制作ノート全 17 組](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en)では 37 件の投稿を時系列でたどれます。[ギター教材と作者のプロンプト](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#guitar) や [短編コメディの前半と後半](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#office) を見比べてください。解説は英語と中国語で読めます。
 
 [投稿本文にあるデモを新着順で見る](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=direct&sort=at)。HTML の取得時刻を記録しています。操作やログインの要否は未確認です。
 

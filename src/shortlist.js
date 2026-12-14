@@ -76,6 +76,7 @@ $('#save-list').onclick=()=>{
    lines.push('- '+(field==='demo'?T('Demo link','体验链接'):T('Code link','源码链接'))+T(' in post via FxEmbed','取自 FxEmbed 返回的帖子正文')+' · '+d.read)
    if(d.html)lines.push('- '+T('HTML response only','仅确认 HTML 响应')+' · '+d.html)
   }
+  if(r.reading)lines.push('- ['+T('Discovery source','发现来源')+']('+r.reading.source+') · FxEmbed · '+r.reading.at)
   if(r.context)lines.push('- ['+T(...evidence[r.context.basis])+']('+r.context.url+')')
   if(r.promptLink)lines.push('- ['+T('Community prompt file','社区整理的提示词文件')+']('+r.promptLink+')')
   if(r.revision){

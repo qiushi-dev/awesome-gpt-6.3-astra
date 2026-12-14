@@ -184,3 +184,15 @@ for(const id of members){
  assert.deepEqual(packed.posts[id],{by,at,likes,saves,replies,...(demo?{demo}:{})})
 }
 console.log(stories.length,'stories linking',members.size,'posts in chronological order')
+const readingLog=sourceFile('readings.tsv').slice(1)
+assert.equal(new Set(readingLog.map(r=>r[0])).size,readingLog.length)
+for(const [id,by,topic,kind,source,at,en,zh] of readingLog){
+ const r=byId.get(id),u=new URL(source)
+ assert.equal(r.by.toLowerCase(),by.toLowerCase())
+ assert.deepEqual(r.reading,{source,at})
+ assert(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.port)
+ assert(Date.parse(r.at)<=Date.parse(at)&&Date.parse(at)<=Date.parse(r.samples.M.at))
+ assert(['case','discussion'].includes(kind)&&r.kind===kind&&topic===r.topic)
+ assert.deepEqual(r.title,[en,zh])
+}
+assert.equal(readingLog.length,db.rows.filter(r=>r.reading).length)

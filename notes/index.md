@@ -57,6 +57,10 @@ Some posts link to a public GitHub Pages demo without naming a repository. [Revi
 
 To record new paths, run `python3 scripts/pin-sources.py --limit 12` after collecting posts. Run `python3 scripts/check-demos.py` to check new Pages candidates. Review the returned titles and README links before publishing. Exclude misleading links via `data/review.tsv`. Rebuild with `python3 scripts/collect.py`, `npm run build` and `npm test`. Existing pins are retained. The optional `--refresh` flag on the Pages checker updates successful readings only. The working README cache stays outside Git.
 
+### Reading lists and daily rankings
+
+[Reviewed discoveries](../data/readings.tsv) include links from public showcases, articles and daily rankings. The source column records how we found each post. A link on one of those pages is only a lead. We kept posts with a matching public author and ID plus an explicit model reference in the text returned by FxEmbed. The UTC timestamp records that reading. The source page can change later. These sites do not supply the counts. Commentary includes benchmark reports, disputed results and individual opinions. A demonstration may use several tools. We have not independently reproduced the performance claims.
+
 ## Public inputs
 
 | Code | Source | What was used |
@@ -97,6 +101,8 @@ For a bounded second reading, use `python3 scripts/enrich.py --near --max-age 3 
 Pass `--source motionvideohq/awesome-gpt-6-3-astra-motion-design` to `scripts/leads.py --discover` to check only the motion catalog. After importing the eligible posts and rebuilding the index, run `python3 scripts/prompt-links.py --revision <full-commit-id>` to resolve prompt files. Repeat the collector and build for the site. Retain the existing link for an already pinned post.
 
 ## 中文口径
+
+[公开选集与日榜线索](../data/readings.tsv)逐条保留发现页面、作者、帖子 ID 和正文读取时间。入选部分已按 FxEmbed 返回的公开内容核对作者、ID 和型号。热度数值与发现页面分开采集。页面之后可能变化。讨论与转述包括评测榜单、复测失败和个人观点。部分作品混用了多种工具，不能把结果全部归给单一模型。
 
 [创作手记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh)把同一账号的发布、作者之间有明确说明的借鉴、读者解读和整理者推荐分开。每组按发帖时间排序，保留每条帖各自的热度和来源。作者可能用团队账号发帖。提示词与成品分开发布时，收藏成品的人未必看过提示词。仅由另一 X 账号说明型号时，展开详情会显示「X 二手归属」。
 

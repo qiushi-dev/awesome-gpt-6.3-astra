@@ -33,7 +33,7 @@ if a.leads:
     else:rows.extend(leads)
 if a.export and (data/'leads.tsv').exists():
     ids={r['id'] for r in rows}
-    for manifest in ('leads.tsv','context.tsv'):
+    for manifest in ('leads.tsv','context.tsv','readings.tsv'):
         with (data/manifest).open() as f:
             for r in csv.DictReader(f,delimiter='\t'):
                 if r['id'] not in ids:

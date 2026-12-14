@@ -46,7 +46,7 @@
 
 ## 从一个热门帖子找到值得复现的实验
 
-[**14 组创作手记**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh)把 30 条帖子按时间串起来。可以从[吉他教学成片追到作者回复里的提示词](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#guitar)，[对照未来都市的三次剪辑](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#city)，或[试玩两位作者做的骑行游戏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#wind)。点标题看 X 原帖，点数字核对采样时间与来源。
+[**17 组创作手记**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh)把 37 条帖子按时间串起来。可以从[吉他教学成片追到作者回复里的提示词](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#guitar)，[对照未来都市的三次剪辑](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#city)，或[试玩两位作者做的骑行游戏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#wind)。点标题看 X 原帖，点数字核对采样时间与来源。
 
 [直接看帖文里附的体验链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=direct&sort=at)，按发布时间从新到旧排列。每条都记录了取到 HTML 的时间。个别站点可能需要登录，交互尚未逐项实测。
 

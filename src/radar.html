@@ -293,6 +293,11 @@ function expand(r){
     ref.append(T('Model attribution · ','模型归属依据 · '),link(T(...evidence[r.context.basis]),r.context.url))
     notes.append(ref)
   }
+  if(r.reading){
+    const p=cell('p'),source=new URL(r.reading.source)
+    p.append(T('Found via ','发现来源 · '),link(source.hostname,source.href),T('. Post text via FxEmbed · ','。正文经 FxEmbed 读取 · '),r.reading.at.replace('T',' '))
+    notes.append(p)
+  }
   if(r.origin)notes.append(cell('p','',T('Index lead · ','发现来源 · ')+r.origin))
   if(r.eval)notes.append(cell('p'))
   if(r.eval)notes.append(link('EvalCases','https://github.com/evalcases/awesome-gpt-6-3-astra-cases/blob/main/'+r.eval))

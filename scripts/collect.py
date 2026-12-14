@@ -128,6 +128,16 @@ if (DATA/'leads.tsv').exists():
             if not row:continue
             if row['topic']=='more':row['topic']=lead['topic']
             row['origin']=lead['source']
+# Reviewed web discoveries. The referring site supplies a lead, never its counts.
+with (DATA/'readings.tsv').open() as f:
+    for c in csv.DictReader(f,delimiter='\t'):
+        row=get('https://x.com/'+c['by']+'/status/'+c['id'])
+        if not row:continue
+        source=urlsplit(c['source'])
+        assert source.scheme=='https' and source.hostname and not (source.query or source.username or source.password or source.port)
+        assert row['by'].lower()==c['by'].lower() and c['kind'] in {'case','discussion'}
+        row.update(topic=c['topic'],title=[c['en'],c['zh']],kind=c['kind'],
+                   reading={'source':c['source'],'at':c['read']})
 # Reviewed post chains and coverage. Attribution evidence is separate from counters.
 with (DATA/'context.tsv').open() as f:
     for c in csv.DictReader(f,delimiter='\t'):

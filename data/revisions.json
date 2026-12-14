@@ -4,6 +4,11 @@
     "readme": true,
     "sha": "8d4d501e2f54a45491b8e531feb42a86fac589567963fa986e542010b57098f2"
   },
+  "https://github.com/Burntgogi/Cassini-Huygens": {
+    "checked": "2026-12-14T01:58:12Z",
+    "readme": true,
+    "sha": "54147e814fb8bce1881c505cc883e0abfe422afd"
+  },
   "https://github.com/DeaglePC/ares-mars-ride": {
     "checked": "2026-12-13T22:04:39Z",
     "readme": true,
@@ -123,6 +128,11 @@
     "checked": "2026-12-14T00:59:26Z",
     "readme": true,
     "sha": "a9dc6a1465e5880683fc7f31fb0e789e21ca1809"
+  },
+  "https://github.com/elliotglazer/astra-6-3-math": {
+    "checked": "2026-12-14T01:58:08Z",
+    "readme": false,
+    "sha": "83f91d43154ce9a1345bb659405bbb3d10f25568"
   },
   "https://github.com/enjalot/latent-space": {
     "checked": "2026-12-13T22:04:30Z",
