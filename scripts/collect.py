@@ -161,15 +161,38 @@ with (DATA/'labels.tsv').open() as f:
     for key,kind,en,zh in csv.reader(f,delimiter='\t'):
         if key in items and not items[key].get('note'):
             items[key].update(title=[en,zh],kind=kind)
-# A reply link is attached to the original work. It never supplies that work's metrics.
+# Keep the work's counts separate from replies, including replies that have
+# independent entries in the index. One work may have several creator links.
+reply_kinds=('prompt','source','demo','process')
+threads={}
+reply_ids=set()
 with (DATA/'replies.tsv').open() as f:
     for e in csv.DictReader(f,delimiter='\t'):
         row=items[e['post']]
-        assert row['by'].lower()==e['by'].lower() and 'authorReply' not in row
-        assert e['kind'] in ('source','prompt') and e['reply'].isdigit() and int(e['reply'])>int(row['id'])
+        assert row['by'].lower()==e['by'].lower()
+        kind=e['kind']
+        assert kind in reply_kinds and re.fullmatch(r'\d{19}',e['reply']) and int(e['reply'])>int(row['id'])
+        assert e['reply'] not in reply_ids and (e['post'] not in threads or row['topic']==e['topic'])
+        reply_ids.add(e['reply'])
         row['topic']=e['topic']
-        row['authorReply']=dict(kind=e['kind'],url='https://x.com/'+row['by']+'/status/'+e['reply'],
-                                threadRead=e['threadRead'],replyRead=e['replyRead'],note=[e['en'],e['zh']])
+        item=dict(kind=kind,url='https://x.com/'+row['by']+'/status/'+e['reply'],
+                  threadRead=e['threadRead'],replyRead=e['replyRead'],note=[e['en'],e['zh']])
+        if kind in ('demo','source'):
+            field='demo' if kind=='demo' else 'code'
+            target=e['resource']
+            safe_link(row,target,field)
+            assert row.get(field,'').rstrip('/')==target.rstrip('/') and target.startswith('https://'),e['reply']
+            item['resource']=target
+        else:assert e['resource']=='-'
+        if e['html']!='-':
+            assert kind=='demo'
+            item['htmlAt']=e['html']
+        threads.setdefault(e['post'],[]).append(item)
+for key,links in threads.items():
+    # Keep authorReply as the main shortcut for readers of earlier snapshots.
+    links.sort(key=lambda a:(reply_kinds.index(a['kind']),a['url']))
+    items[key]['authorReply']=links[0]
+    if len(links)>1:items[key]['additionalReplies']=links[1:]
 if (DATA/'metrics.tsv').exists():
     with (DATA/'metrics.tsv').open() as f:
         for rec in csv.DictReader(f,delimiter='\t'):

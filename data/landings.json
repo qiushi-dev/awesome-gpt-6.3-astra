@@ -49,6 +49,11 @@
     "sha": "37f99bf16377a1a25cc6bcf35662be366e030a56",
     "url": "https://banipest.github.io/deepseek-chan-3d/"
   },
+  "https://github.com/cellinlab/bambu-print-lab": {
+    "checked": "2026-12-14T05:20:00Z",
+    "sha": "f0c41cbd0bad2da8ac34e6df102da710468c374e",
+    "url": "https://cellinlab.github.io/bambu-print-lab/"
+  },
   "https://github.com/enjalot/latent-space": {
     "checked": "2026-12-13T22:04:58Z",
     "sha": "6927b4c2150ae363f8a56a27525eddf0a5025bb4",

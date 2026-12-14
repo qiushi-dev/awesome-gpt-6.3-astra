@@ -30,6 +30,7 @@
 | [Paris Métro](https://x.com/Dimillian/status/2131480908460957867) | [Network, rolling stock and live traffic](https://x.com/Dimillian/status/2131480914714931497) |
 | [A guitar lesson](https://x.com/gakonst/status/2131513729556815971) | [Synchronizing the fretboard with a performance](https://x.com/gakonst/status/2131516434417398239) |
 | [Glass onboarding](https://x.com/jaimintf/status/2131503341771645090) | [Displacement effect and tools](https://x.com/jaimintf/status/2131504810549711274) |
+| [Shibuya Afterglow](https://x.com/SuguruKun_ai/status/2131953259095204072) | [Driving mechanics and visual direction](https://x.com/SuguruKun_ai/status/2131953276686049459) |
 
 [Browse reply prompts](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [Read the project stories](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [Try the replay notebook](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
 

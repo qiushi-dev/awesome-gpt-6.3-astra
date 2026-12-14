@@ -197,6 +197,7 @@ function paint(){
  for(const p of picks){
   const box=el('article','project'),row=el('div','row'),code=p.reply.kind==='source'
   row.append(anchor(L('Original ↗','看原帖 ↗'),p.url,'action'),anchor(code?L('Code reply ↗','源码回复 ↗'):L('Prompt ↗','提示词回复 ↗'),p.reply.url,'action'))
+  if(p.demo)row.append(anchor(L('Demo ↗','在线体验 ↗'),p.demo,'action'))
   if(code)row.append(anchor(L('GitHub ↗','固定版源码 ↗'),p.source,'action'))
   box.append(el('span','status','@'+p.by),el('h3','',L(...p.title).split(' · ')[0]),el('p','',L(...p.reply.note)),row)
   $('#links').append(box)

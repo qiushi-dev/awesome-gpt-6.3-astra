@@ -225,22 +225,43 @@ assert(!/\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(/.test(notebook))
 console.log(assignments.length,'bilingual checks tied to demos, README files and specific commits')
 
 const replyRows=sourceFile('replies.tsv').slice(1),replyIDs=new Set()
-for(const [id,by,reply,kind,threadRead,replyRead,en,zh,topic] of replyRows){
+const materialTypes=['prompt','source','demo','process']
+const byWork=new Map()
+for(const [id,by,reply,kind,threadRead,replyRead,en,zh,topic,resource,html] of replyRows){
  const r=byId.get(id)
  assert.equal(by,r.by)
  assert.equal(topic,r.topic)
- assert(['source','prompt'].includes(kind)&&en&&zh)
+ assert(r.title&&materialTypes.includes(kind)&&en&&zh)
  assert(!replyIDs.has(reply)&&BigInt(id)<BigInt(reply))
  replyIDs.add(reply)
  const when=Number((BigInt(reply)>>22n)+1288834974657n)
  assert(when<=Date.parse(threadRead)&&when<=Date.parse(replyRead))
- assert.deepEqual(r.authorReply,{url:'https://x.com/'+by+'/status/'+reply,kind,threadRead,replyRead,note:[en,zh]})
+ const expected={url:'https://x.com/'+by+'/status/'+reply,kind,threadRead,replyRead,note:[en,zh]}
+ if(kind==='source'||kind==='demo'){
+  expected.resource=resource
+  assert.equal(new URL(resource).protocol,'https:')
+  assert.equal(r[kind==='source'?'code':'demo'].replace(/\/$/,''),resource.replace(/\/$/,''))
+  if(html!=='-'){
+   assert.equal(kind,'demo')
+   assert(Date.parse(html)>=when)
+   expected.htmlAt=html
+  }
+ }else assert(resource==='-'&&html==='-')
  if(kind==='source'){
+  assert(r.revision)
   const followup=byId.get(reply)
-  assert.equal(followup.context.url,'https://x.com/'+by+'/status/'+id)
-  assert.equal(followup.code,r.code)
-  assert.equal(followup.revision.sha,r.revision.sha)
+  if(followup){
+   assert.equal(followup.context.url,'https://x.com/'+by+'/status/'+id)
+   assert.equal(followup.code,r.code)
+   assert.equal(followup.revision.sha,r.revision.sha)
+  }
  }
+ if(!byWork.has(id))byWork.set(id,[])
+ byWork.get(id).push(expected)
 }
-assert.equal(replyRows.length,db.rows.filter(r=>r.authorReply).length)
-console.log(replyRows.length,'creator replies matched to the accounts that posted the projects')
+for(const r of db.rows){
+ const expected=(byWork.get(r.id)||[]).sort((a,b)=>materialTypes.indexOf(a.kind)-materialTypes.indexOf(b.kind)||a.url.localeCompare(b.url))
+ assert.deepEqual(r.authorReply,expected[0])
+ assert.deepEqual(r.additionalReplies,expected.length>1?expected.slice(1):undefined)
+}
+console.log(replyRows.length,'creator replies matched to',byWork.size,'works')

@@ -2,7 +2,7 @@
 
 [Browse posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=pinned&lang=en) · [按帖子浏览 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=pinned&lang=zh) · [Method / 方法](index.md)
 
-77 distinct repository paths across 81 posts. Links below pin the revision observed during collection. The linked version may differ from the post or the public demo. The questions are suggestions for your own tests.
+80 distinct repository paths across 84 posts. Links below pin the revision observed during collection. The linked version may differ from the post or the public demo. The questions are suggestions for your own tests.
 
 这里按仓库路径合并重复链接。固定版本对应核对时刻，可能与作者发帖时或线上演示的版本有差异。下面是根据项目说明设计的验证问题，实际效果有待读者和维护者检查。
 
@@ -126,6 +126,26 @@ Compare two rides through the first timing gate. Look for a recognizable landmar
 
 [Record a result ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en#mars) · [记录结果 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh#mars)
 
+## Which component changes position? · 换色时，移动的是哪一部分？
+
+[Demo / 体验](https://cellinlab.github.io/bambu-print-lab/) · [X](https://x.com/cellinlab/status/2132010182511358204) · [README](https://github.com/cellinlab/bambu-print-lab/blob/f0c41cbd0bad2da8ac34e6df102da710468c374e/README.md) · [Revision f0c41cbd](https://github.com/cellinlab/bambu-print-lab/tree/f0c41cbd0bad2da8ac34e6df102da710468c374e)
+
+Use a WebGL 2 browser. Open H3C and pause with Space. Jump to a color change with N and toggle the exploded view with E. Repeat this for H2C. Compare the part that moves away from the print. **Look for** The H3C scene shows the complete print head moving aside. In the H2C example, the right hotend changes separately.
+
+用支持 WebGL 2 的浏览器打开 H3C，按空格暂停，按 N 跳到换色时刻，按 E 查看拆解视图。在 H2C 上重复，比较哪个部件离开了打印位置。 **观察目标** H3C 场景中，整个打印头移到一旁。H2C 示例中，右侧热端单独切换。
+
+[Record a result ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en#printer) · [记录结果 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh#printer)
+
+## Does release timing affect the launch? · 松手时刻能改变飞行方向吗？
+
+[Demo / 体验](https://25d.earthtojake.com) · [X](https://x.com/earthtojake/status/2131870709098107222) · [README](https://github.com/earthtojake/2.5d/blob/fc6a14d7c033ed7dd31b065f38af771da7d01d13/README.md) · [Revision fc6a14d7](https://github.com/earthtojake/2.5d/tree/fc6a14d7c033ed7dd31b065f38af771da7d01d13)
+
+The original link redirects to Swing City. Start from the same rooftop twice. Hold W and E on a keyboard, or use Swing on a touch screen. Let go early on the upward arc, then later on the next attempt. Leave the other controls alone in flight. **Look for** An early release favors forward motion. A later release sends the player higher relative to the skyline.
+
+原帖链接会跳转到 Swing City。从同一处楼顶出发两次。键盘按住 W 和 E，触屏按住 Swing。第一次在上升初段松开，第二次稍晚松开，离地后保持其他操作不变。 **观察目标** 早松手时向前运动更明显，晚松手时相对天际线能升得更高。
+
+[Record a result ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en#swing) · [记录结果 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh#swing)
+
 ## By repository path · 按仓库路径查看
 
 Ordered by the largest observed bookmark count in each group. Counts are never added together. The README column links to a file retrieved at that revision. The HTML column records the last successful Pages response observed here. A dash means no matching reading.
@@ -135,6 +155,7 @@ Ordered by the largest observed bookmark count in each group. Counts are never a
 | Path / 路径 | Post / 原帖 | Revision / 版本 | README | HTML · UTC |
 |---|---|---|---|---|
 | [`norio/tokyo-platform`](https://github.com/norio/tokyo-platform) | [@norio](https://x.com/norio/status/2131837319884013804) | [`7108fac2`](https://github.com/norio/tokyo-platform/tree/7108fac20b84eff79ce883fa3d9161f4b738f5e5) | [Read / 阅读](https://github.com/norio/tokyo-platform/blob/7108fac20b84eff79ce883fa3d9161f4b738f5e5/README.md) | [2026-12-13 19:52](https://norio.github.io/tokyo-platform/) |
+| [`earthtojake/2.5d`](https://github.com/earthtojake/2.5d) | [@earthtojake](https://x.com/earthtojake/status/2131870709098107222) | [`fc6a14d7`](https://github.com/earthtojake/2.5d/tree/fc6a14d7c033ed7dd31b065f38af771da7d01d13) | [Read / 阅读](https://github.com/earthtojake/2.5d/blob/fc6a14d7c033ed7dd31b065f38af771da7d01d13/README.md) | — |
 | [`MaksZeD/motion-remix`](https://github.com/MaksZeD/motion-remix) | [@redkendl](https://x.com/redkendl/status/2131810927817466221) · [@redkendl](https://x.com/redkendl/status/2132097856182132875) | [`dea6de98`](https://github.com/MaksZeD/motion-remix/tree/dea6de98b55d43e8f8a7d1185218c09515a3d387) | [Read / 阅读](https://github.com/MaksZeD/motion-remix/blob/dea6de98b55d43e8f8a7d1185218c09515a3d387/README.md) | — |
 | [`byrohan/Vetamore`](https://github.com/byrohan/Vetamore) | [@byrohanphilip](https://x.com/byrohanphilip/status/2131592830904918460) | [`4c0c9f41`](https://github.com/byrohan/Vetamore/tree/4c0c9f41228f1bb76d35c0c925cd0fcc4a3e461d) | [Read / 阅读](https://github.com/byrohan/Vetamore/blob/4c0c9f41228f1bb76d35c0c925cd0fcc4a3e461d/README.md) | — |
 | [`petergpt/cpp-3d-styles`](https://github.com/petergpt/cpp-3d-styles) | [@petergostev](https://x.com/petergostev/status/2131482853779349679) | [`839fc738`](https://github.com/petergpt/cpp-3d-styles/tree/839fc738a85513fc7bd14fb36076029e3d6ac89f) | [Read / 阅读](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/README.md) | — |
@@ -145,6 +166,7 @@ Ordered by the largest observed bookmark count in each group. Counts are never a
 | [`Leonxlnx/watershed`](https://github.com/Leonxlnx/watershed) | [@LexnLin](https://x.com/LexnLin/status/2131793126889271687) | [`f1afc12a`](https://github.com/Leonxlnx/watershed/tree/f1afc12a1aacd85200a0aad4ea0c6aa70ed668bb) | [Read / 阅读](https://github.com/Leonxlnx/watershed/blob/f1afc12a1aacd85200a0aad4ea0c6aa70ed668bb/README.md) | — |
 | [`kaomei/explainer-video`](https://github.com/kaomei/explainer-video) | [@AveryRunsAI](https://x.com/AveryRunsAI/status/2131685097350758576) · [@AveryRunsAI](https://x.com/AveryRunsAI/status/2132042866725695689) | [`0312113a`](https://github.com/kaomei/explainer-video/tree/0312113a3e493759404004f587571ff23268267a) | [Read / 阅读](https://github.com/kaomei/explainer-video/blob/0312113a3e493759404004f587571ff23268267a/README.md) | [2026-12-13 19:52](https://kaomei.github.io/explainer-video/) |
 | [`StarKnightt/storm-run`](https://github.com/StarKnightt/storm-run) | [@prasenx](https://x.com/prasenx/status/2131815679796052441) · [@prasenx](https://x.com/prasenx/status/2132115499186327580) | [`162601ab`](https://github.com/StarKnightt/storm-run/tree/162601ab8455cb142fb33d2ae0601d6d311b0e8f) | [Read / 阅读](https://github.com/StarKnightt/storm-run/blob/162601ab8455cb142fb33d2ae0601d6d311b0e8f/README.md) | [2026-12-13 19:52](https://starknightt.github.io/storm-run) |
+| [`Atharvsinh-codez/motion-graphics`](https://github.com/Atharvsinh-codez/motion-graphics) | [@athrix\_codes](https://x.com/athrix_codes/status/2132017915247661140) | [`6bb03aaa`](https://github.com/Atharvsinh-codez/motion-graphics/tree/6bb03aaab6c88f83bb48378265efb0a040dc3bb0) | [Read / 阅读](https://github.com/Atharvsinh-codez/motion-graphics/blob/6bb03aaab6c88f83bb48378265efb0a040dc3bb0/README.md) | — |
 | [`JimLiu/taohuayuan`](https://github.com/JimLiu/taohuayuan) | [@dotey](https://x.com/dotey/status/2131909617349480880) | [`0b37c5fa`](https://github.com/JimLiu/taohuayuan/tree/0b37c5fa3cb97775948970a3a89b3dd708b39c0b) | [Read / 阅读](https://github.com/JimLiu/taohuayuan/blob/0b37c5fa3cb97775948970a3a89b3dd708b39c0b/README.md) | [2026-12-13 19:52](https://jimliu.github.io/taohuayuan/) |
 | [`LazyLuigi/BaroviAstra`](https://github.com/LazyLuigi/BaroviAstra) | [@theLazyLuigi](https://x.com/theLazyLuigi/status/2131795643161252294) | [`63ed102f`](https://github.com/LazyLuigi/BaroviAstra/tree/63ed102fb823a01f712d5d0069528e47859a1a22) | [Read / 阅读](https://github.com/LazyLuigi/BaroviAstra/blob/63ed102fb823a01f712d5d0069528e47859a1a22/README.md) | [2026-12-13 19:52](https://lazyluigi.github.io/BaroviAstra/) |
 | [`HLgangban/slay-the-singularity`](https://github.com/HLgangban/slay-the-singularity) | [@798145343h](https://x.com/798145343h/status/2131681016695931359) | [`1ce83e3c`](https://github.com/HLgangban/slay-the-singularity/tree/1ce83e3ce626f3810ec161d521d63460b18a64f4) | [Read / 阅读](https://github.com/HLgangban/slay-the-singularity/blob/1ce83e3ce626f3810ec161d521d63460b18a64f4/README.md) | [2026-12-13 19:52](https://hlgangban.github.io/slay-the-singularity/) |
@@ -199,6 +221,7 @@ Ordered by the largest observed bookmark count in each group. Counts are never a
 | [`Burntgogi/Cassini-Huygens`](https://github.com/Burntgogi/Cassini-Huygens) | [@Multi\_Serio\_Ai](https://x.com/Multi_Serio_Ai/status/2131675883857473602) | [`54147e81`](https://github.com/Burntgogi/Cassini-Huygens/tree/54147e814fb8bce1881c505cc883e0abfe422afd) | [Read / 阅读](https://github.com/Burntgogi/Cassini-Huygens/blob/54147e814fb8bce1881c505cc883e0abfe422afd/README.md) | — |
 | [`SamG-Coder/Astra6.3TestLimit-OS`](https://github.com/SamG-Coder/Astra6.3TestLimit-OS) | [@SamGCoder](https://x.com/SamGCoder/status/2131613999179702446) | [`4e86a402`](https://github.com/SamG-Coder/Astra6.3TestLimit-OS/tree/4e86a402cd686fe1d9b4544ff8f8386556214ac4) | [Read / 阅读](https://github.com/SamG-Coder/Astra6.3TestLimit-OS/blob/4e86a402cd686fe1d9b4544ff8f8386556214ac4/README.md) | — |
 | [`HeavenOSK/thumbsim`](https://github.com/HeavenOSK/thumbsim) | [@heavenOSK](https://x.com/heavenOSK/status/2131736096379912689) | [`2a05bebd`](https://github.com/HeavenOSK/thumbsim/tree/2a05bebd0162566b0a06ee40368dea1f7d6c3afc) | [Read / 阅读](https://github.com/HeavenOSK/thumbsim/blob/2a05bebd0162566b0a06ee40368dea1f7d6c3afc/README.md) | — |
+| [`cellinlab/bambu-print-lab`](https://github.com/cellinlab/bambu-print-lab) | [@cellinlab](https://x.com/cellinlab/status/2132010182511358204) | [`f0c41cbd`](https://github.com/cellinlab/bambu-print-lab/tree/f0c41cbd0bad2da8ac34e6df102da710468c374e) | [Read / 阅读](https://github.com/cellinlab/bambu-print-lab/blob/f0c41cbd0bad2da8ac34e6df102da710468c374e/README.md) | [2026-12-14 05:20](https://cellinlab.github.io/bambu-print-lab/) |
 | [`phodal/huanghu.ink`](https://github.com/phodal/huanghu.ink) | [@phodal](https://x.com/phodal/status/2131996612604158087) | [`ba02a868`](https://github.com/phodal/huanghu.ink/tree/ba02a868b8f9c02a80cd9cceb81be08bba98299a) | [Read / 阅读](https://github.com/phodal/huanghu.ink/blob/ba02a868b8f9c02a80cd9cceb81be08bba98299a/README.md) | — |
 | [`enjalot/latent-space`](https://github.com/enjalot/latent-space) | [@enjalot](https://x.com/enjalot/status/2131570509217251668) | [`6927b4c2`](https://github.com/enjalot/latent-space/tree/6927b4c2150ae363f8a56a27525eddf0a5025bb4) | [Read / 阅读](https://github.com/enjalot/latent-space/blob/6927b4c2150ae363f8a56a27525eddf0a5025bb4/README.md) | [2026-12-13 22:04](https://enjalot.github.io/latent-space/) |
 | [`adukhan98/aetheria-mac`](https://github.com/adukhan98/aetheria-mac) | [@theadnaankhan](https://x.com/theadnaankhan/status/2131524364034056318) | [`ba74c27a`](https://github.com/adukhan98/aetheria-mac/tree/ba74c27a9f810be89b6e576c4869003dee997712) | [Read / 阅读](https://github.com/adukhan98/aetheria-mac/blob/ba74c27a9f810be89b6e576c4869003dee997712/README.md) | — |

@@ -30,6 +30,7 @@
 | [巴黎地铁模拟](https://x.com/Dimillian/status/2131480908460957867) | [如何描述线网、列车与实时交通](https://x.com/Dimillian/status/2131480914714931497) |
 | [把演奏录像变成吉他课](https://x.com/gakonst/status/2131513729556815971) | [如何让指板和演奏同步](https://x.com/gakonst/status/2131516434417398239) |
 | [玻璃质感引导页](https://x.com/jaimintf/status/2131503341771645090) | [位移效果与配套工具](https://x.com/jaimintf/status/2131504810549711274) |
+| [雨中的涩谷街头](https://x.com/SuguruKun_ai/status/2131953259095204072) | [驾驶玩法和画面要求](https://x.com/SuguruKun_ai/status/2131953276686049459) |
 
 [查看全部提示词回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=reply&sort=saves) · [创作手记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh) · [复现实验簿](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh)
 

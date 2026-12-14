@@ -30,6 +30,7 @@
 | [パリの地下鉄](https://x.com/Dimillian/status/2131480908460957867) | [路線、車両と運行情報](https://x.com/Dimillian/status/2131480914714931497) |
 | [ギターレッスン](https://x.com/gakonst/status/2131513729556815971) | [演奏と指板を同期する方法](https://x.com/gakonst/status/2131516434417398239) |
 | [ガラスの質感を使った UI](https://x.com/jaimintf/status/2131503341771645090) | [変位効果と使用ツール](https://x.com/jaimintf/status/2131504810549711274) |
+| [雨の渋谷を走る](https://x.com/SuguruKun_ai/status/2131953259095204072) | [ゲームの操作と見た目の指示](https://x.com/SuguruKun_ai/status/2131953276686049459) |
 
 [返信のプロンプト一覧](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves) · [制作ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) · [再現ノート](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en)
 

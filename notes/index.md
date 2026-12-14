@@ -39,6 +39,15 @@ We rerun a subset of posts near a cutoff, so the fraction of newly qualifying po
 
 [Browse works with prompt replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=reply&sort=saves). Each result links the work to instructions posted in its public thread by the same account. We read public thread data via FxEmbed, checked the handle and post IDs against the individual reply, and reviewed the text for an actual instruction. A promise to share, a prompt request and a link to a prompt library are insufficient. The [review log](../data/replies.tsv) keeps separate timestamps for the thread and reply, plus a short description of what to look for. No third-party prompt text is copied into this list.
 
+Switch to [all reviewed replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=thread&sort=saves) for demo links, code and process notes as well. The tabs count distinct works by original post ID within the selected filters. A single work can appear in several tabs. The reply timeline uses the posting time encoded in each public X ID. Open the verification times to see when each source was read.
+
+- [Shibuya Afterglow](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&q=2131953259095204072) has separate replies for the brief, the maker’s process and the live game.
+- [Print Lab](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=en#printer) pairs an interactive scene with a pinned code revision. Compare the moving parts when the scene switches color on two different printers.
+- [Summit Valley](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#summit) traces the game to a later **reader suggestion**. The two accounts differ, so the suggested prompt stays outside the creator-reply filter.
+- [Crystal Palace](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#crystal) has a prompt in a **quote post**. The work stays out of the prompt-reply filter unless the author also posts an instruction as a reply.
+
+`authorReply` stores the main link for a work, prioritizing a prompt, then source, a demo or a process note. `additionalReplies` holds other links. A source URL points to the repo named by the poster. A demo’s optional `htmlAt` timestamps a matching HTML response only. A redirect alone is insufficient. We have not played the external demos or run the linked code as part of these link checks.
+
 The displayed counts belong to the original post. A reply can also have its own entry in a project story. A creator may reuse somebody else's prompt, omit references or include just the first turn. This is a selected set of public replies, with no guarantee of complete conversations or reproducible results.
 
 [Motion Remix](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#remix) illustrates the separate **Source in reply** label. The [creator's reply](https://x.com/redkendl/status/2132097856182132875) links the repository. Its [pinned README](https://github.com/MaksZeD/motion-remix/blob/dea6de98b55d43e8f8a7d1185218c09515a3d387/README.md) links back to the original edit. The author reports 29 minutes 56 seconds of work, while the public template specifies 737 frames at 25 fps, or 29.48 seconds. The template has not been run here.
@@ -49,7 +58,7 @@ The displayed counts belong to the original post. A reply can also have its own 
 
 ## My list
 
-`＋ List` adds a result to a browser-local selection. **Match X links** handles multiple x.com and twitter.com status URLs, including tracking suffixes and duplicate links. It compares the extracted public IDs with this snapshot without sending the input anywhere. It does not publish submissions. Pasting clears the input after matching. Unknown links stay outside the list.
+`＋ List` adds a result to a browser-local selection. **Match X links** handles multiple x.com and twitter.com status URLs, including tracking suffixes and duplicate links. It compares the extracted public IDs with this snapshot without sending the input anywhere. It does not publish submissions. Pasting clears the input after matching. A reply ID with its own index entry opens that entry. For other reviewed replies, both search and bulk matching use the original post. Multiple links to the same work collapse to one item in the list. Unknown links stay outside the list.
 
 **List as Markdown** exports the full list with a per-metric source and date. **Export links** exports the current filtered results only. Site storage is local to this browser and origin. In browsers with storage disabled, use the export before closing the page. Clearing site data or switching devices can remove access to the list. A shared list-view URL opens the recipient's local selection. The sender's saved IDs are absent from the link.
 
@@ -118,6 +127,15 @@ Pass `--source motionvideohq/awesome-gpt-6-3-astra-motion-design` to `scripts/le
 
 [评论区提示词](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=reply&sort=saves)展示作品原帖，点「看提示词回复」打开同一账号在评论区贴出的具体指令。通过 FxEmbed 分别读取公开讨论串与回复，核对账号、帖子编号、上下文和指令内容。[核对记录](../data/replies.tsv)保留两次读取的时间和中英文摘要。只说稍后分享、询问提示词或仅附提示词网站链接的回复不计入这个筛选。发帖者有时会沿用他人的提示词，也可能只给出第一轮指令。原帖和回复的热度分开记录，不保证已看完全部评论或取得所有输入素材。
 
+[作者回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=thread&sort=saves)还可以按体验链接、源码和制作说明筛选。各组按筛选范围内的作品原帖 ID 去重，一项作品可以同时出现在多组。点开条目，按 X 编号对应的发布时间查看回复，展开「查看核对时间」可查每项记录的取样时间。
+
+- [涩谷雨夜驾驶](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&q=2131953259095204072)的作者先后给出提示词、迭代方法和体验链接。
+- [Print Lab](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh#printer)同时有作者分享的源码、在线场景和固定版本。可以比较两种打印机的换色动画。
+- [Summit Valley](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#summit) 展示了**读者给出的评审提示词**。回帖者和游戏作者是不同账号，这条建议不会计入作者回复。
+- [水晶宫](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#crystal)的提示词另发在引用帖里，单凭这条引用帖不会进入评论区提示词筛选。
+
+`authorReply` 按提示词、源码、体验、制作说明的顺序选出主要入口，其余内容放在 `additionalReplies`。如果回复中的体验地址直接返回了匹配的 HTML，会标注 `htmlAt`。只有重定向时留空。检查链接时未运行第三方工程，也没有验证外部交互效果。
+
 [Motion Remix](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#remix)标为「看源码回复」。[作者回复](https://x.com/redkendl/status/2132097856182132875)给出了仓库，[固定版说明](https://github.com/MaksZeD/motion-remix/blob/dea6de98b55d43e8f8a7d1185218c09515a3d387/README.md)也回链原帖。作者自述用时 29 分 56 秒，公开模板共 737 帧，按每秒 25 帧播放，片长 29.48 秒。这里核对了源码入口和说明，未运行第三方渲染工程。
 
 [公开选集与日榜线索](../data/readings.tsv)逐条保留发现页面、作者、帖子 ID 和正文读取时间。入选部分已按 FxEmbed 返回的公开内容核对作者、ID 和型号。热度数值与发现页面分开采集。页面之后可能变化。讨论与转述包括评测榜单、复测失败和个人观点。部分作品混用了多种工具，不能把结果全部归给单一模型。
@@ -132,7 +150,7 @@ Pass `--source motionvideohq/awesome-gpt-6-3-astra-motion-design` to `scripts/le
 
 M 表示通过 FxEmbed 接口读取的公开统计，时间为取数时刻，可能有缓存。补录的来源仅用于发现公开帖 ID，逐条保留来源文件与版本。「高收藏低点赞」同时要求有实测点赞数、点赞不超过 300、收藏超过 300。语种筛选依据帖子自身的语言标签。
 
-「批量匹配 X 链接」在浏览器本地提取帖子 ID，与本版索引比对，提交匹配后清空输入框。只有已收录的 ID 能加入清单。清单保存在当前浏览器，禁用存储时请先导出再关页。「导出清单」生成全部所选条目的 Markdown 文件，「导出链接」只导出当前筛选的全部结果。分享页面网址不会携带个人清单。
+「批量匹配 X 链接」在浏览器本地提取帖子 ID，与本版索引比对，提交匹配后清空输入框。单独收录的回复会按自身 ID 匹配。其余已核对的回复可以匹配到作品原帖，多个链接指向同一条目时只保留一项。清单保存在当前浏览器，禁用存储时请先导出再关页。「导出清单」生成全部所选条目的 Markdown 文件，「导出链接」只导出当前筛选的全部结果。分享页面网址不会携带个人清单。
 
 [复现实验簿](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/checks.html?lang=zh#token)里的「观察目标」是待验证的预期。每张卡的初始结果都留空。可以只试在线作品，也可以在本地运行指定版本，分别记录结果。遇到差异时先核对设备和设置，作者线上部署的实际版本也可能与这里固定的版本不同。
 

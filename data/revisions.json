@@ -4,6 +4,11 @@
     "readme": true,
     "sha": "8d4d501e2f54a45491b8e531feb42a86fac589567963fa986e542010b57098f2"
   },
+  "https://github.com/Atharvsinh-codez/motion-graphics": {
+    "checked": "2026-12-14T05:19:25Z",
+    "readme": true,
+    "sha": "6bb03aaab6c88f83bb48378265efb0a040dc3bb0"
+  },
   "https://github.com/Burntgogi/Cassini-Huygens": {
     "checked": "2026-12-14T01:58:12Z",
     "readme": true,
@@ -144,6 +149,11 @@
     "readme": true,
     "sha": "4c0c9f41228f1bb76d35c0c925cd0fcc4a3e461d"
   },
+  "https://github.com/cellinlab/bambu-print-lab": {
+    "checked": "2026-12-14T05:19:29Z",
+    "readme": true,
+    "sha": "f0c41cbd0bad2da8ac34e6df102da710468c374e"
+  },
   "https://github.com/danielwh2/sprite-stacking": {
     "checked": "2026-12-13T19:50:36Z",
     "readme": true,
@@ -153,6 +163,11 @@
     "checked": "2026-12-14T00:59:26Z",
     "readme": true,
     "sha": "a9dc6a1465e5880683fc7f31fb0e789e21ca1809"
+  },
+  "https://github.com/earthtojake/2.5d": {
+    "checked": "2026-12-14T05:19:21Z",
+    "readme": true,
+    "sha": "fc6a14d7c033ed7dd31b065f38af771da7d01d13"
   },
   "https://github.com/elliotglazer/astra-6-3-math": {
     "checked": "2026-12-14T01:58:08Z",

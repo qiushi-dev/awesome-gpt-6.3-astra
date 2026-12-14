@@ -1,5 +1,6 @@
 // Only IDs present in this build are retained. Never transmit pasted input.
 const available=new Map(rows.map(r=>[r.id,r]))
+const resolvePost=id=>available.has(id)?id:replyOwners.get(id)
 const keyName='astra-studies:shortlist:v1'
 let pinned=new Set(),temporary=false
 try{
@@ -37,9 +38,10 @@ function listLabels(){
  $('#save-list').disabled=!pinned.size
  $('#save-list').textContent=T('List as Markdown ↓','导出清单 ↓')
  $('#paste-title').textContent=T('Match X links','批量匹配 X 链接')
- $('#paste-guide').textContent=T('Paste public X links here. Only matching post IDs are kept on this device. No uploads.','粘贴公开 X 链接，只在本机保留匹配到的帖子 ID，粘贴的文字不会上传。')
+ $('#paste-guide').textContent=T('Paste public X links here. Unlisted reply IDs can match a linked work. Only matched IDs stay on this device. No uploads.','粘贴公开 X 链接，只在本机保留匹配到的帖子 ID，粘贴的文字不会上传。')
  $('#paste-links').placeholder=T('One or more X post links','一条或多条 X 帖子链接')
  $('#match').textContent=T('Add matches','加入匹配结果')
+ $('#memory').hidden=!temporary&&!pinned.size
  $('#memory').textContent=temporary?T('Session only. Export before closing.','当前只能临时保存，关闭前请导出。'):T('Stored in this browser','保存在本机浏览器')
 }
 function openList(){
@@ -50,7 +52,7 @@ function openList(){
 $('#shelf').onclick=()=>{if(feature==='shelf'){feature='';update()}else openList()}
 $('#match').onclick=()=>{
  const input=$('#paste-links')
- const ids=new Set(Array.from(input.value.matchAll(/(?:^|[^a-zA-Z0-9_.-])(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:\w{1,15}|i\/web)\/status\/(\d{17,20})(?!\d)/gi),x=>x[1]))
+ const ids=new Set(Array.from(input.value.matchAll(/(?:^|[^a-zA-Z0-9_.-])(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:\w{1,15}|i\/web)\/status\/(\d{17,20})(?!\d)/gi),x=>resolvePost(x[1])||x[1]))
  input.value=''
  let added=0,existing=0
  for(const id of ids){
@@ -78,9 +80,10 @@ $('#save-list').onclick=()=>{
   }
   if(r.reading)lines.push('- ['+T('Discovery source','发现来源')+']('+r.reading.source+') · FxEmbed · '+r.reading.at)
   if(r.context)lines.push('- ['+T(...evidence[r.context.basis])+']('+r.context.url+')')
-  if(r.authorReply){
-   const a=r.authorReply
-   lines.push('- ['+(a.kind==='prompt'?T('Prompt in reply','评论区提示词'):T('Source in reply','评论区源码'))+']('+a.url+') · '+T(...a.note)+' · '+a.replyRead)
+  for(const a of repliesFor(r)){
+   lines.push('- ['+T(...replyTypes[a.kind])+']('+a.url+') · '+replyTime(a)+' · '+T(...a.note))
+   lines.push('  - FxEmbed · '+T('Thread','讨论串')+' '+a.threadRead+' · '+T('Reply','回复')+' '+a.replyRead)
+   if(a.resource)lines.push('  - ['+T('Linked project','项目链接')+']('+a.resource+')'+(a.htmlAt?' · HTML '+a.htmlAt:''))
   }
   if(r.promptLink)lines.push('- ['+T('Community prompt file','社区整理的提示词文件')+']('+r.promptLink+')')
   if(r.revision){

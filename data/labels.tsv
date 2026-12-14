@@ -16,7 +16,7 @@
 2131719018994139469	case	Code-rendered science short	代码绘制的科普短片
 2131796912684855561	case	Realistic game showcase	写实游戏演示
 2131497875796533381	discussion	3D and sound impressions	三维与声音体验
-2132062028676112460	case	Two-prompt project with a time report	两轮提示与耗时记录
+2132062028676112460	case	Shuto Edenfall · two prompts for a city driving game	Shuto Edenfall · 两轮提示词构建城市驾驶游戏
 2131750398017012027	discussion	Handwriting inference replication claim	笔迹推测复测讨论
 2131894596271480944	discussion	Commentary on typing inference	关于输入推断的评论
 2131740127005483303	case	PCB layout workflow	电路板设计流程
@@ -50,7 +50,7 @@
 2131903887515038140	case	SVG and 3D design tools	SVG 与三维设计工具
 2131499393945899177	case	Melody-driven 4K music video	跟随旋律剪辑的 4K MV
 2131735951580033167	case	Three-line persistent-mode build	三行提示与持续模式
-2131778739776401645	case	Single-pass visual demo	单次生成视觉展示
+2131778739776401645	case	A short constructed from folded paper	用纸艺构成的动画短片
 2131963981061669166	case	Dance rehearsal guide	舞蹈走位排练指南
 2131982229488492833	discussion	Hidden script experiment	隐藏文字的实验讨论
 2131482853779349679	case	Reusable C++ motion styles	可复用的 C++ 动效风格
@@ -313,7 +313,7 @@
 2131788398826258541	case	Turning a classical Chinese poem into a short film	把《将进酒》改编成短片
 2131821471932751977	case	Flying through painted landscapes	在梵高画作中飞行的游戏
 2131816970924507604	case	An interactive seat map of İnönü Stadium	伊诺努球场的交互式选座图
-2131912233974223012	case	A nature documentary aerial shot in 4K	自然纪录片风格的 4K 航拍镜头
+2131912233974223012	discussion	Commentary on the Watershed landscape renderer	关于 Watershed 地形渲染器的解读
 2131780630589350290	case	A persistent game build with five maps and nine missions	持续运行制作的五张地图与九项任务
 2131802227652341854	case	A 1080p response to the meaning of life	用 1080p 短片回答生命的意义
 2132058894684065960	case	An experiment in refraction	光线折射实验
@@ -686,7 +686,7 @@
 2131972847174119522	case	Exploring a national tourism campaign in motion	中国文旅形象片实验
 2131478946982297738	case	Animating the bicycle test with vector paths	用矢量路径制作骑车鹈鹕动画
 2131908050005205196	case	A comic multiplying crowd with Chinese voice acting	中文配音的国风分身喜剧
-2131831711222710641	case	Building a miniature tropical shoreline	搭建微缩热带海湾
+2131831711222710641	case	A procedural tropical bay in Three.js	用 Three.js 搭建微缩热带海湾
 2131895963925324241	case	An astronaut approaches a luminous doorway	宇航员走近发光的门
 2131971600509714553	discussion	An illustrated biography with archival photos	将历史照片编入人物传记短片
 2131575420944531672	case	A day aboard a tour coach told through animation	用动画讲述观光巴士的一天
@@ -1026,3 +1026,20 @@
 2131968944525447338	case	A product reel from a website link	从产品官网链接生成宣传片
 2132255174848918000	case	Rebuilding a 30-second motion reel	重建一支 30 秒动效短片
 2131871031195484351	case	Picking highlights from a basketball game	从篮球赛录像中挑选精彩回合
+2132017915247661140	case	A portfolio of website designs set to motion	网站设计作品集的动效展示
+2131823609488249050	case	A browser world in one HTML file	单个 HTML 里的三维世界
+2131842186568438225	case	A short music generation experiment	一次短时音乐创作实验
+2132018863235645628	case	A stylized action role-playing demo	风格化动作角色扮演演示
+2132017797848809979	case	Landing a lunar module	月球着陆舱降落游戏
+2131832954447933800	case	Animating a slot symbol with C++	用 C++ 制作图标动效
+2131468152685121921	case	Crystal Palace · a historical reconstruction in Blender	在 Blender 里重建伦敦水晶宫
+2131535052303749622	case	A launch film in which flowers bloom in space	太空开花的模型发布短片
+2131609975340646533	case	Puzzle video before and after editing	魔方录像剪辑前后对照
+2131645414378266859	case	Sonel TT-01 · an interactive record player	Sonel TT-01 · 能落针试听的唱机
+2131720724952007096	case	A browser flight above the clouds	在浏览器里飞越云层
+2132084621676630219	case	Tracking a drone flight over Suzhou	从实拍素材重建苏州航拍轨迹
+2131870709098107222	case	Swing City · swinging through a painted skyline	Swing City · 在手绘城市间摆荡
+2131953259095204072	case	Shibuya Afterglow · driving in the rain	Shibuya Afterglow · 雨中的涩谷街头
+2131546810984603878	case	From a brand website to a motion reel	从品牌官网到动态发布短片
+2131524861654876578	case	A match replay with sports commentary	为一段对战录像配上体育解说
+2131531270819844483	case	Reviewing a 3D avatar from multiple angles	从多个角度检查三维虚拟形象
