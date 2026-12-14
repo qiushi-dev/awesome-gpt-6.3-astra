@@ -2,7 +2,7 @@
 
 [English](picks.md) · [完整索引](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh) · [来源与局限](index.md)
 
-本版快照 2026-12-13 22:57 UTC
+本版快照 2026-12-13 23:57 UTC
 
 ## 先试这五个问题
 
@@ -40,9 +40,9 @@
 
 ## 这些筛选条件能找到什么
 
-本版共收录 4,051 个去重帖子 ID。点赞超过 300 的有 552 条，收藏超过 300 的有 334 条，回复超过 100 的有 99 条。去重后共 564 条达标。能取得收藏数的共 4,049 条。
+本版共收录 4,051 个去重帖子 ID。点赞超过 300 的有 561 条，收藏超过 300 的有 336 条，回复超过 100 的有 99 条。去重后共 575 条达标。能取得收藏数的共 4,049 条。
 
-达标帖子中，有 371 个 ID 没出现在[对照作品文件](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/b347f849fe4cc4a9b649bebcc7fe724277958015/data/works.json)中。这里只比对帖子 ID，同一项目可能对应多条帖子。
+达标帖子中，有 382 个 ID 没出现在[对照作品文件](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/b347f849fe4cc4a9b649bebcc7fe724277958015/data/works.json)中。这里只比对帖子 ID，同一项目可能对应多条帖子。
 
 各项计数的取样时间可能不同。点「详情」可在索引中展开数据来源。外部体验或代码链接未逐一实测。
 
@@ -55,11 +55,11 @@
 | [归藏的 Astra 玩法与提示词整理](https://x.com/op7418/status/2132042011633144070) | 270 | 427 | 8 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132042011633144070) |
 | [短视频叙事风格实验](https://x.com/AveryRunsAI/status/2132042866725695689) | 200 | 358 | 9 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132042866725695689) · [体验](https://kaomei.github.io/explainer-video/) · [源码](https://github.com/kaomei/explainer-video) |
 | [两次失败后的 Blender 写实流程](https://x.com/Mulight/status/2131963506815537478) | 280 | 356 | 33 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131963506815537478) · [提示词文件](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/mulight-d3028a.md) |
+| [由度假屋照片推测室内漫游空间](https://x.com/zuhayeer/status/2131969782937448635) | 291 | 352 | 10 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131969782937448635) |
 | [不露脸的动画频道制作流程](https://x.com/theozguratillay/status/2131752264427507827) | 248 | 351 | 7 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131752264427507827) |
 | [纯代码 1080p 教程短片](https://x.com/studio_yebisu/status/2131948631620309423) | 237 | 350 | 8 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131948631620309423) |
 | [面向在建项目的提示词](https://x.com/GKev1n/status/2131607224086942033) | 204 | 337 | 4 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131607224086942033) |
 | [Strata 玻璃质感加载界面](https://x.com/tobiadonadon_/status/2131781121486577831) | 233 | 331 | 15 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131781121486577831) |
-| [楼盘网站首屏设计](https://x.com/HamidoAI1/status/2132042244148384153) | 244 | 307 | 9 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132042244148384153) |
 
 [继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=zh)
 
@@ -84,8 +84,16 @@
 
 | 原帖 | 点赞 | 收藏 | 回复 | 入口 |
 |---|---:|---:|---:|---|
+| [不使用三维编辑器的纯代码视觉实验](https://x.com/Dr_Singularity/status/2132124571159716048) | 321 | 58 | 14 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132124571159716048) |
+| [人工智能喜剧短片的第二轮荒诞实验](https://x.com/justalexoki/status/2132104260523557052) | 328 | 78 | 18 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132104260523557052) |
+| [多智能体协作搭建公元一万年的单文件开放世界](https://x.com/RezAIT00/status/2132096974149104007) | 320 | 161 | 41 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132096974149104007) |
 | [用一张照片生成游戏植被的 Unity 插件](https://x.com/Stefan_3D_AI/status/2132073866931712415) | 308 | 264 | 16 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132073866931712415) |
-| [尝试延长 Microcosmos 的解题步数](https://x.com/DEGwer3456/status/2131729098930348386) | 305 | 65 | 8 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131729098930348386) |
+| [从地图和照片复建卢布林老城的猎鹰视角](https://x.com/jaron_michal/status/2132064139136696623) | 308 | 182 | 34 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132064139136696623) |
+| [在 Blender 中对齐单张参考画面](https://x.com/Stefan_3D_AI/status/2132044261692698654) | 316 | 212 | 39 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2132044261692698654) |
+| [苹果产品发布概念片](https://x.com/0xBenniee/status/2131980677218509107) | 304 | 181 | 15 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131980677218509107) · [提示词文件](https://github.com/motionvideohq/awesome-gpt-6-3-astra-motion-design/blob/638cf6c04fc41d902775a6440c926b3c5288f6e5/prompts/0xbenniee-95fb71.md) |
+| [由度假屋照片推测室内漫游空间](https://x.com/zuhayeer/status/2131969782937448635) | 291 | 352 | 10 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131969782937448635) |
+| [对比 Live2D 里的 15 度转头效果](https://x.com/misakagogogo/status/2131961229275197692) | 274 | 309 | 10 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131961229275197692) · [源码](https://github.com/Misakago/langcore-live2d-studio) |
+| [Roblox 特效制作的社区案例](https://x.com/doublenickk/status/2131898463017193652) | 305 | 224 | 24 | [详情](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=zh&q=2131898463017193652) |
 
 [继续浏览相关帖子 ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=crossed&sort=at&lang=zh)
 

@@ -28,6 +28,17 @@ At each frame, 768 × 576 incoming rays deposit a quarter unit each into a 384 �
 - Change only the floor. The picture changes but both readings stay fixed.
 - [Unit checks](../scripts/test-pool.cjs) compare the refracted angle with Snell's law, test flat fields and equal refractive indices, and verify the average is within 0.00001 of 1 even with overlapping drops. The [browser test](../scripts/verify-pool.cjs) reloads a shared frame and compares pixel hashes in the same browser.
 
+### Starfall
+
+[Start just before two flips](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=en&t=168&f=185,334). Press **Track one** to mark the grain closest to the neck, or tap another grain. **Play** runs the two flips. **Step** advances one tick. The marks for the moon and sun stay with their chambers. The top and bottom counters change sides when the glass crosses horizontal.
+
+The URL stores the current tick `t` (60 per simulated second, up to 1,440), the zero-based ID of the optional tracked grain `id`, the playback speed `slow` and up to 48 flip times `f` in ticks. At ticks 185 and 334 there should still be grains in transit. Each uninterrupted turn lasts 42 ticks. During a turn, another flip reverses it. Rewind and flip to replace all later inputs. Reset clears the history. The timeline caches positions and velocities every second, then replays the remaining ticks.
+
+The [simulation](../src/sand.js) starts with 960 fixed identities. Each tick rotates gravity in the local frame of the glass and resolves contacts in ten passes. Count only finite particle centres within the permitted region. Those within 12 units of the midline belong to the neck. The rest belong to one bulb each. The model uses 2D discs with simplified drag and can leave small overlaps. It omits the rotational inertia of grains and the acceleration of the vessel.
+
+- [Check all 1,441 states](../scripts/test-sand.cjs), including the starting state. The test also moves three grains out of bounds to make sure the counter can fail.
+- [Check the player](../scripts/verify-sand.cjs) against Node at selected ticks and compare the pixels before and after reloading a share link. Exact replays are intended for the same revision and browser. A different engine can accumulate numerical differences over long sequences.
+
 ## Verification
 
 Run `npm run build && npm test` with Node 20+. No network or dependencies are needed for this step. For optional desktop and mobile-size regression checks, install Playwright in your development environment and run `npx playwright install chromium` then `npm run verify`. Alternatively set `CHROME_BIN` to a Chromium executable. `BASE_URL` can target a deployed gallery with a trailing slash. Tests instrument only the local clipboard method. They check pause, timestamp reload, permalink state, two frame sizes, and the zero-contrast and 60 s control pairs. Pixel hashes are compared within a browser session. Antialiasing and layout vary across devices.
@@ -41,6 +52,10 @@ To render the gallery artwork after rebuilding, run `node scripts/posters.cjs` a
 [听见弹跳](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?m=0&t=0.62&s=16&ref=1&lang=zh)把波形按约 2 毫秒分段，超过阈值时记一次突发声，80 毫秒内的连续声音只算一次。默认三段录音分别应测得 8、6、10 次落地。第一段的前两次相隔约 1.02 秒，估算高度约 1.28 米。漏检会把两次反弹误合并，导致高度高估。本地音频只取第一声道，最长 20 秒、最大 8 MB，关闭分享和真值显示。合成录音上的精度无法直接推广到真实环境。
 
 [一池碎光](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh&t=1.75&d=170&w=0&p=0.5,0.5,1.5)用 12 组波和点击生成的环形涟漪计算水面斜率。每帧将 442,368 条光线按折射方向投到底部网格，边界循环相接。读数来自平滑后的光线分布，和池底图案、后期发光分开计算。忽略吸收与反射，使用平均水深，放慢了波的运动。峰值受网格和滤波影响，不能当作真实照度。分享链接记录时间、水深、波浪强度、底图开关和最近三秒内至多六次点击。验证时切换底图，两个数值都应保持不变。把水深调到零，两项应同时回到 1 倍。
+
+[星砂漏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=zh&t=168&f=185,334)的回放从第 168 步开始。点「追踪一粒」和「播放」，看第 185、334 步开始的两次翻转。每秒 60 步，完整翻转用时 42 步。分享链接记录当前步数、翻转时刻、追踪编号和慢放开关。回退后再翻转，会覆盖后续动作。月亮和太阳跟着各自的腔室移动，上下腔计数会随朝向交换。
+
+程序先检查每粒星砂的中心是否在允许范围内，再把距中线不超过 12 个单位的粒子计入瓶颈。三处之和应始终是 960。测试逐步检查 24 秒内的 1,441 个状态，并故意移出三粒，验证计数能否报错。模拟使用二维圆盘，简化了阻力和接触，允许细微重叠，忽略颗粒自转和容器加速度。建议在同一版本和浏览器下核对回放。
 
 ## Contribute
 

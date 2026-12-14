@@ -1,8 +1,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm')
-const files=['radar.html','index.html','compare.html','play/echo.html','play/pool.html',...JSON.parse(fs.readFileSync('src/studies.json','utf8')).map(m=>'play/'+m.id+'.html')]
+const files=['radar.html','index.html','compare.html','play/echo.html','play/pool.html','play/sand.html',...JSON.parse(fs.readFileSync('src/studies.json','utf8')).map(m=>'play/'+m.id+'.html')]
 for (const f of files){
  const html=fs.readFileSync(f,'utf8')
- assert(!/\/\*(CONFIG|CATALOG|SHORTLIST|STUDY|PLAYER|ACOUSTICS|FACTORIES|OPTICS|TILES)\*\//.test(html))
+ assert(!/\/\*(CONFIG|CATALOG|SHORTLIST|STUDY|PLAYER|ACOUSTICS|FACTORIES|OPTICS|TILES|GRAINS|BRASS|PARTICLES|VARIATIONS)\*\//.test(html))
  for(const s of html.matchAll(/<script>([\s\S]+?)<\/script>/g))new vm.Script(s[1],{filename:f})
  if(f.startsWith('play/')){
    assert(!/<(script|link|iframe|img|video|audio)\s+[^>]*(src|href)=/i.test(html))
@@ -17,3 +17,5 @@ require('./test-echo.cjs')
 assert(fs.statSync('assets/echo-0.jpg').size>5000)
 require('./test-pool.cjs')
 assert(fs.statSync('assets/pool-0.jpg').size>5000)
+require('./test-sand.cjs')
+assert(fs.statSync('assets/sand-0.jpg').size>5000)

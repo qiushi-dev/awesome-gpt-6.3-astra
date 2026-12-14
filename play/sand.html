@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11101f">
+<title>Starfall · Astra Studies</title>
+<meta name="description" content="Flip a brass hourglass mid-stream. Find one of 960 grains, follow it through the throat and replay the same turns offline.">
+<style>
+*{box-sizing:border-box}body{--ink:#11101f;--paper:#fff8e8;--brass:#ffc37d;--line:#393549;--muted:#c3bed3;--aqua:#8fe8ec;background:var(--ink);color:var(--paper);margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(92%,1330px);margin:auto}
+header,nav,.meter,.tools,.playhead,.buttons,footer,.slot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:76px;border-bottom:1px solid var(--line)}
+a,button{display:inline-flex;justify-content:center;align-items:center;cursor:pointer;text-decoration:none;color:inherit}
+a:hover,button:hover{color:var(--brass)}button{border:1px solid #60596f;border-radius:28px;min-height:43px;padding:8px 17px;font:500 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#1c192d}
+button:disabled{opacity:.45;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+button[aria-pressed=true]{border-color:var(--aqua);color:var(--aqua)}
+.brand{font:26px/1 Georgia,serif;letter-spacing:-.04em}.brand i{font:28px Georgia;color:var(--brass);margin-right:8px}
+nav{font-size:14px;gap:19px}.under{text-decoration:underline;text-underline-offset:5px}
+.hero{padding:32px 0 38px;display:grid;grid-template-columns:minmax(0,1.47fr) minmax(367px,1fr);align-items:center;gap:clamp(34px,5vw,80px)}
+canvas{width:100%;display:block;aspect-ratio:7/6;cursor:crosshair;touch-action:manipulation;border-radius:12px;background:#0b0a1b;border:1px solid #342f47}
+.tools{margin:14px 0 0;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+#toggle{min-width:100px;background:var(--paper);color:var(--ink);border-color:transparent}
+#turn{background:var(--brass);color:#2b1823;border-color:transparent;min-width:113px}
+#speed{margin-left:auto}#speed[aria-pressed=true]{background:#273246}
+.playhead{margin-top:15px;font:13px ui-monospace,Menlo,monospace;color:var(--muted)}
+#time{min-width:58px;text-align:right}input{margin:0;display:block;flex:1;width:100%;accent-color:var(--brass);cursor:pointer;height:23px}
+.kicker,.slot,.meter b,.reading{font:12px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.045em;font-variant-numeric:tabular-nums}
+.kicker{color:var(--brass);text-transform:uppercase;letter-spacing:.11em}
+h1,h2,p{margin:0}h1{font:normal clamp(68px,7vw,112px)/1.05 Georgia,serif;letter-spacing:-.055em;margin:11px 0 18px}h2{font:normal 31px/1.24 Georgia,serif}
+:lang(zh) h1{font:600 clamp(44px,4.4vw,72px)/1.25 "Songti SC",serif;letter-spacing:.015em}
+:lang(zh) h2{font:500 28px/1.3 "Songti SC",serif}
+p{color:var(--muted);text-wrap:pretty}#lead{font-size:clamp(17px,1.4vw,22px);max-width:31em}
+.meter{padding:15px 0;margin:24px 0 0;border-top:1px solid var(--line);gap:8px}
+.meter div{display:grid;gap:4px}.meter b{font-size:clamp(22px,2vw,31px);font-weight:400;letter-spacing:0}
+.meter small{font-size:13px;color:var(--muted)}.meter div:last-child{color:var(--brass);padding-left:6%;border-left:1px solid var(--line)}.meter div:last-child small{color:inherit}
+.bar{height:6px;display:flex;gap:0;overflow:hidden;border-radius:5px;background:#292642}
+#upper{background:#b39ade}#tube{background:var(--aqua)}#lower{background:var(--brass)}
+.slot{margin-top:12px;font-size:11px;color:var(--muted);gap:7px;flex-wrap:wrap}
+#health{color:var(--aqua)}
+.hint{margin:22px 0 17px;font-size:14px}
+.buttons{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+#trial{border-color:#8d6852;color:var(--brass)}
+#follow{min-height:25px;color:var(--aqua);font-size:13px;margin-top:9px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:8%;border-top:1px solid var(--line);padding:34px 0}
+section p{margin:14px 0}section a,footer{font-size:14px}footer{flex-wrap:wrap;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted)}
+#status{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);color:var(--ink);background:var(--paper);padding:12px 18px;border-radius:24px;max-width:92%;font-size:14px}#status:empty{display:none}
+@media(max-width:1020px){.hero{grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:33px}button{font-size:13px;padding:8px 13px}#toggle,#turn{min-width:78px}.meter{margin-top:19px}}
+@media(max-width:795px){main{width:min(92%,570px)}header{height:60px}nav .under{display:none}.brand{font-size:21px}.brand i{font-size:24px}
+ .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:18px 0 23px}aside{display:contents}.intro{order:-1;margin-bottom:14px}
+ h1,:lang(zh) h1{font-size:40px;margin:5px 0 7px}.kicker{font-size:11px}#lead{font-size:15px}
+ .tools{margin-top:11px;gap:6px}.playhead{margin-top:8px;font-size:12px}.meter{margin-top:10px;padding:11px 0}.meter small{font-size:12px}.meter div{gap:0}
+ .slot{font-size:10px;margin-top:9px}.hint{margin:14px 0 12px;font-size:13px}#follow:empty{display:none}
+ section{display:block;padding:24px 0}section>div+div{margin-top:26px}h2,:lang(zh) h2{font-size:24px}section p{font-size:15px}
+ button{padding:8px 11px}#toggle,#turn{min-width:65px}#trial{min-width:80px}
+}
+@media(max-width:360px){button{font-size:12px;padding:7px 9px}#toggle,#turn,#trial{min-width:0}.tools{gap:5px}.slot{letter-spacing:0}#lead{font-size:14px}}
+</style>
+<main>
+<header><a class="brand" id="home"><i>✳</i>Astra Studies</a>
+<nav><a class="under" id="code" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/sand.js"></a><button id="lang"></button></nav></header>
+<div class="hero">
+<div>
+<canvas tabindex="0" role="button"></canvas>
+<div class="tools"><button id="turn"></button><button id="toggle"></button><button id="step"></button><button id="speed"></button></div>
+<div class="playhead"><input id="head" type="range" min="0" max="1440" step="1"><span id="time"></span></div>
+</div>
+<aside>
+<div class="intro"><div class="kicker">06　/　<span id="tag"></span></div><h1></h1><p id="lead"></p></div>
+<div class="meter">
+<div><small id="aName"></small><b id="a"></b></div><div><small id="tubeName"></small><b id="neck"></b></div><div><small id="bName"></small><b id="b"></b></div>
+<div><small id="totalName"></small><b id="total"></b></div></div>
+<div class="bar" aria-hidden="true"><div id="upper"></div><div id="tube"></div><div id="lower"></div></div>
+<div class="slot"><span id="health"></span><span id="moves"></span></div>
+<p class="hint" id="hint"></p>
+<div class="buttons"><button id="trial"></button><button id="watch"></button><button id="reset"></button></div>
+<div id="follow" class="reading"></div>
+<div class="buttons"><button id="share"></button><button id="png">PNG ↓</button><a class="under" id="offline" download="starfall.html">HTML ↓</a></div>
+</aside>
+</div>
+<section>
+<div><h2 id="q"></h2><p id="why"></p><p id="limits"></p><a class="under" id="related"></a></div>
+<div><h2 id="brief"></h2><p id="prompt"></p><button id="copy"></button></div>
+</section>
+<footer><a id="docs" class="under" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/notes/replay.md#starfall"></a><a class="under" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/src/sand-art.js" id="art"></a></footer>
+<div id="status" role="status"></div>
+</main>
+<script>
+'use strict'
+// Hourglass in local coordinates. One fixed step is 1/60 of a simulated second.
+// A particle's index is its identity. Turning changes gravity, never the particle list.
+const GRAINS=960,RADIUS=2.50,HEIGHT=164,THROAT=12,TURN=42,END=1440
+// Round only the inputs based on transcendental functions. Tiny differences in
+// sin/pow across engines otherwise spread through hundreds of particle contacts.
+const rounded=n=>Math.round(n*1e7)/1e7
+function halfWidth(y){
+ const d=Math.abs(y)
+ if(d<116)return rounded(12+96*Math.sin(d*Math.PI/232)**1.24)
+ if(d<138)return 108
+ return 82+Math.sqrt(Math.max(0,676-(d-138)**2))
+}
+const wall=Float64Array.from({length:HEIGHT*8+1},(_,i)=>halfWidth(i/8)-RADIUS-.3)
+const gradient=wall.map((_,i)=>(wall[Math.min(i+1,wall.length-1)]-wall[Math.max(i-1,0)])*4)
+function hourglass(){
+ const x=new Float64Array(GRAINS),y=x.slice(),vx=x.slice(),vy=x.slice()
+ const ox=x.slice(),oy=x.slice(),heads=new Int16Array(48*68),chain=new Int16Array(GRAINS)
+ const neighbours=[-49,-48,-47,-1,0,1,47,48,49]
+ let step=0,turn=0,target=0,theta=0
+ let id=0
+ for(let row=0;id<GRAINS;row++){
+  const level=-20-row*4.53,limit=halfWidth(level)-4
+  if(level<-160)throw Error('Vessel capacity exceeded')
+  const cols=Math.floor(limit/5.22)
+  for(let j=-cols;j<=cols&&id<GRAINS;j++){
+   const a=(j+(row%2?.25:-.25))*5.22
+   if(Math.abs(a)>limit)continue
+   x[id]=rounded(a+.06*Math.sin(9*id));y[id]=rounded(level+.06*Math.cos(5*id))
+   id++
+  }
+ }
+ function bounds(i){
+   const end=HEIGHT-RADIUS
+   let py=Math.max(-end,Math.min(end,y[i])),px=x[i]
+   const idx=Math.round(Math.abs(py)*8),edge=wall[idx],over=Math.abs(px)-edge
+   if(over>0){
+    const m=gradient[idx]*(py<0?-1:1)
+    py=Math.max(-end,Math.min(end,py+m*over/(1+m*m)))
+    const adjusted=wall[Math.round(Math.abs(py)*8)]
+    px=Math.sign(px)*Math.min(adjusted,Math.abs(px)-over/(1+m*m))
+   }
+   x[i]=px;y[i]=py
+ }
+ function advance(reverse=false){
+   if(reverse)target=TURN-target
+   turn+=Math.sign(target-turn)
+   const t=turn/TURN
+   theta=Math.PI*t*t*(3-2*t)
+   const gx=rounded(Math.sin(theta)*.13),gy=rounded(Math.cos(theta)*.13)
+   for(let i=0;i<GRAINS;i++){
+    const drift=(Math.abs(x[i])<26&&((turn===0&&y[i]>10)||(turn===TURN&&y[i]<-10)))?.988:.93
+    ox[i]=x[i];oy[i]=y[i]
+    x[i]+=vx[i]*drift+gx;y[i]+=vy[i]*drift+gy
+    bounds(i)
+   }
+   for(let pass=0;pass<10;pass++){
+    heads.fill(-1)
+    for(let z=0;z<GRAINS;z++){
+     const i=(pass+step)&1?GRAINS-1-z:z
+     const bucket=(24+Math.floor(x[i]/5.4))+48*(34+Math.floor(y[i]/5.4))
+     for(let q=0;q<9;q++)for(let j=heads[bucket+neighbours[q]];j>=0;j=chain[j]){
+      const dx=x[i]-x[j],dy=y[i]-y[j],sq=dx*dx+dy*dy
+      if(sq>=25||sq<1e-14)continue
+      const distance=Math.sqrt(sq),push=.49*(5-distance)/distance
+      const ax=push*dx,ay=push*dy
+      x[i]+=ax;y[i]+=ay;x[j]-=ax;y[j]-=ay
+     }
+     chain[i]=heads[bucket];heads[bucket]=i
+    }
+    for(let i=0;i<GRAINS;i++)bounds(i)
+   }
+   for(let i=0;i<GRAINS;i++){
+    const a=x[i]-ox[i],b=y[i]-oy[i],sq=a*a+b*b
+    const drag=sq>16?4/Math.sqrt(sq):sq<.09?.76:.988
+    vx[i]=a*drag;vy[i]=b*drag
+   }
+   step++
+ }
+ function count(){
+   let a=0,neck=0,b=0,lost=0
+   for(let i=0;i<x.length;i++){
+     const h=y[i]
+     if(!Number.isFinite(h)||!Number.isFinite(x[i])||Math.abs(h)>HEIGHT-RADIUS+.001||
+       Math.abs(x[i])>wall[Math.round(Math.abs(h)*8)]+.001){lost++;continue}
+     if(h < -THROAT)a++
+     else if(h>THROAT)b++
+     else neck++
+   }
+   return {a,neck,b,total:a+b+neck,lost}
+ }
+ const snapshot=()=>({x:x.slice(),y:y.slice(),vx:vx.slice(),vy:vy.slice(),step,turn,target,theta})
+ function load(s){
+   x.set(s.x);y.set(s.y);vx.set(s.vx);vy.set(s.vy)
+   step=s.step;turn=s.turn;target=s.target;theta=s.theta
+ }
+ return {x,y,advance,count,snapshot,load,get step(){return step},get angle(){return theta},get turning(){return turn!==target}}
+}
+if(typeof module!=='undefined')module.exports={hourglass,GRAINS,HEIGHT,THROAT,RADIUS,TURN,END,halfWidth}
+
+// A replay stores only the steps at which a turn began. Rewind uses checkpoints
+// of both positions and velocities. A new input replaces the future branch.
+function sandTimeline(events=[]){
+ const sim=hourglass()
+ let turns=[...new Set(events.filter(n=>Number.isInteger(n)&&n>=0&&n<=END-TURN))].sort((a,b)=>a-b).slice(0,48)
+ const checkpoints=new Map([[0,sim.snapshot()]])
+ function seek(tick){
+  const end=Math.min(END,Math.max(0,Math.floor(tick)||0))
+  if(end<sim.step||end-sim.step>60){
+   let at=60*Math.floor(end/60)
+   while(at>0&&!checkpoints.has(at))at-=60
+   if(at>sim.step||end<sim.step)sim.load(checkpoints.get(at))
+  }
+  while(sim.step<end){
+   sim.advance(turns.includes(sim.step))
+   if(sim.step%60===0)checkpoints.set(sim.step,sim.snapshot())
+  }
+  return sim
+ }
+ function flip(){
+  if(sim.step>END-TURN||turns.filter(n=>n<sim.step).length>=48)return false
+  turns=turns.filter(n=>n<sim.step)
+  turns.push(sim.step)
+  for(const step of checkpoints.keys())if(step>sim.step)checkpoints.delete(step)
+  return true
+ }
+ function nearest(x,y){
+  const c=Math.cos(sim.angle),s=Math.sin(sim.angle)
+  const px=x*c+y*s,py=-x*s+y*c
+  let closest=Infinity,id=0
+  for(let i=0;i<GRAINS;i++){
+   const d=(px-sim.x[i])**2+(py-sim.y[i])**2
+   if(d<closest){id=i;closest=d}
+  }
+  return id
+ }
+ return {sim,seek,flip,nearest,get turns(){return turns.slice()}}
+}
+if(typeof module!=='undefined')module.exports.sandTimeline=sandTimeline
+
+// All artwork is drawn locally. Cached layers contain only static geometry.
+function sandArtist(canvas){
+ const W=1120,H=960,scale=2
+ const context=c=>c.getContext('2d',{willReadFrequently:true})
+ const layer=(w=W,h=H)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
+ const stage=layer(),cage=layer(),front=layer()
+ canvas.width=W;canvas.height=H
+ let seed=6306
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296
+ const pi=Math.PI,tau=2*pi
+ let p
+ function begin(c){p=context(c);p.setTransform(scale,0,0,scale,W/2,H/2)}
+ function circle(x,y,r,color){
+   p.beginPath();p.arc(x,y,r,0,tau);p.fillStyle=color;p.fill()
+ }
+ function line(x,y,u,v,color,width=.6){
+  p.beginPath();p.moveTo(x,y);p.lineTo(u,v);p.strokeStyle=color;p.lineWidth=width;p.stroke()
+ }
+ function arc(r,color,width=.5,start=0,end=tau){
+  p.beginPath();p.arc(0,0,r,start,end);p.strokeStyle=color;p.lineWidth=width;p.stroke()
+ }
+ function rect(x,y,w,h,r,paint){
+  p.beginPath();p.roundRect(x,y,w,h,r);p.fillStyle=paint;p.fill()
+ }
+ function gradient(x,y,X,Y,stops){
+   const brush=p.createLinearGradient(x,y,X,Y)
+   stops.forEach((c,i)=>brush.addColorStop(i/(stops.length-1),c));return brush
+ }
+ function light(x,y,r,color){
+   const glow=p.createRadialGradient(x,y,0,x,y,r)
+   glow.addColorStop(0,color);glow.addColorStop(1,'rgba(0,0,0,0)')
+   circle(x,y,r,glow)
+ }
+ function star(x,y,s){
+   light(x,y,4*s,'#f8c7a488')
+   p.save();p.translate(x,y)
+   p.fillStyle='#fff5d8';p.beginPath()
+   for(let i=0;i<8;i++)p.lineTo(Math.cos(i*pi/4)*(i%2?.18:.86)*s,Math.sin(i*pi/4)*(i%2?.18:1.32)*s)
+   p.fill();p.restore()
+ }
+ begin(stage)
+ const dusk=p.createRadialGradient(-18,-8,5,-10,0,350)
+ ;['#574079','#28234c','#100f27','#050715'].forEach((c,i)=>dusk.addColorStop(i/3,c))
+ p.fillStyle=dusk;p.fillRect(-280,-240,560,480)
+ light(-170,-80,198,'#6c78bf4f');light(146,108,207,'#be534545')
+ for(let i=0;i<4100;i++){
+   const x=rand()*560-280,y=i<2100?rand()*480-240:-.61*x+(rand()+rand()+rand()-1.5)*88
+   circle(x,y,.16+rand()**4*.63,'rgba(255,227,201,'+(.07+rand()**4*.7)+')')
+ }
+ for(const [x,y,n] of [[-190,-116,3.4],[143,-149,1.8],[197,64,4.2],[-238,89,2.8],[-90,-216,2],[85,207,2.1],[252,-61,2.7],[-126,143,2],[130,157,2.3],[-69,-163,1.6]])star(x,y,n)
+ arc(227,'#eab38744');arc(211,'#efbd9363');arc(191,'#cea87826')
+ p.save();p.rotate(-.39);p.scale(1,.48);arc(289,'#efbd9377',.72);p.restore()
+ for(let i=0;i<180;i++){
+   p.save();p.rotate(i*tau/180)
+   line(0,-225,0,i%15===0?-214:i%5===0?-217:-222,i%15===0?'#f3d39bba':'#cda0ac77',i%15===0?1.2:.5)
+   p.restore()
+ }
+ for(const s of [-1,1]){
+   p.save();p.translate(183*s,0);p.rotate(pi/4)
+   rect(-5,-5,10,10,1,'#bd7848');rect(-3,-3,6,6,1,'#ffdda0')
+   p.restore()
+ }
+ // Graduated crescent and full moon sit on the frame, opposite each other.
+ function path(){
+   p.beginPath()
+   for(let y=-HEIGHT;y<=HEIGHT;y+=.5)p.lineTo(halfWidth(y),y)
+   for(let y=HEIGHT;y>=-HEIGHT;y-=.5)p.lineTo(-halfWidth(y),y)
+   p.closePath()
+ }
+ begin(cage)
+ for(let side of [-1,1]){
+  p.save();p.scale(side,1)
+  const brass=gradient(119,0,132,0,['#562d2d','#cf824b','#fee9b6','#ae6844','#623937','#341f29'])
+  rect(119,-168,13,336,5,brass)
+  line(118,-166,118,166,'#ebbb7277',.55)
+  for(const y of [-142,-116,116,142]){
+   rect(116,y-4,19,8,2,brass);line(118,y-3,132,y-3,'#ffcf8c',.8)
+  }
+  for(const y of [-129,129])circle(125.5,y,9,brass)
+  rect(114,-16,23,32,5,brass)
+  circle(126,0,13,'#321919');circle(126,0,11.9,brass);circle(126,0,8.5,'#754032')
+  circle(126,0,6.4,'#f8cf83');line(123,-2,129,2,'#683727',1.3)
+  p.restore()
+ }
+ path();p.save();p.clip()
+ p.fillStyle=gradient(-110,-80,111,74,['#6daed76b','#41356780','#19112684','#19142c66','#ae8fc777'])
+ p.fillRect(-114,-170,228,340)
+ light(-22,137,134,'#ff663a57');light(16,-124,120,'#ff943532')
+ p.restore()
+ begin(front)
+ path();p.lineWidth=3.4;p.strokeStyle='#e4ac8c72';p.stroke()
+ p.lineWidth=.9;p.strokeStyle='#fff3dbcb';p.stroke()
+ p.save();p.clip()
+ p.fillStyle=gradient(-109,0,109,0,['#a6c2f167','#ddecff20','#f8fffa00','#ffdcad00','#fff7e70d','#f8bd8a33','#ffc4906b'])
+ p.fillRect(-115,-170,230,340)
+ for(const s of [-1,1]){
+  p.save();p.scale(1,s)
+  p.beginPath();p.moveTo(-100,146);p.bezierCurveTo(-108,79,-82,60,-33,23)
+  p.bezierCurveTo(-78,74,-86,106,-82,149);p.closePath()
+  p.fillStyle=gradient(-69,35,-69,148,['#caeeff05','#c7dbff4a','#fff5d92a','#fffff309']);p.fill()
+  p.beginPath();p.moveTo(-100,139);p.bezierCurveTo(-104,84,-86,66,-61,45)
+  p.strokeStyle='#faf3e8ab';p.lineWidth=1.4;p.stroke()
+  p.beginPath();p.moveTo(98,144);p.bezierCurveTo(103,85,83,59,45,33)
+  p.lineWidth=1.15;p.strokeStyle='#ffd7a0ae';p.stroke()
+  for(let j=1;j<6;j++)line(80,81+12*j,85+(j%3===0?7:2),81+12*j,'#fff4d675',.85)
+  p.restore()
+ }
+ p.restore()
+ for(let s of [-1,1]){
+   p.save();p.scale(1,s)
+   const gold=gradient(-148,0,148,0,['#64342e','#e69f5f','#ffebaf','#b96833','#7f422b','#cc7746','#ffca7d','#693033'])
+   rect(-137,162,274,11,5,gold);rect(-144,171,288,13,5,gold);rect(-126,184,252,7,3,gold)
+   line(-133,163,132,163,'#fff6bd',1.2);line(-139,174,139,174,'#ffdead',.6);line(-138,181,139,181,'#633527',1)
+   for(let i=-32;i<=32;i++){
+     if(Math.abs(i)>4)line(i*4,176,i*4,179,'#683a2e8c',1)
+   }
+   for(const x of [-104,104])rect(x-12,190,24,5,2,gold)
+   circle(0,176,15,'#4b2927');circle(0,176,13.5,'#fac67d');circle(0,176,11.8,'#302238')
+   circle(0,176,6.6,'#fff4c8')
+   if(s<0)circle(3.3,174,6.2,'#302238')
+   p.restore()
+ }
+ // Point sprites have identical collision radii. Colour stays with the grain ID.
+ const colors=['#f47036','#f99734','#ffac29','#ffd053','#ffe285','#ffba48','#ffdd70','#fff0b6']
+ const dots=colors.map(color=>{
+   const c=layer(14,14),z=context(c)
+   const gradient=z.createRadialGradient(5,3,0,7,7,6)
+   gradient.addColorStop(0,'#fffbc8');gradient.addColorStop(.48,color);gradient.addColorStop(1,'#ac391e')
+   z.fillStyle=gradient;z.beginPath();z.arc(7,7,5.16,0,tau);z.fill()
+   return c
+ })
+ const swatch=Array.from({length:GRAINS},()=>Math.floor(rand()*dots.length))
+ function show(sim,watch){
+  begin(canvas)
+  p.drawImage(stage,-280,-240,560,480)
+  p.save();p.rotate(sim.angle);p.drawImage(cage,-280,-240,560,480)
+  // A diffuse halo sits underneath the grains and follows the two piles.
+  const count=sim.count()
+  for(const [n,side] of [[count.a,-1],[count.b,1]]){
+    p.globalCompositeOperation='lighter'
+    p.globalAlpha=Math.min(.9,n/440)
+    light(0,side*118,119,'#ff720a59');p.globalAlpha=1
+  }
+  if(count.neck)light(0,0,52,'#fd90265c')
+  p.globalCompositeOperation='source-over'
+  for(let i=0;i<sim.x.length;i++){
+    p.drawImage(dots[swatch[i]],sim.x[i]-3.5,sim.y[i]-3.5,7,7)
+  }
+  p.drawImage(front,-280,-240,560,480)
+  if(watch>=0){
+   p.save();p.translate(sim.x[watch],sim.y[watch])
+   light(0,0,19,'#18ffeea0')
+   circle(0,0,3.9,'#042b47');circle(0,0,2.9,'#83fffc')
+   arc(10,'#123360',2.4);arc(10,'#82ffff',1.3)
+   for(let a=0;a<4;a++){p.rotate(pi/2);line(0,-12,0,-16,'#b8fffb',1.3)}
+   p.restore()
+  }
+  p.restore()
+  return count
+ }
+ return show
+}
+
+const assignment={"name":["Particles","粒子"],"brief":["Send a fixed set of glowing grains through a transparent hourglass. Allow the viewer to turn it over while grains are falling. Display the counts in the upper bulb, neck and lower bulb. Add a slow-motion control.","让固定数量的发光细粒流过透明沙漏。支持流动中翻转，显示上腔、颈部和下腔各自的粒子数，并提供慢动作。"],"check":["Flip twice while grains are in the neck. Does the total stay constant?","在颈部还有粒子时连续翻转两次，三处计数之和保持不变吗？"]}
+const $=s=>document.querySelector(s),query=new URLSearchParams(location.search)
+const canvas=$('canvas'),show=sandArtist(canvas)
+const param=(key,max,def)=>query.has(key)&&/^\d{1,6}$/.test(query.get(key))?Math.min(+query.get(key),max):def
+const historySteps=(query.get('f')||'').slice(0,260).split(',').filter(x=>/^\d{1,4}$/.test(x)).map(Number)
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+let line=sandTimeline(historySteps),zh=(query.get('lang')||navigator.language).startsWith('zh')
+let running=!reduce&&!query.has('t'),slow=query.get('slow')==='1',tracked=param('id',GRAINS-1,-1)
+let previous=0,credit=0,frame=0,timer
+const T=(a,b)=>zh?b:a
+const put=(s,a,b)=>$(s).textContent=T(a,b)
+const base=location.pathname.includes('/play/')?'../':'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'
+function labels(){
+ document.documentElement.lang=T('en','zh-CN')
+ document.title=T('Starfall','星砂漏')+' · Astra Studies'
+ $('#home').href=base+'index.html?lang='+T('en','zh')
+ $('#related').href=base+'radar.html?pick=all&only=prompt&topic=motion-particles&sort=saves&lang='+T('en','zh')
+ $('#offline').href=location.href.split('?')[0]
+ put('#lang','中文','English');put('#code','Physics code ↗','物理源码 ↗')
+ put('#tag','Granular motion','颗粒运动');put('h1','Starfall','星砂漏')
+ put('#lead','Flip the glass while the grains are falling. Can you make one disappear?','趁星砂还在下落，连续翻转两次。会少一粒吗？')
+ put('#turn','↻ Flip','↻ 翻转');put('#step','Step','单步')
+ put('#speed','¼ speed','慢放 ¼');$('#speed').setAttribute('aria-pressed',String(slow))
+ put('#trial','Two flips','两次翻转');put('#reset','Reset','重置')
+ put('#hint','Tap a grain to track it, or try two timed flips. Drag the timeline to inspect the neck.','点选一粒星砂持续追踪，或试一组定时翻转。拖动时间轴，检查瓶颈里的粒子。')
+ put('#share','Share replay','分享回放')
+ put('#tubeName','Neck','瓶颈');put('#totalName','Total','总数')
+ put('#q','Follow the moon','跟着月亮走')
+ put('#why','The moon and sun identify the two bulbs as the glass turns. Each grain keeps its own ID. The counter checks its centre against the glass boundary, then counts it in one bulb or the neck. Reset clears the turns. Flipping after a rewind replaces future turns.','月亮和太阳标记两个腔室，翻转后标记随之移动。每粒星砂有固定编号。计数器先检查中心是否越界，再按位置归入腔室或瓶颈。重置会清空翻转记录，回退后再翻转会改写后续动作。')
+ put('#limits','This is a two-dimensional model with simplified contact, drag and rotating gravity. Each replay lasts up to 24 simulated seconds. Tap Step to inspect one sixtieth of a second. A flip while paused advances up to 42 steps.','这是二维模拟，简化了接触和阻尼，用改变重力方向模拟翻转。一次回放最长 24 秒，单步前进 1/60 秒。暂停时点翻转会直接前进最多 42 步。')
+ put('#brief','Rebuild prompt','复现提示词');put('#prompt',...assignment.brief);put('#copy','Copy prompt','复制提示词')
+ put('#docs','Method & checks ↗','方法和测试 ↗');put('#art','Instrument artwork ↗','沙漏绘制源码 ↗')
+ put('#related','Explore the particle exercise ↗','查看粒子练习与社区案例 ↗')
+ canvas.setAttribute('aria-label',T('Select a grain to track. Enter selects the one nearest the neck.','选择要追踪的星砂。按回车选择最接近瓶颈中心的一粒。'))
+ $('#head').setAttribute('aria-label',T('Replay timeline in steps','回放进度（步）'))
+}
+function paint(){
+ const sim=line.sim,n=show(sim,tracked),tick=sim.step,swapped=sim.angle>Math.PI/2
+ $('#head').value=tick
+ $('#time').textContent=(tick/60).toFixed(2)+' s'
+ $('#head').setAttribute('aria-valuetext',$('#time').textContent)
+ const top=swapped?n.b:n.a,bottom=swapped?n.a:n.b
+ $('#aName').textContent=(swapped?'☀ ':'☾ ')+T('Top','上腔')
+ $('#bName').textContent=(swapped?'☾ ':'☀ ')+T('Bottom','下腔')
+ if(Math.abs(sim.angle-Math.PI/2)<1e-6){put('#aName','☾ Right','☾ 右腔');put('#bName','☀ Left','☀ 左腔')}
+ $('#a').textContent=top;$('#b').textContent=bottom;$('#neck').textContent=n.neck;$('#total').textContent=n.total
+ for(const [id,value]of [['#upper',top],['#tube',n.neck],['#lower',bottom]])$(id).style.width=value/GRAINS*100+'%'
+ $('#health').textContent=n.lost?T('Out of bounds ','越界 ')+n.lost:'✓ '+n.total+' / '+GRAINS+T(' inside',' 粒在瓶内')
+ const turns=line.turns
+ $('#moves').textContent=T('Flips ','翻转 ')+turns.filter(v=>v<tick).length+' / '+turns.length
+ $('#turn').disabled=tick>END-TURN||turns.filter(n=>n<tick).length>=48
+ $('#step').disabled=tick===END
+ put('#toggle',running?'Ⅱ Pause':tick>=END?'↺ Replay':'▶ Play',running?'Ⅱ 暂停':tick>=END?'↺ 回放':'▶ 播放')
+ put('#watch',tracked<0?'Track one':'Untrack',tracked<0?'追踪一粒':'取消追踪')
+ $('#watch').setAttribute('aria-pressed',String(tracked>=0))
+ const y=sim.y[tracked]
+ $('#follow').textContent=tracked<0?'':T('Grain #','星砂 #')+(tracked+1)+' · '+(Math.abs(y)<=THROAT?T('Neck','瓶颈'):y<0?T('Moon chamber','月亮腔'):T('Sun chamber','太阳腔'))
+}
+function play(value){
+ cancelAnimationFrame(frame);previous=0;credit=0;running=value
+ if(value&&!document.hidden)frame=requestAnimationFrame(loop)
+}
+function loop(now){
+ if(!running||document.hidden)return
+ if(previous)credit+=Math.min(now-previous,85)*.06*(slow?.25:1)
+ previous=now
+ if(credit>=1){
+  const delta=Math.floor(credit);credit-=delta
+  line.seek(line.sim.step+delta)
+  if(line.sim.step===END)play(false)
+  paint()
+ }
+ if(running)frame=requestAnimationFrame(loop)
+}
+function seek(t){play(false);line.seek(t);paint()}
+$('#toggle').onclick=()=>{if(line.sim.step===END)line.seek(0);play(!running);paint()}
+$('#step').onclick=()=>seek(line.sim.step+1)
+$('#head').oninput=e=>seek(+e.target.value)
+$('#speed').onclick=()=>{slow=!slow;labels();paint()}
+$('#turn').onclick=()=>{if(line.flip()){line.seek(line.sim.step+(running?1:TURN));paint()}}
+$('#reset').onclick=()=>{line=sandTimeline();tracked=-1;slow=false;labels();seek(0)}
+$('#trial').onclick=()=>{
+ line=sandTimeline([185,334]);line.seek(142)
+ tracked=line.nearest(0,0)
+ play(!reduce);paint()
+}
+$('#watch').onclick=()=>{tracked=tracked<0?line.nearest(0,0):-1;paint()}
+canvas.onpointerdown=e=>{
+ if(e.button!==0)return
+ const b=canvas.getBoundingClientRect()
+ tracked=line.nearest(((e.clientX-b.left)/b.width-.5)*560,((e.clientY-b.top)/b.height-.5)*480)
+ paint()
+}
+canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();tracked=line.nearest(0,0);paint()}}
+$('#lang').onclick=()=>{zh=!zh;labels();paint()}
+async function copy(text){
+ try{
+  await navigator.clipboard.writeText(text)
+  clearTimeout(timer);put('#status','Copied','已复制');timer=setTimeout(()=>$('#status').textContent='',2200)
+ }catch{window.prompt(T('Copy','复制'),text)}
+}
+$('#copy').onclick=()=>copy($('#prompt').textContent)
+$('#png').onclick=()=>{
+ play(false);paint()
+ const a=document.createElement('a');a.href=canvas.toDataURL();a.download='starfall.png';a.click()
+}
+$('#share').onclick=()=>{
+ play(false);paint()
+ const url=new URL(location.protocol==='file:'?'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html':location.href)
+ url.search=new URLSearchParams({t:line.sim.step,lang:T('en','zh'),slow:+slow,...(line.turns.length?{f:line.turns.join(',')}:{}),...(tracked>=0?{id:tracked}:{})})
+ copy(url.href)
+}
+document.addEventListener('visibilitychange',()=>play(running))
+line.seek(param('t',END,168));labels();paint();play(running)
+</script>
+</html>

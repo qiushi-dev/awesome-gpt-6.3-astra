@@ -98,6 +98,7 @@ input{grid-column:1/-1}select{width:100%;padding:9px;font-size:13px}.tab{font-si
 <section id="variation" hidden>
 <div class="row"><h2 id="assignment"></h2><button class="pill" id="copyBrief"></button></div>
 <p id="brief"></p><p id="experiment"></p><p id="separate"></p>
+<p id="solution" hidden><a id="answer" class="underline"></a></p>
 </section>
 <div class="grid head"></div>
 <div id="list"></div>
@@ -136,6 +137,9 @@ function showVariation(){
   const key=variationKey(),task=variations[key]
   $('#variation').hidden=!task
   if(!task)return
+  $('#solution').hidden=key!=='particles'
+  $('#answer').href='play/sand.html?lang='+T('en','zh')+'&t=168&f=185,334'
+  $('#answer').textContent=T('Play Starfall · follow one of 960 grains ↗','试玩星砂漏 · 从 960 粒星砂中追踪一粒 ↗')
   $('#assignment').textContent=T('Original brief · ','原创练习 · ')+T(...task.name)
   $('#brief').textContent=T(...task.brief)
   $('#experiment').textContent=T('Test it. ','验证方法　')+T(...task.check)

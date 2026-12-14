@@ -25,5 +25,8 @@ const {resolve}=require('node:path')
   await page.goto(pathToFileURL(resolve('play/pool.html')).href+'?t=1.5')
   const lightwell=await page.locator('canvas').evaluate(c=>c.toDataURL('image/jpeg',.90))
   fs.writeFileSync('assets/pool-0.jpg',Buffer.from(lightwell.split(',')[1],'base64'))
+  await page.goto(pathToFileURL(resolve('play/sand.html')).href+'?t=168')
+  const sand=await page.locator('canvas').evaluate(c=>c.toDataURL('image/jpeg',.92))
+  fs.writeFileSync('assets/sand-0.jpg',Buffer.from(sand.split(',')[1],'base64'))
  }finally{await b.close()}
 })()

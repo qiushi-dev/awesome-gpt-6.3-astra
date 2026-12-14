@@ -4,7 +4,7 @@
 
 Pick a brief and tap **Copy brief**. It includes an observable check. Make a version, then change one thing and compare. The posts below a brief are community examples sharing a topic tag. They were made independently and can have other prompts. An example may appear in multiple categories.
 
-Try the hourglass first. Keep the number of grains fixed and flip it twice. A convincing animation can still lose particles at the neck.
+Try the hourglass first. Keep the number of grains fixed and flip it twice. A convincing animation can still lose particles at the neck. [Play Starfall · press Play to follow both flips](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=en&t=168&f=185,334)
 
 | Copy a brief | A check to try | Related posts |
 |---|---|---:|

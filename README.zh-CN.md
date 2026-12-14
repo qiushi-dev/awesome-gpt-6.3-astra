@@ -6,7 +6,7 @@
 
 **一条鱼能在你按下暂停的瞬间消失吗？** 打开[潜流](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh)，看几秒钟，暂停，再点「显形」核对。这个实验不会在暂停时偷换图片。
 
-五个实验都用 Codex 原创开发。点图直接玩，或到作品页下载单个 HTML 文件离线打开。无需登录、安装依赖或提供密钥。想把发现的一刻发给朋友，点「分享此帧」即可。
+六个实验都用 Codex 原创开发。点图直接玩，或到作品页下载单个 HTML 文件离线打开。无需登录、安装依赖或提供密钥。可以把喜欢的一帧或整段回放分享给朋友。
 
 | [![青绿行舟](assets/scroll-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=zh) | [![相位花园](assets/phase-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh) | [![潜流，已开启显形](assets/drift-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh) |
 |:---|:---|:---|
@@ -14,9 +14,9 @@
 | 拖开千峰，寻找江上的朱帆。切换月色，看看水中的倒影。 | 打开声音，听十八枚摆锤从同步到错开，一分钟后再相遇。 | 只靠运动辨认蝠鲼、鲸和水母。预览图已开启显形。 |
 | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/scroll.html?lang=zh) · [源码](src/scroll.js) · [单文件](play/scroll.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/phase.html?lang=zh) · [源码](src/phase.js) · [单文件](play/phase.html) | [体验](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh) · [源码](src/drift.js) · [单文件](play/drift.html) |
 
-| [![听见弹跳的波形与反弹高度](assets/echo-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=zh) | [![一池碎光，水下的罗盘马赛克与焦散光纹](assets/pool-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh) |
-|:---|:---|
-| **04 · 听见弹跳** | **05 · 一池碎光** |
+| [![听见弹跳的波形与反弹高度](assets/echo-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/echo.html?lang=zh) | [![一池碎光，水下的罗盘马赛克与焦散光纹](assets/pool-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh) | [![星砂漏，黄铜沙漏里的 960 粒星砂](assets/sand-0.jpg)](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=zh) |
+|:---|:---|:---|
+| **04 · 听见弹跳** | **05 · 一池碎光** | **06 · 星砂漏** |
 
 ## 04 · 听见弹跳
 
@@ -29,6 +29,12 @@
 [**轻点池面，投一滴水 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh) · [折射算法](src/pool.js) · [马赛克绘制](src/pool-art.js) · [单文件](play/pool.html)
 
 池底最亮的地方，光从哪里来？暂停，隐藏马赛克，把水深拉到零，再慢慢增加。观察光纹逐渐聚集，池底平均密度始终是 1 倍。也可以直接对照同一时刻的[水深为零](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh&t=1.5&d=0)与[水深 1.7 米](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh&t=1.5&d=170)。
+
+## 06 · 星砂漏
+
+[**翻转沙漏 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=zh) · [颗粒模拟](src/sand.js) · [沙漏绘制](src/sand-art.js) · [单文件](play/sand.html)
+
+瓶颈里还有星砂时，翻转两次，会少一粒吗？打开[预设回放](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=zh&t=168&f=185,334)，点选一粒，按「播放」，再切到四分之一速。观察它穿过瓶颈时，上腔、瓶颈和下腔加起来是否仍有 960 粒。也可以拖回第一次翻转之前，自己决定何时翻转。
 
 ## 哪边少了一条规则？
 

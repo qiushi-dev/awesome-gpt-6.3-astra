@@ -121,6 +121,8 @@ const db=require('../data/posts.json')
    await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>window.observed=t}}))
    for(const [slug,brief] of Object.entries(exercises)){
     await p.selectOption('#topic','motion-'+slug)
+    assert.equal(await p.locator('#answer').isVisible(),slug==='particles')
+    if(slug==='particles')assert.equal(await p.locator('#answer').getAttribute('href'),'play/sand.html?lang='+lang+'&t=168&f=185,334')
     assert.equal(await count(),db.rows.filter(r=>r.promptLink&&r.motion.includes(slug)).length,slug)
     assert.equal(await p.locator('#brief').textContent(),brief.brief[+(lang==='zh')])
     await p.locator('#copyBrief').click()

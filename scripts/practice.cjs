@@ -17,7 +17,7 @@ for(const zh of [false,true]){
   const n=rows.filter(r=>r.promptLink&&r.motion.includes(key)).length
   lines.push('| ['+T(...task.name)+' ↗]('+root+key+') | '+T(...task.check)+' | '+n+' |')
  }
- const head=lines.slice(0,4).join('\n\n')
+ const head=lines.slice(0,4).join('\n\n')+' ['+T('Play Starfall · press Play to follow both flips','试试星砂漏 · 点击播放，观察两次翻转')+'](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang='+T('en','zh')+'&t=168&f=185,334)'
  const table=lines.slice(4).join('\n')
  fs.writeFileSync(T('notes/practice.md','notes/practice.zh-CN.md'),head+'\n\n'+table+'\n\n['+T('Editable bilingual briefs','可编辑的中英双语题面')+'](../src/variations.json) · ['+T('How the posts were selected','收录口径')+'](index.md)\n')
 }
