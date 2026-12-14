@@ -37,12 +37,14 @@ input,select{height:40px;padding:0 11px;border:1px solid #b9c5bc;border-radius:7
 input{width:clamp(180px,21vw,255px)}
 select{min-width:105px}
 .status{color:var(--muted);font-size:13px;padding:13px 0;gap:10px;flex-wrap:wrap}
-#reset,.exercise button,.guide,.cross,.demo{color:var(--accent);font-weight:550}
+#reset,.exercise button,.context a{color:var(--accent);font-weight:550}
 .status div{display:flex;gap:16px}
 #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
 .single .tools{display:none}
 .single #list{grid-template-columns:minmax(0,1fr)}
 .single article{max-width:780px;width:100%;margin:auto}
+.where{color:var(--muted);padding:10px 0 12px;border-top:1px dashed var(--rule);font-size:14px}
+.where p{padding:6px 0 3px}
 .note-id{font-size:12px;color:var(--muted);margin-top:16px;overflow-wrap:anywhere}
 article{display:flex;flex-direction:column;container-type:inline-size;background:#fffefb;border:1px solid var(--rule);border-radius:14px;min-width:0;padding:21px 25px 16px;overflow-wrap:anywhere}
 .line{gap:10px;font-size:13px;color:var(--muted)}
@@ -157,14 +159,17 @@ const el=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{classN
 const a=(label,href,cls='')=>Object.assign(el('a',cls,label),{href})
 const filters={
  all:['All','全部',()=>true],
- reply:['Replies','作者回复',n=>['reply-text','reply-image','fragment','followup'].includes(n.kind)],
+ reply:['Replies','作者回复',n=>['reply-text','reply-image','fragment','followup','reply-project'].includes(n.kind)],
  body:['In post','正文提示词',n=>n.kind==='body'],
  hot:['Popular','热门',n=>n.likes>300||n.saves>300||n.comments>100],
  exercise:['Exercises','复现练习',n=>!!n.exercise],
- x:['Also on X','X 同作',n=>!!n.x]
+ x:['X links','X 溯源',n=>!!(n.x||n.ref)]
 }
 const fields={likes:['Likes','赞'],saves:['Saves','收藏'],comments:['Comments','评论']}
-const order={featured:['Curated','精选顺序'],likes:['Most liked','点赞最多'],saves:['Most saved','收藏最多'],comments:['Most discussed','评论最多']}
+const order={featured:['Curated','精选顺序'],read:['Recently checked','最近采样'],likes:['Most liked','点赞最多'],saves:['Most saved','收藏最多'],comments:['Most discussed','评论最多']}
+const timeOf=n=>n.read||sampled.end
+const stamp=time=>time.slice(0,16).replace('T',' ')
+const latest=notes.map(timeOf).sort().at(-1)
 const params=new URLSearchParams(location.search)
 let zh=(params.get('lang')||navigator.language).startsWith('zh')
 let filter=Object.hasOwn(filters,params.get('filter'))?params.get('filter'):'all'
@@ -218,6 +223,12 @@ function card(n,single){
   context.append(g)
  }
  if(n.x)context.append(a(T('Same work on X','对照 X 同作')+' →',route('radar.html')+'&pick=all&q='+n.x,'cross'))
+ if(n.ref)context.append(a(T('X source','追溯 X 原文')+' →',route('radar.html')+'&pick=all&q='+n.ref.id,'reference'))
+ if(n.project){
+  context.append(a(T('Try the demo','体验示例')+' ↗',n.project.site,'demo'),a(T('Pinned code','固定版源码')+' ↗','https://github.com/'+n.project.repo+'/tree/'+n.project.sha,'code'))
+ }
+ if(n.paper)context.append(a(T('Method paper','方法论文')+' ↗','https://arxiv.org/abs/'+n.paper,'method'))
+ if(n.study)context.append(a(T('Try our related study','体验本站相关实验')+' →',route('play/'+n.study+'.html'),'study'))
  if(n.demo)context.append(a(T('Creator demo','作者体验页')+' ↗',n.demo,'demo'))
  const source=el('div','original'),title=a(n.title,n.search,'title')
  title.lang='zh-CN'
@@ -232,7 +243,14 @@ function card(n,single){
   numbers.append(metric)
  }
  row.append(a(T('Search RedNote','小红书搜原题')+' ↗',n.search,'search'),numbers)
- result.append(line,heading,el('p','description',T(...n.description)),context,source,row)
+ result.append(line,heading,el('p','description',T(...n.description)),context)
+ if(n.where){
+  const more=el('details','where')
+  more.open=single||filter==='reply'
+  more.append(el('summary','',T('Where to look','去哪里看')),el('p','',T(...n.where)))
+  result.append(more)
+ }
+ result.append(source,row)
  if(n.plan){
   const plan=storyboard(n.plan)
   plan.open=single
@@ -244,14 +262,18 @@ function card(n,single){
   details.open=filter==='exercise'
   result.append(details)
  }
- if(single)result.append(el('p','note-id',T('Note ID','笔记编号')+' · '+n.id))
+ if(single){
+  const when=n.read?stamp(n.read):stamp(sampled.start)+'–'+sampled.end.slice(11,16)
+  result.append(el('p','note-id',T('Note ID','笔记编号')+' · '+n.id),el('p','note-id',T('Metrics read','互动采样')+' · '+when+' UTC'))
+ }
  return result
 }
 function render(){
  const query=lookup($('#q').value),sort=$('#sort').value
  if(query.match(/^[a-f0-9]{24}$/)&&query!==$('#q').value)$('#q').value=query
- const found=notes.filter(n=>filters[filter][2](n)&&[n.author,n.title,n.id,n.x,n.guide?.id,n.guide?.title,...n.topic,...n.description].join(' ').toLowerCase().includes(query))
- if(sort!=='featured')found.sort((a,b)=>(b[sort]??-1)-(a[sort]??-1))
+ const found=notes.filter(n=>filters[filter][2](n)&&[n.author,n.title,n.id,n.x,n.ref?.id,n.guide?.id,n.guide?.title,n.project?.repo,n.paper,...n.topic,...n.description,...(n.where||[])].join(' ').toLowerCase().includes(query))
+ if(sort==='read')found.sort((a,b)=>timeOf(b).localeCompare(timeOf(a)))
+ else if(sort!=='featured')found.sort((a,b)=>(b[sort]??-1)-(a[sort]??-1))
  const single=!!initialNote&&found.length===1&&initialNote.id===query&&filter==='all'
  document.body.classList.toggle('single',single)
  $('#list').replaceChildren(...found.map(n=>card(n,single)))
@@ -290,7 +312,7 @@ function labelsAndList(){
   return b
  }))
  put('#empty','No matches. Reset to see all notes.','没有符合条件的笔记。点击重置查看全部。')
- $('#sample').textContent=T('Snapshot · ','采样 · ')+sampled.start.slice(0,10)
+ $('#sample').textContent=T('As of ','更新至 ')+latest.slice(0,10)
  put('#scope','Creator reports and public counters on RedNote only. A dash means unknown. Popular means over 300 likes or saves, or over 100 comments. Title searches may require sign-in and their order can vary. Exercise prompts were written by Astra Studies.','制作信息来自作者自述。互动数只计小红书，缺失显示为 —。热门指赞或藏超过 300，或评论超过 100。站内搜索可能需要登录，排序会变化。复现练习由本站独立编写。')
  put('#source','Notes and sources ↗','收录记录与来源 ↗')
  render()

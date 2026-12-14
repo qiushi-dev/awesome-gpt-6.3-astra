@@ -5,6 +5,57 @@
   },
   "notes": [
     {
+      "id": "6b1cfc54000000000901bac8",
+      "title": "DexGuitar 🎸 如果让灵巧手教人类弹吉他？",
+      "author": "Mporridge",
+      "read": "2026-12-14T07:26:23Z",
+      "likes": 439,
+      "saves": 351,
+      "comments": 81,
+      "kind": "reply-project",
+      "topic": [
+        "DexGuitar · Both hands in view",
+        "DexGuitar · 看清双手怎样配合"
+      ],
+      "description": [
+        "Several strings can play the same pitch. In comments 2/4 and 3/4 the creator describes using video to resolve fingering and MuJoCo to simulate both hands. Compare Slides and Arpeggio.",
+        "同一个音可以在不同琴弦上弹出。作者在第 2、3 段评论里解释了怎样用画面判断指法，再把双手动作放入 MuJoCo。试试切换滑音和琶音。"
+      ],
+      "where": [
+        "Look at the end of the creator’s beta announcement. We switched between Legato, Slides and Arpeggio without signing in. Making a lesson from your own footage requires sign-in.",
+        "网页和 GitHub 链接在作者内测公告的末尾。实测未登录可切换连奏、滑音、琶音三个示范。用自己的视频制作课程需登录。"
+      ],
+      "project": {
+        "site": "https://dexguitar-b75da6e13d.web.app/",
+        "repo": "Xiaoman521/DexGuitar",
+        "sha": "acf9e1593a957335ce9cc9717a52f90a2b81d0c1",
+        "checked": "2026-12-14",
+        "preview": true
+      }
+    },
+    {
+      "id": "6b1cbc84000000001b029911",
+      "title": "GPT6.3Astra对真实世界的理解已经Crazy了！",
+      "author": "杉森楠",
+      "read": "2026-12-14T07:29:56Z",
+      "likes": 849,
+      "saves": 365,
+      "comments": 70,
+      "kind": "reply-text",
+      "topic": [
+        "A whistle behind a closed door",
+        "门关上了，风声从哪儿来？"
+      ],
+      "description": [
+        "The creator used a room video and a 1.8 m mattress for scale. Closing a kitchen window reportedly stopped a whistle at another door. That tests a prediction, but leaves the airflow simulation’s accuracy open.",
+        "作者拍了一段房间视频，用 1.8 米的床垫作比例尺，请模型重建空间、解释门缝风声。作者说关上厨房窗户后声音消失了。这个观察能检验建议，无法单独验证气流模拟精度。"
+      ],
+      "where": [
+        "Under the request for a prompt, the creator specifies a 3D room, airflow visualization and repeated visual checks.",
+        "找“提示词能分享下吗”下的作者回复，里面有房间建模、气流可视化和多轮自检要求。"
+      ]
+    },
+    {
       "id": "6b1f735d0000000009015c5a",
       "title": "附提示词，30分钟GPT6.3 Astra生成",
       "author": "赛博大喇叭",
@@ -88,6 +139,188 @@
           "Return to the studio for one last look.",
           "回到影棚，用一次凝视收尾。"
         ]
+      ]
+    },
+    {
+      "id": "6b1d72c2000000000901cc0d",
+      "title": "Astra6.3-8小时Persistent能干到什么程度？",
+      "author": "SuperNova",
+      "read": "2026-12-14T07:19:09Z",
+      "likes": 559,
+      "saves": 242,
+      "comments": 75,
+      "kind": "reply-text",
+      "topic": [
+        "How a 30-second brief became two minutes",
+        "《天索》从半分钟到两分钟"
+      ],
+      "description": [
+        "The creator reports eight hours for 22 shots, with some upscaling. The brief starts with 30 seconds and explicitly allows a two-minute cut.",
+        "作者称《天索》制作约 8 小时、共 22 个镜头。最初要求 30 秒，同一段指令也明确允许延长到两分钟。作者还说明部分画面经过升采样。"
+      ],
+      "where": [
+        "Find the response to the short request for a prompt. It covers external software, repeated lighting checks and optional extra shots. A second reply describes the score.",
+        "找“求一个提示词”下的作者长回复。里面写了调用外部软件、反复检查光影和可增补的镜头。另有一条回复拆解配乐。"
+      ]
+    },
+    {
+      "id": "6b1ca336000000000a03d02d",
+      "title": "被 Astra 6.3的审美和3D 能力完全震惊",
+      "author": "迷走反射",
+      "read": "2026-12-14T07:13:13Z",
+      "likes": 1656,
+      "saves": 848,
+      "comments": 245,
+      "kind": "body",
+      "topic": [
+        "A backlit embroidered curtain",
+        "逆光下的刺绣纱帘"
+      ],
+      "description": [
+        "The English prompt asks for 20 rounds of rendering and critique with Blender’s command line. Compare the embroidery edges and light through the folds with the revision in the comments.",
+        "正文末尾的英文指令要求从命令行调用 Blender，渲染、审视并改进 20 轮。作者还在评论里补了一张窗帘改稿，适合对照褶皱透光和刺绣边缘。"
+      ],
+      "where": [
+        "The supplied brief names the curtain. The post also shows other textiles.",
+        "公开的这段指令指定了窗帘。图集里的毯子没有单独列出对应指令。"
+      ]
+    },
+    {
+      "id": "6b1f2e77000000000d00565a",
+      "title": "GPT-6.3 Astra还是理解不了时序高斯",
+      "author": "咕噜船长",
+      "read": "2026-12-14T07:17:38Z",
+      "likes": 84,
+      "saves": 45,
+      "comments": 15,
+      "kind": "work",
+      "topic": [
+        "Does camera motion survive the noise?",
+        "同一段运镜，换成噪声还能认出吗？"
+      ],
+      "description": [
+        "The creator reports camera descriptions for a cat clip but only a description of static for the CameraNoise representation. The inputs preserve different cues. This one pair cannot settle general motion understanding.",
+        "作者说，展示猫的原视频时能得到运镜描述，换成 CameraNoise 表示后只得到对雪花噪声的描述。两次输入保留的线索不同，这一次尝试不能概括所有运动理解任务。"
+      ],
+      "paper": "2605.30774",
+      "study": "drift",
+      "where": [
+        "The paper explains how camera motion can be encoded in noise. It does not evaluate this model. The linked experiment separately tests motion against a frozen frame.",
+        "论文讲的是如何把运镜信息编码进噪声，未评测这里的模型。本站的暂停对照实验可以单独观察运动线索的作用。"
+      ]
+    },
+    {
+      "id": "6b1ed679000000000f02a262",
+      "title": "只露半截笔杆，GPT猜对了四个字",
+      "author": "三水青",
+      "read": "2026-12-14T07:21:27Z",
+      "likes": 7087,
+      "saves": 736,
+      "comments": 493,
+      "kind": "work",
+      "topic": [
+        "Four characters from a pen barrel",
+        "半截笔杆与四个汉字"
+      ],
+      "description": [
+        "The creator reports recovering four characters with tip and page hidden. The edited conversation was reordered. Compare the handwriting at the end with the creator’s account of errors on messy writing.",
+        "作者挡住笔尖和纸面，称四字都猜中了，并说明视频里的对话经过重排。结尾有真实笔迹。还可对照作者在评论里提到的潦草字失误。"
+      ],
+      "where": [
+        "The post credits the Astra challenge. It does not provide a continuous record of all attempts.",
+        "作者写明灵感来自 6.3 Astra 猜字挑战。片中没有连续展示所有尝试。"
+      ]
+    },
+    {
+      "id": "6b1e6d30000000000901b41a",
+      "title": "GPT猜书写内容",
+      "author": "Xudo",
+      "read": "2026-12-14T07:22:26Z",
+      "likes": 3262,
+      "saves": 470,
+      "comments": 653,
+      "kind": "work",
+      "topic": [
+        "A familiar sentence in motion",
+        "从笔迹猜出熟悉的英文句子"
+      ],
+      "description": [
+        "The clip shows English handwriting, inferred paths and word-level guesses. A familiar phrase may help predict later words. Try a less familiar sentence of equal length as a control.",
+        "视频先后展示原始英文手迹、推断轨迹和逐词结果。熟悉的句子可能让模型补出后半句。用同样长度的陌生短句再试，可以检查这一点。"
+      ]
+    },
+    {
+      "id": "6b1ef459000000000a03f373",
+      "title": "OpenAI员工公开了gpt 6.3 制作视频思路",
+      "author": "大户AI分享",
+      "read": "2026-12-14T07:24:11Z",
+      "likes": 1973,
+      "saves": 2914,
+      "comments": 36,
+      "kind": "guide",
+      "topic": [
+        "Reading a launch-film director’s notes",
+        "发布片导演手记的中文解读"
+      ],
+      "description": [
+        "A Chinese breakdown of reference footage, still-frame planning and review. The creator’s reply image shows Dominik Kundel’s byline and article title. Read the original on X.",
+        "笔记整理了参考视频、静帧预演和回看片段的方法。作者在回复配图里展示了 Dominik Kundel 的文章署名和标题，下面可回到 X 原文。"
+      ],
+      "ref": {
+        "id": "2131522632688291959",
+        "type": "source"
+      },
+      "where": [
+        "The source is pictured under a question asking who the employee was. These five takeaways are the RedNote writer’s summary.",
+        "原文截图在追问员工身份的那条评论下。五点归纳出自小红书作者。"
+      ]
+    },
+    {
+      "id": "6b1d5895000000002a00ec9e",
+      "title": "6.3astra 工作12小时的成果",
+      "author": "海狸捞世界",
+      "read": "2026-12-14T07:30:51Z",
+      "likes": 1092,
+      "saves": 305,
+      "comments": 225,
+      "kind": "repost",
+      "topic": [
+        "Tracing a twelve-hour city preview",
+        "十二小时城市预告的原作者"
+      ],
+      "description": [
+        "The uploader labels this a repost and shows the source in a reply about real-time rendering. The handle, twelve-hour duration and Unreal, fal and Blender credits match @xikhar’s post.",
+        "发布者注明视频转自 X。问及是否为实时画面时，发布者贴出了 @xikhar 原帖截图。署名、时长和 Unreal、fal、Blender 三种工具都对得上。"
+      ],
+      "ref": {
+        "id": "2131710174582960467",
+        "type": "source"
+      },
+      "where": [
+        "The original calls it an early preview. Frame rate and real-time performance are unverified.",
+        "X 原作者称其为早期预览。现有材料不足以确认实时帧率。"
+      ]
+    },
+    {
+      "id": "6b1d1b7c0000000014022e77",
+      "title": "用6.3Astra重建了乾隆时期的圆明园",
+      "author": "阿辍Trent",
+      "read": "2026-12-14T07:31:21Z",
+      "likes": 1023,
+      "saves": 273,
+      "comments": 74,
+      "kind": "body",
+      "topic": [
+        "Revising a garden at Yuanmingyuan",
+        "方壶胜境的第二轮修改"
+      ],
+      "description": [
+        "The creator posted the palace painting used as reference. The text records a revision brief for materials, lighting and surroundings. Separate visible architectural evidence from inferred details.",
+        "作者选了方壶胜境，评论里贴出参考画。正文保留了初版之后的修改指令，要求调整建筑材质、光照和自然环境。试着区分画中可见的构造和推想补出的细节。"
+      ],
+      "where": [
+        "The brief follows a first render. This study depicts a different site and comes from a different creator than the flight over Fuhai.",
+        "这是看过初版后的追加指令。与飞越福海的短片由不同作者完成，取景也不同。"
       ]
     },
     {
@@ -251,6 +484,172 @@
       "description": [
         "The brief leaves the theme of an interactive site open. The five furry musicians of Fuzz Jam appeared in the result, so another run could take a different direction.",
         "正文只要求做一个可互动的网站，给了很大的创作空间。五只毛球组成的 Fuzz Jam 乐队是输出中出现的创意。"
+      ]
+    },
+    {
+      "id": "6b1d0846000000000c00cbb1",
+      "title": "南京地铁全线路模拟器迷你版",
+      "author": "方寸开物",
+      "read": "2026-12-14T07:26:09Z",
+      "likes": 342,
+      "saves": 449,
+      "comments": 16,
+      "kind": "work",
+      "topic": [
+        "Bringing a Nanjing train into a station",
+        "南京地铁的进站节奏"
+      ],
+      "description": [
+        "The clip shows a Line 2 train, next stop, speed and timer. Watch how the train approaches a station after acceleration stops. A standalone public demo link has yet to be confirmed.",
+        "录屏里能看到 2 号线列车、目的站、速度和计时。观察松开加速后列车怎样靠站。当前核对到的是演示视频，暂未找到作者公开的独立试玩网址。"
+      ]
+    },
+    {
+      "id": "6b1cfe05000000000401f1ec",
+      "title": "6.3Astra，19分钟做出这效果？",
+      "author": "RAVEN AI｜瑞雯的AI实验室",
+      "read": "2026-12-14T07:18:27Z",
+      "likes": 123,
+      "saves": 81,
+      "comments": 3,
+      "kind": "body",
+      "topic": [
+        "A letter changes the brief",
+        "一个字母怎样改变动效片"
+      ],
+      "description": [
+        "The 15-second motion brief began open-ended. The creator later specified the letter R and an end signature. Watch for the moment liquid metal and particles resolve into that letter.",
+        "起初只要求一支 15 秒的动态设计作品集。作者后来补了字母 R 和收尾署名两个条件。看液态金属与粒子从哪一刻开始形成特定字形。"
+      ]
+    },
+    {
+      "id": "6b1d1625000000000a039a42",
+      "title": "GPT 6.3 vs 6.2 Astra 具身场景重建对比",
+      "author": "KK的AI手记",
+      "read": "2026-12-14T07:20:07Z",
+      "likes": 64,
+      "saves": 60,
+      "comments": 2,
+      "kind": "work",
+      "topic": [
+        "A kitchen after reconstruction",
+        "重建厨房以后，让物体动起来"
+      ],
+      "description": [
+        "Two model versions and three reconstruction workflows appear in this comparison. Look for drifting objects in the trajectory replays. The author explicitly excluded Demo2Skill from the robot arm replay test.",
+        "作者对比了两代模型在三种工作流程下的重建。静态看桌面与瓶子，动态看真实轨迹回放时的漂移和碰撞。作者明确说明 Demo2Skill 没有参加机械臂回放比较。"
+      ]
+    },
+    {
+      "id": "6b1f4631000000000c00c2ef",
+      "title": "GPT-6.3Astra 实测，距离电影还有多远？",
+      "author": "大菜包包",
+      "read": "2026-12-14T07:18:02Z",
+      "likes": 9,
+      "saves": 1,
+      "comments": null,
+      "kind": "work",
+      "topic": [
+        "When the mountains look flat",
+        "《山居秋暝》里最难的远山"
+      ],
+      "description": [
+        "Around second ten, a distant mountain lacked parallax. The creator describes combining live-action scenery with rendered elements. Compare it with the leaves and stream in the final six seconds.",
+        "这支 20 秒短片在约第 10 秒遇到远山缺少视差的问题。作者披露成片混用了实拍山景和程序渲染。对照最后 6 秒的落叶与溪水，看看哪些移动真正带来空间感。"
+      ]
+    },
+    {
+      "id": "6b1d37af000000001b02b169",
+      "title": "三体-水滴：Astra 6.3 一句话生成",
+      "author": "North",
+      "read": "2026-12-14T07:23:18Z",
+      "likes": 3151,
+      "saves": 1138,
+      "comments": 885,
+      "kind": "body",
+      "topic": [
+        "A reflection revealed in a long take",
+        "《水滴》长镜头里的倒影"
+      ],
+      "description": [
+        "The pullback reveals that the tiny surface details belong to a reflection. The post gives the camera brief. Replies discuss Blender and local speech synthesis. The HTML release was still a proposal.",
+        "从细小纹理拉远，画面才显出倒影的关系。作者在正文贴出了镜头要求，在回复里说明使用 Blender 和本地语音合成。评论中提到的 HTML 仍是发布计划。"
+      ]
+    },
+    {
+      "id": "6b1d06f7000000000d03974d",
+      "title": "假如有这么一座主题乐园，你会玩几遍？",
+      "author": "星星笔记",
+      "read": "2026-12-14T07:23:33Z",
+      "likes": 4290,
+      "saves": 734,
+      "comments": 132,
+      "kind": "work",
+      "topic": [
+        "Riding a candy-coloured railway",
+        "沿着糖果乐园的轨道前进"
+      ],
+      "description": [
+        "Keep an eye on the shoes at the bottom. On a bend the candy posts, distant gears and carriage move at different speeds, giving three cues to camera motion.",
+        "留意画面下方的鞋尖。轨道转弯时，近处的糖果柱、远处的齿轮和脚下的车厢提供了三层不同的运动参照。"
+      ]
+    },
+    {
+      "id": "6b1e8f4e000000000d0397fd",
+      "title": "GPT-6.3 Astra帮我把世界最高峰装进了口袋",
+      "author": "Goofa",
+      "read": "2026-12-14T07:30:41Z",
+      "likes": 440,
+      "saves": 341,
+      "comments": 47,
+      "kind": "work",
+      "topic": [
+        "Everest in a pocket",
+        "装进口袋的珠峰"
+      ],
+      "description": [
+        "The creator presents a miniature mountain on an ESP32 board and credits another miniature scene for inspiration. The comments mention plans to share code. A release link has yet to be confirmed.",
+        "这次展示落在一块 ESP32 开发板上。笔记写明灵感来自另一个微缩雪山项目，作者回复表示计划开源，当前未核对到发布地址。"
+      ]
+    },
+    {
+      "id": "6b1f642b000000000a03f033",
+      "title": "Astra 6.3要颠覆游戏行业了",
+      "author": "Yusenthebot",
+      "read": "2026-12-14T07:18:36Z",
+      "likes": 212,
+      "saves": 106,
+      "comments": 31,
+      "kind": "work",
+      "topic": [
+        "From concept art to an Unreal scene",
+        "从概念图到 Unreal 场景"
+      ],
+      "description": [
+        "The replies distinguish generated concept art, Blender blockouts and assets, and the Unreal Engine 5 game and renderer. The timing and number of iterations are the creator’s estimates.",
+        "作者在回复里拆开了分工。参考图用图像生成工具，白模和资产在 Blender 里做，游戏和渲染交给 Unreal Engine 5。制作时间和轮数为作者自述。"
+      ]
+    },
+    {
+      "id": "6b1e805c000000001300bba1",
+      "title": "astra6.3可以生成非常拟真的笔迹了",
+      "author": "双层吉士汉堡",
+      "read": "2026-12-14T07:30:21Z",
+      "likes": 1606,
+      "saves": 387,
+      "comments": 220,
+      "kind": "fragment",
+      "topic": [
+        "Two reference images and a page of notes",
+        "两张参考图与手写笔记"
+      ],
+      "description": [
+        "The last two images are labelled as a training set. In replies, the creator clarifies they supplied personal reference images. Look at letter spacing and line height. A training run has not been established.",
+        "作者把末两张图称作训练集，随后在评论里澄清是上传的个人样例。对照字距和行距，区分对参考图的模仿与真正的模型训练。"
+      ],
+      "where": [
+        "The reply about the prompt describes using the examples and a document. It gives a partial account of the method.",
+        "作者在回答怎么写提示词时，提到了样图和文档。该回复只概述了方法。"
       ]
     },
     {

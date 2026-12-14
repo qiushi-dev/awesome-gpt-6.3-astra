@@ -2,6 +2,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const data=require('../data/rednote.json')
 const labels={
+ 'reply-project':['Creator reply · live project','作者回复 · 项目链接'],
+ repost:['Repost · source traced','转载 · 已追溯原帖'],
  'reply-text':['Creator reply · text','作者回复 · 文字'],
  'reply-image':['Creator reply · images','作者回复 · 配图'],
  fragment:['Partial instructions in reply','作者回复 · 片段'],
@@ -14,6 +16,7 @@ const labels={
 const search=title=>'https://www.xiaohongshu.com/search_result?keyword='+encodeURIComponent(title)
 const lookup=/^[0-9a-f]{24}$/
 const matched={}
+const cited={}
 const ids=new Set()
 assert(Date.parse(data.sampled.start)<Date.parse(data.sampled.end))
 const xposts=new Map(require('../data/posts.json').rows.map(row=>[row.id,row]))
@@ -31,6 +34,20 @@ const notes=data.notes.map(n=>{
    start=end
   }
  }
+ if(n.read)assert(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(n.read)&&Number.isFinite(Date.parse(n.read)))
+ if(n.where)assert(n.where.length===2&&n.where.every(s=>typeof s==='string'&&s.trim()))
+ if(n.paper)assert(/^\d{4}\.\d{5}$/.test(n.paper))
+ if(n.study)assert(fs.existsSync('play/'+n.study+'.html')&&/^[a-z]+$/.test(n.study))
+ if(n.project){
+  const {site,repo,sha,checked}=n.project
+  assert(/^https:\/\/[a-zA-Z0-9.-]+\/[a-zA-Z0-9_./~-]*$/.test(site))
+  assert(/^[\w.-]+\/[\w.-]+$/.test(repo)&&/^[a-f0-9]{40}$/.test(sha))
+  assert(Number.isFinite(Date.parse(checked)))
+ }
+ if(n.ref){
+  assert(!n.x&&xposts.has(n.ref.id)&&n.ref.type==='source'&&!cited[n.ref.id],n.id)
+  cited[n.ref.id]=n.id
+ }
  if(n.x){
   assert(xposts.has(n.x)&&!matched[n.x],n.x)
   matched[n.x]=n.id
@@ -40,6 +57,8 @@ const notes=data.notes.map(n=>{
  return {...n,search:search(n.title),guideSearch:n.guide&&search(n.guide.title),demo:n.x&&xposts.get(n.x).demo}
 })
 const payload={notes,labels,sampled:data.sampled}
+const dates=notes.map(n=>n.read||data.sampled.end).sort()
+const xLink=id=>'https://x.com/'+xposts.get(id).by+'/status/'+id
 assert(!/xsec_|access_token|auth_token|share_id|share_from_user_hidden|appuid=|cookie=|sessionid=/i.test(JSON.stringify(payload)))
 function markdown(){
  const page='https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh'
@@ -50,9 +69,9 @@ function markdown(){
   '',
   '[浏览作品]('+page+') · [作者回复]('+page+'&filter=reply) · [正文提示词]('+page+'&filter=body) · [复现练习]('+page+'&filter=exercise) · [原始记录](../data/rednote.json)',
   '',
-  '在 '+stamp(data.sampled.start)+' 至 '+stamp(data.sampled.end)+' UTC，从公开笔记详情页读取了 '+notes.length+' 篇笔记的可见整数。每篇笔记只计一次，另发的补充材料随原作列出。缺失数字以 — 表示。互动数仅反映当时的小红书页面。热度筛选采用点赞超过 300、收藏超过 300 或评论超过 100，任一达标即可。',
+  '共 '+notes.length+' 篇，最近采样于 '+stamp(dates.at(-1))+' UTC。首批仅记录采样区间 '+stamp(data.sampled.start)+' 至 '+stamp(data.sampled.end)+' UTC，其余按篇记录采样时刻。所有互动数均为笔记详情页的可见整数。每篇笔记只计一次，另发的补充材料随原作列出。缺失数字以 — 表示。互动数仅反映当时的小红书页面。热度筛选采用点赞超过 300、收藏超过 300 或评论超过 100，任一达标即可。',
   '',
-  '点击原题在小红书搜索，再对照署名。部分笔记直链在其他浏览器中无法打开，搜索顺序也可能变化。条目页保留笔记编号。只有在作者署名和作者标记都吻合时，才将回复列为作者提供的材料。正文、评论图片、指令片段与另文分别标注。耗时和制作方式来自作者自述。本站另写的练习可单独复制。',
+  '点击原题在小红书搜索，再对照署名。部分笔记直链在其他浏览器中无法打开，搜索顺序也可能变化。点材料栏进入单篇，查看编号、采样时间和寻找材料的方法。只有在作者署名和作者标记都吻合时，才将回复列为作者提供的材料。正文、评论图片、指令片段与另文分别标注。耗时和制作方式来自作者自述。本站另写的练习可单独复制。',
   '',
   'Search links use public titles. Check the creator name and note ID. Counters are visible integers sampled from individual notes. Missing values are unknown. Matching X posts are linked separately and their counts stay separate. Timing, tools and model attribution come from the creators. Practice prompts are original to this project.',
   '',
@@ -61,6 +80,9 @@ function markdown(){
   ...notes.map(n=>'| ['+md(n.title)+']('+n.search+') | '+md(n.author)+' | ['+labels[n.kind][1]+']('+page+'&note='+n.id+')'+
    (n.guide?' · [第 '+n.guide.pages.join('、')+' 页]('+n.guideSearch+')':'')+
    (n.x?' · [X 同作](https://x.com/'+xposts.get(n.x).by+'/status/'+n.x+')':'')+
+   (n.ref?' · [X 原文]('+xLink(n.ref.id)+')':'')+
+   (n.project?' · [体验]('+n.project.site+') · [固定版源码](https://github.com/'+n.project.repo+'/tree/'+n.project.sha+')':'')+
+   (n.paper?' · [论文](https://arxiv.org/abs/'+n.paper+')':'')+
    ' | '+[n.likes,n.saves,n.comments].map(v=>v??'—').join(' | ')+' |'),
   ''
  ].join('\n')
@@ -72,4 +94,4 @@ function build(){
  fs.writeFileSync('rednote.html',html())
  fs.writeFileSync('notes/rednote.md',markdown())
 }
-module.exports={matched,html,markdown,build}
+module.exports={matched,cited,html,markdown,build}

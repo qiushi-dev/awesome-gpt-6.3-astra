@@ -4,7 +4,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path')
 const assert=require('node:assert/strict')
 const {notes}=require('../data/rednote.json')
 const url=file=>process.env.BASE_URL?new URL(file,process.env.BASE_URL).href:pathToFileURL(resolve(file)).href
-const isReply=n=>['reply-text','reply-image','fragment','followup'].includes(n.kind)
+const isReply=n=>['reply-text','reply-image','fragment','followup','reply-project'].includes(n.kind)
 const hot=n=>n.likes>300||n.saves>300||n.comments>100
 ;(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined})
@@ -31,12 +31,23 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
     assert.deepEqual([...u.searchParams],[['keyword',notes[i].title]])
    }
    const clickFilter=key=>page.click('[data-filter="'+key+'"]')
-   for(const [key,rule] of Object.entries({reply:isReply,body:n=>n.kind==='body',hot,exercise:n=>n.exercise,x:n=>n.x})){
+   for(const [key,rule] of Object.entries({reply:isReply,body:n=>n.kind==='body',hot,exercise:n=>n.exercise,x:n=>n.x||n.ref})){
     await clickFilter(key)
     assert.equal(await count(),notes.filter(rule).length)
     assert(await fits(),width+' '+key)
    }
+   await clickFilter('all')
+   await page.selectOption('#sort','read')
+   const recent=[...notes].filter(n=>n.read).sort((a,b)=>b.read.localeCompare(a.read))[0]
+   if(recent)assert.equal(await page.locator('article').first().getAttribute('data-id'),recent.id)
+   await page.click('#reset')
    await clickFilter('reply')
+   for(const n of notes.filter(n=>n.project)){
+    const project=page.locator('article[data-id="'+n.id+'"]')
+    assert.equal(await project.locator('.code').getAttribute('href'),'https://github.com/'+n.project.repo+'/tree/'+n.project.sha)
+    assert.equal(await project.locator('.demo').getAttribute('href'),n.project.site)
+    assert(await project.locator('.where[open]').count())
+   }
    const plan=notes.find(n=>n.plan).plan
    await page.locator('.plan summary').first().click()
    const cuts=page.locator('.plan').first()
@@ -80,14 +91,14 @@ const hot=n=>n.likes>300||n.saves>300||n.comments>100
    assert(await page.isVisible('#empty'))
    await page.click('#reset')
    await clickFilter('x')
-   for(const n of notes.filter(n=>n.x)){
-    const target=await page.locator('[data-id="'+n.id+'"] .cross').getAttribute('href')
+   for(const n of notes.filter(n=>n.x||n.ref)){
+    const target=await page.locator('[data-id="'+n.id+'"] '+(n.x?'.cross':'.reference')).getAttribute('href')
     await page.goto(url(target.split('?')[0])+'?'+target.split('?')[1])
     const back=page.locator('.links a[href*="note='+n.id+'"]')
     await back.waitFor()
     assert.equal(await back.count(),1)
     assert((await page.getAttribute('#q','type'))==='search')
-    assert.equal(await page.inputValue('#q'),n.x)
+    assert.equal(await page.inputValue('#q'),n.x||n.ref.id)
     const backLink=await back.getAttribute('href')
     await page.goto(new URL(backLink,page.url()).href)
     assert.equal(await count(),1)

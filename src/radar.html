@@ -190,7 +190,7 @@ const topics={games:['Games','游戏'],av:['Audio & video','音视频'], '3d':['
 const fields={likes:['Likes','点赞'],saves:['Bookmarks','收藏'],replies:['Replies','回复'],views:['Views','浏览'],at:['Newest','最新发布']}
 const groups={hot:r=>r.hits.length>0,likes:r=>r.likes>300,saves:r=>r.saves>300,replies:r=>r.replies>100,new:r=>{let age=Date.parse(db.snapshot)-Date.parse(r.at);return age>=0&&age<=86400000},all:()=>true}
 const worksheets=/*WORKSHEETS*/
-const redLinks=/*REDLINKS*/
+const {redLinks,redCitations}=/*REDLINKS*/
 const routes=/*RELATED*/
 const storyLink=r=>'paths.html?lang='+T('en','zh')+'#'+routes[r.id]
 /*THREADS*/
@@ -423,6 +423,7 @@ function render(){
     const links=cell('div','links')
     if(r.id==='2131508106660303136')links.append(link(T('Try a line call','试判网球落点'),'play/line.html?lang='+T('en','zh')))
     if(redLinks[r.id])links.append(link(T('On RedNote','小红书同作'),'rednote.html?lang='+T('en','zh')+'&note='+redLinks[r.id]))
+    if(redCitations[r.id])links.append(link(T('Cited on RedNote','小红书引用'),'rednote.html?lang='+T('en','zh')+'&note='+redCitations[r.id]))
     if(worksheets[r.id])links.append(link(T('Try the check','做复现实验'),'checks.html?lang='+T('en','zh')+'#'+worksheets[r.id]))
     const reply=shortcut(r)
     if(reply)links.append(link(T(...replyTypes[reply.kind]),reply.url))
