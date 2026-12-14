@@ -2,7 +2,7 @@
 
 # Awesome GPT-6.3 Astra · 可复现的互动实验
 
-[**直接试玩 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh)　 [**互动盲测 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=zh)　 [**X 作品索引 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh)　 [English](README.md)　 [日本語](README.ja.md)　 [中英双语提示词](src/studies.json)　 [回放与测试](notes/replay.md)
+[**直接试玩 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=zh)　 [**创作手记 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh)　 [**互动盲测 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=zh)　 [**X 作品索引 ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh)　 [English](README.md)　 [日本語](README.ja.md)　 [中英双语提示词](src/studies.json)　 [回放与测试](notes/replay.md)
 
 **一条鱼能在你按下暂停的瞬间消失吗？** 打开[潜流](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=zh)，看几秒钟，暂停，再点「显形」核对。这个实验不会在暂停时偷换图片。
 
@@ -45,6 +45,10 @@
 [十一道原创动效练习](notes/practice.zh-CN.md)都可以复制题面和验证方法。试试[翻转粒子沙漏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=prompt&sort=saves&topic=motion-particles)，或者[给三只玻璃钟配光](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=prompt&sort=saves&topic=motion-music)。每道题下面都能找到同类 X 作品和社区整理的提示词。
 
 ## 从一个热门帖子找到值得复现的实验
+
+[**14 组创作手记**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh)把 30 条帖子按时间串起来。可以从[吉他教学成片追到作者回复里的提示词](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#guitar)，[对照未来都市的三次剪辑](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#city)，或[试玩两位作者做的骑行游戏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh#wind)。点标题看 X 原帖，点数字核对采样时间与来源。
+
+[直接看帖文里附的体验链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=direct&sort=at)，按发布时间从新到旧排列。每条都记录了取到 HTML 的时间。个别站点可能需要登录，交互尚未逐项实测。
 
 [**五条体验路线与各榜前十**](notes/picks.zh-CN.md) · [三项都达标](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=zh) · [高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves&lang=zh) · [低赞高收藏](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=zh) · [高回复](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies&lang=zh) · [近 24 小时](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at&lang=zh) · [附源码链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code&lang=zh) · [观察笔记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes&lang=zh)
 

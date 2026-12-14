@@ -25,7 +25,7 @@ def head(project, branch):
          'ls-remote', '--exit-code', 'https://github.com/'+project+'.git', ref],
         env={**os.environ, 'GIT_TERMINAL_PROMPT':'0'},timeout=20,capture_output=True,text=True,check=True)
     sha, name = result.stdout.strip().split()
-    if re.fullmatch('[0-9a-f]{40}',sha) and name==ref:
+    if re.fullmatch('[0-9a-f]{40}(?:[0-9a-f]{24})?',sha) and name==ref:
         return sha
     raise ValueError('missing ref')
 

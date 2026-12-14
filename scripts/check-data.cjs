@@ -41,7 +41,7 @@ const landingPages=require('../data/landings.json')
 for(const r of db.rows){
  if(r.revision){
   const rev=revisions[r.code]
-  assert.match(rev.sha,/^[0-9a-f]{40}$/)
+  assert.match(rev.sha,/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/)
   assert.equal(r.revision.sha,rev.sha)
   assert(Date.parse(rev.checked)&&rev.checked===r.revision.checked)
   const [repo,sub]=r.code.replace(/\/$/,'').split(/\/tree\/(?:main|master)\//)
@@ -120,7 +120,7 @@ for(const r of db.rows){
  if(r.context){
   assert.deepEqual(r.context,contexts.get(r.id))
   const u=new URL(r.context.url)
-  assert(['quote','thread','body','coverage'].includes(r.context.basis))
+  assert(['quote','thread','body','coverage','report'].includes(r.context.basis))
   assert(u.protocol==='https:'&&!u.username&&!u.password&&!u.search)
   if(r.context.basis==='coverage')assert.equal(u.hostname,'www.woshipm.com')
   else{
@@ -132,3 +132,55 @@ for(const r of db.rows){
   assert(r.note?.length===2&&r.samples.M)
  }
 }
+
+const directRows=sourceFile('direct.tsv').slice(1)
+const directKeys=new Set()
+const byId=new Map(db.rows.map(r=>[r.id,r]))
+for(const [id,kind,url,read,html,topic] of directRows){
+ const record=byId.get(id),key=id+'-'+kind
+ assert(!directKeys.has(key)&&['demo','code'].includes(kind))
+ directKeys.add(key)
+ assert.equal(record[kind].replace(/\/$/,''),url.replace(/\/$/,''))
+ assert.equal(record.direct[kind].read,read)
+ assert(Date.parse(read)>=Date.parse(record.at))
+ assert.equal(topic,record.topic)
+ assert.match(topic,/^(games|3d|ui|education|av|engineering|compare|visuals|dataviz|agents)$/)
+ if(kind==='demo'){
+  assert.equal(html,record.direct.demo.html)
+  assert(Date.parse(html)>=Date.parse(read))
+ }else{
+  assert.equal(html,'-')
+  assert(record.revision)
+ }
+}
+for(const r of db.rows)for(const kind of Object.keys(r.direct||{}))assert(directKeys.has(r.id+'-'+kind))
+console.log(directRows.length,'post links with dated readings')
+const stories=require('../src/paths.json')
+const subjects=new Set(),members=new Set()
+for(const s of stories){
+ assert(/^[a-z]+$/.test(s.id)&&!subjects.has(s.id))
+ assert(['same','curator','remix','comment'].includes(s.kind))
+ subjects.add(s.id)
+ const authors=new Set()
+ assert(s.steps.length>=2)
+ let last=''
+ for(const [id,en,zh] of s.steps){
+  const r=byId.get(id)
+  assert(!members.has(id)&&r&&r.at>=last&&en&&zh,id)
+  last=r.at
+  authors.add(r.by.toLowerCase())
+  members.add(id)
+ }
+ for(const field of [s.title,s.intro,s.check])assert(field.length===2&&field.every(t=>t.trim().length>0))
+ assert.equal(authors.size===1,['same','curator'].includes(s.kind))
+}
+const doc=fs.readFileSync('paths.html','utf8')
+const packed=JSON.parse(doc.match(/const \{stories,posts,snapshot\}=(.+)/)[1])
+assert.equal(packed.snapshot,db.snapshot)
+assert.deepEqual(packed.stories,stories)
+assert.deepEqual(new Set(Object.keys(packed.posts)),members)
+for(const id of members){
+ const {by,at,likes,saves,replies,demo}=byId.get(id)
+ assert.deepEqual(packed.posts[id],{by,at,likes,saves,replies,...(demo?{demo}:{})})
+}
+console.log(stories.length,'stories linking',members.size,'posts in chronological order')

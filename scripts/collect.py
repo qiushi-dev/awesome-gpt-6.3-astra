@@ -133,7 +133,7 @@ with (DATA/'context.tsv').open() as f:
     for c in csv.DictReader(f,delimiter='\t'):
         row=get('https://x.com/'+c['by']+'/status/'+c['id'])
         if not row:continue
-        assert c['basis'] in {'quote','thread','body','coverage'}
+        assert c['basis'] in {'quote','thread','body','coverage','report'}
         assert c['by'].lower()==row['by'].lower()
         context={'basis':c['basis'],'url':c['context']}
         row.update(topic=c['topic'],title=[c['en'],c['zh']],note=[c['noteEN'],c['noteZH']],context=context)
@@ -167,6 +167,25 @@ with (DATA/'baselines.tsv').open() as file:
         now=row['samples'].get('M',{})
         if not all(k in now for k in thresholds) or rec['at']>=now.get('at',''):continue
         row['baseline']={'at':rec['at'],**{k:int(rec[k]) for k in thresholds}}
+# Manually reviewed public links from the post body. The post read and HTML
+# response are independent observations. Never visit upstream links while building.
+direct=set()
+with (DATA/'direct.tsv').open() as file:
+    for entry in csv.DictReader(file,delimiter='\t'):
+        key,kind,url=entry['id'],entry['kind'],entry['url']
+        assert kind in {'demo','code'} and (key,kind) not in direct
+        direct.add((key,kind))
+        row=items.get(key)
+        if not row:continue
+        if kind in row and row[kind].rstrip('/')!=url.rstrip('/'):continue
+        safe_link(row,url,kind)
+        assert row.get(kind,'').rstrip('/')==url.rstrip('/')
+        row['topic']=entry['topic']
+        record={'read':entry['read']}
+        if entry['html']!='-':
+            assert kind=='demo'
+            record['html']=entry['html']
+        row.setdefault('direct',{})[kind]=record
 # Reviewed GitHub Pages matches. Never infer code links solely from a project name.
 with (DATA/'pages-sources.tsv').open() as fh:
     for rec in csv.DictReader(fh,delimiter='\t'):
@@ -188,7 +207,7 @@ for row in items.values():
     if not code or code not in pins or row["id"] in hide_code:continue
     m=re.fullmatch(r'https://github\.com/([a-zA-Z0-9-]+/[\w.-]+)(?:/tree/(?:main|master)/([\w./-]+))?/?',code,re.ASCII)
     pin=pins[code]
-    assert m and re.fullmatch('[a-f0-9]{40}',pin['sha'])
+    assert m and re.fullmatch('[a-f0-9]{40}(?:[a-f0-9]{24})?',pin['sha'])
     repo,path=m.groups()
     link='https://github.com/'+repo+'/tree/'+pin['sha']+('/'+path if path else '')
     row['revision']={**pin,'url':link}
@@ -212,6 +231,9 @@ for decision in reviewed:
     if field!='post' and decision['id'] in items:
         row=items[decision['id']]
         row.pop(field,None)
+        if 'direct' in row:
+            row['direct'].pop(field,None)
+            if not row['direct']:row.pop('direct')
         if field=='code':row.pop('repoMatch',None)
 def latest(row,metric):
     opts=[(k,v) for k,v in row['samples'].items() if metric in v]

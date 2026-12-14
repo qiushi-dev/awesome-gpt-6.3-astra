@@ -32,7 +32,7 @@ def check(project,pin):
     if not m or not pin['readme']:return
     owner,name=m.groups()
     sha=pin['sha']
-    if not re.fullmatch('[0-9a-f]{40}',sha) or name in ('.','..'):return
+    if not re.fullmatch('[0-9a-f]{40}(?:[0-9a-f]{24})?',sha) or name in ('.','..'):return
     file=ROOT/'.cache'/'readmes'/owner/name/sha/'README.md'
     if file.is_file():
         text=file.read_text(errors='replace')

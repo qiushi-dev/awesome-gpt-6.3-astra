@@ -1,4 +1,9 @@
 {
+  "https://github.com/0xkernveil/Rift": {
+    "checked": "2026-12-14T01:01:17Z",
+    "readme": true,
+    "sha": "8d4d501e2f54a45491b8e531feb42a86fac589567963fa986e542010b57098f2"
+  },
   "https://github.com/DeaglePC/ares-mars-ride": {
     "checked": "2026-12-13T22:04:39Z",
     "readme": true,
@@ -8,6 +13,11 @@
     "checked": "2026-12-13T19:50:17Z",
     "readme": true,
     "sha": "1ce83e3ce626f3810ec161d521d63460b18a64f4"
+  },
+  "https://github.com/HeavenOSK/thumbsim": {
+    "checked": "2026-12-14T00:59:19Z",
+    "readme": true,
+    "sha": "2a05bebd0162566b0a06ee40368dea1f7d6c3afc"
   },
   "https://github.com/JimLiu/taohuayuan": {
     "checked": "2026-12-13T19:50:13Z",
@@ -79,6 +89,11 @@
     "readme": true,
     "sha": "162601ab8455cb142fb33d2ae0601d6d311b0e8f"
   },
+  "https://github.com/Toltecs101/frostline": {
+    "checked": "2026-12-14T00:59:23Z",
+    "readme": true,
+    "sha": "1a8fff3f0cb893ab3eecb292f934cd7777c7db9f"
+  },
   "https://github.com/aRySt0cat/elf-mn1-mac-sdk": {
     "checked": "2026-12-13T19:51:27Z",
     "readme": true,
@@ -89,6 +104,11 @@
     "readme": true,
     "sha": "ba74c27a9f810be89b6e576c4869003dee997712"
   },
+  "https://github.com/bjarneo/omarchy-narnia-theme": {
+    "checked": "2026-12-14T00:59:13Z",
+    "readme": true,
+    "sha": "60c5fa348299d6bb59f924571d49081509c5d193"
+  },
   "https://github.com/byrohan/Vetamore": {
     "checked": "2026-12-13T19:49:34Z",
     "readme": true,
@@ -98,6 +118,11 @@
     "checked": "2026-12-13T19:50:36Z",
     "readme": true,
     "sha": "4293acec55c96c79c74c641f3bde5e8e6d07bf4c"
+  },
+  "https://github.com/dwt6734/queen-domination-75": {
+    "checked": "2026-12-14T00:59:26Z",
+    "readme": true,
+    "sha": "a9dc6a1465e5880683fc7f31fb0e789e21ca1809"
   },
   "https://github.com/enjalot/latent-space": {
     "checked": "2026-12-13T22:04:30Z",
@@ -194,6 +219,16 @@
     "readme": true,
     "sha": "d026000c4e82f0978bdc796de5eb04a451eb1b35"
   },
+  "https://github.com/nirvana233/emberfall": {
+    "checked": "2026-12-14T00:59:38Z",
+    "readme": true,
+    "sha": "a19275018d6d0ac546c72a3c65c2a25ecfb22d7c"
+  },
+  "https://github.com/nirvana233/surf-duck": {
+    "checked": "2026-12-14T00:59:34Z",
+    "readme": true,
+    "sha": "5fc255d31ee6931eabda8c80d71092037ee144c8"
+  },
   "https://github.com/norio/tokyo-platform": {
     "checked": "2026-12-13T19:49:47Z",
     "readme": true,
@@ -258,6 +293,11 @@
     "checked": "2026-12-13T22:04:26Z",
     "readme": true,
     "sha": "c9312bc791205d0fca666723c9e81f63c268601d"
+  },
+  "https://github.com/yonidavidson/astro-tree-rs": {
+    "checked": "2026-12-14T00:59:30Z",
+    "readme": true,
+    "sha": "0cc828f3b0dcff8aeb452c54f7c4abac586b753f"
   },
   "https://github.com/yuanyang749/yuanmingyuan": {
     "checked": "2026-12-13T19:50:29Z",

@@ -2,7 +2,7 @@
 
 # Awesome GPT-6.3 Astra · Playable studies
 
-[**Open the gallery ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en)　 [**Blind A/B ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=en)　 [**X Index ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en)　 [简体中文](README.zh-CN.md)　 [日本語](README.ja.md)　 [Rebuild prompts](src/studies.json)　 [Replay protocol](notes/replay.md)
+[**Open the gallery ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en)　 [**Project stories ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en)　 [**Blind A/B ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=en)　 [**X Index ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en)　 [简体中文](README.zh-CN.md)　 [日本語](README.ja.md)　 [Rebuild prompts](src/studies.json)　 [Replay protocol](notes/replay.md)
 
 **Can you hide a moving animal without making it transparent?** Try [Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en). Watch for a few seconds. Pause, look again, then turn on **Trace**.
 
@@ -45,6 +45,10 @@ Can a grain disappear during a flip? Open the [two-turn replay](https://qiushi-d
 [Eleven original exercises](notes/practice.md) pair a copyable brief with a check you can run yourself. Try [flipping a particle hourglass](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=prompt&sort=saves&topic=motion-particles) or [matching light to glass bells](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=prompt&sort=saves&topic=motion-music). Below each exercise are related X posts with community prompt files.
 
 ## From a popular post to a testable experiment
+
+[**Fourteen project stories**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) follow 30 posts. Start with [a guitar lesson and the prompt in its replies](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#guitar), [three versions of the same city](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#city) or [two cycling games with different rules](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#wind). Select a title to visit X or a count to see its source.
+
+[Browse demo links from public post text](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=direct&sort=at). The newest appear first. Each entry has a dated HTML check. The link can still require sign-in or have broken controls.
 
 [**Editor’s guide and top posts**](notes/picks.md) · [All three thresholds](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=triple&sort=saves&lang=en) · [Most bookmarked](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=saves&sort=saves) · [Over 300 saves, at most 300 likes](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=en) · [Most discussed](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=replies&sort=replies) · [Last 24h](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&sort=at) · [With code](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=code) · [Editor notes](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=notes)
 

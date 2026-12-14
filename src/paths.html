@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Follow GPT-6.3 Astra projects from an X post to prompts, revisions and independent experiments.">
+<title>Astra Studies · Project stories</title>
+<style>
+*{box-sizing:border-box}body{--paper:#f8f7f1;--ink:#152b26;--muted:#52645e;--leaf:#1d5042;--rust:#a74320;--rule:#d0dbd0;color:var(--ink);margin:0;background:var(--paper);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,main,footer{width:min(92%,1260px);margin:auto}
+header,nav,.row,.brand,.actions,.step,.detail,.trail,.meta,footer{display:flex;align-items:center;gap:16px}header,footer,.row,.step{justify-content:space-between}
+header{height:78px;border-bottom:1px solid var(--rule)}.brand{font:26px/1 Georgia,serif;letter-spacing:-1px;gap:9px}.brand i{font:34px Georgia;color:var(--rust)}nav{font-size:14px;gap:20px}
+a,button,select{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+a:hover,button:hover{color:var(--rust)}button,select{border:1px solid #b2bdb4;border-radius:22px;background:transparent;padding:8px 15px;font-size:14px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #be5a2b;outline-offset:3px}
+h1,h2,h3,p,ol{margin:0}ol{list-style:none;padding:0}
+main{display:grid;grid-template-columns:clamp(240px,24vw,320px) minmax(0,1fr);gap:clamp(35px,5.4vw,95px);padding:38px 0 42px}
+.mono,.meta,.num{font:12px/1.4 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.mono{letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+aside h2{font:normal 25px/1.3 Georgia,serif;letter-spacing:-.03em}aside .row{margin-bottom:19px}aside .mono{color:var(--rust)}
+#contents a{display:flex;align-items:center;gap:13px;line-height:1.3;font-size:15px;padding:10px 10px;border-radius:6px}
+#contents a:hover{background:#e6eae0}#contents [aria-current="page"],#contents [aria-current="page"]:hover{background:var(--leaf);color:#fff}
+.num{opacity:.78}#select{display:none}
+#intro{color:var(--muted);max-width:60ch;font-size:17px;text-wrap:pretty}
+.hero{position:relative;padding:3px 0 26px;border-bottom:1px solid var(--rule)}
+h1{font:normal clamp(38px,4.6vw,68px)/1.04 Georgia,serif;letter-spacing:-.05em;margin:14px 0 18px;text-wrap:balance}
+:lang(zh) h1{font:600 clamp(34px,3.6vw,52px)/1.25 "Songti SC",serif;letter-spacing:.02em}
+:lang(zh) #intro{line-height:1.75}
+#type{color:var(--rust)}
+figure{margin:0;float:right;width:28%;max-width:225px;padding:3px 0 8px 22px}#print{width:100%;display:block}
+.step{position:relative;padding:21px 0 21px 35px;border-bottom:1px solid var(--rule)}
+.step:before{content:'';position:absolute;left:8px;top:0;bottom:0;width:1px;background:#b4c8bf}
+.step:first-child:before{top:32px}.step:last-child:before{bottom:auto;height:32px}
+.step:after{content:'';position:absolute;top:25px;left:2px;border:2px solid #35705e;border-radius:50%;background:var(--paper);height:9px;width:9px}
+.step:first-child:after{background:#35705e}
+.meta{color:var(--muted);gap:12px;flex-wrap:wrap}
+h3{font-size:21px;font-weight:550;margin:6px 0 8px;line-height:1.35;text-wrap:balance}
+h3 a span{font-size:16px;color:var(--rust)}.detail{gap:13px;flex-wrap:wrap}
+.metrics{font-size:13px;color:var(--muted);text-decoration:underline;text-decoration-color:#b5c4bb;text-underline-offset:3px}
+.demo,.go{display:inline-block;color:white;background:var(--leaf);font-size:14px;border:1px solid var(--leaf);padding:9px 16px;border-radius:23px;white-space:nowrap}
+.demo:hover,.go:hover{color:white;background:var(--rust);border-color:var(--rust)}
+.try{margin-top:24px;padding:21px 24px 23px;color:#183e33;background:#e5ede3;border-radius:8px}
+.try .mono{margin-bottom:9px}.try p{font-size:16px}
+.actions{margin-top:22px;justify-content:space-between}.trail{gap:9px}.trail a{font-size:14px}#back{padding:9px 14px;border-radius:22px;border:1px solid #b2bdb4}
+#caveat{color:var(--muted);font-size:13px;max-width:92ch;margin-top:22px}footer{padding:22px 0 35px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+#stamp{font:12px ui-monospace,Menlo,monospace}
+@media(max-width:980px){main{gap:26px;grid-template-columns:220px 1fr}#contents a{font-size:14px}figure{padding-left:9px}.step{padding-left:25px}h3{font-size:18px}.metrics{font-size:12px}#intro{font-size:16px}}
+@media(max-width:800px){
+ main{display:block;max-width:640px;padding:18px 0 28px}header,footer{max-width:640px}header{height:64px;gap:6px}nav{gap:12px;font-size:13px}
+ .brand{font-size:21px;gap:5px}.brand i{font-size:24px}#gallery,#contents,aside .row{display:none}
+ #select{display:block;width:100%;height:44px;font-weight:500;font-size:16px;padding:6px 13px;margin-bottom:25px;background:#e9ece4;color:#204f42}
+ h1{font-size:clamp(36px,9vw,50px);margin:10px 0 13px}:lang(zh) h1{font-size:31px}
+ #intro{font-size:15px}.hero{padding-bottom:19px}figure{width:28%;padding:0 0 3px 9px}
+ .step{align-items:flex-start;padding:17px 0 17px 23px;gap:10px;flex-wrap:wrap}
+ .meta{gap:3px 8px}.step:before{left:6px}.step:after{left:0;top:20px}.step:first-child:before{top:25px}.step:last-child:before{height:25px}
+ .meta{font-size:11px;gap:4px 10px}.try{margin-top:20px;padding:18px}.try p{font-size:15px}
+ .demo{font-size:13px;padding:8px 16px}.actions{gap:6px}button{padding:8px 12px}footer{gap:8px;flex-wrap:wrap}
+}
+@media(max-width:380px){.brand{font-size:18px}nav{gap:9px}.actions button,.trail a{font-size:13px}#back,.go{padding:9px 11px}.trail{gap:6px}.meta{font-size:10px}#index{font-size:12px}}
+</style>
+<header><a class="brand" id="home"><i>✳</i>Astra Studies</a><nav><a id="gallery"></a><a id="index"></a><button id="lang"></button></nav></header>
+<main>
+<aside>
+<div class="row"><h2></h2><div class="mono" id="count"></div></div>
+<ol id="contents"></ol><select id="select"></select>
+</aside>
+<article>
+<div class="hero">
+<figure aria-hidden="true"><svg id="print" viewBox="0 0 210 120"></svg></figure>
+<div id="type" class="mono"></div>
+<h1 aria-live="polite"></h1><p id="intro"></p>
+</div>
+<ol id="steps"></ol>
+<section class="try"><div class="mono" id="try"></div><p id="check"></p></section>
+<div class="actions"><button id="copy"></button><div class="trail"><a id="back"></a><a id="next" class="go"></a></div></div>
+<p id="caveat"></p>
+</article>
+</main>
+<footer><a id="about" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra/blob/main/notes/index.md"></a><span id="stamp"></span></footer>
+<script>
+const {stories,posts,snapshot}=/*PATHS*/
+const $=s=>document.querySelector(s)
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),timer
+const T=(en,cn)=>zh?cn:en
+const text=(id,en,cn)=>$(id).textContent=T(en,cn)
+const two=n=>('0'+n).slice(-2)
+const el=(tag,cls,txt)=>{const a=document.createElement(tag);a.className=cls;a.textContent=txt||'';return a}
+function link(cls,txt,href){
+ const a=el('a',cls,txt);a.href=href
+ if(href.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer'}
+ return a
+}
+// Small line studies for each chapter, all drawn locally from simple functions.
+function illustration(id,n){
+ const svg=$('#print')
+ svg.replaceChildren()
+ function draw(tag,attrs){
+  const item=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(attrs))item.setAttribute(k,v)
+  svg.append(item)
+ }
+ const color='#21584a',red='#cb572d'
+ const path=(d,stroke=color)=>draw('path',{d,fill:'none',stroke,'stroke-width':'1.2'})
+ const dot=(cx,cy,r,fill=red)=>draw('circle',{cx,cy,r,fill})
+ const line=(a,b,x,y)=>path('M'+a+' '+b+'L'+x+' '+y)
+ if(id==='metro'||id==='circuits'||id==='arcade'){
+  for(let i=0;i<6;i++)path('M4 '+(36+i*7)+' H49 Q60 '+(36+i*7)+' 70 '+(25+i*7)+' L79 '+(16+i*7)+' Q88 '+(6+i*7)+' 100 '+(6+i*7)+' H146 A29 29 0 0 1 146 '+(64+i*7)+' H110',i===2?red:color)
+  for(let x of [19,46,93,133,161])dot(x,x<50?50:x<160?21:24,4)
+ }else if(['baths','palace','city','skyline'].includes(id)){
+  dot(155,31,22)
+  for(let i=0;i<10;i++){
+   const x=19+i*15,y=51-i*4
+   path('M'+x+' 106V'+y+'a16 16 0 0 1 32 0V106')
+  }
+  line(5,106,204,106)
+ }else if(['wind','afterlight','art','stadium'].includes(id)){
+  dot(146-n,33,21)
+  for(let j=0;j<14;j++){
+   const y=50+j*4
+   path('M4 '+y+' C62 '+(y-66+j*3)+' 106 '+(y+50-j*3)+' 205 '+(y-10))
+  }
+ }else{
+  for(let i=0;i<56;i++){
+   const x=i*3.62+5,a=(3+42*Math.pow(Math.sin(i*.076),4)+9*Math.sin(i*.29)**2)*(.71+.29*Math.sin(i*1.65+n))
+   path('M'+x+' '+(60-a)+'v'+a*2,i>15&&i<24?red:color)
+  }
+  dot(70,60,5)
+ }
+}
+const kinds={
+ same:['Same creator','同一作者'],remix:['Two creators','两位作者'],curator:['Curator selections','同一整理者'],comment:['Work and commentary','作品与解读']
+}
+function copyLabel(){text('#copy','Copy link','复制链接')}
+function show(){
+ clearTimeout(timer);copyLabel()
+ const n=Math.max(0,stories.findIndex(s=>s.id===location.hash.slice(1)))
+ const story=stories[n],lang=T('en','zh'),index='radar.html?lang='+lang
+ document.documentElement.lang=T('en','zh-CN')
+ text('#gallery','Play','试玩');text('#index','X Index ↗','X 作品库 ↗');text('#lang','中文','English')
+ $('#gallery').href=$('#home').href='index.html?lang='+lang
+ $('#index').href=index
+ text('h2','Project stories','创作手记')
+ const name=T(...story.title)
+ document.title=name+' · Astra Studies'
+ $('#count').textContent=two(n+1)+' / '+two(stories.length)
+ $('#select').setAttribute('aria-label',$('h2').textContent)
+ $('#select').replaceChildren();$('#contents').replaceChildren()
+ stories.forEach((s,i)=>{
+  const label=T(...s.title),li=el('li'),a=link('','','#'+s.id)
+  a.append(el('span','num',two(i+1)),el('span','',label))
+  if(i===n)a.setAttribute('aria-current','page')
+  li.append(a);$('#contents').append(li)
+  $('#select').add(new Option(two(i+1)+'  /  '+label,s.id))
+ })
+ $('#select').value=story.id
+ illustration(story.id,n)
+ $('#type').textContent=two(n+1)+'  /  '+T(...kinds[story.kind])
+ $('h1').textContent=name
+ text('#intro',...story.intro)
+ $('#steps').replaceChildren()
+ for(const [id,en,cn] of story.steps){
+  const r=posts[id],row=el('li','step'),div=el('div')
+  const meta=el('div','meta')
+  meta.append(el('span','','@'+r.by),el('time','',r.at.slice(0,19).replace('T',' ')+' UTC'))
+  const a=link('post',T(en,cn),'https://x.com/'+r.by+'/status/'+id)
+  a.append(el('span','',' ↗'))
+  const h=el('h3');h.append(a)
+  const fmt=k=>r[k]==null?'—':r[k].toLocaleString('en-US')
+  const noun=(k,one,many)=>fmt(k)+' '+(r[k]===1?one:many)
+  const stats=link('metrics',T(noun('likes','like','likes')+' · '+noun('saves','save','saves')+' · '+noun('replies','reply','replies'),fmt('likes')+' 赞 · '+fmt('saves')+' 收藏 · '+fmt('replies')+' 回复'),index+'&pick=all&q='+id)
+  div.append(meta,h,stats)
+  row.append(div)
+  if(r.demo)row.append(link('demo',T('Demo ↗','体验 ↗'),r.demo))
+  $('#steps').append(row)
+ }
+ text('#try','Try this','动手核对');text('#check',...story.check)
+ text('#back','← Back','← 上一组');text('#next','Next →','下一组 →')
+ $('#back').href='#'+stories[(n+stories.length-1)%stories.length].id
+ $('#next').href='#'+stories[(n+1)%stories.length].id
+ text('#caveat','Titles open X. Select the counts for sources and collection times. Each post is counted separately. Build times are self-reported. These checks are ideas to try.','点标题去 X 看原帖，点数字查看来源和采样时间。各帖单独统计，耗时来自作者自述。验证方法由本站提出，结果有待实测。')
+ text('#about','Sources and limitations ↗','来源与局限 ↗')
+ $('#stamp').textContent=snapshot.slice(0,16).replace('T',' ')+' UTC'
+}
+$('#lang').onclick=()=>{
+ zh=!zh
+ const url=new URL(location.href);url.searchParams.set('lang',T('en','zh'))
+ try{history.replaceState({},'',url)}catch{}
+ show()
+}
+$('#select').onchange=e=>{location.hash=e.target.value}
+$('#copy').onclick=async()=>{
+ const url=new URL(location.protocol==='file:'?'https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html':location.href)
+ url.hash=$('#select').value;url.search='?lang='+T('en','zh')
+ try{
+  await navigator.clipboard.writeText(url.href);text('#copy','Copied','已复制')
+  clearTimeout(timer);timer=setTimeout(copyLabel,1600)
+ }catch{window.prompt(T('Copy link','复制链接'),url.href)}
+}
+window.onhashchange=()=>{show();window.scrollTo(0,0)}
+show()
+</script>
+</html>

@@ -71,6 +71,11 @@ $('#save-list').onclick=()=>{
   const r=available.get(id)
   lines.push('## '+md(title(r)),'','[@'+md(r.by)+']('+xurl(r)+') · '+r.at,'')
   for(const k of ['demo','code'])if(r[k])lines.push('- ['+(k==='demo'?T('Demo','体验'):T('Code','代码'))+']('+r[k]+')')
+  if(routes[r.id])lines.push('- ['+T('Project story','创作手记')+'](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/'+storyLink(r)+')')
+  for(const [field,d] of Object.entries(r.direct||{})){
+   lines.push('- '+(field==='demo'?T('Demo link','体验链接'):T('Code link','源码链接'))+T(' in post via FxEmbed','取自 FxEmbed 返回的帖子正文')+' · '+d.read)
+   if(d.html)lines.push('- '+T('HTML response only','仅确认 HTML 响应')+' · '+d.html)
+  }
   if(r.context)lines.push('- ['+T(...evidence[r.context.basis])+']('+r.context.url+')')
   if(r.promptLink)lines.push('- ['+T('Community prompt file','社区整理的提示词文件')+']('+r.promptLink+')')
   if(r.revision){

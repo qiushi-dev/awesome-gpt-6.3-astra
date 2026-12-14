@@ -17,6 +17,18 @@ This is a **discovery sample** of public posts attributed to GPT-6.3 Astra. The 
 
 The [context log](../data/context.tsv) records posts that need more than a keyword match. Expand the [results](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=context) to check the complete text, quoted post, parent thread or secondary reporting used to identify the model. These notes use publicly accessible post metadata. A secondary attribution is weaker than a direct author statement. A thread can contribute several distinct status IDs. We never sum their engagement as one project. The counter source remains independent of the attribution source.
 
+### Following projects across posts
+
+[Project stories](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en) groups selected posts into short reading sequences. [The editorial file](../src/paths.json) stores the post IDs in time order, the connection between them and an original question. Selecting a number opens that post’s own metric sources. A reply containing the prompt and a showcase posting the result can have very different audiences. Counts are never added across steps.
+
+A shared handle indicates an account, which can represent a team. A second creator may adapt an idea or comment on someone else’s result. A curator links to the work of others. The [wind example](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#wind) is connected by explicit credit in the second post. The [toolchain example](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#art) separates the artist’s statement from a reader’s interpretation. A model name supplied only by a second X account carries the label **Secondhand X attribution** in the index.
+
+### Demonstrations linked in post text
+
+[Demo in post](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=direct&sort=at) covers a reviewed subset of URLs in public post text returned by FxEmbed. [The link log](../data/direct.tsv) records the post ID, link type, URL, time of the text reading, optional HTML retrieval time and editorial category. Both times are UTC. A later metric update can leave the earlier text reading unchanged. We did not copy the source posts or their media into the collection.
+
+The demo pass accepted public HTTPS responses with a 200 status, HTML content, a page title and a script tag, without following redirects. A fragment such as `#metro` is kept for the reader but is not sent to the server. Page identity was reviewed against the post. Code URLs use the separate repository check. The HTML pass does not prove authorship, access without login, functional controls or agreement with a particular code revision. It does not execute third-party scripts. Building the site uses the recorded observations and does not revisit these domains.
+
 ## Rechecking posts near the thresholds
 
 [Crossed a threshold](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=crossed&sort=at) compares the first and latest complete FxEmbed readings per post in a [selected sample](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=paired&sort=at). A post must have been at or below all three cutoffs on its [earlier reading](../data/baselines.tsv). At least one newly qualifying count must come from the later FxEmbed reading. Expand the row to see exact UTC retrieval times, raw values and signed changes. Counts may decrease. A post can leave this view after a subsequent check.
@@ -49,7 +61,7 @@ To record new paths, run `python3 scripts/pin-sources.py --limit 12` after colle
 
 | Code | Source | What was used |
 |---|---|---|
-| M | [FxEmbed public status API](https://docs.fxembed.com/api/introduction) · [API schema](https://github.com/FxEmbed/FxEmbed/blob/main/docs/specs/fxtwitter-openapi.json) | Timestamped public counters and reported post language. Retrieval time in UTC. The request sends a public numeric post ID, no X credentials. |
+| M | [FxEmbed public status API](https://docs.fxembed.com/api/introduction) · [API schema](https://github.com/FxEmbed/FxEmbed/blob/main/docs/specs/fxtwitter-openapi.json) | Public counters, language, selected links in the post body and references between posts. Retrieval time in UTC. The request sends a public numeric post ID, no X credentials. |
 | X / S | A public [X post or search result](../data/observations.tsv) | Human-readable counts and public creator links sampled from X. Date only, Shanghai time. |
 | F | [Flowith](https://github.com/flowith-ai/awesome-gpt-6.3-astra) · [CC0](https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/main/LICENSE) | Post URLs, per-post engagement snapshots, topic hints, code/demo links, presence of a prompt field. No bookmark count in this input. |
 | W | [fengyiqicoder](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra) · [CC0](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/main/LICENSE) | Works metadata, short labels, public links and likes. The revision timestamp is a proxy, not an exact observation time. |
@@ -85,6 +97,10 @@ For a bounded second reading, use `python3 scripts/enrich.py --near --max-age 3 
 Pass `--source motionvideohq/awesome-gpt-6-3-astra-motion-design` to `scripts/leads.py --discover` to check only the motion catalog. After importing the eligible posts and rebuilding the index, run `python3 scripts/prompt-links.py --revision <full-commit-id>` to resolve prompt files. Repeat the collector and build for the site. Retain the existing link for an already pinned post.
 
 ## 中文口径
+
+[创作手记](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=zh)把同一账号的发布、作者之间有明确说明的借鉴、读者解读和整理者推荐分开。每组按发帖时间排序，保留每条帖各自的热度和来源。作者可能用团队账号发帖。提示词与成品分开发布时，收藏成品的人未必看过提示词。仅由另一 X 账号说明型号时，展开详情会显示「X 二手归属」。
+
+[正文里的体验链接](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&pick=all&only=direct&sort=at)是从 FxEmbed 公开帖文中人工挑选的子集。[核对记录](../data/direct.tsv)保留帖子 ID、链接类型、地址、正文读取时间、页面检查时间和分类。时间均为 UTC，与后续热度复查分开。核对时只读请求公开地址，未跟随重定向。收录的体验页返回 HTTP 200 和带标题、脚本标签的 HTML，且页面主题与帖子相符。未运行第三方脚本，不能据此确定交互可用、无需登录、作者身份或实际部署版本。代码链接单独核对仓库版本。
 
 一条记录对应一个 X 帖子 ID。同一作品的不同版本、讨论和转述可能各有一条。默认纳入点赞超过 300、收藏超过 300、回复超过 100 三项中的任意一项。近 24 小时以本次快照为基准，无热度门槛。完整候选保留在「全部帖子」中。收藏数并非全部可得，空值表示未知。每项数据各自取样，详情可以看到来源和时间。指标有近似值，讨论热度也可能源于争议。
 

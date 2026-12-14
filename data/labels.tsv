@@ -898,3 +898,75 @@
 2131898463017193652	discussion	Community experiments with visual effects in Roblox	Roblox 特效制作的社区案例
 2131864167623619006	case	A flooded gothic cathedral in a Three.js role-playing game	Three.js 角色扮演游戏中的哥特式水淹教堂
 2131969782937448635	case	A walkthrough inferred from vacation rental photos	由度假屋照片推测室内漫游空间
+2131816746663157970	case	A desktop colour theme for Omarchy	Omarchy 桌面配色主题
+2131710762536374745	case	Rift · a macOS remote desktop client in Rust	Rift · 用 Rust 写的 macOS 远程桌面客户端
+2131736096379912689	case	Testing thumb reach and occlusion in a 3D phone simulator	用三维手机模拟器检查拇指可达范围和遮挡
+2131557955040649371	case	Frostline · The Signal, a horror game with source	Frostline · 附源码的恐怖游戏
+2131680711598125120	case	A Lean 4 formalization of the 75 × 75 queens domination problem	用 Lean 4 形式化验证 75 × 75 棋盘的皇后支配问题
+2131683116062257597	case	Porting an astrophysics tree algorithm to Rust	把天体物理树算法移植到 Rust
+2131765837602423277	case	Surf Duck · browser surfing game with source	Surf Duck · 带源码的冲浪小游戏
+2131767701857243574	case	Emberfall · a side-scrolling dungeon game	Emberfall · 横版地下城游戏
+2131922729628799118	case	Three vehicle models compared in exploded view	三款模型生成的汽车爆炸图对比
+2131970307892416823	case	An interactive Three.js whale mascot shared by a viewer	读者分享的三维鲸鱼形象
+2132048370227368439	case	A physical simulation of a guitar performance	用物理模拟重现吉他演奏
+2131676048496701600	case	A developer portfolio built around a rabbit motif	以兔子为主题的开发者作品集
+2131920505813029177	case	A mobile redesign for a Kyoto exhibition	京都生成式 AI 展览的移动端改版
+2132096841617412399	case	A story in chapters on a rotating planet	在旋转星球上逐章探索的互动故事
+2131681297483624825	case	Midnight Line · weather on a train platform	午夜线 · 站台上的天气变化
+2131767279511805982	case	Last Train · a city in a thunderstorm	末班车 · 雷雨中的城市
+2131687799799599394	case	Four tasks across three models	三个模型完成四个相同任务的对照
+2131595896202613064	case	Reykjavík · comparing the water in Blender and Vork	雷克雅未克 · 对照 Blender 与 Vork 的水面
+2131821598143566268	case	SOL · delivering mail between islands	SOL · 在群岛间飞行送信
+2131632030350008814	case	A missing cake and a magnifying glass	小小侦探社 · 用放大镜寻找消失的蛋糕
+2132019358495076491	case	Pocket Cat · a scrolling game drawn from saved posts	注意力小票 · 把收藏的帖子做成滑动游戏
+2131739596614410344	case	Polar Shift · a 3D browser game	极昼行动 · 三维网页游戏
+2131726071565365317	case	Second Sun · extended game edition	第二太阳 · 扩展版游戏
+2131572605069213771	case	Track Lab · a racing circuit in the browser	Track Lab · 网页赛车赛道
+2131681866696835389	case	Hyde Street · a ball rolling downhill in WebAssembly	用 WebAssembly 模拟小球沿海德街滚下
+2131702663897395616	case	Noëlune · a snow globe you can touch	Noëlune · 可触摸的雪景水晶球
+2131749698570744260	case	A cat goes fishing	猫咪的钓鱼日和
+2131740579276923009	case	Starfall Valley · a cat in a 3D role-playing game	Starfall Valley · 小猫的三维角色扮演游戏
+2131761826581074184	case	Sky Parade · an arcade game in the clouds	天空巡游 · 云上街机游戏
+2131513706995659198	case	A walk through a 3D Chornobyl archive	切尔诺贝利三维档案漫游
+2131692127083999562	case	An interactive LaFerrari model from Blender	用 Blender 建模的互动跑车
+2131647357418889453	case	A rainy night in the 1994 Kowloon Walled City	1994 年九龙城寨的雨夜
+2131726264063164788	case	Wonderland X · locked doors in the Pink Void	Wonderland X · 粉色空间里的上锁房门
+2131729012481491397	case	Droplet · four viewpoints in one interactive short	水滴 · 四个视角切换的互动短片
+2131746695319031996	case	Need for Token · neon drift racing	Need for Token · 霓虹漂移赛车
+2131747299269218529	case	Kage · a night action game	Kage · 夜间动作游戏
+2131879749312262429	case	Bloodswarm · Outpost 07	Bloodswarm · 七号前哨
+2131569611770376378	case	Breakwater · a 3D campaign for mobile browsers	Breakwater · 手机浏览器中的三维闯关
+2131615985992097945	case	Astral Strike · an arcade space game	Astral Strike · 太空街机游戏
+2131683801059438799	case	Arcwake · a three-wave survival challenge	Arcwake · 三轮生存挑战
+2131700733376664024	case	Kairo · turning a clip into a one-minute arcade game	Kairo · 将短片变成一分钟街机游戏
+2131708847115190547	case	Slow Life · fishing on a living lake	慢生活 · 生态湖畔钓鱼
+2131715647528919405	case	KTA6 · a night delivery game in a single HTML file	KTA6 · 单文件夜间配送游戏
+2131716963684765983	case	Windvale · sunflowers power a bicycle tailwind	晴风谷 · 让向日葵为骑行带来顺风
+2131730638474801373	case	A hand study in Three.js based on a video	用 Three.js 根据录像重建手部模型
+2131749515086475773	case	Aether · a floating city in the clouds	Aether · 可探索的云上城市
+2131527113991696836	case	A snake game set in a forest canopy	树冠间的贪吃蛇
+2131619270828454092	case	Again · a pelican benchmark turned into a horror game	Again · 把鹈鹕测试改编成恐怖游戏
+2131623817521057827	case	Sundown Bay · open-world driving with touch controls	落日湾 · 可用触屏驾驶的开放世界
+2131678885054157310	case	Deep Sea · guiding jellyfish with light trails	深海幽光 · 用光轨引导水母群
+2131681116440719707	case	Paku Planet · from plankton to a planet	吞食星球 · 从浮游生物开始长大
+2131683347063845322	case	Chicken Run · a rooftop rumble	小鸡快跑 · 屋顶大乱斗
+2131688373664493744	case	Sydney Harbour in miniature bricks	积木拼成的悉尼港
+2131693369755836437	case	Apex26 · open-wheel racing in a browser	Apex26 · 浏览器方程式赛车
+2131693407034806602	case	The Paper Courtyard · a pop-up moon gate	纸上庭院 · 立体书里升起的月洞门
+2131702334770037177	case	Exploring artificial gravity on a space station	在空间站探索人工重力
+2131721599472779383	case	Rainblade · a night game in a bamboo grove	听雨剑 · 竹海夜战
+2131726693677338709	case	Clocking out of work as a rhythm game	爆速下班 · 把打卡做成节奏游戏
+2131730567721107938	case	Spring Flight · pilot a mechanical bee through an old station	春天是什么颜色的 · 驾驶机械蜂穿过旧车站
+2131735537992278441	case	Beyond the Blue · a train over the sea	向着更远的地方 · 海上列车
+2131739596476084287	case	Borrowed Shadow · a pencil shadow becomes a marble track	借一截影子 · 用铅笔的影子给弹珠铺路
+2131740504295711011	case	Hana no Jin · a card game inspired by the seasons	花之阵 · 四季主题卡牌对战
+2131745757283909842	case	The Unanswered · an interactive story about AI	未答之问 · 想象人工智能内部的互动故事
+2131751455002689769	case	Night Shift · a mountain pass after dark	宵峠 · 夜间山道
+2131755717761913009	case	Penguin Island · a twelve-player ice elimination game	企鹅碰碰岛 · 十二只企鹅的冰上淘汰赛
+2131760629602197773	case	CatLook · a web app modeled on a pet cat	CatLook · 以家猫为原型的网页应用
+2132043067167322511	case	Nitro Shift · a racing game made on a phone	Nitro Shift · 在手机上制作的赛车游戏
+2132048950534582416	case	Roadster 2 · a one-minute salt flat race	Roadster 2 · 盐湖一分钟竞速
+2131714161352880437	case	Haiyantang · the finished ray-traced film	海晏堂 · 逐帧光追成片
+2131710962956648825	case	Futuristic city · the six-hour cut	未来都市 · 作者报告的六小时版本
+2131675428180152404	case	Office comedy · episodes six to ten	职场喜剧 · 第六至十集
+2131544013094457473	discussion	A Japanese breakdown of Riley Brown’s video test	日语解读 Riley Brown 的视频理解实验

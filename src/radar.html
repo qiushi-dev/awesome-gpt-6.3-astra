@@ -76,6 +76,8 @@ input{grid-column:1/-1}select{width:100%;padding:9px;font-size:13px}.tab{font-si
 #variation #experiment{color:#205548;font-weight:570}#variation #brief{user-select:text}#variation #separate{font-size:13px;color:var(--muted)}
 .spin{font-size:13px;text-decoration:underline;text-underline-offset:3px;margin:4px 13px 4px 0;color:var(--leaf)}
 @media(max-width:520px){#variation{padding:16px}#variation h2{font-size:19px}#variation p{font-size:14px}}
+.stories{font-weight:600;color:var(--leaf);display:inline-block;text-decoration:underline;text-underline-offset:4px}
+.notice a{margin-left:6px}#coverage a{display:inline-block}
 </style>
 <header><a id="home" class="brand" href="index.html"><i>✳</i> Astra Studies</a><nav><a id="gallery"></a><a id="github" href="https://github.com/qiushi-dev/awesome-gpt-6.3-astra">GitHub ↗</a><button class="pill" id="lang"></button></nav></header>
 <main>
@@ -120,7 +122,9 @@ const bucket=r=>!r.lang||['und','zxx','qme'].includes(r.lang)?'unknown':r.lang.s
 const topics={games:['Games','游戏'],av:['Audio & video','音视频'], '3d':['3D & physics','三维与物理'],ui:['Web & UI','前端设计'],visuals:['Visual art','视觉艺术'],education:['Learning','教育'],engineering:['Engineering','工程'],agents:['Agents','智能体'],compare:['Comparisons','对比'],dataviz:['Data visualization','数据可视化'],official:['Launch coverage','发布相关'],more:['Other','其他']}
 const fields={likes:['Likes','点赞'],saves:['Bookmarks','收藏'],replies:['Replies','回复'],views:['Views','浏览'],at:['Newest','最新发布']}
 const groups={hot:r=>r.hits.length>0,likes:r=>r.likes>300,saves:r=>r.saves>300,replies:r=>r.replies>100,new:r=>{let age=Date.parse(db.snapshot)-Date.parse(r.at);return age>=0&&age<=86400000},all:()=>true}
-const features={context:r=>r.context,prompt:r=>r.promptLink,crossed:r=>r.crossed,paired:r=>r.baseline,pinned:r=>!!r.revision,documented:r=>r.htmlAt,triple:r=>r.hits.length===3,shelf:r=>pinned.has(r.id),overlooked:r=>r.saves>300&&r.likes!=null&&r.likes<=300,notes:r=>r.note,demo:r=>r.demo,code:r=>r.code,brief:r=>r.briefSignal,quiet:r=>!r.hits.length,discussion:r=>r.kind==='discussion'}
+const routes=/*RELATED*/
+const storyLink=r=>'paths.html?lang='+T('en','zh')+'#'+routes[r.id]
+const features={direct:r=>!!r.direct?.demo,context:r=>r.context,prompt:r=>r.promptLink,crossed:r=>r.crossed,paired:r=>r.baseline,pinned:r=>!!r.revision,documented:r=>r.htmlAt,triple:r=>r.hits.length===3,shelf:r=>pinned.has(r.id),overlooked:r=>r.saves>300&&r.likes!=null&&r.likes<=300,notes:r=>r.note,demo:r=>r.demo,code:r=>r.code,brief:r=>r.briefSignal,quiet:r=>!r.hits.length,discussion:r=>r.kind==='discussion'}
 const names={M:['FxEmbed','FxEmbed'],X:['X · post','X · 原帖'],S:['X · search','X · 搜索'],F:['Flowith','Flowith'],E:['EvalCases ≈','EvalCases ≈'],W:['fengyiqicoder','fengyiqicoder']}
 const xurl=r=>'https://x.com/'+r.by+'/status/'+r.id
 const amount=24
@@ -131,7 +135,7 @@ $('#q').value=(qs.get('q')||'').slice(0,120)
 /*SHORTLIST*/
 const variations=/*VARIATIONS*/
 const motionTerms=Object.fromEntries(Object.entries(variations).map(([key,v])=>[key,v.name]))
-const evidence={thread:['Same thread','同一长帖'],quote:['Quoted post','引用帖'],coverage:['Secondary coverage','二手报道'],body:['Full post','完整原帖']}
+const evidence={report:['Secondhand X attribution','X 二手归属'],thread:['Same thread','同一长帖'],quote:['Quoted post','引用帖'],coverage:['Secondary coverage','二手报道'],body:['Full post','完整原帖']}
 const variationKey=()=>$('#topic').value.startsWith('motion-')?$('#topic').value.slice(7):''
 function showVariation(){
   const key=variationKey(),task=variations[key]
@@ -194,6 +198,9 @@ function labels(){
   }
   const known=fmt(rows.filter(x=>x.saves!=null).length)+' / '+fmt(rows.length)
   set('.notice','Bookmarks available for '+known+' posts. A dash means unknown. Counts overlap. New = published within 24 hours of this snapshot.', '有收藏数据的帖子占 '+known+'。破折号表示暂缺，各组有重叠。「近 24 小时」以收录快照为准。')
+  const path=cell('a','stories',T('Follow a project from post to prompt →','从作品追到提示词，读创作手记 →'))
+  path.href='paths.html?lang='+T('en','zh')
+  $('.notice').append(' ',path)
   $('#q').placeholder=T('Search or paste an X link','搜索作者、标题、工具或粘贴 X 链接');$('#q').setAttribute('aria-label',$('#q').placeholder)
   options($('#language'),langs,$('#language').value||qs.get('language')||'all')
   $('#language').setAttribute('aria-label',T('Post language','帖子语言'))
@@ -208,13 +215,13 @@ function labels(){
   set('#reset','Reset','重置');set('#export','Export links ↓','导出链接 ↓')
   set('#prev','← Previous','← 上一页');set('#next','Next →','下一页 →')
   $('.tabs').replaceChildren()
-  const tabs={crossed:['Crossed a threshold','复查后达标'],triple:['All three','三项都达标'],overlooked:['High saves · ≤300 likes','高收藏低点赞'],notes:['Editor notes','有观察笔记'],demo:['Demo link','含体验链接'],code:['Repository','含仓库链接'],documented:['Demo + pinned repo','体验与固定版本'],prompt:['Prompt file','含提示词文件'],brief:['Prompt signal','提示词线索'],quiet:['Below thresholds','未达阈值'],discussion:['Commentary','讨论与转述']}
+  const tabs={crossed:['Crossed a threshold','复查后达标'],triple:['All three','三项都达标'],overlooked:['High saves · ≤300 likes','高收藏低点赞'],notes:['Editor notes','有观察笔记'],demo:['Demo link','含体验链接'],direct:['Demo in post','正文里的体验链接'],code:['Repository','含仓库链接'],documented:['Demo + pinned repo','体验与固定版本'],prompt:['Prompt file','含提示词文件'],brief:['Prompt signal','提示词线索'],quiet:['Below thresholds','未达阈值'],discussion:['Commentary','讨论与转述']}
   for(let [key,pair] of Object.entries(tabs)){
     let b=cell('button','tab',T(...pair));b.dataset.key=key
     b.onclick=()=>{
       feature=feature===key?'':key
       if(feature==='overlooked'||feature==='triple'){selected='all';$('#sort').value='saves'}
-      if((feature==='quiet'||feature==='documented'||feature==='prompt')&&selected!=='new')selected='all'
+      if((feature==='quiet'||feature==='direct'||feature==='documented'||feature==='prompt')&&selected!=='new')selected='all'
       if(feature==='crossed'){selected='all';$('#sort').value='at'}
       update()
     }
@@ -251,6 +258,13 @@ function expand(r){
   let inside=cell('div','inside'),notes=cell('div'),facts=cell('div')
   notes.append(cell('p','kicker',T('How to read it','观察角度')),cell('p','',r.note?r.note[+zh]:T('Discovery lead. Check who made the work and whether the original includes inputs or a build process.','待核实线索。请核对创作者归属，查看原帖是否给出输入和制作过程。')))
   if(['phase','scroll','drift','echo','pool'].includes(r.lens))notes.append(link(T('Try a related original','体验相关原创实验'),'play/'+r.lens+'.html?lang='+T('en','zh')))
+  if(r.direct){
+    for(const [k,v] of Object.entries(r.direct)){
+      const kind=k==='demo'?T('Demo link','体验链接'):T('Code link','源码链接')
+      notes.append(cell('p','',kind+T(' in the public post via FxEmbed · ','取自 FxEmbed 返回的公开帖正文 · ')+v.read.replace('T',' ')))
+      if(v.html)notes.append(cell('p','',T('HTML received · ','已取得 HTML · ')+v.html.replace('T',' ')+T('. We have not tested the controls or verified ownership.','。未测试交互或验证所有权。')))
+    }
+  }
   if(r.revision){
     const rev=r.revision
     if(r.repoMatch){
@@ -295,7 +309,10 @@ function render(){
   showVariation()
   const coverage=$('#coverage')
   coverage.hidden=!['crossed','paired'].includes(feature)
-  if(!coverage.hidden){
+  if(feature==='direct'){
+    coverage.hidden=false
+    coverage.textContent=T('These URLs appeared in public post text and returned HTML when checked. Controls, sign-in requirements and ownership were not tested. Expand a row for both timestamps.','这些链接来自公开帖正文，核对时能取得 HTML。交互、登录要求和归属尚未验证。展开可查正文与页面的采样时间。')
+  }else if(!coverage.hidden){
     const checked=rows.filter(features.paired).length
     coverage.textContent=T('We rechecked '+fmt(checked)+' selected posts. This compares the first and latest complete public readings. The exact time of crossing is unknown.','本版对 '+fmt(checked)+' 条选定帖子做了复查。对比最早和最新的完整公开计数，无法确定具体越线时刻。')+' '
     const other=cell('button','underline',feature==='crossed'?T('All rechecks','查看全部复查'):T('Show crossings','只看复查后达标'))
@@ -321,6 +338,7 @@ function render(){
     if(r.kind==='discussion')meta.append(cell('span','',T('Commentary','讨论')))
     const name=cell('div','name');name.append(link(title(r),xurl(r)))
     const links=cell('div','links')
+    if(routes[r.id])links.append(link(T('Story','创作手记'),storyLink(r)))
     if(r.demo)links.append(link(T('Demo','体验'),r.demo))
     if(r.code)links.append(link(T('Code','源码'),r.code))
     if(r.revision)links.append(link(T('Pinned ','固定版 ')+r.revision.sha.slice(0,7),r.revision.url))
@@ -350,7 +368,7 @@ function update(n=1){
   const pasted=$('#q').value.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:\w{1,15}|i\/web)\/status\/(\d{17,20})(?:[?#/].*)?$/i)
   if(pasted){$('#q').value=pasted[1];selected='all';feature='';$('#topic').value='all';$('#language').value='all';return update()}
   const terms=$('#q').value.toLowerCase().trim().split(/\s+/),topic=$('#topic').value,k=$('#sort').value
-  found=rows.filter(r=>groups[selected](r)&&($('#language').value==='all'||bucket(r)===$('#language').value)&&(!feature||features[feature](r))&&(topic==='all'||topic===r.topic||(topic.startsWith('motion-')&&r.motion?.includes(topic.slice(7))))&&terms.every(term=>[xurl(r),'@'+r.by,r.code||'',r.revision?.sha||'',...(r.title||[]),...motionTags(r),...(r.motion||[]),...(r.tags||[]),...(r.note||[])].join(' ').toLowerCase().includes(term)))
+  found=rows.filter(r=>groups[selected](r)&&($('#language').value==='all'||bucket(r)===$('#language').value)&&(!feature||features[feature](r))&&(topic==='all'||topic===r.topic||(topic.startsWith('motion-')&&r.motion?.includes(topic.slice(7))))&&terms.every(term=>[xurl(r),'@'+r.by,r.code||'',r.demo||'',r.revision?.sha||'',...(r.title||[]),...motionTags(r),...(r.motion||[]),...(r.tags||[]),...(r.note||[])].join(' ').toLowerCase().includes(term)))
   found.sort((a,b)=>k==='at'?b.at.localeCompare(a.at):(b[k]??-1)-(a[k]??-1)||b.at.localeCompare(a.at))
   render()
 }

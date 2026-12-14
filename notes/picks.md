@@ -2,7 +2,7 @@
 
 [简体中文](picks.zh-CN.md) · [Full index](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en) · [Sources and limits](index.md)
 
-Snapshot 2026-12-13 23:57 UTC
+Snapshot 2026-12-14 01:00 UTC
 
 ## Five things to try
 
@@ -40,9 +40,9 @@ Guitar fingerings can be ambiguous. Start with a simpler sound. Raise the detect
 
 ## What the filters catch
 
-This snapshot has 4,051 unique post IDs. 561 exceed 300 likes, 336 exceed 300 bookmarks and 99 exceed 100 replies. After overlap, 575 match at least one condition. Bookmarks are available for 4,049 posts.
+This snapshot has 4,065 unique post IDs. 566 exceed 300 likes, 343 exceed 300 bookmarks and 100 exceed 100 replies. After overlap, 582 match at least one condition. Bookmarks are available for 4,063 posts.
 
-Among the qualifying posts, 382 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/b347f849fe4cc4a9b649bebcc7fe724277958015/data/works.json). This is an ID comparison. Several posts can describe the same project.
+Among the qualifying posts, 389 IDs are absent from the [reference works file](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/blob/b347f849fe4cc4a9b649bebcc7fe724277958015/data/works.json). This is an ID comparison. Several posts can describe the same project.
 
 Counts are observations from different times. The details link shows field sources in the current index. A demo or code link may be unverified.
 
@@ -51,6 +51,7 @@ Counts are observations from different times. The details link shows field sourc
 | Post | Likes | Saves | Replies | Links |
 |---|---:|---:|---:|---|
 | [A production workflow for short-form creator ads](https://x.com/spect3ral/status/2131657544485769231) | 256 | 591 | 461 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131657544485769231) |
+| [Glass onboarding · prompt and toolchain](https://x.com/jaimintf/status/2131504810549711274) | 175 | 457 | 4 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131504810549711274) |
 | [Pocket QB](https://x.com/alexbbritton22/status/2131802898938102259) | 257 | 444 | 20 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131802898938102259) · [Demo](https://pocket-qb-game.weathered-boat-4f14.workers.dev/) |
 | [Astra techniques and prompt collection](https://x.com/op7418/status/2132042011633144070) | 270 | 427 | 8 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132042011633144070) |
 | [Short-form video format experiments](https://x.com/AveryRunsAI/status/2132042866725695689) | 200 | 358 | 9 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132042866725695689) · [Demo](https://kaomei.github.io/explainer-video/) · [Code](https://github.com/kaomei/explainer-video) |
@@ -58,8 +59,7 @@ Counts are observations from different times. The details link shows field sourc
 | [A walkthrough inferred from vacation rental photos](https://x.com/zuhayeer/status/2131969782937448635) | 291 | 352 | 10 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131969782937448635) |
 | [Faceless animation channel workflow](https://x.com/theozguratillay/status/2131752264427507827) | 248 | 351 | 7 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131752264427507827) |
 | [Code-only 1080p how-to video](https://x.com/studio_yebisu/status/2131948631620309423) | 237 | 350 | 8 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131948631620309423) |
-| [Prompts for an existing project](https://x.com/GKev1n/status/2131607224086942033) | 204 | 337 | 4 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131607224086942033) |
-| [Strata · a glass loading interface](https://x.com/tobiadonadon_/status/2131781121486577831) | 233 | 331 | 15 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131781121486577831) |
+| [Blender on Colab · testing a 1,440-frame render](https://x.com/linlin454136/status/2131637745445695800) | 257 | 338 | 9 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2131637745445695800) |
 
 [Browse related posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&only=overlooked&sort=saves&lang=en)
 
@@ -171,13 +171,13 @@ Counts are observations from different times. The details link shows field sourc
 |---|---:|---:|---:|---|
 | [Storm Run · project files and prompt](https://x.com/prasenx/status/2132115499186327580) | 47 | 42 | 4 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132115499186327580) · [Demo](https://starknightt.github.io/storm-run/) · [Code](https://github.com/StarKnightt/storm-run) |
 | [Vesperborn • The Sunken Choir](https://x.com/Av1dlive/status/2132106300284878972) | 25 | 17 | 7 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132106300284878972) · [Demo](https://vesperborn.vercel.app/) |
+| [A story in chapters on a rotating planet](https://x.com/amirhossein693/status/2132096841617412399) | 35 | 26 | 4 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132096841617412399) · [Demo](https://little-prince-journey.amirhossein693.chatgpt.site/) |
 | [Breeze & Easel](https://x.com/BreezeOg1/status/2132088296180191313) | 15 | 2 | 4 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132088296180191313) · [Demo](https://breeze-and-easel.vercel.app) |
 | [Afterlight · a new abandoned pool to explore](https://x.com/Dimillian/status/2132078156685464015) | 120 | 54 | 17 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132078156685464015) · [Demo](https://afterlight-piscine-des-ormes.openai.chatgpt.site/) |
 | [Free Bird · a guitar solo in a physical simulation](https://x.com/_mnat_/status/2132052432305959099) | 72 | 44 | 5 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132052432305959099) · [Demo](https://natamai.com/guitar/free-bird) |
+| [Roadster 2 · a one-minute salt flat race](https://x.com/gantrols/status/2132048950534582416) | 0 | 0 | 0 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132048950534582416) · [Demo](https://race.aicando.xyz/) |
+| [A physical simulation of a guitar performance](https://x.com/_mnat_/status/2132048370227368439) | 167 | 113 | 8 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132048370227368439) · [Demo](https://natamai.com/guitar/hotel) |
 | [Revisiting a simulated guitar performance](https://x.com/0x0SojalSec/status/2132046030833353100) | 12 | 4 | 0 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132046030833353100) · [Demo](https://natamai.com/guitar/) |
-| [The Night Ferry](https://x.com/0xTanlang/status/2132030757862527211) | 7 | 2 | 11 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132030757862527211) · [Demo](https://yinyang-du.vercel.app/) |
-| [Hard Dock • Endurance](https://x.com/looper_in_time/status/2132028190524621077) | 109 | 57 | 9 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132028190524621077) · [Demo](https://sepehr071.github.io/interstellar-tars/) · [Code](https://github.com/sepehr071/interstellar-tars) |
-| [QRArt — Generative Studio](https://x.com/korodesign/status/2132026382838563099) | 44 | 29 | 1 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132026382838563099) · [Demo](https://qrart-seven.vercel.app/) |
-| [Physics sandbox benchmark comparison](https://x.com/zzz_community/status/2132004772001845320) | 30 | 0 | 1 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132004772001845320) · [Demo](https://benchmarks.zzz.link/physics-sandbox-2d/2026-12-13) |
+| [Nitro Shift · a racing game made on a phone](https://x.com/HyCe/status/2132043067167322511) | 0 | 0 | 0 | [Details](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=all&lang=en&q=2132043067167322511) · [Demo](https://linha-de-mare-arcade.hycept.chatgpt.site) |
 
 [Browse related posts ↗](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?pick=new&only=demo&sort=at&lang=en)

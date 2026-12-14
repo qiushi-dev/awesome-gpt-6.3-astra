@@ -15,7 +15,12 @@ for (const cfg of meta) {
 }
 fs.writeFileSync('index.html', read('index.html').replace('/*CATALOG*/',()=>JSON.stringify(meta)))
 const index = JSON.parse(fs.readFileSync('data/posts.json','utf8'))
-fs.writeFileSync('radar.html', read('radar.html').replace('/*VARIATIONS*/',()=>JSON.stringify(JSON.parse(read('variations.json'))).replaceAll('<','\\u003c')).replace('/*SHORTLIST*/',()=>read('shortlist.js')).replace('__DATA__',()=>JSON.stringify(index).replaceAll('<','\\u003c')))
+const stories=JSON.parse(read('paths.json'))
+const related=Object.fromEntries(stories.flatMap(s=>s.steps.map(([id])=>[id,s.id])))
+const posts=Object.fromEntries(index.rows.filter(r=>related[r.id]).map(({id,by,at,likes,saves,replies,demo})=>[id,{by,at,likes,saves,replies,demo}]))
+const embedded=data=>JSON.stringify(data).replaceAll('<','\\u003c')
+fs.writeFileSync('paths.html',read('paths.html').replace('/*PATHS*/',()=>embedded({stories,posts,snapshot:index.snapshot})))
+fs.writeFileSync('radar.html', read('radar.html').replace('/*RELATED*/',()=>embedded(related)).replace('/*VARIATIONS*/',()=>JSON.stringify(JSON.parse(read('variations.json'))).replaceAll('<','\\u003c')).replace('/*SHORTLIST*/',()=>read('shortlist.js')).replace('__DATA__',()=>JSON.stringify(index).replaceAll('<','\\u003c')))
 const factories = meta.map(c=>`(canvas,control)=>{
  const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true})
  ${read(c.id+'.js')}

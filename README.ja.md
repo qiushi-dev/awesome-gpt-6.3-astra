@@ -2,7 +2,7 @@
 
 # Awesome GPT-6.3 Astra · 触って確かめる実験集
 
-[**作品を開く ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en)　 [**日本語の投稿を探す ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&language=ja&sort=saves)　 [English](README.md)　 [简体中文](README.zh-CN.md)
+[**作品を開く ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/?lang=en)　 [**制作ノート ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en)　 [**日本語の投稿を探す ↗**](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&language=ja&sort=saves)　 [English](README.md)　 [简体中文](README.zh-CN.md)
 
 **動いているときだけ見える生き物を探してみてください。** [Ghost Current](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/drift.html?lang=en) を数秒眺め、いったん止めてから **Trace** を押すと輪郭が現れます。
 
@@ -22,6 +22,10 @@
 [11 の練習問題](notes/practice.md)からは、英語と中国語で課題と確認方法をコピーできます。[砂時計の問題](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=prompt&sort=saves&topic=motion-particles)では、途中で上下を入れ替えても粒の数が変わらないか確かめてみてください。
 
 ## X で投稿を探す
+
+[制作ノート全 14 組](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en)では 30 件の投稿を時系列でたどれます。[ギター教材と作者のプロンプト](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#guitar) や [短編コメディの前半と後半](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/paths.html?lang=en#office) を見比べてください。解説は英語と中国語で読めます。
+
+[投稿本文にあるデモを新着順で見る](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=direct&sort=at)。HTML の取得時刻を記録しています。操作やログインの要否は未確認です。
 
 [ブックマークの多い投稿](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=saves&sort=saves) · [日本語の新着](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=new&sort=at&language=ja) · [コード付き](https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&pick=all&only=code)
 
