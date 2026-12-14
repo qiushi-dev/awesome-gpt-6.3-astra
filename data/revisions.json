@@ -74,6 +74,11 @@
     "readme": true,
     "sha": "63ed102fb823a01f712d5d0069528e47859a1a22"
   },
+  "https://github.com/LazyLuigi/Rubcraft": {
+    "checked": "2026-12-14T09:38:12Z",
+    "readme": true,
+    "sha": "6eb7f162b07e2647c493a3ca088fc6cf41d9a555"
+  },
   "https://github.com/Leonxlnx/cinetic-films": {
     "checked": "2026-12-13T19:50:54Z",
     "readme": false,
@@ -98,6 +103,11 @@
     "checked": "2026-12-14T02:56:19Z",
     "readme": true,
     "sha": "79bf2bf8b3776ee1aa4f16c7609c7ec60957886b"
+  },
+  "https://github.com/RWitzner/cloud-forest-vivarium": {
+    "checked": "2026-12-14T09:37:59Z",
+    "readme": true,
+    "sha": "659442fab65363f1425f384c05653c44a9bca3ab"
   },
   "https://github.com/RezAIT00/agent-demos/tree/main/prompts/blockworld-hdr": {
     "checked": "2026-12-13T19:50:33Z",
@@ -239,6 +249,11 @@
     "readme": true,
     "sha": "6927b4c2150ae363f8a56a27525eddf0a5025bb4"
   },
+  "https://github.com/eranshir/GuitarLessons": {
+    "checked": "2026-12-14T09:38:03Z",
+    "readme": true,
+    "sha": "ddc677d47e332e01732f1554cfa07f14e7211da1"
+  },
   "https://github.com/flowith-ai/rebuilding-1984": {
     "checked": "2026-12-13T22:04:03Z",
     "readme": true,
@@ -284,6 +299,11 @@
     "readme": true,
     "sha": "e2d616b432a9afb3e29c8ac59fa6736ae43dc083"
   },
+  "https://github.com/ishuagrawal/spiderverse-3d": {
+    "checked": "2026-12-14T09:38:15Z",
+    "readme": true,
+    "sha": "d3ef5d6044adaefaa310367249aed191fefaf099"
+  },
   "https://github.com/ivanfioravanti/aether": {
     "checked": "2026-12-13T19:51:11Z",
     "readme": true,
@@ -298,6 +318,11 @@
     "checked": "2026-12-14T02:56:15Z",
     "readme": true,
     "sha": "d7037cbb4679104efe3ab4c144c7663591fcf85d"
+  },
+  "https://github.com/kanaworksai-hue/audio-studio-mcp": {
+    "checked": "2026-12-14T09:38:07Z",
+    "readme": true,
+    "sha": "1ae03be80f01be61e39fe73c2a5302db35249d15"
   },
   "https://github.com/kaomei/explainer-video": {
     "checked": "2026-12-13T19:50:46Z",

@@ -4,6 +4,11 @@
     "sha": "d82e6404f8ff5760b1517ff7373cbbdfee312992",
     "url": "https://deaglepc.github.io/ares-mars-ride/"
   },
+  "https://github.com/DegeninBtc/yuanmingyuan-reborn": {
+    "checked": "2026-12-14T09:34:57Z",
+    "sha": "4239683e4b85ecfac7d8ad70257509ca616204d5",
+    "url": "https://degeninbtc.github.io/yuanmingyuan-reborn/"
+  },
   "https://github.com/HLgangban/slay-the-singularity": {
     "checked": "2026-12-13T19:52:23Z",
     "sha": "1ce83e3ce626f3810ec161d521d63460b18a64f4",
@@ -18,6 +23,11 @@
     "checked": "2026-12-13T19:52:26Z",
     "sha": "63ed102fb823a01f712d5d0069528e47859a1a22",
     "url": "https://lazyluigi.github.io/BaroviAstra/"
+  },
+  "https://github.com/LazyLuigi/Rubcraft": {
+    "checked": "2026-12-14T09:34:54Z",
+    "sha": "6eb7f162b07e2647c493a3ca088fc6cf41d9a555",
+    "url": "https://lazyluigi.github.io/Rubcraft/"
   },
   "https://github.com/NikolayS/PGSimCity-NightShift": {
     "checked": "2026-12-14T02:57:29Z",
@@ -98,6 +108,11 @@
     "checked": "2026-12-14T02:57:36Z",
     "sha": "7bf996d62b4039da57dded7ae895d7c8f0fa291b",
     "url": "https://kumi0708.github.io/nightshift-touge/"
+  },
+  "https://github.com/mustafaakben/NYC-traffic-simulation": {
+    "checked": "2026-12-14T09:35:01Z",
+    "sha": "289a35c12a04a8fb692c5c072220c8609758e1ab",
+    "url": "https://mustafaakben.github.io/NYC-traffic-simulation/"
   },
   "https://github.com/nayuengin/astra63-showcase": {
     "checked": "2026-12-13T22:05:11Z",

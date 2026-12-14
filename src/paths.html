@@ -177,17 +177,39 @@ function illustration(id,n){
  const path=(d,stroke=color)=>draw('path',{d,fill:'none',stroke,'stroke-width':'1.2'})
  const dot=(cx,cy,r,fill=red)=>draw('circle',{cx,cy,r,fill})
  const line=(a,b,x,y)=>path('M'+a+' '+b+'L'+x+' '+y)
- if(id==='metro'||id==='circuits'||id==='arcade'){
+ if(id==='platform'){
+  dot(141,37,19)
+  for(const x of [5,30,41,122,130,143,176,204])line(94,56,x,110)
+  for(const y of [60,63,68,75,86,102])line(94-(y-56)*1.15,y,94+(y-56)*.56,y)
+  for(const x of [17,48,68,81]){
+   const h=(94-x)*.52
+   path('M'+x+' '+(55+h*.65)+'V'+(55-h)+'l'+h*.7+' '+h*.2)
+  }
+  path('M3 6L94 55L4 25M15 15L194 38M93 55L201 16')
+ }else if(id==='iris'){
+  for(let i=0;i<15;i++){
+   const a=i*24
+   draw('ellipse',{cx:126,cy:59,rx:24,ry:10,stroke:i%5===0?red:color,fill:'none',transform:'rotate('+a+' 103 59)'})
+  }
+  dot(103,59,7)
+  line(5,59,47,59);line(159,59,201,59)
+ }else if(id==='loops'){
+  for(let k=0;k<13;k++){
+   const y=16+7*k
+   path('M11 '+y+'C48 '+(y-29)+' 56 '+(119-y)+' 102 '+(119-y)+' S156 '+(y-29)+' 194 '+y,k===6?red:color)
+  }
+  dot(46,47,4)
+ }else if(id==='metro'||id==='circuits'||id==='arcade'){
   for(let i=0;i<6;i++)path('M4 '+(36+i*7)+' H49 Q60 '+(36+i*7)+' 70 '+(25+i*7)+' L79 '+(16+i*7)+' Q88 '+(6+i*7)+' 100 '+(6+i*7)+' H146 A29 29 0 0 1 146 '+(64+i*7)+' H110',i===2?red:color)
   for(let x of [19,46,93,133,161])dot(x,x<50?50:x<160?21:24,4)
- }else if(['baths','palace','city','skyline'].includes(id)){
+ }else if(['baths','palace','city','skyline','gardens','cutaway','airtime'].includes(id)){
   dot(155,31,22)
   for(let i=0;i<10;i++){
    const x=19+i*15,y=51-i*4
    path('M'+x+' 106V'+y+'a16 16 0 0 1 32 0V106')
   }
   line(5,106,204,106)
- }else if(['wind','afterlight','art','stadium'].includes(id)){
+ }else if(['wind','afterlight','art','stadium','wandering'].includes(id)){
   dot(146-n,33,21)
   for(let j=0;j<14;j++){
    const y=50+j*4

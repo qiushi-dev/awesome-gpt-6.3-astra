@@ -130,7 +130,7 @@ id	by	topic	kind	source	read	en	zh
 2132298908001026536	binghe	av	discussion	https://maomaoailab.com/zh/news/	2026-12-14T05:11:02Z	Setting tool boundaries for a video generation task	如何给视频制作任务限定工具范围
 2132306489494925777	dotey	av	discussion	https://followatlas.ai/zh/discover/2026-12-14	2026-12-14T04:13:19Z	A listener questions an engine sound diagnosis	转述与讨论引擎声音诊断案例
 2132310765893759469	emollick	av	case	https://followatlas.ai/zh/discover/2026-12-14	2026-12-14T04:13:16Z	Annotating drone footage of a construction site	为工地航拍录像添加标注
-2132317680632009024	adilinthewild	av	case	https://maomaoailab.com/zh/news/	2026-12-14T05:10:58Z	A short made with an external rendering tool	结合外部渲染工具制作短片
+2132317680632009024	adilinthewild	av	case	https://maomaoailab.com/zh/news/	2026-12-14T05:10:58Z	Manga panels into motion with Higgsfield and Kling 4.5 Preview	用 Higgsfield 与 Kling 4.5 Preview 把漫画分格做成动画
 2131472348197114134	tomkrcha	ui	case	https://agi-labo.com/articles/n8d5f3ca186c6	2026-12-14T06:08:41Z	Pencil · exploring variations in Experiment Mode	Pencil 新模式下的多版设计探索
 2132338929043165317	nicekate8888	av	case	https://maomaoailab.com/zh/news/	2026-12-14T06:08:53Z	Eleven videos · from quadruped motion to product animation	11 条视频的制作复盘，含四足动物步态和产品动效
 2132338781021761722	lxfater	3d	case	https://maomaoailab.com/zh/news/	2026-12-14T06:08:55Z	Rendering the river scroll on a remote GPU	《清明上河图》复现，转到云端渲染一分钟长镜头
@@ -249,3 +249,26 @@ id	by	topic	kind	source	read	en	zh
 2131819281751114033	labtec901	av	case	https://raw.githubusercontent.com/mit-cdfg/Survey-AI-for-3D-modeling-Robotics/b37a1b14349a2ff69e4ff023f713d61b6cae3fc1/paper.pdf#page=138	2026-12-14T08:11:31Z	An endless orchestra generated in code	用程序持续生成的管弦乐
 2131822928581046517	BigAL1486	visuals	case	https://raw.githubusercontent.com/mit-cdfg/Survey-AI-for-3D-modeling-Robotics/b37a1b14349a2ff69e4ff023f713d61b6cae3fc1/paper.pdf#page=89	2026-12-14T08:05:17Z	Parallax · hidden pictures in a million fixed points	Parallax · 从一百万个固定光点里找出图案
 2132138688410972277	trader_mubai	av	discussion	https://raw.githubusercontent.com/mit-cdfg/Survey-AI-for-3D-modeling-Robotics/b37a1b14349a2ff69e4ff023f713d61b6cae3fc1/paper.pdf#page=203	2026-12-14T08:20:49Z	Handwriting when the pen leaves the frame	笔杆短暂出画时的手写识别
+2131940146027303335	nana_ai_diary	av	case	https://x.com/nana_ai_diary/status/2132101796365742520	2026-12-14T09:07:40Z	A general-purpose Blender walk-through brief and its first revision	Blender 漫游短片的通用指令与改写说明
+2131645282484150643	SuguruKun_ai	agents	discussion	https://x.com/SuguruKun_ai/status/2131953307551940828	2026-12-14T09:07:03Z	A Japanese guide to working through a long brief	日语提示词指南里的长任务与动画示例
+2132072408735703141	jev_chat	games	discussion	https://x.com/jev_chat/status/2132072504160330036	2026-12-14T09:08:00Z	Game round-up III · racing, football and space	游戏合集第三篇 · 赛车、橄榄球与太空
+2131510830248399006	altryne	visuals	case	https://x.com/Capybara_Stock/status/2131756568463204440	2026-12-14T09:07:12Z	A bird that disappears when the video pauses	暂停后消失的鸟
+2131467225362215024	mattshumer_	compare	discussion	https://x.com/mattshumer_/status/2131474253505573013	2026-12-14T09:05:17Z	A week of testing, with a longer video review	一周使用记录与完整视频评测
+2132305675355373992	eranshir	av	case	https://x.com/eranshir/status/2132306509363319166	2026-12-14T09:08:43Z	Guitar Lessons · a Mac app with shareable lesson files	Guitar Lessons · 能分享课程文件的 Mac 应用
+2131871770730795488	reach_vb	agents	discussion	https://x.com/reach_vb/status/2132131434362023943	2026-12-14T09:05:24Z	Defining success for a pagination fix	怎样验收一次分页修复
+2132018761138057512	SuguruKun_ai	av	discussion	https://x.com/SuguruKun_ai/status/2132019399867724146	2026-12-14T09:07:07Z	Using Audio Studio MCP for local background music and effects	用 Audio Studio MCP 在本地配乐与制作音效
+2131809378739388544	iCLJU7znpJ	av	case	https://x.com/iCLJU7znpJ/status/2131973274020274645	2026-12-14T09:08:13Z	A video-to-tablature attempt the creator found unconvincing	作者认为效果欠佳的视频转六线谱尝试
+2132275425057321137	SIGKITTEN	3d	case	https://x.com/SIGKITTEN/status/2132277176489980166	2026-12-14T09:05:33Z	The Iris Well · from a reference post to a first build	The Iris Well · 从参考帖到第一版
+2132220618103992455	theLazyLuigi	games	case	https://x.com/theLazyLuigi/status/2132222006519079192	2026-12-14T09:08:28Z	Rubcraft · from a flight through a voxel landscape to a playable world	Rubcraft · 从体素航拍到可操作的世界
+2131501124087898301	paarangatrai	3d	case	https://x.com/paarangatrai/status/2131505796630643181	2026-12-14T09:06:36Z	Koharu Village · an earlier link from the maker	Koharu Village · 制作者提供的早期入口
+2132131434362023943	reach_vb	agents	discussion	https://maomaoailab.com/zh/news/	2026-12-14T08:49:07Z	Migrating automations by replaying prior sessions	用过往记录复查迁移后的自动化任务
+2132347320088031554	huiying_lii	av	case	https://maomaoailab.com/zh/news/	2026-12-14T08:48:14Z	A continuous fifty-second shot through a Song dynasty market	一个长达 50 秒的宋代夜市镜头
+2132351126397997341	guanmo_ai	av	discussion	https://maomaoailab.com/zh/news/	2026-12-14T08:48:59Z	A Chinese commentary on an 18-hour game concept film	十八小时游戏概念片的中文介绍
+2132369589006991587	garylau_ai	games	case	https://maomaoailab.com/zh/news/	2026-12-14T08:50:48Z	Updating character movement in a browser game	浏览器游戏中的角色动作更新
+2132153148768985162	Dimillian	3d	case	https://x.com/SIGKITTEN/status/2132275425057321137	2026-12-14T09:15:33Z	A lighting test with the floor outside the frame	让地板退出画面的间接光测试
+2131992514517475463	nana_ai_diary	av	case	https://x.com/nana_ai_diary/status/2131995134212600232	2026-12-14T09:15:21Z	Four examples the creator kept as failed attempts	作者保留下来的四段失败尝试
+2132130269637603588	Delroy715	3d	case	https://x.com/Delroy715/status/2132132848148828222	2026-12-14T09:15:25Z	Yuanmingyuan · revising materials and architectural detail	圆明园 · 修正材质与建筑细节
+2131737232130351577	EpiphanyFall	av	case	https://x.com/EpiphanyFall/status/2131745096106488314	2026-12-14T09:15:37Z	A rendering breakdown for the rainy racing film	雨中赛车短片的渲染过程拆解
+2131636378396213690	studio_yebisu	av	case	https://x.com/studio_yebisu/status/2131637077339177133	2026-12-14T09:21:31Z	A C++ scene and the renderer used to film it	C++ 场景与作者使用的渲染工具
+2131526392219386280	PolymarketFC	av	discussion	https://xitter.gq/PolymarketFC/status/2131526392219386280	2026-12-14T09:21:46Z	A second posting of the goal analysis against Egypt	对埃及队进球分析的转发介绍
+2131676829018976501	Dimillian	3d	case	https://x.com/Dimillian/status/2131676835276878004	2026-12-14T09:30:55Z	Afterlight · what indirect light changes	Afterlight · 间接光对场景的影响
