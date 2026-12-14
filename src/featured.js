@@ -89,7 +89,7 @@ function paintDirectory(){
  put('#illusCredit','Covers illustrated by Astra Studies. Open a card for the original work and materials.','导览插画由本站绘制。点开卡片，查看原作与复现材料。')
  $('#filters').setAttribute('aria-label',L('Find community projects','筛选社区作品'))
  fill('#more',pretty(totals.x)+' posts on X →',pretty(totals.x)+' 条 X 帖子 →',url('radar.html','&pick=all'))
- fill('#countPlay',pretty(totals.demos)+' demo links',pretty(totals.demos)+' 个体验链接',url('radar.html','&pick=all&only=demo'))
+ fill('#countPlay',pretty(totals.demos)+' posts with demos',pretty(totals.demos)+' 条附体验链接',url('radar.html','&pick=all&only=demo'))
  fill('#countCode',pretty(totals.code)+' pinned sources',pretty(totals.code)+' 条固定版源码',url('radar.html','&pick=all&only=pinned'))
  fill('#countPrompt',pretty(totals.prompts)+' with prompt replies',pretty(totals.prompts)+' 例附作者提示词',replyLink())
  fill('#countRed',pretty(totals.notes)+' RedNote posts',pretty(totals.notes)+' 篇小红书',url('rednote.html'))

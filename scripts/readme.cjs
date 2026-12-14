@@ -54,7 +54,7 @@ function panel(lang,open){
   center(nav),
   center('<strong>'+['Play the originals','原创试玩','オリジナル作品'][i]+'</strong> · '+['Single-file demos and a blind test','单文件离线实验与互动盲测','オフライン実験とブラインド比較'][i]),
   grid(tiles),
-  '## '+['Community picks','社区精选','コミュニティ作品'][i],
+  '## '+['Community picks','社区精选','コミュニティ作品'][i]+' · '+link(url('index.html','#find'),['Search all','全站搜索','横断検索'][i]),
   stats+'\n\n'+subtitle,
   grid(chosen.map(community)),
   '### '+['From RedNote','小红书精选','小紅書から'][i]+' · '+link(url('rednote.html','&amp;filter=timeline'),['Video timecodes','合集时间轴','動画のタイムコード'][i]),

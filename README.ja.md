@@ -24,7 +24,7 @@
   <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=en"><picture><source media="(max-width: 740px)" srcset="assets/gallery/pool-ja.jpg" width="48%"><img src="assets/gallery/pool-ja.jpg" width="24%" alt="光の水庭 · 波紋と光の行方を追う。"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=en"><picture><source media="(max-width: 740px)" srcset="assets/gallery/sand-ja.jpg" width="48%"><img src="assets/gallery/sand-ja.jpg" width="24%" alt="星の砂時計 · 一粒の砂を追い続ける。"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=en"><picture><source media="(max-width: 740px)" srcset="assets/gallery/line-ja.jpg" width="48%"><img src="assets/gallery/line-ja.jpg" width="24%" alt="ラインの判定 · 判定後にフレームレートを変える。"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=en"><picture><source media="(max-width: 740px)" srcset="assets/gallery/compare-ja.jpg" width="48%"><img src="assets/gallery/compare-ja.jpg" width="24%" alt="ブラインド比較 · 三つのペアで違いを探す。"></picture></a>
 </p>
 
-## コミュニティ作品
+## コミュニティ作品 · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#find">横断検索</a>
 
 <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all">X 4,736 件</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en">小紅書 120 件</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves">指示文付き返信 120 件</a>
 
@@ -122,7 +122,7 @@ Codex で制作した独立プロジェクトです。実験の再現用プロ�
   <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=en"><picture><source media="(max-width: 740px)" srcset="assets/gallery/pool-en.jpg" width="48%"><img src="assets/gallery/pool-en.jpg" width="24%" alt="Lightwell · Drop a ripple over a mosaic floor."></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=en"><picture><source media="(max-width: 740px)" srcset="assets/gallery/sand-en.jpg" width="48%"><img src="assets/gallery/sand-en.jpg" width="24%" alt="Starfall · Track one grain through two inversions."></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=en"><picture><source media="(max-width: 740px)" srcset="assets/gallery/line-en.jpg" width="48%"><img src="assets/gallery/line-en.jpg" width="24%" alt="Chalk · Call the shot. Then change the frame rate."></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=en"><picture><source media="(max-width: 740px)" srcset="assets/gallery/compare-en.jpg" width="48%"><img src="assets/gallery/compare-en.jpg" width="24%" alt="Blind A/B · Spot the missing rule in three pairs."></picture></a>
 </p>
 
-## Community picks
+## Community picks · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=en#find">Search all</a>
 
 <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all">4,736 X posts</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=en">120 RedNote posts</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=en&amp;pick=all&amp;only=reply&amp;sort=saves">120 with prompt replies</a>
 
@@ -220,7 +220,7 @@ An independent collection built with Codex. Reconstruction prompts describe the 
   <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/pool.html?lang=zh"><picture><source media="(max-width: 740px)" srcset="assets/gallery/pool-zh.jpg" width="48%"><img src="assets/gallery/pool-zh.jpg" width="24%" alt="一池碎光 · 在马赛克池底投下一圈光纹。"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/sand.html?lang=zh"><picture><source media="(max-width: 740px)" srcset="assets/gallery/sand-zh.jpg" width="48%"><img src="assets/gallery/sand-zh.jpg" width="24%" alt="星砂漏 · 翻转两次，追踪同一粒星砂。"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/play/line.html?lang=zh"><picture><source media="(max-width: 740px)" srcset="assets/gallery/line-zh.jpg" width="48%"><img src="assets/gallery/line-zh.jpg" width="24%" alt="一线之差 · 先判压线与否，再换帧率看回放。"></picture></a> <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/compare.html?lang=zh"><picture><source media="(max-width: 740px)" srcset="assets/gallery/compare-zh.jpg" width="48%"><img src="assets/gallery/compare-zh.jpg" width="24%" alt="互动盲测 · 对照三组画面，找出缺失的规则。"></picture></a>
 </p>
 
-## 社区精选
+## 社区精选 · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/index.html?lang=zh#find">全站搜索</a>
 
 <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&amp;pick=all">4,736 条 X 帖子</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/rednote.html?lang=zh">120 篇小红书</a> · <a href="https://qiushi-dev.github.io/awesome-gpt-6.3-astra/radar.html?lang=zh&amp;pick=all&amp;only=reply&amp;sort=saves">120 个案例附作者提示词</a>
 

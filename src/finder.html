@@ -1,0 +1,21 @@
+<dialog id="finder" aria-labelledby="findTitle">
+ <div class="find-header">
+  <div class="find-heading">
+   <h2 id="findTitle"></h2>
+   <div class="find-tools"><button id="finderLang"></button><button id="finderClose">×</button></div>
+  </div>
+  <label class="find-input"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+   <input id="findQuery" type="search" autofocus placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </label>
+  <div class="find-strip">
+   <div class="find-filters" role="group"></div>
+   <select id="findSource"></select>
+  </div>
+ </div>
+ <div class="find-content">
+  <div class="result-total"><span id="findTotal" role="status"></span><button id="clearFind" hidden></button></div>
+  <div id="findList"></div>
+  <button id="findMore" hidden></button>
+ </div>
+ <div class="find-footer"><span id="findHint"></span><a id="findIndex"></a><a id="findNotes"></a></div>
+</dialog>

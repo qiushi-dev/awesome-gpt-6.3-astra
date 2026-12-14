@@ -174,6 +174,7 @@ dialog .row:first-child{margin-bottom:12px}
 }
 @media(max-width:365px){#links{column-gap:10px}#filters button{font-size:11.5px}.project .row{column-gap:6px}.project .action:nth-child(2):lang(en){display:none}.project .case-more:lang(en){display:none}}
 @media(prefers-reduced-motion:reduce){.illustration{transition:none}.illustration:hover{transform:none}}
+/*FIND_STYLE*/
 </style>
 <header>
  <a class="brand" href="./">Astra Studies</a>
@@ -184,8 +185,13 @@ dialog .row:first-child{margin-bottom:12px}
  <section class="hero">
   <div class="eyebrow"><img src="assets/openai-blossom-white.svg" alt="">GPT-6.3 Astra</div>
   <h1>Astra Studies</h1>
-  <p id="intro"></p>
-  <div class="buttons"><a class="btn" id="explore" href="#gallery"></a><a class="btn ghost" id="showcase" href="#discover"></a></div>
+  <p id="intro"><a id="introX"></a><span>·</span><a id="introRed"></a></p>
+  <div class="buttons">
+   <a class="btn" id="openFinder" href="#find" aria-haspopup="dialog">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span id="findLabel"></span>
+   </a>
+   <a class="btn ghost" id="showcase" href="#discover"></a>
+  </div>
  </section>
  <section id="gallery">
   <div class="section-head"><h2 id="original"></h2><span class="status" id="offline"></span></div>
@@ -221,6 +227,7 @@ dialog .row:first-child{margin-bottom:12px}
   <div class="row case-bottom"><button id="caseCopy"></button><div><button id="casePrev">←</button><span id="casePosition"></span><button id="caseNext">→</button></div></div>
  </div>
 </dialog>
+<!--FIND_DIALOG-->
 <script>
 const studies=/*CATALOG*/,{picks,totals}=/*FEATURED*/
 const $=s=>document.querySelector(s),dialog=$('dialog'),gh=$('#gh').href
@@ -232,6 +239,7 @@ const anchor=(text,href,cls='')=>Object.assign(el('a',cls,text),{href})
 const fill=(s,en,cn,href)=>{put(s,en,cn);$(s).href=href}
 const replyLink=()=>url('radar.html','&pick=all&only=reply&sort=saves')
 /*DIRECTORY*/
+/*FINDER*/
 function paint(){
  document.documentElement.lang=L('en','zh-CN')
  document.title=L('Astra Studies · Play and rebuild','Astra Studies · 互动作品与复现')
@@ -242,12 +250,14 @@ function paint(){
  fill('#rednote','RedNote','小红书',url('rednote.html'))
  fill('#stories','Stories','创作手记',url('paths.html'))
  fill('#notebook','Notebook','复现实验簿',url('checks.html'))
- put('#intro','Play an original experiment or follow a community project back to its prompt and code.','先试玩一个原创实验，或从社区作品找到作者公开的提示词和源码。')
- put('#explore','Play originals ↓','原创试玩 ↓')
+ fill('#introX',pretty(totals.x)+' X posts',pretty(totals.x)+' 条 X 帖子',url('radar.html','&pick=all'))
+ fill('#introRed',pretty(totals.notes)+' RedNote posts',pretty(totals.notes)+' 篇小红书',url('rednote.html'))
+ paintFinder()
  put('#showcase',totals.selected+' picks ↓',totals.selected+' 个精选案例 ↓')
  fill('#replies','Prompts in replies ↗','评论区提示词 ↗',replyLink())
- put('#original','Original experiments','原创实验')
- put('#offline','7 studies + a blind test','7 个实验 + 1 组盲测')
+ put('#original','Originals','原创实验')
+ const count=studies.filter(c=>c.id!=='compare').length
+ put('#offline',count+' studies · 1 blind test',count+' 个实验 · 1 组盲测')
  $('#rail').replaceChildren()
  for(const c of studies){
   const card=el('article','card'),title=L(...c.name),play=url(c.page)
@@ -264,10 +274,15 @@ function paint(){
  fill('#saves','Most bookmarked →','高收藏 →',url('radar.html','&pick=saves&sort=saves'))
  fill('#direct','Demos in posts →','原帖体验链接 →',url('radar.html','&pick=all&only=direct'))
  fill('#redReplies','RedNote creator replies →','小红书作者回复 →',url('rednote.html','&filter=reply'))
- put('#about','Independent collection · Built with Codex · Seven offline studies and a blind test.','独立社区项目 · 使用 Codex 制作 · 原创实验与盲测均可下载离线体验。')
+ put('#about','Independent collection · Built with Codex · Download any original to play offline.','独立社区项目 · 使用 Codex 制作 · 原创实验与盲测均可下载离线体验。')
  fill('#sources','Sources and method ↗','来源与方法 ↗',gh+'/blob/main/notes/index.md')
 }
 function details(){
+ if(location.hash==='#find'){
+  panel.close();dialog.close()
+  openFinder();return
+ }
+ finder.close()
  const current=currentCase()
  if(current){dialog.close();showCase(current);return}
  panel.close()

@@ -29,6 +29,7 @@ assert.deepEqual(gallery.map(c=>c.page).sort(),files.filter(name=>name==='compar
 const {locales,readme}=require('./readme.cjs')
 const spotlight=require('./spotlight.cjs')
 const featured=require('./features.cjs')
+assert.equal(fs.readFileSync('assets/catalogue.js','utf8'),require('./finder.cjs').data())
 for(const asset of ['cover.jpg','cover-mobile.jpg','openai-blossom-white.svg','openai-blossom-black.svg']){
  assert(fs.statSync('assets/'+asset).size>2000)
 }
